@@ -61,7 +61,7 @@ The University of Georgia [study guide for the topology exam](https://math.uga.e
 
 - Countability and separation axioms, Urysohn lemma, Tietze theorem [@Mun00, chap. 4, except sec. 36]
 
-- Complete metric spaces and function spaces [@Mun00, secs. 43 and 45]
+- Complete metric spaces and function spaces [@Mun00, secs. 43, 46, and 47]
 
 ### Algebraic topology
 
