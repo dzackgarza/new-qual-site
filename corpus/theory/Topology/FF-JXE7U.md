@@ -17,6 +17,7 @@ review: draft
 ---
 
 ::: {.fact}
-Let $R$ be a ring with $1$ and $A$ a left $R$-module.
-The map $\Hom_R(R, A)\to A$, $f\mapsto f(1)$, is an isomorphism of abelian groups, with inverse sending $a\in A$ to the homomorphism $r\mapsto ra$; if $R$ is commutative, it is an isomorphism of $R$-modules.
+Let $R$ be a ring with $1$ and $A$ a unitary left $R$-module.
+With the left $R$-module structure $(sf)(r)\coloneqq f(rs)$ on $\Hom_R(R,A)$, the evaluation map $f\mapsto f(1)$ is an isomorphism of left $R$-modules, with inverse sending $a\in A$ to $f_a$ defined by $f_a(r)\coloneqq ra$ [@Hun74, Theorem 4.9].
+When $R$ is commutative, this module structure is the pointwise action $(sf)(r)=sf(r)$ [@Hun74, remark after Theorem 4.8].
 :::
