@@ -142,9 +142,3 @@ For a closed connected oriented $2k$-manifold the cup product composed with eval
 Alexander duality computes the homology of a complement from the cohomology of the set removed, with a degree shift of one, which is what makes the homology of such complements accessible at all. The hypotheses are that the removed set is nonempty, compact, locally contractible and proper; a finite CW subcomplex satisfies them, and an arbitrary compact subset need not be locally contractible.
 
 [[D-5KDNB]]
-
-## Exercises
-
-[[P-S7WVQ]]
-
-[[E-AUAOC]]

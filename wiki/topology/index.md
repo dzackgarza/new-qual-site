@@ -39,7 +39,7 @@ Pages collecting material from several chapters:
 
 - [[topology/counterexamples|Counterexamples]] -- filed by the statement each refutes.
 
-- [[topology/exercises|Exercises across the chapters]] -- problems on homotopy and degree, the fundamental group, covering spaces, and surfaces.
+- [[topology/homology/exercises|Exercises across the chapters]] -- problems on homology and cohomology, homotopy and degree, the fundamental group, covering spaces, and surfaces.
 
 Supplementary pages: [[topology/appendices/index|appendices]], [[topology/resources/index|resources]], and [[topology/workshops/index|workshops]].
 
