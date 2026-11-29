@@ -28,7 +28,7 @@ topics:
 [[D-FAIJX]]
 
 ::: {.example title="Standard decompositions"}
-$S^n$ as the union of two open hemispherical caps meeting in a band $\homotopic S^{n-1}$; a connected sum $M\# N$ of $n$-manifolds as the union of $M$ and $N$ each minus an open ball, meeting in $S^{n-1}$; the torus as the union of two cylinders meeting in two disjoint circles.
+$S^n$ as the union of two open hemispherical caps meeting in a band homotopy equivalent to $S^{n-1}$; a connected sum $M\# N$ of $n$-manifolds as the union of $M$ and $N$ each minus an open ball, meeting in $S^{n-1}$; the torus as the union of two cylinders meeting in two disjoint circles.
 
 :::
 

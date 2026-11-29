@@ -25,8 +25,6 @@ order: 7
 
 [[T-GL7E6]]
 
-[[T-I2X3M]]
-
 [[T-HZUM7]]
 
 [[T-O44GI]]
@@ -102,8 +100,6 @@ order: 7
 ## The standard computations
 
 [[FF-2Q7RD]]
-
-[[PR-LR35S]]
 
 [[C-CT2NX]]
 
