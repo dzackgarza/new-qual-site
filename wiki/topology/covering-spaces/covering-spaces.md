@@ -126,7 +126,7 @@ L(p, q)
 \end{tikzcd}
 where $S^3\subseteq\CC^2$ and the generator of $\ZZ/p$ acts by $(z, w) \mapsto (e^{2\pi i/p} z, e^{2\pi i q/p} w)$ for $q$ coprime to $p$.
 
-The torus double covers the Klein bottle, $T^2 \mapsvia{\times 2} \KK$.
+The torus double covers the Klein bottle, $\TT^2\to\KK$.
 
 :::
 
