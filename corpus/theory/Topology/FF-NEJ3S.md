@@ -24,5 +24,5 @@ H_k(\CP^2;\ZZ) \cong \begin{cases}
 0 & \text{otherwise}
 \end{cases}
 $$
-[@Hat02].
+[@Hat02, §2.2].
 :::
