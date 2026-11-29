@@ -43,7 +43,7 @@ It is also not [[D-GYBZ2|locally connected]].
 
 ::: {.example title="A product of connected spaces need not be connected in the box topology"}
 $\RR^\omega$ is connected in the product topology and not connected in the box topology: the set of bounded sequences is open and closed in the box topology.
-An arbitrary product of connected spaces is connected in the [[D-JKH35|product topology]].
+An arbitrary product of connected spaces is connected in the [[D-C5THN|product topology]].
 
 :::
 
@@ -80,14 +80,14 @@ The Poincaré homology sphere has the homology of $S^3$, and its fundamental gro
 
 ::: {.example title="Homology does not determine the fundamental group"}
 For path-connected $X$, the [[T-GL7E6|Hurewicz theorem]] identifies $H_1(X)$ with the abelianization of $\pi_1(X)$.
-The fundamental group of the Poincaré homology sphere is perfect and nontrivial, so $H_1 = 0$ while $\pi_1\neq 1$.
+The fundamental group of the Poincaré homology sphere is perfect and nontrivial, so $H_1(P) = 0 = H_1(S^3)$ while $\pi_1(P)\neq 1 = \pi_1(S^3)$.
 
 :::
 
 ::: {.example title="A homology isomorphism need not be a homotopy equivalence"}
 Collapsing the complement of an open $3$-ball in the Poincaré homology sphere $P$ gives a map $P\to S^3$ of degree $1$, which induces isomorphisms on all homology groups.
 It is not a homotopy equivalence, since $\pi_1(P)\neq 1$.
-By [[T-SDEOY|Whitehead's theorem]] in its homology form [@Hat02, Corollary 4.33], a map between simply connected CW complexes inducing isomorphisms on all homology groups is a homotopy equivalence.
+None of this contradicts Whitehead's theorem: its homology form [@Hat02, Corollary 4.33] needs both complexes simply connected, so $\pi_1$ is what decides this example.
 
 :::
 
@@ -108,6 +108,6 @@ The Klein bottle is non-orientable and has $H_2=0$, while the torus has $H_2\con
 :::
 
 ::: {.example title="Homotopy equivalent manifolds need not be homeomorphic"}
-The [[D-UI3FE|lens spaces]] $L(7,1)$ and $L(7,2)$ of [@Hat02, Example 2.43] are homotopy equivalent closed $3$-manifolds that are not homeomorphic [@Hat02, §2.2].
+The [[D-UI3FE|lens spaces]] $L_7(1)$ and $L_7(2)$ are homotopy equivalent closed $3$-manifolds that are not homeomorphic [@Hat02, §2.2].
 
 :::
