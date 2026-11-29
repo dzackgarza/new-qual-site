@@ -29,7 +29,7 @@ The definitions that carry the hypotheses later theorems use are closedness, whi
 
 [[D-MLMIR]]
 
-A closed surface is the case $n=2$ of a closed manifold, and the classification of surfaces is stated for that class.
+A closed surface is the case $n=2$ of a closed manifold; the classification of surfaces is stated for compact surfaces, of which the closed ones are the case of no boundary.
 
 [[FD-QPIIL]]
 
@@ -39,7 +39,7 @@ Local homology is what detects the dimension and the boundary: $H_n(M\mid x)$ is
 
 [[PR-ZCPDD]]
 
-For a closed connected $n$-manifold the top homology is $\ZZ$ when $M$ is orientable and $0$ when it is not. The orientation double cover is the two-sheeted cover of a nonorientable manifold by the space of local orientations, and it is connected exactly when $M$ is nonorientable.
+For a closed connected $n$-manifold the top homology is $\ZZ$ when $M$ is orientable and $0$ when it is not. For connected $M$ the orientation double cover — the two-sheeted cover of $M$ by the space of local orientations — is connected exactly when $M$ is nonorientable, and it has two components when $M$ is orientable.
 
 [[PR-LR35S]]
 

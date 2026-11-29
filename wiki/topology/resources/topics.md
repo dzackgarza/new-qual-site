@@ -15,10 +15,10 @@ The topics a topology qualifying examination covers, in the order the chapters d
 
 - [[topology/cw-complexes/index|CW complexes]] -- the cellular chain complex, Euler characteristic, simplicial complexes, the Euler characteristic of a product.
 
-- [[topology/homology/index|Homology and cohomology]] -- singular, cellular and relative homology; Mayer--Vietoris; the universal coefficient theorem; Künneth; Poincaré duality; the Lefschetz fixed point formula.
-
-- [[topology/surfaces/index|Surfaces and manifolds]] -- manifolds and boundary, connected sums, fundamental polygons, the classification of surfaces.
+- [[topology/homology/index|Homology and cohomology]] -- singular, cellular and relative homology; Mayer--Vietoris; the universal coefficient theorem; Künneth; Poincaré duality.
 
 - [[topology/degree/index|Degree and fixed points]] -- degree, the Lefschetz and Brouwer theorems, the hairy ball theorem, Borsuk--Ulam.
+
+- [[topology/surfaces/index|Surfaces and manifolds]] -- manifolds and boundary, connected sums, fundamental polygons, the classification of surfaces.
 
 - [[topology/appendices/appendix|Cohomology products and periodicity]] -- cup and cap products, the long exact sequence of a pair, the Hurewicz and Freudenthal theorems, the homotopy groups of spheres, Moore spaces, and Bott periodicity.

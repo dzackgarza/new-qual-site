@@ -7,7 +7,7 @@ title: Cohomology products, homotopy groups, and periodicity
 
 ## Cup and cap products
 
-The cup product makes the cohomology of a space a graded ring, and the cap product makes the cohomology a module over that ring acting on homology. Both are needed before any statement can be made about a space's cohomology ring rather than its cohomology groups, and two spaces with the same cohomology groups can be separated by the ring.
+The cup product makes the cohomology of a space a graded ring, and the cap product $\frown\colon H_p(X;R)\cross H^q(X;R)\to H_{p-q}(X;R)$ makes the homology $H_*(X;R)$ a graded module over that ring [@Hat02, §3.3]. Both are needed before any statement can be made about a space's cohomology ring rather than its cohomology groups, and two spaces with the same cohomology groups can be separated by the ring.
 
 [[D-B2JER]]
 
@@ -17,7 +17,11 @@ The cup product makes the cohomology of a space a graded ring, and the cap produ
 
 ## The long exact sequence of a pair
 
-A pair of spaces produces a long exact sequence relating the homology of the subspace, of the space, and of the quotient; the sequence is what turns a computation of the quotient into a computation of the pair and back.
+A pair of spaces produces a long exact sequence
+$$
+\cdots\to H_n(A)\to H_n(X)\to H_n(X,A)\to H_{n-1}(A)\to\cdots
+$$
+relating the homology of the subspace, of the space, and of the pair. The third term is the relative group, not the homology of the quotient: the identification $H_n(X,A)\cong \tilde H_n(X/A)$ holds for good pairs [@Hat02, Proposition 2.22], and it is that identification which turns a computation of the quotient into a computation of the pair and back.
 
 [[D-UEWPN]]
 
@@ -43,7 +47,7 @@ The three constructions below are the ones every statement about homotopy types 
 
 ## Moore spaces
 
-A Moore space is a space with a single nonzero homology group in a chosen degree, and its construction by attaching a cell along a map of the prescribed degree is the standard way to realize an arbitrary finitely generated group as a homology group.
+A Moore space $M(G,n)$ is a CW complex whose only nonzero reduced homology group is $\tilde H_n(M(G,n);\ZZ)\cong G$, for an arbitrary abelian group $G$: take a wedge of $n$-spheres, one for each generator of a presentation of $G$, and attach one $(n+1)$-cell for each relation [@Hat02, Example 2.40]. The cyclic case $M(\ZZ/m, n) = S^n\cup_m e^{n+1}$ is the one-cell example, and the attaching map's degree is the relation it imposes.
 
 [[D-KC4BS]]
 
