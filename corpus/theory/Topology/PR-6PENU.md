@@ -17,9 +17,9 @@ review: draft
 ::: {.proposition}
 For $n\geq 1$ and all $i$, the reduced cohomology groups of spheres satisfy
 $$
-\tilde H^i(S^n) \cong \tilde H^{i-1}(S^{n-1})
+\tilde H^i(S^n) \cong \tilde H^{i-1}(S^{n-1}).
 $$
-[@Hat02].
+The suspension isomorphisms in the paragraph after Theorem 3.18 specialize with $X=S^{n-1}$ and $k=1$ to this claim [@Hat02, Theorem 3.18 and the paragraph immediately following it].
 :::
 
 ::: {.remark}
