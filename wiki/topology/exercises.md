@@ -1,6 +1,6 @@
 ---
 title: Homotopy, $\pi_1$, and surfaces
-order: 290
+order: 10
 topics:
 - Homotopy
 - Fundamental Group
