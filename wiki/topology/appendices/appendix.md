@@ -37,7 +37,7 @@ The higher homotopy groups are the homotopy classes of maps of cubes into the sp
 
 ## Constructions on spaces
 
-The three constructions below are the ones every statement about homotopy types is phrased in: the mapping cylinder replaces a map by an inclusion up to homotopy, the mapping cone replaces it by a cofibration, and the mapping path space replaces it by a fibration.
+Three constructions carry every statement about a homotopy type: the mapping cylinder replaces a map by an inclusion up to homotopy, the mapping cone replaces it by a cofibration, and the mapping path space replaces it by a fibration.
 
 [[D-RMQ7W]]
 

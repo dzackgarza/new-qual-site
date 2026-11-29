@@ -14,7 +14,7 @@ The basic properties of a covering map, the lifting criteria, deck transformatio
 
 ## The lifting properties
 
-A covering map is a local homeomorphism that is evenly covered over every point of the base, and the evenly covered neighborhoods are what make a path into the base lift once its starting point has been lifted. They do not lift an arbitrary map: the identity of $S^1$ has a lift of one point to the universal cover $\RR$ and no lift as a map.
+A covering map is a local homeomorphism that is evenly covered over every point of the base, and the evenly covered neighborhoods are what make a path into the base lift once its starting point has been lifted. They do not lift an arbitrary map: a point of $S^1$ lifts to the universal cover $\RR$, but the identity map $S^1\to S^1$ has no lift $S^1\to\RR$ at all, since $\RR$ is contractible and the identity is not null-homotopic.
 
 [[D-ANO2D]]
 

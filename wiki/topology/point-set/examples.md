@@ -40,7 +40,7 @@ topics:
 ::: {.example title="Standard spaces"}
 \envlist
 
-- the spheres and discs $S^n$ and $\DD^n$ [[D-SPHER|spheres and discs]];
+- the spheres and discs $S^n$ and $D^n$ [[D-SPHER|spheres and discs]];
 
 - the torus $T^n = (S^1)^n$ [[D-TORUS|torus]];
 

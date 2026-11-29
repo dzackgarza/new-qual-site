@@ -22,7 +22,7 @@ The computations of the table are the examples of Hatcher [@Hat02, §§1.1 and 2
 | $\RR^n$, $D^n$ | $1$ | $\ZZ$ in degree $0$ | contractible |
 | $S^n$, $n\geq 2$ | $1$ | $\ZZ$ in degrees $0, n$ | simply connected, its own universal cover |
 | $S^1$ | $\ZZ$ | $\ZZ, \ZZ$ | universal cover $\RR$ |
-| $T^n$ | $\ZZ^n$ | $\ZZ^{\binom nk}$ in degree $k$ | universal cover $\RR^n$; product of circles |
+| $\TT^n$ | $\ZZ^n$ | $\ZZ^{\binom nk}$ in degree $k$ | universal cover $\RR^n$; product of circles |
 | $\RP^n$, $n\geq 2$ | $\ZZ/2$ | $\ZZ, \ZZ/2, 0, \ZZ/2, \ldots$ | universal cover $S^n$; $H_n = \ZZ$ iff $n$ odd |
 | $\CP^n$ | $1$ | $\ZZ$ in every even degree $\leq 2n$ | no odd cells, so all boundary maps vanish |
 | Klein bottle $\KK$ | $\generators{a,b \st aba\inverseof{b}}$ | $\ZZ, \ZZ\oplus\ZZ/2, 0$ | non-orientable, so $H_2 = 0$ |

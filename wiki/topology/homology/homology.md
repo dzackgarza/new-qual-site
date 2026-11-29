@@ -31,7 +31,7 @@ A cochain is a homomorphism out of a chain group, so the two are dual and every 
 ::: {.example title="Wedges of spheres"}
 For $n\geq 1$ and $k\geq 1$,
 $$
-H_{n}\qty{\bigvee^{k} S^n} \cong \ZZ^k
+H_{n}\qty{\bigvee_k S^n} \cong \ZZ^k
 $$
 by additivity of reduced homology over a wedge [[PR-B6BB2]], with $\tilde H_n(S^n)\cong\ZZ$.
 
@@ -131,7 +131,7 @@ A fundamental class is the class in the top homology of a closed connected orien
 
 [[D-YD6DR]]
 
-Capping with the fundamental class is then an isomorphism $H^k(M; R)\to H_{n-k}(M; R)$, and the hypotheses that a recalled statement drops are closedness and $R$-orientability. Closedness is not removable: the open $n$-ball has $H^0 = \ZZ$ and $H_n = 0$. The Möbius band does not witness the loss of orientability, since it fails closedness as well and satisfies the relative form $H^k(M;R)\cong H_{n-k}(M,\partial M;R)$; the closed witness is $\RP^2$, where $H^0 = \ZZ$ and $H_2 = 0$.
+Capping with the fundamental class is then an isomorphism $H^k(M; R)\to H_{n-k}(M; R)$, and the hypotheses that a recalled statement drops are closedness and $R$-orientability. Closedness is not removable: the open $n$-ball has $H^0 = \ZZ$ and $H_n = 0$. The Möbius band does not witness the loss of orientability, since it fails closedness as well and satisfies the relative form $H^k(M;R)\cong H_{n-k}(M,\del M;R)$; the closed witness is $\RP^2$, where $H^0 = \ZZ$ and $H_2 = 0$.
 
 [[D-QP7WI]]
 

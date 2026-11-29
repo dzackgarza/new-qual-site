@@ -73,7 +73,7 @@ Connected sum obeys $\chi(M\# N) = \chi(M)+\chi(N)-2$, which is what lets the ch
 
 ### Connected sums and polygon decompositions
 
-The classification is proved by rewriting the polygon word of a given surface until it is in standard form. The rewrites start from the two decompositions below: cutting $\RP^2$ open identifies it as a Möbius band with a disc attached, and cutting a Klein bottle identifies it as two Möbius bands glued along their common boundary circle.
+The classification is proved by rewriting the polygon word of a given surface until it is in standard form. The rewrites start from two decompositions: cutting $\RP^2$ open identifies it as a Möbius band with a disc attached, and cutting a Klein bottle identifies it as two Möbius bands glued along their common boundary circle.
 
 [[PR-GKRFP]]
 

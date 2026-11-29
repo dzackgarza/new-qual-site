@@ -87,15 +87,17 @@ T^n
 \RP^n 
 \end{tikzcd}
 
+for $n\geq 2$; at $n=1$ the map $S^1\to\RP^1$ is a homeomorphism, so $\widehat{\RP^1}=\RR$ with deck group $\ZZ$.
+
 \begin{tikzcd}
 \ZZ^{\ast n} 
   \ar[r] 
 & 
-\widehat{\bigvee^n S^1} = \operatorname{Cayley}(F_n)
+\widehat{\bigvee_n S^1} = \operatorname{Cayley}(F_n)
   \ar[d] 
 \\
 & 
-\bigvee^n S^1
+\bigvee_n S^1
 \end{tikzcd}
 where the universal cover is the $2n$-valent Cayley graph of the free group $F_n\cong\ZZ^{\ast n}$ with respect to its free generators.
 
@@ -164,7 +166,7 @@ The fundamental group of $S^1 \vee S^1$ is $\ZZ \ast \ZZ$ [[PR-3APOT|by the wedg
 
 ![The universal cover of $S^1 \vee S^1$](/assets/figures/image_2021-01-10-13-19-32.png)
 
-[@Hat02, §1.3] tabulates further covering spaces of $S^1\vee S^1$.
+Hatcher's table of covering spaces of $S^1 \vee S^1$ [@Hat02, §1.3] is the source for these examples.
 
 :::
 
