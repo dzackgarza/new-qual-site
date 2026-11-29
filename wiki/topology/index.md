@@ -91,6 +91,6 @@ The University of Georgia [study guide for the topology exam](https://math.uga.e
 
 - [@Hat02]
 
-  - Revisions and corrections [Hatcher's Algebraic Topology page](http://www.math.cornell.edu/~hatcher/AT/ATpage.html)
+  - Revisions and corrections [Hatcher's Algebraic Topology page](https://pi.math.cornell.edu/~hatcher/AT/ATpage.html)
 
 - [@Mun84]

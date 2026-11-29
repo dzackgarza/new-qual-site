@@ -100,7 +100,7 @@ $\Ext$ is the right derived functor of $\Hom$, computed from a projective resolu
 
 ## $\Hom$
 
-$\Hom_R(R, A)$ is $A$, which is the computation that starts the resolutions.
+$\Hom_R(R, A)$ is $A$, the computation every resolution starts from.
 
 [[FF-JXE7U]]
 
@@ -118,7 +118,7 @@ A limit is a cone over a diagram through which every other cone factors, and a c
 
 [[D-NODFN]]
 
-::: {.example title="Limits and colimits"}
+::: {.example title="The $p$-localization and the $p$-adic integers"}
 \envlist
 
 - Coproducts, pushouts, and direct limits are colimits; for example, $\ZZ[1/p]$ is the direct limit of $\ZZ\xrightarrow{\times p}\ZZ\xrightarrow{\times p}\cdots$.

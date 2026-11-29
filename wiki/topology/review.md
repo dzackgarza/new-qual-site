@@ -97,7 +97,7 @@ order: 7
 
 [[PR-LR35S]]
 
-[[T-TU4G5]]
+[[PR-TU4G5]]
 
 ## The standard computations
 
