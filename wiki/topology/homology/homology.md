@@ -81,10 +81,6 @@ The reduced groups are [@Hat02, Corollary 2.14], and $S^n$ is path connected.
 
 ## Mayer--Vietoris
 
-::: {.fact title="Splitting over a free quotient"}
-Since $\ZZ^m$ is free, every exact sequence of abelian groups $0\to\ZZ^n\to B\to\ZZ^m\to 0$ splits by the [[D-SIUWU|splitting lemma]], so $B\cong \ZZ^{n}\oplus \ZZ^m$ [@Hat02, §2.2].
-:::
-
 [[D-FAIJX]]
 
 ::: {.example title="Homology of a connected sum"}
@@ -96,6 +92,10 @@ The Mayer--Vietoris sequence for open neighborhoods of the two pieces, which def
 [[PR-6PENU]]
 
 ## Further exact sequences
+
+::: {.fact title="Splitting over a free quotient"}
+Since $\ZZ^m$ is free, every exact sequence of abelian groups $0\to\ZZ^n\to B\to\ZZ^m\to 0$ splits by the [[D-SIUWU|splitting lemma]], so $B\cong \ZZ^{n}\oplus \ZZ^m$ [@Hat02, §2.2].
+:::
 
 [[T-TZ3X7]]
 
