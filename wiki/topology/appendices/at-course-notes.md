@@ -59,9 +59,7 @@ title: Objects and theorems of algebraic topology
 
 - [[D-ANO2D|Covering maps]]
 
-- [[D-2PNEG|Free actions]]
-
-- [[D-2PNEG|Properly discontinuous actions]]
+- [[D-2PNEG|Free and properly discontinuous actions]]
 
 - [[D-BX3WD|Universal cover]]
 

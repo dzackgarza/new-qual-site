@@ -20,6 +20,14 @@ The degree is multiplicative, a reflection reverses its sign, and the antipodal 
 
 [[PR-DEGP1]]
 
+## Local degree
+
+The local degree is what makes the degree computable without knowing the map on a whole cycle: at a point whose preimage is finite, the map on local homology is multiplication by an integer, and the degree is the sum of those integers over the fibre.
+
+[[D-ZVY6X]]
+
+For a map with finite fibres the sum is over all points of the preimage, with signs; the antipodal map on $S^n$ has local degree $(-1)^{n+1}$ at its single preimage point, which recovers the degree of the antipodal map.
+
 ## Exercises
 
 The degree of a map with no fixed point, and the degree of a map that misses a point.

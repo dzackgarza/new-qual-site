@@ -18,7 +18,7 @@ References: [@Mun00], [@Hat02].
 
 :::
 
-| Notation                                             | Definition                          |
+| Notation                                             | Meaning                             |
 |------------------------------------------------------|-------------------------------------|
 | $X\cross Y, \prod_{j\in J} X_j, X^{\cross n}$ | Cartesian products of spaces |
 | $M\oplus N, \bigoplus_{j\in J} M_j, M^{\oplus n}$ | Direct sums of modules over a fixed ring $R$ |

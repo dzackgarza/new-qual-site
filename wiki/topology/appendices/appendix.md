@@ -1,11 +1,13 @@
 ---
 order: 299
-title: Higher homotopy and further topics
+title: Cohomology products, homotopy groups, and periodicity
 ---
 
-# Higher homotopy and further topics
+# Cohomology products, homotopy groups, and periodicity
 
 ## Cup and cap products
+
+The cup product makes the cohomology of a space a graded ring, and the cap product makes the cohomology a module over that ring acting on homology. Both are needed before any statement can be made about a space's cohomology ring rather than its cohomology groups, and two spaces with the same cohomology groups can be separated by the ring.
 
 [[D-B2JER]]
 
@@ -15,9 +17,13 @@ title: Higher homotopy and further topics
 
 ## The long exact sequence of a pair
 
+A pair of spaces produces a long exact sequence relating the homology of the subspace, of the space, and of the quotient; the sequence is what turns a computation of the quotient into a computation of the pair and back.
+
 [[D-UEWPN]]
 
 ## Higher homotopy groups
+
+The higher homotopy groups are the homotopy classes of maps of cubes into the space, and unlike homology they are not computable from a cell structure. The two theorems that give access to them are Hurewicz, which compares the first nontrivial one with homology, and Freudenthal, which says the suspension map is an isomorphism in a range.
 
 [[D-EUX36]]
 
@@ -25,7 +31,19 @@ title: Higher homotopy and further topics
 
 [[T-HZUM7]]
 
+## Constructions on spaces
+
+The three constructions below are the ones every statement about homotopy types is phrased in: the mapping cylinder replaces a map by an inclusion up to homotopy, the mapping cone replaces it by a cofibration, and the mapping path space replaces it by a fibration.
+
+[[D-RMQ7W]]
+
+[[D-TFVPD]]
+
+[[D-TPTOG]]
+
 ## Moore spaces
+
+A Moore space is a space with a single nonzero homology group in a chosen degree, and its construction by attaching a cell along a map of the prescribed degree is the standard way to realize an arbitrary finitely generated group as a homology group.
 
 [[D-KC4BS]]
 
@@ -65,5 +83,7 @@ For [[D-CPROJ|complex projective space]] the fibration $S^1\to S^{2n+1}\to\CP^n$
 | $\CP^4$ | 0 | $\ZZ$ | 0 | 0 | 0 | 0 | 0 | 0 | $\ZZ$ | 2 | 2 | 24 |
 
 ## Bott periodicity
+
+Bott periodicity is the statement that the homotopy groups of the stable orthogonal, unitary and symplectic groups are periodic, with period $8$ for $O$ and $Sp$ and period $2$ for $U$: the two sequences repeat rather than changing with the degree.
 
 [[PR-B0TT5]]

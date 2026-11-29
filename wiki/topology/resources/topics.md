@@ -21,4 +21,4 @@ The topics a topology qualifying examination covers, in the order the chapters d
 
 - [[topology/degree/index|Degree and fixed points]] -- degree, the Lefschetz and Brouwer theorems, the hairy ball theorem, Borsuk--Ulam.
 
-- [[topology/appendices/appendix|Higher homotopy]] -- fibrations and their long exact sequence, the Hurewicz and Freudenthal theorems, homotopy groups of spheres, Bott periodicity.
+- [[topology/appendices/appendix|Cohomology products and periodicity]] -- cup and cap products, the long exact sequence of a pair, the Hurewicz and Freudenthal theorems, the homotopy groups of spheres, Moore spaces, and Bott periodicity.

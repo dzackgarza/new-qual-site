@@ -69,7 +69,7 @@ S^1
  \ZZ^n
   \ar[r] 
 & 
-\hat{T}^n =\RR^n
+\widehat{T}^n =\RR^n
   \ar[d] 
 \\
 & 
@@ -146,7 +146,7 @@ The universal cover of $S^1$ is $\RR$, with countably infinite fibers.
 
 :::
 
-::: {.example title="Projective $n\dash$space $\RP^n$"}
+::: {.example title="Projective space $\RP^n$"}
 For $n\geq 2$, the universal cover of $\RP^n$ is $S^n$, a two-sheeted cover whose fibers are pairs of antipodal points.
 
 :::

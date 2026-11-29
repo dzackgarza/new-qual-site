@@ -7,7 +7,6 @@ topics:
 - Projective Spaces
 - Spheres
 - Suspension
-- Suspensions
 - Simply Connected
 - Graphs
 
@@ -34,7 +33,7 @@ The computations of the table are the examples of Hatcher [@Hat02, §§1.1 and 2
 | Möbius band | $\ZZ$ | $\ZZ, \ZZ$ | deformation retracts to its core circle |
 | $S^1\cross S^2$ | $\ZZ$ | $\ZZ, \ZZ, \ZZ, \ZZ$ |  |
 
-## Definitions
+## The spaces
 
 [[D-SPHER]]
 
@@ -80,7 +79,7 @@ The computations of the table are the examples of Hatcher [@Hat02, §§1.1 and 2
 
 [[T-HZUM7]]
 
-## Constructions
+## Products, wedges, and connected sums
 
 [[D-IGUUS]]
 

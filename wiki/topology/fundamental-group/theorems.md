@@ -40,6 +40,14 @@ The homotopy extension property is a property of the pair $(X, A)$ rather than o
 
 [[D-KVAI3]]
 
+Deformation retraction is transitive: if two spaces each deformation retract onto a common subspace, they are homotopy equivalent to each other.
+
+::: {.remark}
+If spaces $X$ and $Y$ both deformation retract onto a common subspace $A$, then $X \homotopic A \homotopic Y$.
+:::
+
+[[D-6UHU7]]
+
 [[D-J6XOC]]
 
 ## The fundamental group
