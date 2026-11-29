@@ -12,6 +12,24 @@ topics:
 
 Cell structures on the standard spaces, products of CW complexes, and simplicial complexes.
 
+## Cell structures
+
+A CW complex is a space built by attaching cells in order of dimension, with the topology determined by the closed cells; the two hypotheses that decide most arguments are that the attaching maps are continuous into the previous skeleton and that the space carries the weak topology, not the topology of a presentation.
+
+[[D-ZOU5G]]
+
+[[D-MEPE3]]
+
+[[D-MMDM3]]
+
+[[D-HRU62]]
+
+[[D-2KICH]]
+
+A cellular map is a map that respects the skeleta, and every map of CW complexes is homotopic to one.
+
+[[D-3IWX2]]
+
 ## Products of CW complexes
 
 [[PR-QJZDT]]
@@ -60,6 +78,8 @@ Reading the boundary word of the polygon gives a presentation of $\pi_1$ with on
 ## Simplicial complexes
 
 [[D-NJ2Y6]]
+
+[[D-RU2GC]]
 
 ::: {.remark}
 With the vertices labelled by integers, a simplicial complex is determined by its list of simplices, each $n$-simplex being recorded as the set of the $n+1$ labels of its vertices.
