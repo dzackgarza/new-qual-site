@@ -21,5 +21,5 @@ The \dfn{degree} of $f$ is $\deg f \coloneqq d$ [@Hat02, §2.2].
 
 ::: {.proposition}
 Let $n\geq 1$ and let $f\colon S^n\to S^n$ be continuous.
-Then $\deg f$ equals the integer $d'$ with $f_*(v) = d'\,v$ for every $v\in H_n(S^n;\ZZ)$.
+Then $\deg f$ equals the integer $d'$ with $f_*(v) = d'\,v$ for every $v\in H_n(S^n;\ZZ)$ [@Hat02, §2.2, “Degree”].
 :::
