@@ -129,7 +129,7 @@ The local forms are the hypotheses of the lifting criteria of the covering-space
 
 ## Compactness
 
-Compactness is the finite-subcover property, and the card that defines it opens the section. Two forms sit beside it: limit point compactness, which compactness implies in every space, and sequential compactness, which compactness implies in a metric space and neither implies nor is implied by it in general. The section also records conditions that are not variants of finite-subcover compactness.
+Compactness is the finite-subcover property. Two forms sit beside it: limit point compactness, which compactness implies in every space, and sequential compactness, which compactness implies in a metric space and neither implies nor is implied by it in general.
 
 [[D-EILKJ]]
 
