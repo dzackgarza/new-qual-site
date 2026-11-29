@@ -23,5 +23,6 @@ $$
 \Ext^1_{\ZZ}(\ZZ/n, A)\cong A/nA,\qquad
 \Ext^k_{\ZZ}(\ZZ/n, A) = 0\quad (k\geq 2)
 $$
-[@Hat02, §3.1, the unnumbered $\Ext(\ZZ/n,A)$ computation preceding Corollary 3.3 and the final remark on $\Ext_R^0$].
+The displayed resolution is exact for every $n\geq1$, not only for prime $n$, and applying $\Hom(-,A)$ to it gives $0\to\Hom(\ZZ,A)\xrightarrow{n}\Hom(\ZZ,A)\to0$; with $\Hom(\ZZ,A)\cong A$ this is the complex $0\to A\xrightarrow{n}A\to0$, whose cohomology is $A[n]$ in degree $0$ and $A/nA$ in degree $1$; this is Weibel's computation of $\Ext^*_{\ZZ}(\ZZ/p,A)$ from the same resolution with the letter $p$ read as $n$ [@Wei94, Calculation 3.3.2].
+The vanishing in degrees $k\geq2$ holds for all abelian groups $A$ and all $n$ [@Wei94, Lemma 3.3.1].
 :::
