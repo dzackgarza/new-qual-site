@@ -74,13 +74,13 @@ Since the Hawaiian earring is not semilocally simply connected, [[T-1C38C|the cl
 ## Homology
 
 ::: {.example title="Homology does not determine the homeomorphism type"}
-The Poincaré homology sphere has the homology of $S^3$, and its fundamental group is the binary icosahedral group of order $120$, so it is not homeomorphic to $S^3$.
+The Poincaré homology sphere $P$ has the homology of $S^3$ by definition, and its universal cover is $S^3$ with $\abs{\pi_1(P)}=120$ [[P-TOPS25H]], so it is not homeomorphic to $S^3$.
 
 :::
 
 ::: {.example title="Homology does not determine the fundamental group"}
 For path-connected $X$, the [[T-GL7E6|Hurewicz theorem]] identifies $H_1(X)$ with the abelianization of $\pi_1(X)$.
-The fundamental group of the Poincaré homology sphere is perfect and nontrivial, so $H_1(P) = 0 = H_1(S^3)$ while $\pi_1(P)\neq 1 = \pi_1(S^3)$.
+The Poincaré homology sphere $P$ has $\abs{\pi_1(P)}=120$ [[P-TOPS25H]], while $\pi_1(S^3)=1$; nevertheless $H_1(P) = 0 = H_1(S^3)$.
 
 :::
 
@@ -93,7 +93,7 @@ None of this contradicts Whitehead's theorem: its homology form [@Hat02, Corolla
 
 ::: {.example title="Singular homology does not commute with infinite products"}
 Let $X=\prod_{n\geq 1}\theset{0,1}$ be a countable product of two-point discrete spaces, the Cantor set.
-Its path components are its points, so $H_0(X)$ is free abelian of uncountable rank, whereas $\prod_{n\geq1} H_0(\theset{0,1}) \cong \prod_{n\geq 1}\ZZ^2$ is not free by the Baer--Specker theorem.
+Its path components are its points, so $H_0(X)$ is free abelian of uncountable rank, whereas $\prod_{n\geq1} H_0(\theset{0,1}) \cong \prod_{n\geq 1}\ZZ^2$ is not free by the Baer--Specker theorem [@Hun74, §II.1, Exercise 5].
 
 :::
 
