@@ -27,7 +27,7 @@ In each diagram the group on the left is the deck group of the covering map on t
 S^1 
 \end{tikzcd}
 
-Any subgroup $H \leq \pi_1(S^1; 1) = \ZZ$ is of the form $H = n\ZZ$, and the corresponding cover is $\RR/2\pi n\ZZ \cong S^1\to \RR/2\pi\ZZ\cong S^1$, a quotient of the universal cover:
+Any subgroup $H \leq \pi_1(S^1; 1) = \ZZ$ is $H = n\ZZ$ for a unique $n\geq 0$. For $n\geq 1$ the corresponding cover is $\RR/2\pi n\ZZ \cong S^1\to \RR/2\pi\ZZ\cong S^1$, a quotient of the universal cover; for $n = 0$ it is the universal cover $\RR\to S^1$ itself:
 
 \begin{tikzcd}
 	& \ZZ && {\widehat{S^1} = \RR} \\
@@ -171,14 +171,14 @@ The fundamental group of $S^1 \vee S^1$ is $\ZZ \ast \ZZ$ [[PR-3APOT|by the wedg
 [[C-ILVEB]]
 
 ::: {.example title="Wedge of projective spaces"}
-The fundamental group of $\RP^2 \vee \RP^2$ is $\ZZ/2 \ast \ZZ/2$, and the universal cover is an infinite chain of copies of $S^2$, each attached to its two neighbors at antipodal points:
+The fundamental group of $\RP^2 \vee \RP^2$ is $\ZZ/2 \ast \ZZ/2$ [[PR-3APOT|by the wedge formula]], and the universal cover is an infinite chain of copies of $S^2$, each attached to its two neighbors at antipodal points:
 
 ![The universal cover of RP^2 v RP^2: an infinite chain of spheres, each joined to its two neighbors at a pair of antipodal points](/assets/figures/image_2021-01-10-13-14-27.png)
 
 :::
 
 ::: {.example title="$\RP^2 \vee T^2$"}
-The fundamental group of $\RP^2 \vee T^2$ is $\ZZ/2 \ast \ZZ^2$.
+The fundamental group of $\RP^2 \vee T^2$ is $\ZZ/2 \ast \ZZ^2$ [[PR-3APOT|by the wedge formula]].
 In the tree describing the universal cover, each red vertex is a copy of $S^2$ covering $\RP^2$ and has $2$ neighbors, and each blue vertex is a copy of $\RR^2$ covering $T^2$ and has countably many neighbors, one for each point of $\ZZ^2$.
 
 ![Universal cover of $T^2 \vee \RP^2$](/assets/figures/tree_cover.png)

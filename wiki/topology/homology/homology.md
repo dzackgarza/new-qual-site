@@ -131,11 +131,11 @@ A fundamental class is the class in the top homology of a closed connected orien
 
 [[D-YD6DR]]
 
-Capping with the fundamental class is then an isomorphism $H^k(M; R)\to H_{n-k}(M; R)$, and the hypotheses that a recalled statement drops are closedness and $R$-orientability. Neither is removable: the open $n$-ball has $H^0 = \ZZ$ and $H_n = 0$, and the Möbius band has $H^0 = \ZZ$ and $H_2 = 0$.
+Capping with the fundamental class is then an isomorphism $H^k(M; R)\to H_{n-k}(M; R)$, and the hypotheses that a recalled statement drops are closedness and $R$-orientability. Closedness is not removable: the open $n$-ball has $H^0 = \ZZ$ and $H_n = 0$. The Möbius band does not witness the loss of orientability, since it fails closedness as well and satisfies the relative form $H^k(M;R)\cong H_{n-k}(M,\partial M;R)$; the closed witness is $\RP^2$, where $H^0 = \ZZ$ and $H_2 = 0$.
 
 [[D-QP7WI]]
 
-For a closed connected oriented $2k$-manifold the cup product composed with evaluation on the fundamental class is the intersection form on $H^k(M;\ZZ)$, and it is symmetric because the cup product is graded-commutative in even degree.
+For a closed connected oriented $2k$-manifold the cup product composed with evaluation on the fundamental class is the intersection form on $H^k(M;\ZZ)$. Graded commutativity gives $I(\alpha,\beta) = (-1)^k I(\beta,\alpha)$, so the form is symmetric when $k$ is even, that is when $\dim M$ is divisible by $4$, and alternating when $k$ is odd: for $k = 1$ on $T^2$, $I(a,b) = 1$ and $I(b,a) = -1$ in the basis dual to the two circle factors.
 
 [[D-6POU4]]
 

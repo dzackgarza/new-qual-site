@@ -14,7 +14,7 @@ The basic properties of a covering map, the lifting criteria, deck transformatio
 
 ## The lifting properties
 
-A covering map is a local homeomorphism that is evenly covered over every point of the base, and the evenly covered neighborhoods are what make a map into the base lift once a single point has been lifted.
+A covering map is a local homeomorphism that is evenly covered over every point of the base, and the evenly covered neighborhoods are what make a path into the base lift once its starting point has been lifted. They do not lift an arbitrary map: the identity of $S^1$ has a lift of one point to the universal cover $\RR$ and no lift as a map.
 
 [[D-ANO2D]]
 
@@ -46,7 +46,9 @@ Existence needs all three of path-connectedness, local path-connectedness and se
 
 [[PR-UBJ6P]]
 
-A group acting on a space so that every point has a neighborhood disjoint from its translates has quotient the orbit space, and the quotient map is a covering with that group as deck group.
+A group acting on a space so that every point has a neighborhood disjoint from all its translates has the orbit space as quotient, and the quotient map is a normal covering. The group is the deck group of that covering when the space is path-connected, and not otherwise: the hypothesis is part of the statement, and it is what separates a deck group from the group that happens to act.
+
+[[T-O44GI]]
 
 [[D-2PNEG]]
 
@@ -54,7 +56,7 @@ A group acting on a space so that every point has a neighborhood disjoint from i
 
 [[D-4VGAW]]
 
-A Galois cover $\tilde X\to X$ with deck group $G=\Deck(\tilde X)$ is a principal $G$-bundle for discrete $G$: the group acts freely on $\tilde X$ with quotient $X$, and the covering trivializes over an evenly covered neighborhood [@Hat02, §1.3].
+Let $\tilde X\to X$ be a Galois cover with $\tilde X$ and $X$ path-connected and deck group $G=\Deck(\tilde X)$. Then $G$ acts freely on $\tilde X$ with quotient $X$, and the covering trivializes over an evenly covered neighborhood, so $p$ is a principal $G$-bundle for discrete $G$ [@Hat02, §1.3]. Without connectedness the deck group of a normal cover need not act freely: for $\RR\sqcup\RR\sqcup\RR\to S^1$ given by $t\mapsto e^{it}$ on each copy, the deck group contains an independent translation of each copy and every permutation of the three, so it is far larger than the $\ZZ/3$ that acts.
 
 \begin{tikzcd}
 G 
@@ -79,7 +81,7 @@ The connected covering spaces of a base correspond to the subgroups of its funda
 
 [[T-1C38C]]
 
-[[T-F4PQY]]
+The number of sheets of a connected cover is the index of its subgroup, which is what makes the correspondence compute a cover rather than only classify one.
 
 [[PR-BHJGY]]
 

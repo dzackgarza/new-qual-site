@@ -45,11 +45,13 @@ The three constructions below are the ones every statement about homotopy types 
 
 [[D-TPTOG]]
 
-## Moore spaces
+## Moore and Eilenberg--MacLane spaces
 
 A Moore space $M(G,n)$ is a CW complex whose only nonzero reduced homology group is $\tilde H_n(M(G,n);\ZZ)\cong G$, for an arbitrary abelian group $G$: take a wedge of $n$-spheres, one for each generator of a presentation of $G$, and attach one $(n+1)$-cell for each relation [@Hat02, Example 2.40]. The cyclic case $M(\ZZ/m, n) = S^n\cup_m e^{n+1}$ is the one-cell example, and the attaching map's degree is the relation it imposes.
 
 [[D-KC4BS]]
+
+The homotopy analogue replaces homology by homotopy: the Eilenberg--MacLane space $K(G,n)$ has $G$ as its only nonzero homotopy group. The two are different objects, and $\RP^2$ separates them: it is a Moore space $M(\ZZ/2, 1)$, while $\pi_2(\RP^2)\cong\ZZ$ keeps it from being a $K(\ZZ/2, 1)$.
 
 [[D-MENR4]]
 

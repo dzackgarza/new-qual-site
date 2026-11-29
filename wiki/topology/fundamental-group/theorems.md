@@ -16,7 +16,7 @@ Homotopies and homotopy equivalence, the fundamental group and van Kampen's theo
 
 ## Homotopies and homotopy equivalence
 
-A homotopy is a map $h\colon X\cross I\to Y$, written $h_t(x)\coloneqq h(x,t)$; two maps related by one are homotopic, and the homotopy class of a map is its class under the equivalence relation this generates.
+Recall that a [[D-Z7I7F|homotopy]] is a map $h\colon X\cross I\to Y$, written $h_t(x)\coloneqq h(x,t)$; two maps related by one are homotopic, and the homotopy class of a map is its class under the equivalence relation this generates.
 
 [[D-Z7I7F]]
 
@@ -32,7 +32,7 @@ A space is contractible exactly when its identity map is nullhomotopic.
 
 [[D-QMJHY]]
 
-The hypothesis that source and target are CW complexes is what the next theorem needs: a weak homotopy equivalence of arbitrary spaces need not have a homotopy inverse.
+Whitehead's theorem needs both spaces connected CW complexes, and a weak homotopy equivalence of arbitrary spaces need not have a homotopy inverse.
 
 [[T-SDEOY]]
 
@@ -40,19 +40,17 @@ The homotopy extension property is a property of the pair $(X, A)$ rather than o
 
 [[D-KVAI3]]
 
-Deformation retraction is transitive: if two spaces each deformation retract onto a common subspace, they are homotopy equivalent to each other.
+[[D-6UHU7]]
 
 ::: {.remark}
 If spaces $X$ and $Y$ both deformation retract onto a common subspace $A$, then $X \homotopic A \homotopic Y$.
 :::
 
-[[D-6UHU7]]
-
 [[D-J6XOC]]
 
 ## The fundamental group
 
-A path is a map out of $I$, and the fundamental group at $x_0$ is the set of homotopy classes of paths from $x_0$ to $x_0$, under concatenation.
+Recall that a [[D-J6XOC|path]] is a map out of $I$, and that the [[D-EBNUE|fundamental group]] at $x_0$ is the set of homotopy classes of paths from $x_0$ to $x_0$, under concatenation.
 
 [[D-EBNUE]]
 
@@ -66,7 +64,7 @@ Van Kampen's theorem requires $U_1$, $U_2$ and their intersection to be open, pa
 
 [[D-JDDCP]]
 
-For a group acting on a space such that every point has a neighborhood moved off its translates, the quotient map is a covering and the group is the deck group of that covering.
+For a group acting on a space such that every point has a neighborhood moved off all its translates, the quotient map is a normal covering, and the group is the deck group of that covering provided the space is path-connected.
 
 [[T-O44GI]]
 
@@ -80,13 +78,13 @@ The fundamental group of a CW complex depends only on its $2$-skeleton, so attac
 
 ## Higher homotopy groups
 
-For $n\geq 1$, the $n$th homotopy group is the set of homotopy classes of maps $(I^n, \del I^n)\to (X, x_0)$ sending $\del I^n$ to $x_0$. For $n\geq 2$ it is abelian, and for $n = 1$ it is the fundamental group.
+Recall that the [[D-EUX36|$n$th homotopy group]] is the set of homotopy classes of maps $(I^n, \del I^n)\to (X, x_0)$ sending $\del I^n$ to $x_0$; for $n\geq 2$ it is abelian, and for $n = 1$ it is the fundamental group.
 
 [[D-EUX36]]
 
 [[D-4QNEW]]
 
-The relative homotopy groups of a pair are defined by maps of the triple $(D^n, S^{n-1}, s_0)$, with homotopies through maps of triples.
+Recall the [[D-VUDRJ|relative homotopy groups]] $\pi_n(X, A, x_0)$ of a pair, defined by maps of the triple $(D^n, S^{n-1}, s_0)$ with homotopies through maps of triples.
 
 [[D-VUDRJ]]
 

@@ -11,8 +11,6 @@ topics:
 - Product Topology
 - Quotient Spaces
 - Quotient Topology
-- Order Topology
-- Nets
 - Countability
 ---
 
@@ -91,10 +89,6 @@ Continuity is the condition that preimages of open sets are open, and the varian
 
 [[D-Q5272]]
 
-[[D-METXE]]
-
-[[D-CTGON]]
-
 [[D-BCNUH]]
 
 [[D-NCLVD]]
@@ -135,7 +129,9 @@ The local forms are the hypotheses of the lifting criteria of the covering-space
 
 ## Compactness
 
-Compactness is the finite-subcover property, and the variants below are the weaker sequential and limit-point forms, which agree with it for metric spaces and not in general.
+Compactness is the finite-subcover property, and the card that defines it opens the section. Two forms sit beside it: limit point compactness, which compactness implies in every space, and sequential compactness, which compactness implies in a metric space and neither implies nor is implied by it in general. The section also records conditions that are not variants of finite-subcover compactness.
+
+[[D-EILKJ]]
 
 [[FD-PMA24]]
 
@@ -167,8 +163,6 @@ The countability axioms bound the size of a base at a point or of the whole topo
 
 [[D-4DXA7]]
 
-[[D-OM7TD]]
-
 ::: {.example title="Counterexamples for separation axioms"}
 \envlist
 
@@ -181,6 +175,8 @@ The countability axioms bound the size of a base at a point or of the whole topo
 ## Constructions on spaces
 
 The pullback is the subspace of the product on which two maps agree, and the pushout is the quotient that glues two spaces along a common subspace. Attaching a cell is the case of the pushout in which one of the two spaces is a disc.
+
+[[D-ITBUT]]
 
 [[D-VWYRN]]
 
