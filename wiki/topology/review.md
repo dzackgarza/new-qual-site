@@ -105,6 +105,5 @@ order: 7
 
 ## Counterexamples
 
-[[topology/counterexamples|Counterexamples]] collects, for each statement that fails without a hypothesis, the space or map that witnesses the failure.
-The ones used most often in solutions are the line with two origins, for a compact subset that is not closed and for a quotient of a Hausdorff space that is not Hausdorff; the closed unit ball of an infinite-dimensional normed space, for a closed and bounded set that is not compact; the topologist's sine curve, for a connected space that is not path connected; and the Hawaiian earring, for a path-connected space with no universal cover.
+[[topology/counterexamples|Counterexamples]] gives, for each statement that fails without a hypothesis, the space or map that witnesses the failure.
 
