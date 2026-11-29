@@ -66,10 +66,9 @@ $S^2$ is [[D-GFM35|simply connected]], and $H_2(S^2)\cong\ZZ$ shows that it is n
 
 ::: {.example title="A space need not have a universal cover"}
 The Hawaiian earring is path connected and locally path connected, and it is not [[D-EPQ54|semilocally simply connected]], so it has no [[D-BX3WD|universal cover]].
+The [[T-1C38C|classification of covering spaces]] therefore does not apply to it: no covering space of the Hawaiian earring corresponds to the trivial subgroup.
 
 :::
-
-Since the Hawaiian earring is not semilocally simply connected, [[T-1C38C|the classification of covering spaces]] does not apply to it: the trivial subgroup corresponds to no covering space.
 
 ## Homology
 
@@ -93,11 +92,10 @@ None of this contradicts Whitehead's theorem: its homology form [@Hat02, Corolla
 
 ::: {.example title="Singular homology does not commute with infinite products"}
 Let $X=\prod_{n\geq 1}\theset{0,1}$ be a countable product of two-point discrete spaces, the Cantor set.
-Its path components are its points, so $H_0(X)$ is free abelian of uncountable rank, whereas $\prod_{n\geq1} H_0(\theset{0,1}) \cong \prod_{n\geq 1}\ZZ^2$ is not free by the Baer--Specker theorem [@Hun74, §II.1, Exercise 5].
+Its path components are its points, so $H_0(X)$ is free abelian of uncountable rank, whereas $\prod_{n\geq1} H_0(\theset{0,1}) \cong \prod_{n\geq 1}\ZZ^2$ is not free abelian: a direct product of free abelian groups need not be free [@Hun74, §II.1, Exercise 5].
+The coproduct statement does hold: reduced homology sends a wedge sum of good pointed spaces to the direct sum of their reduced homology groups, the wedge sum being the coproduct among pointed spaces [[PR-B6BB2]].
 
 :::
-
-[[PR-B6BB2]]
 
 ## Manifolds
 
@@ -108,6 +106,6 @@ The Klein bottle is non-orientable and has $H_2=0$, while the torus has $H_2\con
 :::
 
 ::: {.example title="Homotopy equivalent manifolds need not be homeomorphic"}
-The [[D-UI3FE|lens spaces]] $L_7(1)$ and $L_7(2)$ are homotopy equivalent closed $3$-manifolds that are not homeomorphic [@Hat02, §2.2].
+The [[D-UI3FE|lens spaces]] $L_7(1)$ and $L_7(2)$ are homotopy equivalent closed $3$-manifolds that are not homeomorphic [@Hat02, Example 2.43].
 
 :::
