@@ -51,7 +51,7 @@ The computations of the table are the examples of Hatcher [@Hat02, §§1.1 and 2
 
 [[D-KC4BS]]
 
-## Cell structures and cohomology
+## Cell structures and homology
 
 [[D-ZOU5G]]
 

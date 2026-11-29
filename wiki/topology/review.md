@@ -37,6 +37,30 @@ order: 7
 
 [[PR-OO3DH]]
 
+## Covering spaces
+
+[[T-1C38C]]
+
+[[T-EF5IX]]
+
+[[T-SKJB2]]
+
+[[T-F4PQY]]
+
+[[PR-R5EN3]]
+
+[[PR-UBJ6P]]
+
+## CW complexes
+
+[[D-CELLHM]]
+
+[[T-I2X3M]]
+
+[[PR-CWPRH]]
+
+[[PR-QJZDT]]
+
 ## Homology
 
 [[T-FBMYQ]]
@@ -50,6 +74,30 @@ order: 7
 [[PR-B6BB2]]
 
 [[PR-6PENU]]
+
+## Degree and fixed points
+
+[[PR-DEGP1]]
+
+[[T-S2OLJ]]
+
+[[T-BX4LD]]
+
+[[T-HAMS1]]
+
+[[T-WNOWY]]
+
+[[T-VQTR6]]
+
+## Surfaces and manifolds
+
+[[T-NBARV]]
+
+[[PR-JL5JP]]
+
+[[PR-LR35S]]
+
+[[T-TU4G5]]
 
 ## The standard computations
 

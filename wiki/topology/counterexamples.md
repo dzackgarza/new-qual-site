@@ -108,6 +108,6 @@ The Klein bottle is non-orientable and has $H_2=0$, while the torus has $H_2\con
 :::
 
 ::: {.example title="Homotopy equivalent manifolds need not be homeomorphic"}
-The [[D-UI3FE|lens spaces]] $L(7,1)$ and $L(7,2)$ are homotopy equivalent closed $3$-manifolds that are not homeomorphic [@Hat02, Example 2.43].
+The [[D-UI3FE|lens spaces]] $L(7,1)$ and $L(7,2)$ of [@Hat02, Example 2.43] are homotopy equivalent closed $3$-manifolds that are not homeomorphic [@Hat02, §2.2].
 
 :::
