@@ -22,7 +22,7 @@ For two based spaces, $X\vee Y$ is the quotient of $X\sqcup Y$ identifying $x_0$
 
 ::: {.proposition}
 Let $X$ be a [[D-ZOU5G|CW complex]] with $n$-skeleton $X^n$.
-Then $X^n/X^{n-1}$ is homeomorphic to $\bigvee_\alpha S^n_\alpha$, a wedge of $n$-spheres with one sphere for each [[D-MEPE3|$n$-cell]] of $X$.
+Then $X^n/X^{n-1}$ is homeomorphic to $\bigvee_\alpha S^n_\alpha$, a wedge of $n$-spheres with one sphere for each [[D-MEPE3|$n$-cell]] of $X$ [@Hat02, Lemma 2.34 and its proof].
 :::
 
 ::: {.remark}
