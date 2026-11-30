@@ -11,7 +11,7 @@ topics:
 
 # Degree and fixed points
 
-The degree of a continuous map $f\colon S^n\to S^n$ is the integer by which $f^*$ multiplies $H^n(S^n;\ZZ)\cong\ZZ$ ([[D-XC53X]]); it is a homotopy invariant and multiplicative, a reflection has degree $-1$, the antipodal map has degree $(-1)^{n+1}$, and maps of equal degree are homotopic ([[PR-DEGP1]]).
+The degree of a continuous map $f\colon S^n\to S^n$ is the integer by which $f^*$ multiplies $H^n(S^n;\ZZ)\cong\ZZ$ ([[D-XC53X]]), and the antipodal map $x\mapsto -x$ has degree $(-1)^{n+1}$ ([[PR-DEGP1]]).
 
 Brouwer's theorem is the case $X=D^n$ of the Lefschetz fixed point theorem ([[T-S2OLJ]], [[T-BX4LD]]), and Borsuk--Ulam, the ham sandwich theorem and the hairy ball theorem follow from the degree of the antipodal map ([[T-WNOWY]], [[T-HAMS1]], [[T-VQTR6]]).
 
