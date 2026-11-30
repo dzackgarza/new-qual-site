@@ -43,7 +43,7 @@ It is also not [[D-GYBZ2|locally connected]] [@Mun00, §25, Example 3].
 
 ::: {.example title="A product of connected spaces need not be connected in the box topology"}
 $\RR^\omega$ is connected in the product topology and not connected in the box topology: the set of bounded sequences is open and closed in the box topology.
-An arbitrary product of connected spaces is connected in the [[D-C5THN|product topology]].
+An arbitrary product of connected spaces is connected in the [[D-C5THN|product topology]] [@Mun00, Theorem 23.6 and the paragraph following it].
 
 :::
 
