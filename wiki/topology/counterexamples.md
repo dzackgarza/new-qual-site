@@ -18,8 +18,8 @@ In a [[D-ZFRV4|Hausdorff space]], every [[D-EILKJ|compact]] subset is closed.
 :::
 
 ::: {.example title="A closed and bounded set need not be compact"}
-The closed unit ball of an infinite-dimensional normed space is closed and bounded, and it is not compact.
-By the Heine--Borel theorem, closed and bounded subsets of $\RR^n$ are compact.
+The closed unit ball of an infinite-dimensional Hilbert space is closed, bounded and complete, and it is not compact: an orthonormal sequence has $\norm{e_n-e_m}=\sqrt2$ for $n\neq m$, so finitely many balls of radius $\tfrac12$ do not cover the ball, which is therefore not totally bounded, while a compact metric space is complete and totally bounded ([[T-HH3YP]]).
+Closed and bounded subsets of $\RR^n$ are compact [@Mun00, Theorem 27.3].
 
 :::
 
@@ -36,8 +36,8 @@ Each copy of $\RR$ is Hausdorff, and the two origins have no disjoint neighborho
 :::
 
 ::: {.example title="A connected space need not be path connected"}
-The topologist's sine curve $\theset{(x,\sin(1/x)) \st 0<x\leq 1}\union \theset{0}\times[-1,1]$ is [[D-YO6NZ|connected]] and not [[D-X73EB|path connected]].
-It is also not [[D-GYBZ2|locally connected]].
+The topologist's sine curve $\theset{(x,\sin(1/x)) \st 0<x\leq 1}\union \theset{0}\times[-1,1]$ is [[D-YO6NZ|connected]] and not [[D-X73EB|path connected]] [@Mun00, §24, Example 7].
+It is also not [[D-GYBZ2|locally connected]] [@Mun00, §25, Example 3].
 
 :::
 
@@ -65,7 +65,7 @@ $S^2$ is [[D-GFM35|simply connected]], and $H_2(S^2)\cong\ZZ$ shows that it is n
 :::
 
 ::: {.example title="A space need not have a universal cover"}
-The Hawaiian earring is path connected and locally path connected, and it is not [[D-EPQ54|semilocally simply connected]], so it has no [[D-BX3WD|universal cover]].
+The Hawaiian earring is Hatcher's shrinking wedge of circles [@Hat02, Example 1.25]; it is path connected and locally path connected, and it is not [[D-EPQ54|semilocally simply connected]] [@Hat02, §1.3], so it has no [[D-BX3WD|universal cover]].
 The [[T-1C38C|classification of covering spaces]] therefore does not apply to it: no covering space of the Hawaiian earring corresponds to the trivial subgroup.
 
 :::
