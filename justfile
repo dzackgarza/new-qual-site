@@ -71,7 +71,15 @@ preview: build
 
 [doc("Prove the architectural invariants hold")]
 test:
-    uv run --group dev pytest -q
+    .venv/bin/python -m pytest -q -n auto --dist loadfile
+
+[doc("Prepare locked Python test dependencies explicitly.")]
+test-prepare:
+    uv sync --frozen --group dev
+
+[doc("Run one test file or exact pytest node suffix serially, with bounded retained evidence.")]
+test-file file case="":
+    @ai-test-focus --runner pytest --file {{quote(file)}} {{if case == "" { "" } else { "--case " + quote(case) }}}
 
 [doc('Query the catalog directly (e.g. just query "select id, title from cards limit 5")')]
 query sql: build
@@ -171,12 +179,11 @@ test-commit: _no-worktrees _no-bare-disposition
     @just -f ~/ai-review-ci/justfiles/python.just -d . test-commit
     @uv run --no-sync python -m qualc.authoring check-staged
 
-[doc("Run immediate checks and small parser tests before pushing")]
+[doc("Check outgoing syntax, changed card data, extraction residue, and the macro mirror without a test campaign.")]
 test-push:
     @just -f ~/ai-review-ci/justfiles/python.just -d . test-push
     @uv run --no-sync python -m qualc.authoring check-changes --mode push </dev/null
     @just _extraction-detector-push _macros-push
-    @uv run --group dev pytest -q -n 0 tests/test_front_matter_keys.py tests/test_extraction_detector.py tests/test_card_git_validation.py tests/test_push_gate_dependencies.py
 
 [doc("Read the duration records of past runs and of past `qualc` runs")]
 timings *args:
@@ -189,7 +196,7 @@ test-ci:
     records="$(uv run --frozen python -m qualc.runrecord --dir)"
     before="$(ls -1 "$records" 2>/dev/null || true)"
     status=0
-    PYTEST_ADDOPTS="" just -f ~/ai-review-ci/justfiles/python.just -d . test-ci || status=$?
+    PYTEST_ADDOPTS="-n auto --dist loadfile" just -f ~/ai-review-ci/justfiles/python.just -d . test-ci || status=$?
     after="$(ls -1 "$records" 2>/dev/null || true)"
     fresh="$(comm -13 <(printf '%s\n' "$before" | sort) <(printf '%s\n' "$after" | sort) | sed '/^$/d')"
     if [[ -n "$fresh" ]]; then

@@ -477,9 +477,10 @@ The same changed-card validation obligation holds at each supported content rout
   `CARD-04` merge that deletes a card must repoint every reference in the same push.
 
 - **Local diagnosis before a push.** `just test-push` is the explicit project diagnostic command: it
-  runs the shared tier and then adds the extraction-residue check, the macro-mirror check, and the focused
-  parser and Git-boundary tests. It is not how cards are normally committed; it is the command to run when
-  you want the fast local checks plus their focused tests in one place.
+  runs the shared tier and then adds changed-card validation, the extraction-residue check,
+  and the macro-mirror check. Parser and Git-boundary tests use `just test-file FILE [CASE]`
+  during a repair and remain in complete `test`/`test-ci` acceptance. Checkpoint pushes do not
+  run a multi-file test campaign.
 
 Before you change a commit or push recipe, set `QUALC_PARALLEL_WORKERS`, or download CI reports or a built site, read [docs/agents/running-checks.md](docs/agents/running-checks.md).
 
