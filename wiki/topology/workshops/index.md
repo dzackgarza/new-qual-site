@@ -11,7 +11,7 @@ topics:
 
 # Workshops
 
-The point-set session: separation axioms, compactness, connectedness, and the tube lemma, which holds for compact $Y$ and says that an open set $N\subseteq X\cross Y$ containing the slice $\theset{x_0}\cross Y$ contains a tube $W\cross Y$ with $W$ a neighbourhood of $x_0$ ([[T-G4GO4]]).
+The point-set session: separation axioms, compactness, connectedness, and the tube lemma, which for compact $Y$ places a tube $W\cross Y$ inside any open set containing the slice $\theset{x_0}\cross Y$ ([[T-G4GO4]]).
 The packet's day sections run from compactness, connectedness and the separation axioms through the fundamental group and covering spaces to homology ([[SRC-TOP-WORKSHOP]]).
 
 - [[topology/workshops/topology-week-1-preliminaries|Topology qual prep week 1: point-set]], the point-set topics, the warmups, and the problems on subsets of the line, compactness, the separation axioms, connectedness and the tube lemma.
