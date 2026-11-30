@@ -55,7 +55,11 @@ $f(x) = \sqrt x$ on $[0, 1]$ is uniformly continuous, being continuous on a comp
 
 ## Retracts
 
+A retraction $r\colon X\to A$ fixes $A$ pointwise, so $A$ inherits every property a continuous image does: compactness, connectedness, and path connectedness. In the other direction $r$ is a left inverse of the inclusion $\iota\colon A\hookrightarrow X$, so $\iota_*$ is injective on $\pi_1$ and on every $H_n$; that injectivity, together with a group or homology group that $X$ cannot carry, is how the existence of a retraction is ruled out.
+
 [[PR-O7535]]
+
+[[D-NCLVD]]
 
 ## Separation axioms
 
@@ -93,7 +97,9 @@ Here the slice is taken in the noncompact factor $\RR$.
 
 :::
 
-## Subsets of the real line
+## The line as a source of counterexamples
+
+The three standard subspaces of $\RR$ separate open from closed and compact from closed: $\QQ$ is neither open nor closed and is not locally compact, $\ZZ$ is closed and discrete with no accumulation point, and $\theset{1/n\suchthat n\geq 1}$ is neither open nor closed, has exactly one accumulation point, and is compact together with that point.
 
 [[PR-VGX2B]]
 

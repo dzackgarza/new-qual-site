@@ -27,7 +27,7 @@ In each diagram the group on the left is the deck group of the covering map on t
 S^1 
 \end{tikzcd}
 
-Any subgroup $H \leq \pi_1(S^1; 1) = \ZZ$ is of the form $H = n\ZZ$, and the corresponding cover is $\RR/2\pi n\ZZ \cong S^1\to \RR/2\pi\ZZ\cong S^1$, a quotient of the universal cover:
+Any subgroup $H \leq \pi_1(S^1; 1) = \ZZ$ is $H = n\ZZ$ for a unique $n\geq 0$. For $n\geq 1$ the corresponding cover is $\RR/2\pi n\ZZ \cong S^1\to \RR/2\pi\ZZ\cong S^1$, a quotient of the universal cover; for $n = 0$ it is the universal cover $\RR\to S^1$ itself:
 
 \begin{tikzcd}
 	& \ZZ && {\widehat{S^1} = \RR} \\
@@ -69,7 +69,7 @@ S^1
  \ZZ^n
   \ar[r] 
 & 
-\hat{T}^n =\RR^n
+\widehat{T}^n =\RR^n
   \ar[d] 
 \\
 & 
@@ -87,15 +87,17 @@ T^n
 \RP^n 
 \end{tikzcd}
 
+for $n\geq 2$; at $n=1$ the map $S^1\to\RP^1$ is a homeomorphism, so $\widehat{\RP^1}=\RR$ with deck group $\ZZ$.
+
 \begin{tikzcd}
 \ZZ^{\ast n} 
   \ar[r] 
 & 
-\widehat{\bigvee^n S^1} = \operatorname{Cayley}(F_n)
+\widehat{\bigvee_n S^1} = \operatorname{Cayley}(F_n)
   \ar[d] 
 \\
 & 
-\bigvee^n S^1
+\bigvee_n S^1
 \end{tikzcd}
 where the universal cover is the $2n$-valent Cayley graph of the free group $F_n\cong\ZZ^{\ast n}$ with respect to its free generators.
 
@@ -124,7 +126,7 @@ L(p, q)
 \end{tikzcd}
 where $S^3\subseteq\CC^2$ and the generator of $\ZZ/p$ acts by $(z, w) \mapsto (e^{2\pi i/p} z, e^{2\pi i q/p} w)$ for $q$ coprime to $p$.
 
-The torus double covers the Klein bottle, $T^2 \mapsvia{\times 2} \KK$.
+The torus double covers the Klein bottle, $\TT^2\to\KK$.
 
 :::
 
@@ -146,7 +148,7 @@ The universal cover of $S^1$ is $\RR$, with countably infinite fibers.
 
 :::
 
-::: {.example title="Projective $n\dash$space $\RP^n$"}
+::: {.example title="Projective space $\RP^n$"}
 For $n\geq 2$, the universal cover of $\RP^n$ is $S^n$, a two-sheeted cover whose fibers are pairs of antipodal points.
 
 :::
@@ -164,21 +166,21 @@ The fundamental group of $S^1 \vee S^1$ is $\ZZ \ast \ZZ$ [[PR-3APOT|by the wedg
 
 ![The universal cover of $S^1 \vee S^1$](/assets/figures/image_2021-01-10-13-19-32.png)
 
-[@Hat02, §1.3] tabulates further covering spaces of $S^1\vee S^1$.
+Hatcher's table of covering spaces of $S^1 \vee S^1$ [@Hat02, §1.3] is the source for these examples.
 
 :::
 
 [[C-ILVEB]]
 
 ::: {.example title="Wedge of projective spaces"}
-The fundamental group of $\RP^2 \vee \RP^2$ is $\ZZ/2 \ast \ZZ/2$, and the universal cover is an infinite chain of copies of $S^2$, each attached to its two neighbors at antipodal points:
+The fundamental group of $\RP^2 \vee \RP^2$ is $\ZZ/2 \ast \ZZ/2$ [[PR-3APOT|by the wedge formula]], and the universal cover is an infinite chain of copies of $S^2$, each attached to its two neighbors at antipodal points:
 
 ![The universal cover of RP^2 v RP^2: an infinite chain of spheres, each joined to its two neighbors at a pair of antipodal points](/assets/figures/image_2021-01-10-13-14-27.png)
 
 :::
 
 ::: {.example title="$\RP^2 \vee T^2$"}
-The fundamental group of $\RP^2 \vee T^2$ is $\ZZ/2 \ast \ZZ^2$.
+The fundamental group of $\RP^2 \vee T^2$ is $\ZZ/2 \ast \ZZ^2$ [[PR-3APOT|by the wedge formula]].
 In the tree describing the universal cover, each red vertex is a copy of $S^2$ covering $\RP^2$ and has $2$ neighbors, and each blue vertex is a copy of $\RR^2$ covering $T^2$ and has countably many neighbors, one for each point of $\ZZ^2$.
 
 ![Universal cover of $T^2 \vee \RP^2$](/assets/figures/tree_cover.png)

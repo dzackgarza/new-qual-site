@@ -15,11 +15,11 @@ review: draft
 ---
 
 ::: {.proposition}
-For $n\geq 1$ and all $i$, the reduced cohomology groups of spheres satisfy
+For $n\geq 1$ and all $i$, the reduced integral cohomology groups of spheres satisfy
 $$
-\tilde H^i(S^n) \cong \tilde H^{i-1}(S^{n-1})
+\tilde H^i(S^n) \cong \tilde H^{i-1}(S^{n-1}).
 $$
-[@Hat02].
+The augmented chain complex of a sphere is a chain complex of free abelian groups whose reduced homology is finitely generated and torsion-free, so the universal coefficient theorem gives $\tilde H^i(S^n)\cong\tilde H_i(S^n)$, and $\tilde H_i(S^n)\approx\ZZ$ for $i=n$ and $0$ otherwise; both sides of the displayed isomorphism are therefore $\ZZ$ exactly at $i=n$ [@Hat02, Corollary 2.14, p. 126 and Corollary 3.3, p. 196].
 :::
 
 ::: {.remark}

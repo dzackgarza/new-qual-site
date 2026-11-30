@@ -24,5 +24,5 @@ H_k(\CP^2;\ZZ) \cong \begin{cases}
 0 & \text{otherwise}
 \end{cases}
 $$
-[@Hat02].
+[@Hat02, Theorem 2.35 and the $\CP^n$ computation immediately following it, with the cell structure of Example 0.6].
 :::

@@ -32,7 +32,7 @@ $$
 :::
 
 ::: {.remark}
-Uniform continuity is [@Rud76, ch. 4, Definition 4.18]; continuity at a point is [@Rud76, ch. 4, Definition 4.5], stated there for metric spaces in the sequential form.
+Uniform continuity is [@Rud76, ch. 4, Definition 4.18]; continuity at a point is [@Rud76, ch. 4, Definition 4.5], in the $\varepsilon$--$\delta$ form.
 :::
 
 ::: {.remark title="Variations"}

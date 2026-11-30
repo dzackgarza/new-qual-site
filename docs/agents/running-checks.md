@@ -32,6 +32,8 @@ mirror check. Focused parser and Git-boundary tests run through `test-file` when
 The syntax delegations use the installed `ai-review-ci local-check --scope staged|push`
 entrypoint. The extraction and macro checks use the prepared `.venv` directly;
 checkpoint checks do not install dependencies. `just test-prepare` prepares that environment.
+Install the shared checker once from an approved ai-review-ci clone with
+`uv tool install --editable /path/to/ai-review-ci`; local checkpoint recipes use that installation.
 `test-push` is the explicit project diagnostic command;
 the shared Git hooks own the automatic syntax and card-data checks.
 The full test suite and report generation run in CI. Download the

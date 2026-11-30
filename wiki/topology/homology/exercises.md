@@ -1,16 +1,18 @@
 ---
-title: Homotopy, $\pi_1$, and surfaces
-order: 290
+title: Homology, homotopy, and surfaces
+order: 10
 topics:
+- Homology
+- Cohomology
 - Homotopy
 - Fundamental Group
 - Covering Spaces
 - Surfaces
 ---
 
-# Homotopy, $\pi_1$, and surfaces
+# Homology, homotopy, and surfaces
 
-Problems on homotopy classes of maps, on the fundamental group with the covering-space techniques that compute it, and on surfaces with their orientability and Euler characteristic.
+Problems on homology and cohomology, on homotopy classes of maps, on the fundamental group with the covering-space techniques that compute it, and on surfaces with their orientability and Euler characteristic.
 
 ## Homotopy and degree
 
@@ -21,8 +23,6 @@ Maps between spheres up to homotopy, decided through punctures, suspensions, and
 [[E-EYILL]]
 
 [[P-DPYAI]]
-
-[[E-AUAOC]]
 
 ## The fundamental group
 
@@ -63,3 +63,11 @@ Orientability as a condition on $\pi_1$, the degree of a cover of a nonorientabl
 [[P-TJSP5]]
 
 [[P-5WRVK]]
+
+## Homology and cohomology
+
+Cohomology rings distinguish products, and homology obstructs deformation retractions.
+
+[[P-S7WVQ]]
+
+[[E-AUAOC]]

@@ -39,6 +39,8 @@ Pages collecting material from several chapters:
 
 - [[topology/counterexamples|Counterexamples]] -- filed by the statement each refutes.
 
+- [[topology/homology/exercises|Exercises across the chapters]] -- problems on homology and cohomology, homotopy and degree, the fundamental group, covering spaces, and surfaces.
+
 Supplementary pages: [[topology/appendices/index|appendices]], [[topology/resources/index|resources]], and [[topology/workshops/index|workshops]].
 
 ## Acknowledgements
@@ -59,7 +61,7 @@ The University of Georgia [study guide for the topology exam](https://math.uga.e
 
 - Countability and separation axioms, Urysohn lemma, Tietze theorem [@Mun00, chap. 4, except sec. 36]
 
-- Complete metric spaces and function spaces [@Mun00, secs. 43 and 45]
+- Complete metric spaces and function spaces [@Mun00, secs. 43, 46, and 47]
 
 ### Algebraic topology
 
@@ -89,6 +91,6 @@ The University of Georgia [study guide for the topology exam](https://math.uga.e
 
 - [@Hat02]
 
-  - Revisions and corrections [Hatcher's Algebraic Topology page](http://www.math.cornell.edu/~hatcher/AT/ATpage.html)
+  - Revisions and corrections [Hatcher's Algebraic Topology page](https://pi.math.cornell.edu/~hatcher/AT/ATpage.html)
 
 - [@Mun84]

@@ -1,11 +1,13 @@
 ---
 order: 299
-title: Higher homotopy and further topics
+title: Cohomology products, homotopy groups, and periodicity
 ---
 
-# Higher homotopy and further topics
+# Cohomology products, homotopy groups, and periodicity
 
 ## Cup and cap products
+
+The cup product makes the cohomology of a space a graded ring, and the cap product $\frown\colon H_p(X;R)\cross H^q(X;R)\to H_{p-q}(X;R)$ makes the homology $H_*(X;R)$ a graded module over that ring [@Hat02, §3.3]. Both are needed before any statement can be made about a space's cohomology ring rather than its cohomology groups, and two spaces with the same cohomology groups can be separated by the ring.
 
 [[D-B2JER]]
 
@@ -15,9 +17,17 @@ title: Higher homotopy and further topics
 
 ## The long exact sequence of a pair
 
+A pair of spaces produces a long exact sequence
+$$
+\cdots\to H_n(A)\to H_n(X)\to H_n(X,A)\to H_{n-1}(A)\to\cdots
+$$
+relating the homology of the subspace, of the space, and of the pair. The third term is the relative group, not the homology of the quotient: the identification $H_n(X,A)\cong \tilde H_n(X/A)$ holds for good pairs [@Hat02, Proposition 2.22], and it is that identification which turns a computation of the quotient into a computation of the pair and back.
+
 [[D-UEWPN]]
 
 ## Higher homotopy groups
+
+The higher homotopy groups are the homotopy classes of maps of cubes into the space, and unlike homology they are not computable from a cell structure. The two theorems that give access to them are Hurewicz, which compares the first nontrivial one with homology, and Freudenthal, which says the suspension map is an isomorphism in a range.
 
 [[D-EUX36]]
 
@@ -25,9 +35,23 @@ title: Higher homotopy and further topics
 
 [[T-HZUM7]]
 
-## Moore spaces
+## Constructions on spaces
+
+Three constructions carry every statement about a homotopy type: the mapping cylinder replaces a map by an inclusion up to homotopy, the mapping cone replaces it by a cofibration, and the mapping path space replaces it by a fibration.
+
+[[D-RMQ7W]]
+
+[[D-TFVPD]]
+
+[[D-TPTOG]]
+
+## Moore and Eilenberg--MacLane spaces
+
+A Moore space $M(G,n)$ is a CW complex whose only nonzero reduced homology group is $\tilde H_n(M(G,n);\ZZ)\cong G$, for an arbitrary abelian group $G$: take a wedge of $n$-spheres, one for each generator of a presentation of $G$, and attach one $(n+1)$-cell for each relation [@Hat02, Example 2.40]. The cyclic case $M(\ZZ/m, n) = S^n\cup_m e^{n+1}$ is the one-cell example, and the attaching map's degree is the relation it imposes.
 
 [[D-KC4BS]]
+
+The homotopy analogue replaces homology by homotopy: the Eilenberg--MacLane space $K(G,n)$ has $G$ as its only nonzero homotopy group. The two are different objects, and $\RP^2$ separates them: it is a Moore space $M(\ZZ/2, 1)$, while $\pi_2(\RP^2)\cong\ZZ$ keeps it from being a $K(\ZZ/2, 1)$.
 
 [[D-MENR4]]
 
@@ -65,5 +89,7 @@ For [[D-CPROJ|complex projective space]] the fibration $S^1\to S^{2n+1}\to\CP^n$
 | $\CP^4$ | 0 | $\ZZ$ | 0 | 0 | 0 | 0 | 0 | 0 | $\ZZ$ | 2 | 2 | 24 |
 
 ## Bott periodicity
+
+Bott periodicity is the statement that the homotopy groups of the stable orthogonal, unitary and symplectic groups are periodic, with period $8$ for $O$ and $Sp$ and period $2$ for $U$: the two sequences repeat rather than changing with the degree.
 
 [[PR-B0TT5]]

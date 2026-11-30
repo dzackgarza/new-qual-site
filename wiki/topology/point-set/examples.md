@@ -38,10 +38,21 @@ topics:
 ### Common spaces and operations
 
 ::: {.example title="Standard spaces"}
-$$
-S^n,\ \DD^n,\ T^n,\ \RP^n,\ \CP^n,\ \mobiusband,\ \KK,\ \Sigma_{g},\ \RP^\infty,\ \CP^\infty,
-$$
-where $\mobiusband$ is the Möbius band, $\KK$ the Klein bottle, and $\Sigma_g$ the closed orientable surface of genus $g$.
+\envlist
+
+- the spheres and discs $S^n$ and $D^n$ [[D-SPHER|spheres and discs]];
+
+- the torus $T^n = (S^1)^n$ [[D-TORUS|torus]];
+
+- real and complex projective space $\RP^n$ and $\CP^n$ [[D-RPROJ|real projective space]], [[D-CPROJ|complex projective space]];
+
+- the Möbius band $\mobiusband$ [[D-MOBIU|Möbius band]];
+
+- the Klein bottle $\KK$ [[D-KLEIN|Klein bottle]];
+
+- the closed orientable surface $\Sigma_g$ of genus $g$, the [[D-CSUMM|connected sum]] of $g$ copies of $T^2$.
+
+The infinite projective spaces are the unions of the inclusions $\RP^n\subseteq\RP^{n+1}$ and $\CP^n\subseteq\CP^{n+1}$.
 
 :::
 

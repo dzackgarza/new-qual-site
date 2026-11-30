@@ -10,7 +10,7 @@ topics:
 
 # Classification of surfaces
 
-The classification of closed surfaces, the Euler characteristic, connected sums, and polygon models.
+The classification of compact surfaces, the Euler characteristic, connected sums, and polygon models.
 
 ::: {.example title="Standard surfaces"}
 \envlist
@@ -21,9 +21,9 @@ The classification of closed surfaces, the Euler characteristic, connected sums,
 
 - the real projective plane $\RP^2$ [[D-RPROJ|real projective space]];
 
-- the Klein bottle $\KK$;
+- the Klein bottle $\KK$ [[D-KLEIN|Klein bottle]];
 
-- the Möbius band $\mobiusband$;
+- the Möbius band $\mobiusband$ [[D-MOBIU|Möbius band]];
 
 - the closed orientable surface of genus $g$, $\Sigma_g$, the [[D-CSUMM|connected sum]] of $g$ copies of $T^2$.
 
@@ -51,9 +51,15 @@ For example, the torus and the annulus both have Euler characteristic $0$ and ar
 
 ### Euler characteristic
 
+The Euler characteristic is the alternating sum of the numbers of cells of a cell structure, so a polygon model gives it immediately as $V - E + F$, and it is additive over a decomposition into subcomplexes.
+
 [[FF-W3AIU]]
 
 [[D-SURFCH]]
+
+[[PR-QV4U5]]
+
+By the classification, the characteristic decides the surface within a family: $\chi=2$ gives the sphere alone, $\chi=-2$ gives $\Sigma_2$ or $N_4$, and $\chi=0$ gives the torus or the Klein bottle when the surface is closed and the annulus or the Möbius band when it has boundary.
 
 [[FF-23V5J]]
 
@@ -61,15 +67,19 @@ For example, the torus and the annulus both have Euler characteristic $0$ and ar
 
 [[FF-BOIT5]]
 
-[[PR-QV4U5]]
+Connected sum obeys $\chi(M\# N) = \chi(M)+\chi(N)-2$, which is what lets the characteristic of a sum of copies be read off from the summands.
 
 [[C-CT2NX]]
 
 ### Connected sums and polygon decompositions
 
+The classification is proved by rewriting the polygon word of a given surface until it is in standard form. The rewrites start from two decompositions: cutting $\RP^2$ open identifies it as a Möbius band with a disc attached, and cutting a Klein bottle identifies it as two Möbius bands glued along their common boundary circle.
+
 [[PR-GKRFP]]
 
 [[PR-LIXWH]]
+
+Passing a Klein-bottle summand through a projective-plane summand is the rewrite that leaves the two families of the theorem, and it is the step that makes the nonorientable case a connected sum of copies of $\RP^2$ rather than a list of two kinds of summand.
 
 [[PR-BDH3V]]
 

@@ -14,4 +14,4 @@ topics:
 
 - [[topology/homology/homological-algebra|Homological algebra]] — chain complexes, exact sequences, $\operatorname{Tor}$, and $\operatorname{Ext}$.
 
-- [[topology/homology/exercises|Homotopy, $\pi_1$, and surfaces]].
+- [[topology/homology/exercises|Homology, homotopy, and surfaces]] — problems on homology and cohomology, homotopy and degree, the fundamental group, covering spaces, and surfaces.
