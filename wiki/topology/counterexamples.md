@@ -92,8 +92,14 @@ None of this contradicts Whitehead's theorem: its homology form [@Hat02, Corolla
 
 ::: {.example title="Singular homology does not commute with infinite products"}
 Let $X=\prod_{n\geq 1}\theset{0,1}$ be a countable product of two-point discrete spaces, the Cantor set.
-Its path components are its points, so $H_0(X)$ is free abelian of uncountable rank, whereas $\prod_{n\geq1} H_0(\theset{0,1}) \cong \prod_{n\geq 1}\ZZ^2$ is not free abelian: a direct product of free abelian groups need not be free [@Hun74, §II.1, Exercise 5].
+Its path components are its points, so $H_0(X)$ is free abelian of uncountable rank, whereas $\prod_{n\geq1} H_0(\theset{0,1}) \cong \prod_{n\geq 1}\ZZ^2$ is not free abelian: a direct product of free abelian groups need not be free [@Hun74, §II.1, Exercise 5, p. 75].
 The coproduct statement does hold: reduced homology sends a wedge sum of good pointed spaces to the direct sum of their reduced homology groups, the wedge sum being the coproduct among pointed spaces [[PR-B6BB2]].
+
+::: {.remark title="Why this product is not free abelian"}
+Interleaving coordinates identifies $Q=\prod_{n\geq1}\ZZ^2$ with $\prod_{n\geq1}\ZZ$. Suppose $Q$ has a basis. The coordinate inclusions of the factors require only a countable subset $H$ of that basis. Then $Q/H$ is free on the complementary basis elements and $D=\bigoplus_{n\geq1}\ZZ^2$ is contained in $H$.
+
+For $\varepsilon\in\{0,1\}^{\NN}$, let $x^\varepsilon\in Q$ have $(2^n\varepsilon_n,0)$ in its $n$-th factor. These elements form an uncountable family, so choose one $x=x^\varepsilon$ outside the countable group $H$. For each $k\geq1$, let $y_k$ vanish in degrees $n<k$ and equal $(2^{n-k}\varepsilon_n,0)$ in degrees $n\geq k$. Then $x-2^ky_k$ belongs to $D\subseteq H$, so $x+H$ is a nonzero element of $Q/H$ divisible by every power of $2$. In a free abelian group, a nonzero basis coefficient divided by every power of $2$ is impossible. Thus $Q$ has no basis.
+:::
 
 :::
 
