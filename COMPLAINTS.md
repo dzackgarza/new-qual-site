@@ -471,6 +471,8 @@ The conditions are part of the measurement. `free` showed 15 GB total with 7 GB 
 
 - **Repair:** `uv run python tools/sync_macros.py` regenerates the committed mirror from the clone, and the result is committed. That is a repository-wide change with its own verification, so it was not folded into a card batch; this entry is the record until it has a work unit.
 
+- **2026-11-30: repaired the mirror drift blocking the test-feedback checkpoint.** The clean Pandoc owner at `50e0155` includes `856ec3a78aa57c97c23b27a85a0a3134c78545d9`, which makes the index parentheses of `\rising` and `\falling` grow with their contents by using `\qty{#2}`. Running the existing synchronizer changes exactly those two values in `vocabularies/macros.json`; all 341 macro names and every other definition are unchanged. No authored card, proof, or gate exemption is needed. The two shared syntax recipes now use the installed `ai-review-ci local-check` entrypoint, and the extraction and macro checks use the prepared Python environment directly. Complete test acceptance remains in `test` and `test-ci`.
+
 ### A doubled front-matter terminator puts a horizontal rule at the head of 90 cards' bodies
 
 - **Object and need:** every card in `corpus/` whose front matter is closed by two `---` lines in a row, and the site build that renders the body after the first of them.

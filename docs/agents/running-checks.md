@@ -29,6 +29,9 @@ Push hooks validate committed card blobs selected for every outgoing ref, includ
 without hooks, and run the shared syntax checks. The `test-commit` and `test-push` recipes run `qualc.authoring check-staged` and `check-changes --mode push`
 on the exact Git blob identities. `just test-push` additionally runs the extraction detector and macro
 mirror check. Focused parser and Git-boundary tests run through `test-file` when their behavior changes.
+The syntax delegations use the installed `ai-review-ci local-check --scope staged|push`
+entrypoint. The extraction and macro checks use the prepared `.venv` directly;
+checkpoint checks do not install dependencies. `just test-prepare` prepares that environment.
 `test-push` is the explicit project diagnostic command;
 the shared Git hooks own the automatic syntax and card-data checks.
 The full test suite and report generation run in CI. Download the

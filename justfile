@@ -128,12 +128,12 @@ extraction-detector:
 [private]
 [doc("Refuse a push whose cards introduce or increase raw extraction mathematics")]
 _extraction-detector-push:
-    uv run python tools/extraction_detector.py --range-gate "$(git merge-base HEAD @{upstream})"
+    .venv/bin/python tools/extraction_detector.py --range-gate "$(git merge-base HEAD @{upstream})"
 
 [private]
 [doc("Check that the committed macro mirror matches a fresh read of pandoc-config")]
 _macros-push:
-    uv run python tools/sync_macros.py --check
+    .venv/bin/python tools/sync_macros.py --check
 
 [private]
 [doc("Generate downloadable measurements from the CI checkout")]
@@ -176,12 +176,12 @@ _no-bare-disposition:
 
 [doc("Run immediate commit-tier quality checks")]
 test-commit: _no-worktrees _no-bare-disposition
-    @just -f ~/ai-review-ci/justfiles/python.just -d . test-commit
+    @ai-review-ci local-check --scope staged
     @uv run --no-sync python -m qualc.authoring check-staged
 
 [doc("Check outgoing syntax, changed card data, extraction residue, and the macro mirror without a test campaign.")]
 test-push:
-    @just -f ~/ai-review-ci/justfiles/python.just -d . test-push
+    @ai-review-ci local-check --scope push
     @uv run --no-sync python -m qualc.authoring check-changes --mode push </dev/null
     @just _extraction-detector-push _macros-push
 
