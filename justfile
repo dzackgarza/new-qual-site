@@ -7,125 +7,162 @@ ai_review_ci_local_delegation := "global-justfile"
 ai_review_ci_default_branch := "main"
 
 [doc("List available recipes")]
+[private]
 default:
     @just --list
 
 [doc("Validate every card against the schema and the registries")]
+[private]
 check:
     uv run qualc check
 
 [doc("Validate the YAML and schema of every changed card staged in the Git index")]
+[private]
 check-staged:
     @uv run --project {{quote(justfile_directory())}} python -m qualc.authoring check-staged
 
 [doc("Resolve a card ID or path to its current editable corpus path")]
+[private]
 path-card card:
     @uv run --project {{quote(justfile_directory())}} python -m qualc.authoring path {{quote(card)}}
 
 [doc("Parse one card by ID or path (no cross-card or mathematical review)")]
+[private]
 check-card card:
     @uv run --project {{quote(justfile_directory())}} python -m qualc.authoring check {{quote(card)}}
 
 [doc("List authored collection appearances in source order, optionally in one section")]
+[private]
 list-cards collection section="":
     @uv run --project {{quote(justfile_directory())}} python -m qualc.authoring list {{quote(collection)}} {{quote(section)}}
 
 [doc("List collection appearances without solution sections, in authored source order")]
+[private]
 unsolved-in collection section="":
     @uv run --project {{quote(justfile_directory())}} python -m qualc.authoring unsolved {{quote(collection)}} {{quote(section)}}
 
 [doc("Read a card by ID or path, with its recorded appearances and source resources")]
+[private]
 read-card card:
     @uv run --project {{quote(justfile_directory())}} python -m qualc.authoring read {{quote(card)}}
 
 [doc("Inspect one card's changes against its last commit, including staged edits")]
+[private]
 diff-card card:
     @uv run --project {{quote(justfile_directory())}} python -m qualc.authoring diff {{quote(card)}}
 
 [doc("Validate one reviewed card's YAML and schema, then commit only that card by the sanctioned hook-free route, keeping other staged work")]
+[private]
 commit-card card message:
     @uv run --project {{quote(justfile_directory())}} python -m qualc.authoring commit {{quote(card)}} {{quote(message)}}
 
 [doc("Report wiki filesystem measurements as candidates to read (not a gate)")]
+[private]
 doctor *args:
     uv run python tools/wiki_doctor.py {{ args }}
 
 [doc("List collections with empty provenance, unresolved hrefs, shared hrefs, markdown hrefs, image hrefs, forbidden hrefs, and collection areas with no problem cards (not a gate)")]
+[private]
 provenance *args:
     uv run python -m qualc.provenance_hrefs {{ args }}
 
 [doc("Compile the corpus: catalog.sqlite + QMD and static HTML projections")]
+[private]
 build:
     uv run qualc build
 
 [doc("Build and render the site to build/quarto/_site")]
+[private]
 site: build
 
 [doc("Report pages the home page cannot reach, and links to pages that are not there")]
+[private]
 crawl: build
     uv run python tools/crawl.py
 
 [doc("Build the current working tree and publish it to the one canonical local preview URL")]
+[private]
 preview: build
     @uv run python tools/preview.py
 
 [doc("Prove the architectural invariants hold")]
+[private]
 test:
-    uv run --group dev pytest -q
+    .venv/bin/python -m pytest -q -n auto --dist loadfile
+
+[doc("Prepare locked Python test dependencies explicitly.")]
+[private]
+test-prepare:
+    uv sync --frozen --group dev
+
+[doc("Run one test file or exact pytest node suffix serially, with bounded retained evidence.")]
+test-file file case="":
+    @ai-test-focus --runner pytest --file {{quote(file)}} {{if case == "" { "" } else { "--case " + quote(case) }}}
 
 [doc('Query the catalog directly (e.g. just query "select id, title from cards limit 5")')]
+[private]
 query sql: build
     @sqlite3 -box build/catalog.sqlite {{ quote(sql) }}
 
 [doc("Lint prose for handwaving and weak reasoning (pass files, or defaults to corpus)")]
+[private]
 vale *args:
     vale --config .vale.ini {{ if args == '' { 'corpus/problems/**/*.md corpus/collections/**/*.md' } else { args } }}
 
 [doc("Report problem/exercise cards missing metadata (title, areas, topics, body)")]
+[private]
 complete *args:
     uv run python -m qualc.card_completeness {{ args }}
 
 [doc("Regenerate corpus measurements in CI")]
+[private]
 backlog:
     uv run python tools/backlog.py
 
 [doc("Sample up to n unsolved card IDs and show their appearances in source order")]
+[private]
 sample-unsolved collection n="5" section="":
     @uv run --project {{quote(justfile_directory())}} python -m qualc.authoring sample {{quote(collection)}} {{quote(n)}} {{quote(section)}}
 
 [doc("Refresh the MathJax macro set from the author's pandoc preamble")]
+[private]
 macros:
     uv run python tools/sync_macros.py
 
 [doc("Refresh the command set the site's MathJax build defines (checked against authored mathematics)")]
+[private]
 mathjax-commands:
     bun tools/mathjax_commands.mjs
 
 [doc("Rewrite the unsolved-cards queue from the corpus")]
+[private]
 unsolved:
     uv run python tools/unsolved_queue.py
 
 [doc("Rewrite the prose-only-solutions queue from the corpus (solution has no numbered step)")]
+[private]
 prose-only:
     uv run python tools/prose_queue.py
 
 [doc("Extract a PDF to Markdown with Mistral OCR, writing <markdown>.provenance.json beside it")]
+[private]
 ocr-pdf pdf markdown:
     bash -c 'source "$HOME/.envrc" && exec uv run --script tools/mistral_ocr.py "$1" "$2"' _ {{quote(pdf)}} {{quote(markdown)}}
 
 [doc("Report problem cards whose statements still contain Unicode mathematics outside LaTeX")]
+[private]
 extraction-detector:
     uv run python tools/extraction_detector.py
 
 [private]
 [doc("Refuse a push whose cards introduce or increase raw extraction mathematics")]
 _extraction-detector-push:
-    uv run python tools/extraction_detector.py --range-gate "$(git merge-base HEAD @{upstream})"
+    .venv/bin/python tools/extraction_detector.py --range-gate "$(git merge-base HEAD @{upstream})"
 
 [private]
 [doc("Check that the committed macro mirror matches a fresh read of pandoc-config")]
 _macros-push:
-    uv run python tools/sync_macros.py --check
+    .venv/bin/python tools/sync_macros.py --check
 
 [private]
 [doc("Generate downloadable measurements from the CI checkout")]
@@ -167,29 +204,32 @@ _no-bare-disposition:
     exit 1
 
 [doc("Run immediate commit-tier quality checks")]
+[private]
 test-commit: _no-worktrees _no-bare-disposition
-    @just -f ~/ai-review-ci/justfiles/python.just -d . test-commit
+    @ai-review-ci local-check --scope staged
     @uv run --no-sync python -m qualc.authoring check-staged
 
-[doc("Run immediate checks and small parser tests before pushing")]
+[doc("Check outgoing syntax, changed card data, extraction residue, and the macro mirror without a test campaign.")]
+[private]
 test-push:
-    @just -f ~/ai-review-ci/justfiles/python.just -d . test-push
+    @ai-review-ci local-check --scope push
     @uv run --no-sync python -m qualc.authoring check-changes --mode push </dev/null
     @just _extraction-detector-push _macros-push
-    @uv run --group dev pytest -q -n 0 tests/test_front_matter_keys.py tests/test_extraction_detector.py tests/test_card_git_validation.py tests/test_push_gate_dependencies.py
 
 [doc("Read the duration records of past runs and of past `qualc` runs")]
+[private]
 timings *args:
     uv run python -m qualc.runrecord {{ args }}
 
 [doc("Run the CI acceptance gate and hand this run's duration record to the QC artifact")]
+[private]
 test-ci:
     #!/usr/bin/env bash
     set -euo pipefail
     records="$(uv run --frozen python -m qualc.runrecord --dir)"
     before="$(ls -1 "$records" 2>/dev/null || true)"
     status=0
-    PYTEST_ADDOPTS="" just -f ~/ai-review-ci/justfiles/python.just -d . test-ci || status=$?
+    PYTEST_ADDOPTS="-n auto --dist loadfile" just -f ~/ai-review-ci/justfiles/python.just -d . test-ci || status=$?
     after="$(ls -1 "$records" 2>/dev/null || true)"
     fresh="$(comm -13 <(printf '%s\n' "$before" | sort) <(printf '%s\n' "$after" | sort) | sed '/^$/d')"
     if [[ -n "$fresh" ]]; then
@@ -213,5 +253,18 @@ _ci-setup:
     git clone --depth 1 https://github.com/dzackgarza/pandoc-config.git "$HOME/.pandoc"
 
 [doc("Run the scheduled whole-tree audit (semgrep and debt scans) through the central implementation")]
+[private]
 ambient:
     @just -f ~/ai-review-ci/justfiles/python.just -d . ambient
+
+[doc("Install or refresh the OpenMath OS worker tools.")]
+[private]
+setup-openmath-os:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    if [[ ! -e "$HOME/ai/.git" ]]; then
+        git clone --depth 1 --single-branch --branch main https://github.com/dzackgarza/ai.git "$HOME/ai"
+    else
+        git -C "$HOME/ai" pull --ff-only
+    fi
+    REPO="$HOME/ai" just -f "$HOME/ai/justfile" setup-openmath-os

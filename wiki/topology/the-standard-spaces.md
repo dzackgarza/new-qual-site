@@ -72,7 +72,7 @@ Fundamental groups and integral homology of the standard spaces; homology groups
 
 [[FF-NEJ3S]]
 
-[[FF-UBJ3S]]
+[[T-TZ3X7]]
 
 ## Homotopy groups
 
@@ -89,7 +89,5 @@ Fundamental groups and integral homology of the standard spaces; homology groups
 [[PR-B6BB2]]
 
 [[PR-OO3DH]]
-
-[[T-TZ3X7]]
 
 [[PR-QV4U5]]

@@ -32,10 +32,4 @@ dev = [
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-# `tools/` is not a package. Tests that import `sync_macros` need that
-# directory on the path; pytest's `pythonpath` is the way to say so -- a
-# `sys.path.insert` would need an import below it and trip E402.
 pythonpath = ["tools"]
-# Whole files per worker: a module fixture builds its site once, on the worker
-# that runs every test reading it.
-addopts = ["-n", "auto", "--dist", "loadfile"]

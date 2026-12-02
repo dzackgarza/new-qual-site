@@ -1,3 +1,7 @@
+## Mandatory shared Spec Kit workflow
+
+Every authorized repository assignment, including research, review, diagnosis, bug fixes and small source edits, uses the shared [owner-sdd workflow](https://github.com/dzackgarza/ai/blob/main/spec-kit/workflows/README.md). Before work, ensure the global `speckit-flow` command and native Spec Kit project are available; use the runbook to provision missing global tools once per host. Start or resume `speckit-flow start <stable-work-unit-identity>` in the owning repository/worktree. Use itree to select issue-owned work; execute every stage returned by the native workflow, with its required skills, global Frontier hooks, project hooks, convergence and contribution alignment, until verified delivery or a genuine recorded blocker. Do not manually select stages, start a substitute workflow, skip a stage, or copy Frontier or owner-sdd into this repository. Reuse the run and its work-unit identity on handoff. Independent review assignments use their own stable identity tied to the exact reviewed result; they do not advance the implementation run or authorize repairs. The existing constitution, mathematical requirements, work order and evidence obligations remain binding.
+
 > **Planning migration — Spec Kit and itree**
 >
 > Select the work-unit issue with itree. Use Spec Kit to plan and execute the work.
@@ -477,9 +481,10 @@ The same changed-card validation obligation holds at each supported content rout
   `CARD-04` merge that deletes a card must repoint every reference in the same push.
 
 - **Local diagnosis before a push.** `just test-push` is the explicit project diagnostic command: it
-  runs the shared tier and then adds the extraction-residue check, the macro-mirror check, and the focused
-  parser and Git-boundary tests. It is not how cards are normally committed; it is the command to run when
-  you want the fast local checks plus their focused tests in one place.
+  runs the shared tier and then adds changed-card validation, the extraction-residue check,
+  and the macro-mirror check. Parser and Git-boundary tests use `just test-file FILE [CASE]`
+  during a repair and remain in complete `test`/`test-ci` acceptance. Checkpoint pushes do not
+  run a multi-file test campaign.
 
 Before you change a commit or push recipe, set `QUALC_PARALLEL_WORKERS`, or download CI reports or a built site, read [docs/agents/running-checks.md](docs/agents/running-checks.md).
 

@@ -37,7 +37,7 @@ by additivity of reduced homology over a wedge [[PR-B6BB2]], with $\tilde H_n(S^
 
 :::
 
-[[FF-UBJ3S]]
+[[T-TZ3X7]]
 
 [[T-FBMYQ]]
 
@@ -96,8 +96,6 @@ The Mayer--Vietoris sequence for open neighborhoods of the two pieces, which def
 ::: {.fact title="Splitting over a free quotient"}
 Since $\ZZ^m$ is free, every exact sequence of abelian groups $0\to\ZZ^n\to B\to\ZZ^m\to 0$ splits by the [[D-SIUWU|splitting lemma]], so $B\cong \ZZ^{n}\oplus \ZZ^m$ [@Hat02, §2.2].
 :::
-
-[[T-TZ3X7]]
 
 [[T-2W5WN]]
 

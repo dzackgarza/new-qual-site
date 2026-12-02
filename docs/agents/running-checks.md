@@ -1,5 +1,16 @@
 # Running checks
 
+During implementation, use `just test-file FILE [CASE]` for one small file or exact
+pytest node suffix. It runs serially, preserves native JUnit and the complete output,
+and has a 60-second process bound. `just test-prepare` prepares locked dependencies
+explicitly when needed; the focused command does not install them or compile the corpus.
+
+Pytest no longer starts xdist workers implicitly for every selection. The complete
+`just test` and `test-ci` boundaries request their parallel execution explicitly.
+Keep required full acceptance there; read retained failure evidence before rerunning
+an affected case. For content edits, retain the changed-card and mathematical review
+requirements below without adding a test or corpus-build loop.
+
 The push path compiles nothing and writes no queue. `build`, `site`, `crawl` and `preview` all reach the
 whole-corpus compile, so none of them is on the push path: `.github/workflows/development.yml` builds,
 crawls and deploys on a push to `main`, and its `corpus-reports` job runs `just _reports-ci` for
@@ -16,8 +27,14 @@ machine instead of taking whatever the default gives there.
 
 Push hooks validate committed card blobs selected for every outgoing ref, including cards committed
 without hooks, and run the shared syntax checks. The `test-commit` and `test-push` recipes run `qualc.authoring check-staged` and `check-changes --mode push`
-on the exact Git blob identities. `just test-push` additionally runs the extraction detector, macro
-mirror check, and focused parser and Git-boundary tests. It is the explicit project diagnostic command;
+on the exact Git blob identities. `just test-push` additionally runs the extraction detector and macro
+mirror check. Focused parser and Git-boundary tests run through `test-file` when their behavior changes.
+The syntax delegations use the installed `ai-review-ci local-check --scope staged|push`
+entrypoint. The extraction and macro checks use the prepared `.venv` directly;
+checkpoint checks do not install dependencies. `just test-prepare` prepares that environment.
+Install the shared checker once from an approved ai-review-ci clone with
+`uv tool install --editable /path/to/ai-review-ci`; local checkpoint recipes use that installation.
+`test-push` is the explicit project diagnostic command;
 the shared Git hooks own the automatic syntax and card-data checks.
 The full test suite and report generation run in CI. Download the
 `corpus-reports` workflow artifact for current `BACKLOG.md`,
@@ -91,8 +108,9 @@ committed alone is still a disposition committed alone. The author does: the ste
 into the queues under the maintainer's `users.noreply.github.com` address, and a worker commits
 under the account address and never commits queue state by itself.
 
-`test-push` names its pytest files explicitly, so site builds and corpus scans stay in CI, and
-runs them with `-n 0`, so this small selection does not start one process per CPU.
+`test-push` performs its cheap outgoing-data checks without running pytest. Parser and
+Git-boundary tests remain in the complete `test`/`test-ci` suites, and the focused
+`test-file` recipe runs the relevant selected case serially during a repair.
 
 `test-ci` writes this run's duration record (issue #145), the point of the run past the gate
 itself. The test tier runs inside the shared QC workflow, and a workflow that calls another
