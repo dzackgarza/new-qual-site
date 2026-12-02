@@ -56,27 +56,15 @@ def fixture(tmp_path: Path) -> tuple[Path, tuple[Path, ...]]:
 def test_the_preamble_is_read_as_latex_reads_it(tmp_path: Path) -> None:
     defined = definitions(preamble_text(*fixture(tmp_path)))
 
-    # `\renewcommand` is a definition and it comes last, so it is the one that
-    # survives -- with no argument, which is how all 57 corpus sites write it.
     assert defined["too"] == r"\longrightarrow"
-    # Reached only by following `\input` from the entry file, twice over.
     assert defined["one"] == r"\mathbbm{1}"
-    # A mathtools paired delimiter and a `\providecommand` are definitions too:
-    # reading neither left 702 `\qty` sites and every `\mapsfrom` undefined.
-    assert defined["qty"] == r"\left( #1 \right)"
+    assert defined["qty"] == [r"\left( #1 \right)", 1]
     assert defined["mapsfrom"] == r"\mathrel{\reflectbox{\ensuremath{\mapsto}}}"
-    # A declared operator is a definition, and this is what it means.
     assert defined["Aut"] == r"\operatorname{Aut}"
-    # A body that runs past its line, held together by the `%` line joiners.
-    assert defined["RM"] == "\n  \\MakeUppercase{\\romannumeral #1}\n"
-    # Commented out upstream: taking it would define `\exp` as `\oldexp`, which
-    # nothing defines, over the top of the `\exp` MathJax already has.
+    assert defined["RM"] == ["\n  \\MakeUppercase{\\romannumeral #1}\n", 1]
     assert "exp" not in defined
     assert defined["divides"] == r"\bigm|"
-    # `\def` defines too. The preamble writes three macros that way and the
-    # corpus uses two of them, so reading only `\newcommand` left them undefined
-    # and MathJax printed `\falling{2n}{n}` as its own source.
-    assert defined["falling"] == r" \qty{#1}_{ (#2) }"
+    assert defined["falling"] == [r" \qty{#1}_{ (#2) }", 2]
 
 
 def test_an_input_on_no_search_path_is_an_error(tmp_path: Path) -> None:

@@ -176,16 +176,8 @@ def _terms(con: sqlite3.Connection, card_id: str, axis: str) -> list[str]:
     ]
 
 
-# Every authored class is renamed and labelled here, driven off the same map the
-# indexer uses. Leaving the theorem-like classes to Quarto was measured to be a
-# mistake: Quarto only labels a theorem environment it can cross-reference, i.e.
-# one carrying a `#thm-…` id, and the corpus has none, so `.theorem`, `.concept`
-# and `.warnings` all rendered as unmarked prose -- exactly the semantics WS1
-# exists to preserve, lost at the last step.
 OWNED = {cls: f"qual-{kind}" for cls, kind in DIV_CLASS_TO_KIND.items()}
 
-# The class carrying the label. `reveal.lua` replaces the hint and solution
-# divs outright, so those never reach this rule.
 SECTION_CLASS = "qual-section"
 
 
@@ -211,13 +203,8 @@ REVEAL_LABELS = {
     "qual-solution": "Solution",
 }
 
-# Authored div classes whose content answers the problem instead of stating it.
-# A tag page may hide them behind a disclosure; a printable practice sheet must
-# not carry them at all.
 ANSWER_CLASSES = {"solution", "hint", "proof", "strategy", "concept", "warnings"}
 
-# The same material also occurs unwrapped, as a paragraph or list item whose
-# leading bold run labels it.
 ANSWER_LABELS = {"solution", "hint", "answer"}
 
 
@@ -262,11 +249,6 @@ def _reveal(
     )
     if reveal_class is None:
         return None
-    # A card with two solutions showed two disclosures both reading "Solution",
-    # and what told them apart -- "Using Morera" beside "Using limit definition"
-    # -- was dropped. The authored label names the closed block, which is the
-    # only place a reader can act on it: it is the one thing visible before the
-    # solution is opened.
     summary = REVEAL_LABELS[reveal_class]
     label = element.attributes.get("title", "").strip()
     if label:
@@ -308,14 +290,8 @@ def compile_tikzcd_block(tex_source: str) -> str:
     )
     if result.returncode != 0:
         raise RuntimeError(f"tikzcd compilation failed (exit {result.returncode}): {result.stderr.strip()[:300]}")
-    # A figure LaTeX cannot compile leaves the filter's input untouched, the HTML
-    # writer drops the raw TeX, and pandoc still exits 0: the diagram vanished
-    # from every page without a word. The filter's stderr names the TeX error.
     if "<svg" not in result.stdout:
         raise RuntimeError(f"tikzcd compilation produced no SVG:\n{result.stderr.strip()[-3000:]}\n--- source ---\n{tex_source}")
-    # The filter returns the diagram as an inline inside a paragraph, and a
-    # `<div>` inside `<p>` is invalid HTML that browsers split apart. The
-    # diagram is a block, so it is emitted without the paragraph.
     html = result.stdout.strip()
     if not (html.startswith("<p>") and html.endswith("</p>")):
         raise RuntimeError(f"tikzcd filter output is not one paragraph:\n{html[:300]}")
@@ -336,9 +312,6 @@ def _compile_tikzcd(
     del document
     if not isinstance(element, pf.RawBlock):
         return None
-    # panflute's RawBlock exposes .format and .text at runtime, but the type
-    # stubs do not declare them.  Use getattr to satisfy mypy without weakening
-    # the runtime check — the isinstance guard ensures the object is a RawBlock.
     fmt = cast(str, getattr(element, "format", ""))
     if fmt not in ("tex", "latex"):
         return None
@@ -367,8 +340,6 @@ def _figure(
     """
     del document
     if isinstance(element, pf.Figure):
-        # Pandoc's own figures carry the class too, so the 280 it makes and the
-        # 401 made here are one thing to style, captions included.
         if "qual-figure" not in element.classes:
             element.classes.append("qual-figure")
         return element
@@ -403,10 +374,6 @@ def _sidenote(
         return None
     match list(element.content):
         case []:
-            # Five footnote definitions in the corpus have nothing after them.
-            # A mark pointing at no text is noise on the page, and inventing the
-            # note is not this walk's business: the mark goes and #59 records
-            # the missing asides.
             return []
         case [pf.Para() as paragraph]:
             note = list(paragraph.content)
@@ -529,9 +496,6 @@ def _wiki_navigation(pages: list[WikiPage]) -> dict[str, PublicationNavigation]:
             ),
         )
     )
-    # The wiki's own index is the root of every trail. It is filed beside the
-    # subjects rather than above them, so walking `parent` never reaches it and
-    # a subject landing page's breadcrumb was one crumb repeating its heading.
     wiki_root = Crumb(title="Wiki", route=Path("wiki/index.html"))
 
     def trail_of(key: str) -> tuple[Crumb, ...]:
@@ -595,20 +559,8 @@ def _wiki_incoming_html(sources: list[WikiPage]) -> str:
     return f'<section class="relation-group" data-relation-group="wiki-backlinks" data-pagefind-ignore><h2>What links to this</h2><ul>{items}</ul></section>'
 
 
-# A wikilink standing on its own -- in a paragraph that is nothing but card
-# links and the whitespace between them -- names the statement the author wanted
-# read there, not a place to go and read it. It is transcluded: the card's own
-# blocks render in its position under the id that cites them, the way the Stacks
-# Project prints a result under its tag. A wikilink inside a sentence is a
-# reference to somewhere else and stays a link.
-#
-# The transcluded card goes through `_rename`, the walk `_blocks` already runs
-# for a tag page, so a transcluded definition is the same `div.qual-section`
-# markup a locally authored `:::{.definition}` produces.
 CARD_ROUTE = "tag/"
 
-# Sorts a sitting within its year. A sitting with no recorded term sorts after
-# the ones that have one rather than ahead of spring.
 TERM_RANK = "case s.term " + " ".join(f"when '{term}' then {rank}" for rank, term in enumerate(TERMS_IN_YEAR_ORDER)) + f" else {len(TERMS_IN_YEAR_ORDER)} end"
 WIKILINK_CLASS = "wikilink"
 
@@ -647,9 +599,6 @@ def _transclusion_head(card: sqlite3.Row) -> dict:
     `title=` blocks keep theirs: those label which part or case they treat.
     """
     href = html.escape(f"{card['route']}/{card['id']}.html", quote=True)
-    # The brackets are inside the anchor so the whole `(Tag …)` wraps as one
-    # piece; outside it, a long name left the closing bracket alone on the
-    # next line.
     tag = f'<a class="qual-section-tag" href="{href}">(Tag {html.escape(card["id"])})</a>'
     return {
         "t": "RawBlock",
@@ -674,7 +623,6 @@ def _namespace_pf_labels(body: list[object], card_id: str) -> None:
     """
     renamed: dict[str, str] = {}
 
-    # First pass: the labels the card itself owns.
     def collect(node: object) -> None:
         if isinstance(node, list):
             for child in node:
@@ -691,7 +639,6 @@ def _namespace_pf_labels(body: list[object], card_id: str) -> None:
             if isinstance(child, (list, dict)):
                 collect(child)
 
-    # Second pass: every reference to one, wherever it sits in the card.
     def retarget(node: object) -> None:
         if isinstance(node, list):
             for child in node:
@@ -830,16 +777,6 @@ def _wiki_blocks(
     return blocks
 
 
-# --- raw-JSON tag-page path -------------------------------------------------
-#
-# The 3,200 tag pages are the bulk of the build. Composing them through panflute
-# means one pandoc process per card to load and one per page to write -- an hour.
-# Their bodies are only a card's own blocks. For a problem, hints and solutions
-# are already semantic sections in that body. No `uses` link, no title parsing:
-# every piece is already pandoc JSON
-# in the catalog. These pages are assembled as JSON and written in bounded
-# batches through one persistent Pandoc server. The other pages use the same
-# writer boundary after Panflute composition.
 
 
 @dataclass(frozen=True)
@@ -1109,7 +1046,7 @@ def _rename_json(node: object, number: str = "") -> None:
                 _rename_json(x)
     elif isinstance(node, dict):
         if node.get("t") == "Div":
-            attr = node["c"][0]  # [id, classes, keyvals]
+            attr = node["c"][0]
             owned = [c for c in attr[1] if c in OWNED]
             attr[1] = [_owned_class(class_name) for class_name in attr[1]]
             if owned:
@@ -1215,10 +1152,6 @@ def _asked_meta(data: CardPageData, card: sqlite3.Row, area_names: dict[str, str
     areas = _page_terms(data, card["id"], "area")
     topics = _page_terms(data, card["id"], "topic")
     meta = _card_meta(card, area_names, areas, topics, institutions, years)
-    # A problem page states its proof status and the audit trail behind it. Both
-    # are read off the catalog, which derived them from the card's `review:`
-    # field and the certificate tables of `proofs/README.md`; neither is
-    # authored a second time here.
     meta["proof_status"] = card["status"]
     certificates = _page_rows(data.certificates, card["id"])
     if certificates:
@@ -1584,10 +1517,8 @@ def write_pages(
         )
 
 
-# --- publication manifests --------------------------------------------------
 
 
-# --- pages ------------------------------------------------------------------
 
 
 def _collection_counts(con: sqlite3.Connection) -> dict[str, tuple[int, int]]:
@@ -1718,7 +1649,6 @@ def _collection_source_links(repo_root: Path, provenance: list[str]) -> list[dic
 
     for href in provenance:
         path = Path(unquote(urlsplit(href).path))
-        # The file name is the only name a provenance href carries.
         document = path.stem.replace("_", " ") if path.stem else href
         if path.suffix.lower() == ".pdf":
             add(href, "pdf", "PDF source", document)
@@ -1788,8 +1718,6 @@ def _collection_listing(
         return pf.ListItem(pf.Plain(*inlines))
 
     blocks: list[pf.Block] = []
-    # The count sits in its own div so the page's drop cap, which takes the
-    # first letter of the first paragraph, does not split the number.
     blocks.append(
         pf.Div(
             pf.Para(
@@ -1801,9 +1729,6 @@ def _collection_listing(
             attributes={"data-pagefind-ignore": ""},
         )
     )
-    # What a reader choosing a collection wants next: how much of it is
-    # checked. The counts are the same derived status its problem pages state,
-    # so a collection cannot advertise a certified problem whose page says draft.
     if problem_count:
         chips = "".join(
             f'<span class="status-count" data-status="{status}">{status_counts.get(status, 0)} {status}</span>'
@@ -1911,9 +1836,6 @@ def _publication_navigation(
             previous=ReadingLink.of(ordered[index - 1]),
             following=ReadingLink.of(ordered[index + 1]),
         )
-    # A guide section's `parent` is the section it assumes, not the place it is
-    # filed: the whole guide is one flat list under the guide. The breadcrumb
-    # says where the page is, and the sidebar says what it depends on.
     trail: tuple[Crumb, ...] = (
         Crumb(title="Guides", route=Path("guides.html")),
         Crumb(
@@ -2094,8 +2016,6 @@ def index_page(
     pandoc: PandocServer,
     con: sqlite3.Connection,
 ) -> Page:
-    # Every number is counted off the catalog. A figure written into the copy
-    # is true on the day it is written and silently false afterwards.
     scale = _rows(
         con,
         """
@@ -2107,7 +2027,6 @@ def index_page(
              and id in (select card_id from sections where section_kind = 'solution')) as solved
         """,
     )[0]
-    # The three proof statuses, counted the way every problem page states them.
     by_status = {
         row["status"]: row["problems"]
         for row in _rows(con, "select status, count(*) as problems from cards where kind='problem' group by status")
@@ -2141,8 +2060,6 @@ def index_page(
     return {"title": "Qual Corpus"}, list(from_ast(output[0]).content)
 
 
-# Separates multi-valued facet terms in HTML data attributes. Topics are free
-# strings and may contain spaces, so space is not a usable delimiter.
 DATATABLES_ASSETS = """
 <link rel="stylesheet" href="https://cdn.datatables.net/2.3.8/css/dataTables.dataTables.min.css">
 <link rel="stylesheet" href="https://cdn.datatables.net/searchpanes/2.3.5/css/searchPanes.dataTables.min.css">
@@ -2354,9 +2271,6 @@ def source_table_data(
     }
 
 
-# Every source kind a collection can declare, in the order a reader meets them,
-# with the heading each one is listed under. A kind absent here would go
-# unlisted, so the page checks the set against the catalog and fails the build.
 SOURCE_KIND_HEADINGS = {
     "university-exam": "University exams",
     "compilation": "Compiled scans",
@@ -2443,7 +2357,6 @@ def source_index_page(
     return {"title": "Sources"}, blocks
 
 
-# --- project ----------------------------------------------------------------
 
 QUARTO_YML = {
     "project": {"type": "website", "output-dir": "_site"},
@@ -2482,21 +2395,22 @@ def _macro_arity(tex_name: str, definition: str) -> int:
 def _macro_parameters(tex_name: str, definition: str | list) -> tuple[int, str | None]:
     """The declared parameter count of one macro and its optional default.
 
-    A macro declared with an optional first parameter is stored as
-    `[body, parameters, default]`; its count is the declared one, which can be
-    larger than the number of parameters the body writes. Every other macro's
-    count is read off its body, as before.
+    Parameterized definitions store the declared count and optionally a
+    default for the first parameter. Bare replacement strings retain the
+    existing inferred-arity interface.
     """
     if isinstance(definition, list):
-        body, parameters, default = definition
+        if len(definition) not in (2, 3):
+            raise TypeError(f"invalid definition for TeX macro {tex_name}: {definition!r}")
+        body, parameters, *optional = definition
         if (
             not isinstance(body, str)
-            or not isinstance(parameters, int)
-            or not isinstance(default, str)
-            or parameters < 1
+            or type(parameters) is not int
+            or not 1 <= parameters <= 9
+            or (optional and not isinstance(optional[0], str))
         ):
             raise TypeError(f"invalid definition for TeX macro {tex_name}: {definition!r}")
-        return parameters, default
+        return parameters, optional[0] if optional else None
     return _macro_arity(tex_name, definition), None
 
 
@@ -2528,7 +2442,6 @@ def _tab_titles(pandoc: PandocServer, titles: list[str], preamble: str) -> list[
     """
     if not titles:
         return []
-    # One document, so the preamble is read once rather than once per page.
     [ast] = _successful_outputs(
         pandoc.read_markdown([preamble + "\n\n" + "\n\n".join(titles)], MARKDOWN),
         "tab-title read",
@@ -2538,8 +2451,6 @@ def _tab_titles(pandoc: PandocServer, titles: list[str], preamble: str) -> list[
     blocks = [block for block in document["blocks"] if block["t"] != "RawBlock"]
     if len(blocks) != len(titles):
         raise ValueError(f"{len(titles)} page titles read as {len(blocks)} blocks")
-    # Mathematics texmath cannot set in Unicode stays in the tab as the TeX the
-    # author wrote, `\QQ` rather than its expansion `{\mathbf{Q}}`.
     expanded = list(_math_nodes(blocks))
     authored = list(_math_nodes(json.loads(authored_ast)["blocks"]))
     if len(expanded) != len(authored):
@@ -2593,28 +2504,7 @@ def mathjax_header(macros: dict) -> str:
         elif default is None:
             mathjax_macros[name] = [body, argument_count]
         else:
-            # MathJax's third entry is the default of an optional (bracketed)
-            # first parameter, so `\surjectsvia{\exp}` takes the default below the
-            # arrow and `\exp` above it, as the author's preamble does.
             mathjax_macros[name] = [body, argument_count, default]
-    # The corpus writes multi-line display maths as `\[ a &= b \\ &= c \]`, with bare
-    # alignment characters and no environment: 831 blocks across 458 cards. The author's
-    # own LaTeX pipeline treats `\[...\]` as aligned, but MathJax's is plain display
-    # maths, where `&` is illegal -- so those blocks render as "Misplaced &" instead of
-    # the mathematics. Wrapping them in `aligned` before typesetting is what the source
-    # means, and is done here rather than by editing 458 cards.
-    #
-    # A block is left alone only when every `&` in it already sits inside an alignment
-    # environment, so ENV deletes whole `\begin{env}...\end{env}` spans before the test:
-    # a block that says `a &= \begin{cases}...\end{cases} \\ &= b` needs the wrapper for
-    # its own alignment characters even though it contains an environment.
-    # It runs as a render action rather than once at page load. A `pageReady` hook
-    # rewrites the DOM that exists when the page opens, so the central problem
-    # browser's sampled practice sheet, injected on demand, never got the wrapper and its
-    # mathematics failed on exactly the blocks that render correctly on their own
-    # page. A render action runs on every typeset pass, and at priority 15 it sees
-    # the TeX after `find` (10) and before `compile` (20) -- so it edits the source
-    # string, with the delimiters already stripped, instead of the rendered element.
     return (
         "<script>\n(function () {\n"
         "  var ENV = /\\\\begin\\{(align|aligned|array|cases|matrix|gather|split|"
@@ -2647,9 +2537,6 @@ def _link_targets(
         targets[key] = target
         targets[target.as_posix()] = target
 
-    # A wiki page may point at the rest of the site, and a page three folders
-    # deep cannot spell the way back itself. `SITE_PAGES` is the set the wiki
-    # resolver lets through; here is where each one lands.
     for name in SITE_PAGES:
         add(name, Path(name))
     for card in _rows(con, "select id, route from cards"):
@@ -2708,7 +2595,6 @@ def project(
         shutil.copy(site / asset, out / Path(asset).name)
     for asset in ("styles.css", "app.js"):
         shutil.copy(site / asset, site_root / asset)
-    # ETBook font files for Tufte-style typography.
     fonts_src = site / "fonts"
     if fonts_src.is_dir():
         fonts_dst = site_root / "fonts"
@@ -2836,8 +2722,6 @@ def project(
     )
 
     pages: list[PageItem] = []
-    # How much of a collection is worked is what a reader picking one is after,
-    # and the index cannot count it: it is carried as page metadata.
     counts = _collection_counts(con)
     status_counts = _collection_status_counts(con)
 
@@ -2890,9 +2774,6 @@ def project(
             )
         )
 
-    # `generate.html` was the old second query implementation. Keep the route so
-    # saved links do not break, but immediately forward its filters into the one
-    # canonical problem browser and request the old default eight-item sample.
     generate_qmd = """---
 title: Practice problems
 ---
@@ -2984,16 +2865,6 @@ Random practice sets are drawn in the [problem browser](problems.html).
                 {"title": "Guides"},
                 [
                     pf.Para(*_inlines(GUIDES_LEDE, inline_cache)),
-                    # Each guide states what it is in its manifest and the list
-                    # showed none of it: bare subject names, the same ones the
-                    # wiki offers, with nothing to choose between them.
-                    #
-                    # A guide whose id names an area is a subject. Workshops is
-                    # not one, and listing it beside the six read as a seventh
-                    # subject -- which is why Guides and the wiki appeared to
-                    # disagree about what the subjects are. The wiki files each
-                    # workshop week under the subject it belongs to, correctly;
-                    # the guide crosses them on purpose, and says so here.
                     *_guide_sections(guides, area_names, inline_cache),
                 ],
             ),
