@@ -11,10 +11,12 @@ the body alone, is what both renderers need.
 from __future__ import annotations
 
 import json
+import os
 import re
+import shutil
+import subprocess
+import sys
 from pathlib import Path
-
-import pytest
 
 import sync_macros
 from qualc.emit import mathjax_header, tex_preamble
@@ -48,10 +50,13 @@ ADDBASE_BODY = r"{ {}_{pt} }"
 ADDBASE_DECLARATION = r"\newcommand{\addbase}[1]{{ {}_{pt} }}"
 
 
-def test_a_used_macro_keeps_its_declared_mandatory_arity(
-    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
-) -> None:
-    preamble = tmp_path / "preamble.tex"
+def test_a_used_macro_keeps_its_declared_mandatory_arity(tmp_path: Path) -> None:
+    script = tmp_path / "tools" / "sync_macros.py"
+    script.parent.mkdir()
+    shutil.copy(Path(__file__).parents[1] / "tools" / "sync_macros.py", script)
+    home = tmp_path / "home"
+    preamble = home / ".pandoc" / "styles" / "dzg-macros.sty"
+    preamble.parent.mkdir(parents=True)
     preamble.write_text(
         "\n".join(
             [
@@ -69,11 +74,16 @@ def test_a_used_macro_keeps_its_declared_mandatory_arity(
     (tmp_path / "wiki").mkdir()
     vocabulary = tmp_path / "vocabularies"
     vocabulary.mkdir()
-    monkeypatch.setattr(sync_macros, "ROOT", tmp_path)
-    monkeypatch.setattr(sync_macros, "PREAMBLE", preamble)
-    monkeypatch.setattr(sync_macros, "SEARCH_PATH", ())
 
-    assert sync_macros.main() == 0
+    completed = subprocess.run(
+        [sys.executable, str(script)],
+        cwd=tmp_path,
+        env={**os.environ, "HOME": str(home)},
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert completed.returncode == 0, completed.stdout + completed.stderr
     macros = json.loads((vocabulary / "macros.json").read_text())
     assert macros == {
         "\\addbase": [ADDBASE_BODY, 1],
