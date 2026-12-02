@@ -12,6 +12,9 @@ from __future__ import annotations
 
 import json
 import re
+from pathlib import Path
+
+import pytest
 
 import sync_macros
 from qualc.emit import mathjax_header, tex_preamble
@@ -39,3 +42,47 @@ def test_mathjax_receives_the_optional_default() -> None:
     match = re.search(r"macros: (\{.*?\}), inlineMath", header)
     assert match is not None, "the header must embed the macros JSON"
     assert json.loads(match.group(1))["surjectsvia"] == [BODY, 2, ""]
+
+
+ADDBASE_BODY = r"{ {}_{pt} }"
+ADDBASE_DECLARATION = r"\newcommand{\addbase}[1]{{ {}_{pt} }}"
+
+
+def test_a_used_macro_keeps_its_declared_mandatory_arity(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    preamble = tmp_path / "preamble.tex"
+    preamble.write_text(
+        "\n".join(
+            [
+                ADDBASE_DECLARATION,
+                r"\newcommand{\dependent}{D}",
+                r"\newcommand{\withbase}{\dependent}",
+                r"\newcommand{\unused}{U}",
+            ]
+        )
+        + "\n"
+    )
+    corpus = tmp_path / "corpus"
+    corpus.mkdir()
+    (corpus / "note.md").write_text(r"$\addbase{A}$ and $\withbase$" + "\n")
+    (tmp_path / "wiki").mkdir()
+    vocabulary = tmp_path / "vocabularies"
+    vocabulary.mkdir()
+    monkeypatch.setattr(sync_macros, "ROOT", tmp_path)
+    monkeypatch.setattr(sync_macros, "PREAMBLE", preamble)
+    monkeypatch.setattr(sync_macros, "SEARCH_PATH", ())
+
+    assert sync_macros.main() == 0
+    macros = json.loads((vocabulary / "macros.json").read_text())
+    assert macros == {
+        "\\addbase": [ADDBASE_BODY, 1],
+        "\\dependent": "D",
+        "\\withbase": "\\dependent",
+    }
+    addbase = {"\\addbase": macros["\\addbase"]}
+    assert tex_preamble(addbase) == ADDBASE_DECLARATION
+    header = mathjax_header(addbase)
+    match = re.search(r"macros: (\{.*?\}), inlineMath", header)
+    assert match is not None, "the header must embed the macros JSON"
+    assert json.loads(match.group(1))["addbase"] == [ADDBASE_BODY, 1]
