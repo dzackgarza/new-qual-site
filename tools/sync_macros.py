@@ -53,48 +53,17 @@ SEARCH_PATH = (PREAMBLE.parent / "macros",)
 
 COMMENT_RE = re.compile(r"(?<!\\)%.*")
 INPUT_RE = re.compile(r"\\input\{([^}]+)\}")
-# The optional groups are LaTeX's argument count and default first argument.
-# Both are captured: a declaration with a default has an optional parameter, and
-# a macro so declared is not its body alone. `\surjectsvia` is `[2][]`, and
-# reading only the body gave MathJax two mandatory parameters (#164).
 COMMAND_RE = re.compile(
     r"\\(?:(?:re)?newcommand|providecommand)\*?\s*\{?\\([A-Za-z]+)\}?\s*(?:\[(\d+)\])?(?:\[([^\]]*)\])?\s*\{"
 )
 OPERATOR_RE = re.compile(r"\\DeclareMathOperator\*?\s*\{?\\([A-Za-z]+)\}?\s*\{")
-# mathtools' `\DeclarePairedDelimiter\qty{(}{)}` defines `\qty{x}` as the scaled
-# pair around its argument, which MathJax writes with `\left` and `\right`.
 PAIRED_RE = re.compile(
     r"\\DeclarePairedDelimiter\s*\{?\\([A-Za-z]+)\}?\s*\{([^{}]*)\}\s*\{([^{}]*)\}"
 )
-# `\def` is a definition too. The preamble writes three macros with it, and the
-# corpus uses two of them, so `\rising{n}{k}` and `\falling{2n}{n}` reached the
-# page as red source. The parameter markers sit between the name and the body.
 DEF_RE = re.compile(r"\\def\s*\\([A-Za-z]+)\s*((?:#[1-9])*)\s*\{")
-# A card's front-matter title is stored cut short at an ellipsis, and the cut
-# lands mid-name often enough to matter: `$\sq…` is `\sqrt` and `\I…` is `\Im`.
-# The committed vocabulary carried `\sq` and `\I` because of it. `[A-Za-z]` is
-# in the lookahead so a failed test cannot be satisfied by a shorter name.
 MACRO_USE_RE = re.compile(r"\\([A-Za-z]+)(?![A-Za-z\u2026])")
-# Paragraph-mode glue. MathJax has no `\hfill`, and `\qed` is written with one.
 TEX_ONLY = re.compile(r"\\hfill\b")
 
-# Preamble definitions MathJax cannot render, under the definition to use
-# instead. A body reaching MathJax with a construct it does not implement
-# renders as a red error box, not as a fallback, so the substitution has to
-# happen here rather than at the page.
-#
-# `\contradiction` is stmaryrd's `\lightning`, which MathJax lacks. U+21AF
-# DOWNWARDS ZIGZAG ARROW is the same sign. `\bigast` sizes `\ast` with `\text`
-# and `\Large`, and MathJax's `\text` reads neither; `\Large` in math mode is
-# the same glyph size.
-#
-# `\one` and `\indic` are built on `\mathbbm`, declared from `bbm.sty`; the
-# blackboard-bold digit is U+1D7D9. `\mapsfrom` reflects `\mapsto` with
-# `graphicx`, and draws U+21A4. `\varinjlim` and `\varprojlim` are renewed over
-# the amsmath originals in terms of `\varlim@` and `\nmlimits@`, which are
-# amsmath's own internals: MathJax already provides both, so its versions
-# stand. `\fps` is written with stmaryrd's `\llbracket` and `\rrbracket`, which
-# are U+27E6 and U+27E7. `\envlist` is vertical glue with no mathematics in it.
 UNRENDERABLE = {
     "bigast": "\\mathop{\\Large\\ast}",
     "contradiction": "\\mathord{\\unicode{x21AF}}",
@@ -105,9 +74,6 @@ UNRENDERABLE = {
     "envlist": "",
 }
 
-# Preamble macros that renew an amsmath original in terms of amsmath's own
-# internals. MathJax carries the originals, so its definitions are left to
-# stand: naming them here would define each macro as itself.
 NATIVE = frozenset({"varinjlim", "varprojlim"})
 
 USED_IN = ("corpus", "wiki")
@@ -231,7 +197,7 @@ def main() -> int:
             used |= set(MACRO_USE_RE.findall(path.read_text()))
 
     frontier, keep = used & defined.keys(), {}
-    while frontier:  # a macro may be defined in terms of another
+    while frontier:
         name = frontier.pop()
         keep[name] = defined[name]
         frontier |= {
