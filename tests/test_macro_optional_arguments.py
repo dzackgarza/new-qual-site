@@ -1,4 +1,4 @@
-r"""A macro declared with an optional first parameter travels as declared.
+r"""Declared macro parameters travel with the replacement body.
 
 `\surjectsvia` is declared `\newcommand{\surjectsvia}[2][]{...}`: two parameters,
 the first optional and empty by default. Reading only the body lost that, so the
@@ -96,3 +96,24 @@ def test_a_used_macro_keeps_its_declared_mandatory_arity(tmp_path: Path) -> None
     match = re.search(r"macros: (\{.*?\}), inlineMath", header)
     assert match is not None, "the header must embed the macros JSON"
     assert json.loads(match.group(1))["addbase"] == [ADDBASE_BODY, 1]
+
+
+def test_supported_declaration_forms_keep_their_declared_counts() -> None:
+    defined = sync_macros.definitions(
+        "\\def\\base#1#2{{ {}_{pt} }}\n"
+        "\\DeclarePairedDelimiter\\qty{(}{)}\n"
+    )
+    assert defined["base"] == [ADDBASE_BODY, 2]
+    assert defined["qty"] == [r"\left( #1 \right)", 1]
+
+    macros = {"\\base": defined["base"], "\\qty": defined["qty"]}
+    assert tex_preamble(macros) == (
+        "\\newcommand{\\base}[2]{{ {}_{pt} }}\n"
+        "\\newcommand{\\qty}[1]{\\left( #1 \\right)}"
+    )
+    match = re.search(r"macros: (\{.*?\}), inlineMath", mathjax_header(macros))
+    assert match is not None, "the header must embed the macros JSON"
+    assert json.loads(match.group(1)) == {
+        "base": [ADDBASE_BODY, 2],
+        "qty": [r"\left( #1 \right)", 1],
+    }

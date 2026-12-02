@@ -2482,18 +2482,21 @@ def _macro_arity(tex_name: str, definition: str) -> int:
 def _macro_parameters(tex_name: str, definition: str | list) -> tuple[int, str | None]:
     """The declared parameter count of one macro and its optional default.
 
-    A macro declared with an optional first parameter is stored as
-    `[body, parameters, default]`; its count is the declared one, which can be
-    larger than the number of parameters the body writes. Every other macro's
-    count is read off its body, as before.
+    `[body, parameters]` stores mandatory parameters and
+    `[body, parameters, default]` adds an optional first parameter. Both counts
+    come from the declaration, not from which parameters the body writes. A
+    bare body's count is read off its parameter tokens.
     """
     if isinstance(definition, list):
-        body, parameters, default = definition
+        if len(definition) not in (2, 3):
+            raise TypeError(f"invalid definition for TeX macro {tex_name}: {definition!r}")
+        body, parameters = definition[:2]
+        default = definition[2] if len(definition) == 3 else None
         if (
             not isinstance(body, str)
             or not isinstance(parameters, int)
-            or not isinstance(default, str)
             or parameters < 1
+            or (len(definition) == 3 and not isinstance(default, str))
         ):
             raise TypeError(f"invalid definition for TeX macro {tex_name}: {definition!r}")
         return parameters, default
@@ -2503,9 +2506,9 @@ def _macro_parameters(tex_name: str, definition: str | list) -> tuple[int, str |
 def tex_preamble(macros: dict[str, str | list]) -> str:
     """The corpus macros as LaTeX definitions, for pandoc's `latex_macros` to expand.
 
-    A macro stored as `[body, parameters, default]` was declared with an optional
-    first parameter, and is written back with it, `\\newcommand{\\foo}[2][]{...}`,
-    so that pandoc reads the same declaration the author's preamble carries.
+    Stored declaration metadata is written back as `\\newcommand{\\foo}[n]{...}`
+    or `\\newcommand{\\foo}[n][default]{...}`, so pandoc reads the same argument
+    count and optional default as the author's preamble.
     """
     definitions = []
     for name, definition in macros.items():

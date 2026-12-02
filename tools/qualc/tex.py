@@ -154,9 +154,8 @@ def _probe(kind: str, fmt: str, text: str, api: object) -> str:
 def macro_body(definition: str | list) -> str:
     """The replacement text of one `vocabularies/macros.json` entry.
 
-    A macro declared with an optional first parameter is stored as
-    `[body, parameters, default]`, the form MathJax's `macros` option takes;
-    every other macro is stored as its body alone.
+    Parameters are stored as `[body, parameters]`, with an optional first
+    parameter's default as a third item. Every other macro is its body alone.
     """
     return definition[0] if isinstance(definition, list) else definition
 
