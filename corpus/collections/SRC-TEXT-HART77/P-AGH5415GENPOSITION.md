@@ -934,6 +934,29 @@ audit:
     $376233984000\,t^8(12t-1)$, which is not identically zero and so does
     not supply a vanishing example. No general nonvanishing certificate
     was obtained. The old false collision proof remains withdrawn.
+- event: solution-written
+  by: kimi
+  date: 2026-12-03
+  note: >-
+    Issue #157, one bounded geometric advance. The new step
+    quartic-general-position-nonvanishing proves in every characteristic that
+    $B_4(Z)$ is a proper closed subset of $\PP^2$ when the nine points have
+    no three collinear and no six on a conic. Secant degeneration gives a
+    cubic through the other seven points with a double point on the secant.
+    The conics through five of those seven are forced into the cubic at their
+    intersection with the secant and hence are tangent to it. A pencil thus
+    has three tangent members, so all its members are tangent, and its three
+    line-pair members put the diagonal points of a complete quadrangle on the
+    secant. The diagonal determinant is $2abc$, checked symbolically. In
+    characteristic $2$ the three diagonal points lie on one line, whose
+    coefficients determine the fourth vertex projectively; comparing two
+    choices of that vertex gives the contradiction. This proves whole-plane
+    nonvanishing under the stated geometric hypotheses, not nonvanishing of
+    either line-restricted determinant in quartic-line-determinants, and does
+    not supply an actual terminal moving-centre word. The original acceptance
+    remains open. All previously established cases are unchanged, and the
+    withdrawn side-intersection and auxiliary-label-transfer arguments remain
+    withdrawn.
 
 ---
 
@@ -1124,6 +1147,41 @@ $$xs^3,\quad xs^2z,\quad xsz^2,\quad xz^3,\quad s^4,\quad s^3z,\quad s^2z^2,\qua
 The value of a form in this space at each of the nine points is obtained by substituting that point and $s_i=y_i-tx_i$ into these nine monomials. At a fixed parameter $t$, the $9\times9$ evaluation matrix is singular exactly when there is a nonzero form in the space vanishing at all nine points. Thus identical vanishing of its determinant is equivalent to every $P(t)$ belonging to $B_4(Z)$; the missing endpoint is included by closedness of $B_4(Z)$.
 
 If $\Lambda\cap Z=\{Q\}$, place $Q=[0:1:0]$. The condition $Q\in C$ is precisely vanishing of the coefficient of $s^4$. Omitting that one basis element leaves the other eight, and evaluation at the remaining eight points gives the $8\times8$ determinant whose identical vanishing is likewise equivalent to $\Lambda\subseteq B_4(Z)$. This calculation is valid at degenerate parameter values because the basis itself varies algebraically in $t$; at any exceptional value a row may have fewer nonzero terms, and the determinant may consequently be zero there without being identically zero. Conversely, a nonzero row evaluation does not establish global nonvanishing. A proof of properness still has to rule out identical vanishing, and an example of identical vanishing would additionally have to prove the original configuration's Cremona-general position and realize an actual moving-centre word rather than merely exhibit a numerical root. No such identification is asserted here.
+:::
+
+:::
+
+::: {.pf-step #quartic-general-position-nonvanishing}
+Let $Z$ be nine distinct points of $\PP^2$, with no three collinear and no six on a conic. Then $B_4(Z)$ is a proper closed subset of $\PP^2$ in every characteristic. In particular, no nonempty open subset of $\PP^2$ lies in $B_4(Z)$, which is the whole-plane nonvanishing assertion for the quartic jet determinant under these geometric hypotheses. This does not prove that either line-restricted determinant of step [](#quartic-line-determinants){.pf-ref} is not identically zero: a proper closed $B_4(Z)$ can still contain a line. Identical vanishing of the relevant determinant remains necessary and sufficient for containment of the line described there, and passing from such vanishing to an original moving-centre word would still require the additional geometric identification named in that step.
+
+::: pf-proof
+The set $B_4(Z)$ is closed: quartics form a projective space, passage through $Z$ and multiplicity at least three at $P$ are closed coefficient conditions in the pair $(P,[C])$, and the projection from this incidence to $P$ is proper. Assume, for a contradiction, that $B_4(Z)=\PP^2$.
+
+Fix distinct $A,B\in Z$, put $\Lambda=\overline{AB}$, and let $J=Z\setminus\{A,B\}$, a set of seven points with no three collinear and no six on a conic. For $P\in\Lambda\setminus\{A,B\}$, choose a quartic $C_P$ through $Z$ with multiplicity at least three at $P$. Unless $\Lambda$ is a component of $C_P$, its intersection with $\Lambda$ has degree at least $3+1+1=5>4$. Hence $C_P$ has $\Lambda$ as a component, and removing it leaves an effective cubic $Q_P$ through $J$ with $\operatorname{mult}_P Q_P\ge2$.
+
+Let $S\subseteq J$ consist of five points and let $D_S$ be the conic through them. Two distinct conics through $S$ cannot meet in only four points, so they would have a common component. If that component were a line, it would carry at most two points of $S$; at least three others would then force the residual component lines to coincide as well, making the two conics identical. Hence the conic through $S$ is unique, and it is nonsingular, since a singular or reducible conic would put three points of $S$ on a line. Write $\{j_1,j_2\}=J\setminus S$; the hypothesis that no six points of $Z$ lie on a conic gives $j_1,j_2,A,B\notin D_S$. Now let $P\in\Lambda\cap D_S$. Such a $P$ is distinct from $A$ and $B$, so the cubic $Q_P$ of the previous paragraph exists. If $D_S$ were not a component of $Q_P$, its intersection divisor with $Q_P$ would have degree $6$ but would contain the five points of $S$ and at least two intersections at $P$, since $Q_P$ is singular at $P$ and $D_S$ is smooth there. Therefore $Q_P=D_S+\ell$ for a line $\ell$. The two points $j_1,j_2$ lie on $\ell$, so $\ell=\overline{j_1j_2}$. Since $Q_P$ is singular at $P$ while $D_S$ is smooth there, $P$ also lies on $\ell$. Consequently the degree-two divisor $\Lambda\cap D_S$ is supported at the single point $\Lambda\cap\overline{j_1j_2}$; that is, $D_S$ is tangent to $\Lambda$ there.
+
+Fix four points $T\subseteq J$ and write $\{a,b,c\}=J\setminus T$. Four points with no three collinear impose independent conditions on conics, so the conics through $T$ form a pencil. No member has $\Lambda$ as a component: the other component would contain all four points of $T$, since $\Lambda$ contains none of them. Restriction to $\Lambda$ therefore gives a pencil of binary quadratic forms. Let $D_{ab}$, $D_{ac}$ and $D_{bc}$ be the conics through $T\cup\{c\}$, $T\cup\{b\}$ and $T\cup\{a\}$, respectively. The preceding paragraph shows that they are tangent to $\Lambda$. They are distinct members of the pencil: equality of two would put six points of $J$ on one conic. Tangency to $\Lambda$ is the vanishing of the discriminant, a quadratic form on the pencil parameter. Three distinct members would make a nonzero quadratic vanish at three distinct projective parameters, so the discriminant vanishes identically. Hence every conic through $T$ is tangent to $\Lambda$.
+
+Write $T=\{d,e,f,g\}$. Three members of this pencil are the line pairs
+$$
+\overline{de}\cup\overline{fg},\qquad
+\overline{df}\cup\overline{eg},\qquad
+\overline{dg}\cup\overline{ef}.
+$$
+None of their component lines is $\Lambda$, because $\Lambda$ contains no point of $J$. The restriction of each line-pair conic to $\Lambda$ is a product of two linear forms, and its discriminant vanishes exactly when the two intersection points with $\Lambda$ coincide, or every point of $\Lambda$ is a zero. The latter alternative would force $\Lambda$ to be a component; hence the two lines in each pair meet on $\Lambda$. So the three diagonal points of the complete quadrangle $d,e,f,g$ lie on $\Lambda$.
+
+Take $d=[1:0:0]$, $e=[0:1:0]$, $f=[0:0:1]$ and $g=[a:b:c]$. No three collinear gives $abc\ne0$. The diagonal points are
+$$
+R_1=[-a:-b:0],\qquad R_2=[a:0:c],\qquad R_3=[0:b:c],
+$$
+whose determinant is $2abc$. If the characteristic is not $2$, this contradicts their collinearity on $\Lambda$.
+
+In characteristic $2$, all three lie on the line $L_g$ whose equation is
+$$
+-bc\,x+ac\,y+ab\,z=0,
+$$
+because substituting $R_3$ gives $2abc=0$. The points $R_1,R_2$ are distinct, so $\Lambda=L_g$. The coefficients of $L_g$ determine $g$ projectively: the ratios $a/b=(ac)/(bc)$ and $c/b=(ac)/(ab)$ are determined by the line. Fix $d,e,f$ and choose two distinct fourth points $g,h$ in $J\setminus\{d,e,f\}$. The argument applies to the conic pencils through $\{d,e,f,g\}$ and through $\{d,e,f,h\}$, and gives $L_g=\Lambda=L_h$; hence $g=h$, a contradiction. Thus $B_4(Z)\ne\PP^2$. The implications about the determinant conditions in the claim are exactly the rank equivalences of step [](#quartic-line-determinants){.pf-ref}; no stronger line-wise or moving-word conclusion is drawn.
 :::
 
 :::
