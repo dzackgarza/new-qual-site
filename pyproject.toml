@@ -24,6 +24,7 @@ packages = ["tools/qualc"]
 
 [dependency-groups]
 dev = [
+    "playwright>=1.65.3",
     "pytest>=8",
     "pytest-xdist>=3.8.0",
     "types-psutil>=7.2.2.20260906",

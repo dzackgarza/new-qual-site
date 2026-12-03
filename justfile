@@ -94,6 +94,7 @@ test:
 [private]
 test-prepare:
     uv sync --frozen --group dev
+    uv run --frozen playwright install --only-shell chromium
 
 [doc("Run one test file or exact pytest node suffix serially, with bounded retained evidence.")]
 test-file file case="":
@@ -245,6 +246,7 @@ _ci-setup:
     set -euo pipefail
     sudo apt-get update
     sudo apt-get install -y pdf2svg
+    uv run --frozen --group dev playwright install --with-deps --only-shell chromium
     if [[ ! -x "$HOME/texlive/bin/x86_64-linux/lualatex" ]]; then
         curl -sSL https://mirror.ctan.org/systems/texlive/tlnet/install-tl-unx.tar.gz | tar -xz -C "$RUNNER_TEMP"
         "$RUNNER_TEMP"/install-tl-*/install-tl --profile ci/texlive.profile --texdir "$HOME/texlive"

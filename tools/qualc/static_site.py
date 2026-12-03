@@ -10,8 +10,10 @@ from datetime import UTC, datetime
 from functools import cache
 from html import escape, unescape
 from pathlib import Path
-from typing import Literal, assert_never
+from typing import Literal, assert_never, cast
 from urllib.parse import quote, unquote, urlsplit
+
+from .certificates import Certificate
 
 
 @dataclass(frozen=True)
@@ -326,20 +328,14 @@ def _source_links(meta: dict[str, object], relative_path: Path) -> str:
     return '<div class="page-source-links">' + "".join(links) + "</div>"
 
 
-def _proof_references(meta: dict[str, object], relative_path: Path) -> str:
+def _proof_references(certificates: tuple[Certificate, ...], relative_path: Path) -> str:
     """Link mathematical proof artifacts, with the scope of each reference."""
-    raw = meta.get("certificates")
     links = []
-    for item in raw if isinstance(raw, list) else ():
-        if not isinstance(item, dict):
-            continue
-        file = item.get("file")
-        tool = item.get("tool")
-        if not isinstance(file, str) or not isinstance(tool, str):
-            continue
+    for certificate in certificates:
+        file = certificate.file
         href = escape(file if file.startswith("https://") else _relative_url(relative_path, Path(file)), quote=True)
-        scope = " (part of the statement)" if item.get("covers") == "part" else ""
-        links.append(f'{escape(tool)} <a href="{href}"><code>{escape(file)}</code></a>{scope}')
+        scope = " (part of the statement)" if certificate.covers == "part" else ""
+        links.append(f'{escape(certificate.tool)} <a href="{href}"><code>{escape(file)}</code></a>{scope}')
     if not links:
         return ""
     return f'<div class="page-fact"><dt>Proof references</dt><dd>{", ".join(links)}</dd></div>'
@@ -357,7 +353,9 @@ def _metadata(meta: dict[str, object], relative_path: Path) -> str:
         value = meta.get(key)
         if isinstance(value, str) and value:
             rows.append(f'<div class="page-fact"><dt>{escape(label)}</dt><dd>{escape(value)}</dd></div>')
-    references = _proof_references(meta, relative_path)
+    records = cast(list[dict[str, str]], meta.get("certificates", []))
+    certificates = tuple(Certificate(file=item["file"], tool=item["tool"], covers=item["covers"]) for item in records)
+    references = _proof_references(certificates, relative_path)
     if references:
         rows.append(references)
     links = _source_links(meta, relative_path)

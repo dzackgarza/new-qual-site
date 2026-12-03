@@ -6,12 +6,16 @@ from __future__ import annotations
 import html
 import json
 import re
+from functools import partial
 from html.parser import HTMLParser
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+from threading import Thread
 from urllib.parse import parse_qs, urlsplit
 
 import pytest
 import yaml
+from playwright.sync_api import expect, sync_playwright
 from conftest import ROOT, fixture_repo, run_qualc
 from qualc.emit import mathjax_header
 from qualc.static_site import Listing, StandardPage, build_asset_catalog, write_page
@@ -519,6 +523,32 @@ def test_a_card_area_is_labelled_by_the_subject_registry(tmp_path: Path) -> None
     assert area == "Abstract Algebra"
 
 
+def test_solution_navigation_in_browser(static_site: Path) -> None:
+    site = static_site / "build" / "quarto" / "_site"
+    with ThreadingHTTPServer(("127.0.0.1", 0), partial(SimpleHTTPRequestHandler, directory=site)) as server:
+        worker = Thread(target=server.serve_forever, daemon=True)
+        worker.start()
+        try:
+            with sync_playwright() as playwright:
+                browser = playwright.chromium.launch()
+                page = browser.new_page()
+                page.goto(f"http://127.0.0.1:{server.server_port}/index.html")
+                page.get_by_role("link", name="Problems", exact=True).first.click()
+                solved = page.locator('#problem-table tbody a[href="tag/PRB-INDEXP.html"]')
+                unsolved = page.locator('#problem-table tbody a[href="tag/P-CENTER.html"]')
+                expect(solved).to_be_visible(timeout=30000)
+                expect(unsolved).to_be_visible()
+                page.get_by_role("link", name="With solutions", exact=True).first.click()
+                expect(solved).to_be_visible(timeout=30000)
+                expect(unsolved).to_have_count(0)
+                solved.click()
+                expect(page.locator(".qual-solution")).to_contain_text("left translation")
+                browser.close()
+        finally:
+            server.shutdown()
+            worker.join()
+
+
 def test_solution_navigation_and_prefilled_submission_without_status_labels(
     static_site: Path,
 ) -> None:
@@ -544,12 +574,6 @@ def test_solution_navigation_and_prefilled_submission_without_status_labels(
         for item in source["items"]:
             assert "solution_status" not in item["meta"]
             assert item["meta"].get("solution_url") == rows[item["id"]].get("solutionUrl")
-
-    script = (site / "assets" / "scripts" / "catalog-tables.js").read_text()
-    assert 'params.get("solution") === "available"' in script
-    assert 'rows.filter((row) => row.solutionUrl)' in script
-    assert 'solutionStatus' not in script
-
 
     unsolved = LinkCollector()
     unsolved.feed((site / "tag" / "P-CENTER.html").read_text())

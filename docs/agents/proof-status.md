@@ -12,7 +12,8 @@ backs it. These are private authoring records, with three derived proof states:
   `review:` field is `reviewed`.
 - **draft** — neither.
 
-The status is derived at build time and stored nowhere. The two authored
+The status is derived at build time into the internal catalog's `cards.status`
+column, not stored as a separate authored field. The two authored
 sources are the card's `review:` field and the certificate tables of
 `proofs/README.md`, so adding a certificate means adding its row to one of
 those tables and nothing on the card. A second `certificate:` field on the card

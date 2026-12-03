@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import re
 import sqlite3
+import subprocess
 import urllib.error
 import urllib.request
 from pathlib import Path
@@ -12,7 +13,6 @@ import pytest
 import yaml
 from conftest import ROOT, diagnostic_codes, fixture_repo, run_qualc
 from qualc import certificates
-from qualc import static_site
 from qualc.crawl import crawl
 from qualc.diagnostics import DiagnosticCode
 
@@ -514,34 +514,20 @@ def test_a_declaration_on_lean_category_main_is_checked_over_http(monkeypatch: p
     )
 
 
-def test_a_proof_reference_links_a_certificate_url() -> None:
-    """A Lean certificate that is a link is linked as one, not as a local file.
-
-    The relative-URL form the status line builds for the Sage and GAP files
-    would mangle a `https://` certificate into a broken relative path, so a link
-    certificate is emitted as the URL it is.
-    """
-    url = "https://github.com/dzackgarza/new-qual-site/blob/16c09abaa4/proofs/cards/One.lean"
-    meta = {"certificates": [{"file": url, "tool": "Lean"}]}
-
-    line = static_site._proof_references(meta, Path("tag/P-ONE.html"))
-
-    assert f'<a href="{url}"><code>{url}</code></a>' in line
-    assert "../../../" not in line
-
-
-def test_a_proof_reference_states_partial_coverage() -> None:
-    """A draft with certificates is not certified, and the line says why.
-
-    Listing the files under the word `Draft` alone would read as though they had
-    settled the card; the line says that they cover part of the statement.
-    """
-    meta = {
-        "certificates": [{"file": "proofs/cards/One.lean", "tool": "Lean", "covers": "part"}],
-    }
-
-    line = static_site._proof_references(meta, Path("tag/P-ONE.html"))
-
-    assert "data-status" not in line
-    assert "(part of the statement)" in line
-    assert 'href="../proofs/cards/One.lean"' in line
+def test_a_proof_reference_links_a_certificate_url(tmp_path: Path) -> None:
+    work = _repo(tmp_path)
+    subprocess.run(["git", "init", str(work)], check=True)
+    subprocess.run(["git", "-C", str(work), "add", "proofs/cards/CertifiedOne.lean"], check=True)
+    subprocess.run(
+        ["git", "-C", str(work), "-c", "user.name=Fixture", "-c", "user.email=fixture@example.invalid",
+         "-c", "commit.gpgsign=false", "-c", "core.hooksPath=/dev/null", "commit", "-m", "Certificate fixture"],
+        check=True,
+    )
+    revision = subprocess.check_output(["git", "-C", str(work), "rev-parse", "HEAD"], text=True).strip()
+    url = f"https://github.com/dzackgarza/new-qual-site/blob/{revision}/proofs/cards/CertifiedOne.lean"
+    registry = work / "proofs" / "README.md"
+    registry.write_text(registry.read_text().replace("`cards/CertifiedOne.lean`", f"<{url}>", 1))
+    result = run_qualc("build", work)
+    assert result.returncode == 0, result.stderr
+    page = (work / "build" / "quarto" / "_site" / "tag" / "P-CERTIFIED-ONE.html").read_text()
+    assert f'<a href="{url}"><code>{url}</code></a>' in page

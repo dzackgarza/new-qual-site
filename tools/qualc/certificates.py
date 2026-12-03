@@ -1,7 +1,7 @@
 """Which cards a file under `proofs/` certifies, and the status that follows.
 
-A card's proof status is derived and stored nowhere. It is one of three, and
-two authored sources decide it:
+A card's proof status is derived in the internal catalog, not a separately
+authored field. It is one of three, and two authored sources decide it:
 
 - **certified** — `proofs/README.md` lists a certificate row for the card, in
   one of the two sections that hold them (Lean lemmas, exact finite
@@ -64,27 +64,16 @@ from urllib.parse import urlsplit
 
 from .diagnostics import Diagnostic, DiagnosticCode
 
-# The three states a reader is told about, in the order they are reported.
 STATUSES = ("certified", "reviewed", "draft")
 
 CERTIFICATE_SECTIONS = (1, 2)
 
-# What a row's last cell says it proves. `THE_STATEMENT` is the card's whole
-# statement, and it is the only thing that makes a card certified; `PART` is
-# one claim of a statement that has several, which the row's `What it proves`
-# cell names. Nothing here decides which a row is -- the author of the table
-# does, having read the certificate.
 THE_STATEMENT = "the statement"
 PART = "part"
 COVERS = (THE_STATEMENT, PART)
 
-# What a certificate file is. The extension is the whole claim: a `.lean` file
-# is elaborated, a `.sage` file is an exact finite computation in Sage.
 TOOLS = {".lean": "Lean", ".sage": "exact Sage", ".g": "exact GAP"}
 
-# A Lean certificate is a link to a file at a named commit of this
-# repository, or a declaration on lean-categories main. Both are GitHub
-# blob URLs.
 GITHUB = "https://github.com/dzackgarza/"
 THIS_REPOSITORY = GITHUB + "new-qual-site/blob/"
 LEAN_CATEGORIES = GITHUB + "lean-categories/blob/"
@@ -102,19 +91,15 @@ _FILE = re.compile(
 
 @dataclass(frozen=True)
 class Certificate:
-    """One machine-checked artifact, the tool that checks it, and what it proves."""
+    """One machine-checked artifact, the tool that checks it, and what it proves.
 
-    # Either a link to the artifact — the file at a named commit of this
-    # repository (`https://github.com/dzackgarza/new-qual-site/blob/16c09abaa4/
-    # proofs/cards/BarySign.lean`) or a declaration on lean-categories main —
-    # or a repository-relative path with the `proofs/` prefix, for the Sage
-    # and GAP certificates that still live here.
+    The file is a commit-pinned or lean-categories main GitHub URL for Lean,
+    or a repository-relative proofs path for Sage and GAP. The registry
+    names either the whole statement or a particular claim of it.
+    """
+
     file: str
-    # `Lean`, `exact Sage` or `exact GAP`.
     tool: str
-    # Which claim of the card this artifact proves: `the statement` for the
-    # card's whole statement, `part` for one claim of a statement that has
-    # several. The row's `What it proves` cell names the part.
     covers: str
 
 
@@ -123,7 +108,7 @@ def tool_of(file: str) -> str | None:
 
 
 def status(review: str, certificates: tuple[Certificate, ...]) -> str:
-    """The three-way status a page states, from the card's own two sources.
+    """The three-way internal catalog status, from the card's own two sources.
 
     A row proving part of the card's statement does not make the card
     certified: certification is a claim about the whole statement, and a card
@@ -154,7 +139,6 @@ def load(proofs: Path) -> dict[str, tuple[Certificate, ...]]:
         tool = tool_of(file)
         if tool is None:
             continue
-        # A link names its own home; a path is repository-relative.
         where = file if file.startswith("https://") else f"proofs/{file}"
         certificate = Certificate(file=where, tool=tool, covers=covers)
         entries = rows.setdefault(card_id, [])
@@ -201,8 +185,6 @@ def _reachable(url: str) -> bool:
         return False
 
 
-# Where a registry error is reported: the page that carries the row, not the
-# card and not the certificate, because the row is what the author edits.
 REGISTRY = "proofs/README.md"
 
 
@@ -235,9 +217,6 @@ def registry_errors(
             )
         for entry in entries:
             if root is not None and not exists(root, entry.file):
-                # A lean-categories row is confirmed over HTTPS, so a machine
-                # with no network reports every one of them; the message says so
-                # rather than sending the reader to look for a moved file.
                 remote = entry.file.startswith(LEAN_CATEGORIES)
                 errors.append(
                     Diagnostic(
@@ -330,15 +309,12 @@ def _rows(lines: list[str]) -> list[tuple[str, str, str]]:
     """
     out: list[tuple[str, str, str]] = []
     section: int | None = None
-    # The artifact a file-less table is about, named in the prose above it.
     standing: str | None = None
     for line in lines:
         heading = _SECTION.match(line)
         if heading:
             section = int(heading.group(1))
             continue
-        # A subheading keeps its section: the all-`n` sign discussion sits
-        # between two blocks of section 1's certificate rows.
         if _SUBSECTION.match(line):
             section = None
             continue
