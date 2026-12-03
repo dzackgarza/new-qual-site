@@ -30,6 +30,7 @@ import urllib.request
 from pathlib import Path
 
 import pytest
+import yaml
 from conftest import ROOT, diagnostic_codes, fixture_repo, run_qualc
 from qualc import certificates
 from qualc import crawl as crawl_module
@@ -66,6 +67,10 @@ Let $G$ be a group of order $p^2$. Show that $G$ is abelian.
 ::: solution
 The centre is nontrivial, and $G/Z(G)$ is cyclic, so $G$ is abelian.
 :::
+
+::: remark
+The corresponding assertion for groups of prime-cubed order is false.
+:::
 """
 
 COLLECTION = """---
@@ -97,9 +102,6 @@ Three problems, one per proof status.
 :::
 """
 
-# The card whose only certificate proves a part of its statement: the row says
-# so, so the card is not certified. Its own sheet keeps the counts of the first
-# collection unchanged.
 PART_COLLECTION = """---
 schema: qual/card@1
 id: SRC-STATUS-PART
@@ -128,11 +130,6 @@ whole statement.
 :::
 """
 
-# Section 1's table is the certificate registry, and this row is what certifies
-# P-CERTIFIED-ONE. Nothing on the card says so. Section 6's table mentions the
-# same file while stating that no certificate exists for what it lists, which is
-# why it must not certify P-REVIEWED-ONE. The `Covers` cell of P-PART-ONE's row
-# is what keeps that card a draft.
 CERTIFICATE_README = """# Proof artifacts
 
 ## 1. Group lemmas proved in Lean
@@ -163,9 +160,6 @@ CARDS = {
 
 def _repo(tmp_path: Path) -> Path:
     work = fixture_repo(tmp_path, CARDS)
-    # The shared nav links `wiki/index.html`, and the fixture corpus has branches
-    # without a root page. Writing it keeps the crawler's answer about the status
-    # lines the only thing it has to report.
     (work / "wiki" / "index.md").write_text("---\ntitle: Wiki\norder: 1\n---\n\n# Wiki\n")
     (work / "proofs" / "cards").mkdir(parents=True)
     (work / "proofs" / "README.md").write_text(CERTIFICATE_README)
@@ -217,7 +211,6 @@ def test_a_problem_page_states_which_of_the_three_its_proof_is(
 
     assert f'class="page-fact page-status" data-status="{status}"' in text
     assert f"<dd>{label}" in text
-    # The authored field is not echoed beside the derived status.
     assert "<dt>Status</dt><dd>draft</dd>" not in text
 
 
@@ -227,7 +220,6 @@ def test_a_certified_page_links_its_certificate_and_names_the_tool(built: Path) 
     assert 'href="../proofs/cards/CertifiedOne.lean"' in text
     assert "<code>proofs/cards/CertifiedOne.lean</code>" in text
     assert "Lean <a href=" in text
-    # The link resolves because the build publishes the file beside the pages.
     assert (built / "proofs" / "cards" / "CertifiedOne.lean").is_file()
 
 
@@ -311,15 +303,40 @@ def test_every_certificate_row_of_the_registry_says_what_it_proves() -> None:
     assert unnamed == set()
 
 
-def test_the_audit_events_are_listed_with_their_dates(built: Path) -> None:
-    text = page(built, "tag/P-CERTIFIED-ONE.html")
+@pytest.mark.parametrize("suffix", ("html", "qmd"))
+def test_audit_history_stays_private(built: Path, suffix: str) -> None:
+    expected = [
+        ("source-checked", "claude", "2026-02-11", "The statement was compared with the printed exercise."),
+        ("solution-written", "claude", "2026-02-12", None),
+    ]
+    cards = ("P-DRAFT-ONE", "P-REVIEWED-ONE", "P-PART-ONE", "P-CERTIFIED-ONE")
+    with sqlite3.connect(built.parents[1] / "catalog.sqlite") as con:
+        for card_id in cards:
+            assert con.execute(
+                "select event, actor, date, note from card_audit where card_id = ? order by ordinal",
+                (card_id,),
+            ).fetchall() == expected
 
-    assert '<section class="audit-events">' in text
-    assert '<time datetime="2026-02-11">11 February 2026</time>' in text
-    assert '<time datetime="2026-02-12">12 February 2026</time>' in text
-    assert '<span class="audit-event">source-checked</span>' in text
-    assert '<span class="audit-event">solution-written</span>' in text
-    assert '<span class="audit-by">claude</span>' in text
+    private_tokens = (
+        "Audit trail",
+        "audit-events",
+        "source-checked",
+        "solution-written",
+        "claude",
+        "2026-02-11",
+        "2026-02-12",
+        "11 February 2026",
+        "12 February 2026",
+        "The statement was compared with the printed exercise.",
+    )
+    root = built if suffix == "html" else built.parent
+    for card_id in cards:
+        text = page(root, f"tag/{card_id}.{suffix}")
+        for token in private_tokens:
+            assert token not in text, f"{card_id}.{suffix} exposes {token!r}"
+        if suffix == "qmd":
+            assert "audit" not in yaml.safe_load(text.split("---\n", 2)[1])
+        assert "The corresponding assertion for groups of prime-cubed order is false." in flat(text)
 
 
 def test_the_collection_page_counts_each_status(built: Path) -> None:
@@ -440,8 +457,6 @@ def test_the_crawl_fails_on_a_problem_page_with_no_status_line(built: Path, tmp_
     stripped.write_text(re.sub(r'<div class="page-fact page-status" data-status="[^"]*">.*?</div>', "", stripped.read_text()))
     assert "page-status" not in stripped.read_text()
 
-    # The untouched copy is the control: the same site, crawled the same way,
-    # passes. Without it this test would pass on a crawler that always failed.
     assert crawl_module.main(["--links-only", "--site", str(built)]) == 0
     assert "no proof status" not in capsys.readouterr().out
 
