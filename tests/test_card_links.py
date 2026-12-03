@@ -6,6 +6,7 @@ from pathlib import Path
 
 import pytest
 from conftest import fixture_repo, run_qualc
+from test_wiki_publication import LinkCollector
 
 TARGET = """---
 schema: qual/card@1
@@ -71,9 +72,9 @@ def test_card_wiki_path_resolves_at_every_rendering_location(tmp_path: Path) -> 
     site = work / "build" / "quarto" / "_site"
     destination = site / "wiki" / "algebra" / "appendix" / "proofs.html"
     assert destination.is_file()
-    for page, href in (
-        (site / "tag" / "T-SOURCE.html", "../wiki/algebra/appendix/proofs.html"),
-        (destination, "proofs.html"),
-    ):
-        assert f'href="{href}" class="wikilink">the appendix</a>' in " ".join(page.read_text().split())
-        assert (page.parent / href).resolve() == destination.resolve()
+    for page in (site / "tag" / "T-SOURCE.html", destination):
+        links = LinkCollector()
+        links.feed(page.read_text())
+        hrefs = [href for href, classes, text in links.links if text == "the appendix" and "wikilink" in classes.split()]
+        assert len(hrefs) == 1
+        assert (page.parent / hrefs[0]).resolve() == destination.resolve()
