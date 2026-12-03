@@ -854,6 +854,29 @@ audit:
     supplied by the residuation argument. The dated event keeps its text as QUAL-11 requires, and
     nothing on the card changes.
 
+- event: solution-written
+  by: kimi
+  date: 2026-12-03
+  note: >-
+    Issue #157, including absorbed issue #180: the new step
+    terminal-effectivity-is-proper proves the fixed-fibre assertion for every $r$
+    and every characteristic. A shortest universally effective word gives a
+    last-step side line whose centre is outside the terminal triple. It is a
+    fixed $(-1)$-curve disjoint from the moving exceptional curve and
+    orthogonal to $D$. Contracting it and applying cohomology semicontinuity to
+    the moving blow-ups gives an effective class $D-mA$ on the original fixed
+    blow-up, without assuming an irreducible limit. Nagata's Theorem 2a reduces
+    $A$ to a fixed exceptional class using fixed labels only; the auxiliary
+    transposition identifies the numerical type of $D-mA$ with the original
+    terminal type, and Nagata's Proposition 3 supplies the contradiction. The
+    proof uses no cubic, no torsion finiteness, no arbitrary-root assertion, and
+    no residual with negative multiplicities treated as effective. Existing
+    proofs for $r\le8$, $r=9$, points on a cubic, and the separating example
+    remain unchanged. Consumer language now says that properness and part (c)
+    are proved in full. Read for this event: Hartshorne, Exercise V.4.15 and
+    Theorem III.12.8; Nagata, Proposition 3 and Theorem 2a at their numbered
+    statements. Independent mathematical review is recorded separately.
+
 ---
 
 ::: {.problem}
@@ -896,7 +919,7 @@ The two conditions the exercise's parts (d) and (e) turn on are Nagata's:
 - a virtual linear system $L$ is exceptional exactly when it is irreducible with $I(L)=-1$ and $vg(L)=0$, by Proposition 2; for an irreducible curve $C$ on $X$ its class is exceptional exactly when $C\cong\PP^1$ and $C^2=-1$, which is the definition of an irreducible curve of the first kind;
 - a numerical type $(d,m_1,\ldots,m_r)$ is *pre-exceptional* when it is similar to $(1,1,1,0,\ldots,0)$ with $r-2$ zeros, which is the type of $r$ base points with $d=1$, $m_1=m_2=1$ and $m_3=\cdots=m_r=0$, the class of a line through two of the points, so that $I=-1$ and $vg=0$; and by Theorem 3a  a virtually connected system with $I=-1$ and $vg=0$ is of pre-exceptional type.
 
-The steps below transcribe (a) from Yang Pi-Yeh, Solution 5.4.15(a), for the "only if" direction, and from the proof of Proposition V.4.10, Case 2, for the "if" direction; (b) from Yang, Solution 5.4.15; and (d) and (e) from Nagata, Theorems 2a and 4a, with the count from Dolgachev, Proposition 8.2.15. The proof of (c) is the card's own, and no source listed for the card proves part (c) for any $r$: it establishes part (c) for $r\le8$ in every characteristic, under the hypothesis of (c) that $k$ is uncountable, in step [](#properness-r-at-most-eight){.pf-ref}, with a second proof for $r\le7$ over $\CC$ in step [](#properness-r-at-most-seven){.pf-ref}, and for every $r\ge9$ in step [](#properness-on-a-cubic){.pf-ref} when the points lie on a cubic and either $k$ has characteristic $0$ or that cubic is not cuspidal. At $r=9$ the cubic hypothesis costs nothing, since nine points always lie on a cubic, and step [](#properness-r-nine){.pf-ref} is a second proof for that case. Part (c) is not proved here in two cases: $r\ge10$ points that lie on no cubic, and, in characteristic $p>0$, $r\ge9$ points that lie on exactly one cubic when that cubic is cuspidal. Step [](#effective-line-class-is-not-general){.pf-ref} turns part (c) into a statement about countably many divisor classes, and step [](#part-c-open){.pf-ref} states it for these two cases.
+The steps below transcribe (a) from Yang Pi-Yeh, Solution 5.4.15(a), for the "only if" direction, and from the proof of Proposition V.4.10, Case 2, for the "if" direction; (b) from Yang, Solution 5.4.15; and (d) and (e) from Nagata, Theorems 2a and 4a, with the count from Dolgachev, Proposition 8.2.15. The proof of (c) is the card's own, and no source listed for the card proves part (c) in the fixed-fibre form that the exercise requires. It is now complete for every $r$ and every characteristic, under the hypothesis of (c) that $k$ is uncountable. Step [](#effective-line-class-is-not-general){.pf-ref} turns part (c) into a statement about countably many divisor classes, and step [](#terminal-effectivity-is-proper){.pf-ref} proves that each corresponding effectivity locus is proper in $U$. Step [](#dense-general-position-extension){.pf-ref} then completes the countable-union argument. The earlier proofs for $r\le8$, for $r\le7$ over $\CC$, for $r=9$, and for points on a noncuspidal cubic (or on any cubic in characteristic $0$) remain as special cases below.
 
 For part (c), fix $P_1,\ldots,P_r$ in general position, let $X_r$ be their blow-up, and let $U\subseteq\PP^2$ be the complement of the points $P_i$ and of the lines $P_iP_j$; $U$ is open and dense, and it is also an open subset of $X_r$. For $P\in U$ let $Y_P=\Bl_PX_r$, with $\Pic Y_P$ free on $h,e_1,\ldots,e_r,e$, where $e$ is the class of the exceptional curve over $P$, so that $K_{Y_P}=-3h+\sum_ie_i+e$ (Hartshorne, Propositions V.3.2 and V.3.3). A root is a class $\alpha$ with $\alpha^2=-2$ and $K\cdot\alpha=0$, and for a root $\alpha$ we put $Z_\alpha=\{P\in U:\alpha\text{ is the class of an effective divisor on }Y_P\}$.
 
@@ -935,7 +958,7 @@ For the "if" direction, suppose that no three of the six points are collinear an
 Let $k$ be uncountable. A nonempty open subset of $\PP_k^2$ cannot be covered by countably many proper closed subsets.
 
 ::: pf-proof
-This step and the steps after it that carry (c) are the card's own: no source listed for this card proves (c) for any $r$, and the two that print an argument for it are named in step [](#part-c-open){.pf-ref}.
+This step and the steps after it that carry (c) are the card's own: no source listed for this card proves (c) in the required fixed-fibre form. The two retained sets that print an argument for it do not prove that form.
 
 Let $U\subseteq\PP^2$ be nonempty open and let
 $$
@@ -961,14 +984,14 @@ Fix $P_1,\ldots,P_r$ in general position. For a finite word $w$ of triples of la
 $$
 (P_1,\ldots,P_r,P),
 $$
-which means that before each step of $w$ no three of the current $r+1$ points are collinear. Then $W_w$ is open in $U$, and for every triple $T$ of labels the set $B(w,T)$ of points $P\in W_w$ for which the terminal triple $T$ is collinear is closed in $W_w$. So $B(w,T)$ is a locally closed subset of $\PP^2$, and it lies in a proper closed subset of $\PP^2$ exactly when $W_w=\emptyset$ or $B(w,T)\ne W_w$. This step does not prove that in general; steps [](#properness-r-at-most-eight){.pf-ref}, [](#properness-r-nine){.pf-ref} and [](#properness-on-a-cubic){.pf-ref} prove under their hypotheses that $B(w,T)$ lies in a proper closed subset, and in the cases of step [](#part-c-open){.pf-ref} that is the one point of part (c) that this card leaves open.
+which means that before each step of $w$ no three of the current $r+1$ points are collinear. Then $W_w$ is open in $U$, and for every triple $T$ of labels the set $B(w,T)$ of points $P\in W_w$ for which the terminal triple $T$ is collinear is closed in $W_w$. So $B(w,T)$ is a locally closed subset of $\PP^2$, and it lies in a proper closed subset of $\PP^2$ exactly when $W_w=\emptyset$ or $B(w,T)\ne W_w$. The general properness assertion $B(w,T)\ne W_w$ whenever $W_w\ne\emptyset$ is proved in every characteristic in step [](#terminal-effectivity-is-proper){.pf-ref}; steps [](#properness-r-at-most-eight){.pf-ref}, [](#properness-r-nine){.pf-ref} and [](#properness-on-a-cubic){.pf-ref} give the earlier special-case proofs.
 
 ::: pf-proof
 The proof is by induction on the length of $w$, together with the statement that the terminal configuration of $w$ is given on $W_w$, locally, by a morphism to $(\PP^2)^{r+1}$. For the empty word $W_w=U$ and the configuration is $(P_1,\ldots,P_r,P)$. Let $A,B,C$ be the centres of a step. On an open set where coordinate vectors of $A,B,C$ are chosen regularly, let $M$ be the matrix with those columns; it is invertible because $A,B,C$ are not collinear. In the coordinates $M^{-1}x$ the centres are the coordinate points and the quadratic transformation is $(x:y:z)\mapsto(yz:zx:xy)$ [[P-AGH46CREMONA]]. The three new points $Q_A,Q_B,Q_C$ are the coordinate points of the target, and a point on none of the lines $AB$, $BC$, $CA$ has an image whose coordinates are polynomials in the coordinates of $A,B,C$ and of the point. Another choice of coordinate vectors changes the target by a projective transformation, which preserves collinearity. So on $W_w$ the configuration after each step is locally a morphism to $(\PP^2)^{r+1}$. Collinearity of the triple $T$ is the vanishing of a $3\times3$ determinant in the coordinates of the terminal points, so $B(w,T)$ is closed in $W_w$. For a further step $\tau$ the set $W_{w\tau}$ is the complement in $W_w$ of the finite union of the sets $B(w,T)$ over all triples $T$, so it is open in $W_w$, hence in $U$.
 
 $U$ is irreducible, so a nonempty $W_w$ is dense in $\PP^2$, and a closed subset of $W_w$ is dense in $\PP^2$ exactly when it is $W_w$. This gives the criterion for $B(w,T)$ to lie in a proper closed subset of $\PP^2$.
 
-Whether $B(w,T)\ne W_w$ is a separate question, and one case of it is proved here. If no centre triple of $w$ contains the label of $P$, then $w$ acts on the fixed configuration by part (b), so the terminal positions of $P_1,\ldots,P_r$ have no three collinear, and the terminal position of $P$ is $T(P)$ for the composite $T$ of the quadratic transformations of $w$, a birational map of $\PP^2$. A terminal triple not containing $P$ therefore imposes a condition independent of $P$, which is empty; one containing $P$ imposes $T(P)\in L$ for the line $L$ through the other two terminal points, and $T^{-1}(L)$ is a proper closed subset because $T$ is dominant and $L$ is proper. The same conclusion holds if $P$ occurs as a centre only in the last step. Let that step be centred at $Q,X,Y$ with $Q$ the image of $P$ and $X,Y$ the images of fixed labels; by part (b) the configuration before it is $(C_0,Q)$ with $C_0$ in general position and $Q$ a birational function of $P$. In adapted coordinates $Q=(1:0:0)$, $X=(0:1:0)$, $Y=(0:0:1)$, the images of the three centres are $(1:0:0),(0:1:0),(0:0:1)$, and the image of a point $a$ is $(y_az_a:z_ax_a:x_ay_a)$. A terminal triple containing $Q$ and two points $a,b$ of $C_0$ imposes that $a,b,Q$ be collinear, a line in $Q$; one containing $Q,X$ and $a$ imposes $x_a y_a=0$, that is $a\in XY$ or $a\in QY$ --- the first false because $a,X,Y$ are three points of the general-position configuration $C_0$, the second a line in $Q$ --- and one containing $X,Y,a$ imposes $y_a z_a=0$, the same two alternatives with $QX$ in place of $QY$; one containing only points of $C_0$ imposes that $Q$ lie on the conic through those points and $X,Y$, five points of a general-position configuration, which is a conic. Each is a proper closed condition in $Q$, hence in $P$. A word that uses $P$ as a centre and then continues past that step is not treated here. The natural route for it is induction on the length of $w$, pulling a terminal collinearity back through the last quadratic transformation --- a target line meets the inverse images of the three target base points as a conic, so the condition becomes one of a triple of configuration points lying on a conic through three others, of which collinearity is the degenerate case --- and that forces a stronger induction hypothesis, on incidences with curves of every degree, which is not written out here. So this step does not prove in general that $B(w,T)$ lies in a proper closed subset: step [](#dense-general-position-extension){.pf-ref} is complete *given* it, and in the cases of step [](#part-c-open){.pf-ref} part (c) is therefore not proved on this card. The case $r\le7$ over $\CC$ is proved in step [](#properness-r-at-most-seven){.pf-ref}, where the Del Pezzo criterion puts every one of these sets in a proper closed subset, the case $r\le8$ in step [](#properness-r-at-most-eight){.pf-ref}, the case $r=9$ in step [](#properness-r-nine){.pf-ref}, and the case of points on a cubic in step [](#properness-on-a-cubic){.pf-ref}. What is proved without it is (a), (b), and everything in (d) and (e).
+Whether $B(w,T)\ne W_w$ is a separate question, and one case of it is proved here. If no centre triple of $w$ contains the label of $P$, then $w$ acts on the fixed configuration by part (b), so the terminal positions of $P_1,\ldots,P_r$ have no three collinear, and the terminal position of $P$ is $T(P)$ for the composite $T$ of the quadratic transformations of $w$, a birational map of $\PP^2$. A terminal triple not containing $P$ therefore imposes a condition independent of $P$, which is empty; one containing $P$ imposes $T(P)\in L$ for the line $L$ through the other two terminal points, and $T^{-1}(L)$ is a proper closed subset because $T$ is dominant and $L$ is proper. The same conclusion holds if $P$ occurs as a centre only in the last step. Let that step be centred at $Q,X,Y$ with $Q$ the image of $P$ and $X,Y$ the images of fixed labels; by part (b) the configuration before it is $(C_0,Q)$ with $C_0$ in general position and $Q$ a birational function of $P$. In adapted coordinates $Q=(1:0:0)$, $X=(0:1:0)$, $Y=(0:0:1)$, the images of the three centres are $(1:0:0),(0:1:0),(0:0:1)$, and the image of a point $a$ is $(y_az_a:z_ax_a:x_ay_a)$. A terminal triple containing $Q$ and two points $a,b$ of $C_0$ imposes that $a,b,Q$ be collinear, a line in $Q$; one containing $Q,X$ and $a$ imposes $x_a y_a=0$, that is $a\in XY$ or $a\in QY$ --- the first false because $a,X,Y$ are three points of the general-position configuration $C_0$, the second a line in $Q$ --- and one containing $X,Y,a$ imposes $y_a z_a=0$, the same two alternatives with $QX$ in place of $QY$; one containing only points of $C_0$ imposes that $Q$ lie on the conic through those points and $X,Y$, five points of a general-position configuration, which is a conic. Each is a proper closed condition in $Q$, hence in $P$. The case of a word that uses $P$ as a centre and then continues is covered uniformly by step [](#terminal-effectivity-is-proper){.pf-ref}. That step contracts a last-step side line and specializes to its point of contraction, so no cubic or Del Pezzo hypothesis is needed. The special cases $r\le7$ over $\CC$, $r\le8$, $r=9$, and points on a cubic are also proved in steps [](#properness-r-at-most-seven){.pf-ref}, [](#properness-r-at-most-eight){.pf-ref}, [](#properness-r-nine){.pf-ref}, and [](#properness-on-a-cubic){.pf-ref}, respectively. The induction on the length of $w$ that is required here is the shortest-word reduction in step [](#terminal-effectivity-is-proper){.pf-ref}, with each shorter terminal effectivity locus removed before the collision is made.
 :::
 
 :::
@@ -1192,20 +1215,68 @@ Also exclude the finitely many original lines through pairs of the fixed points 
 $$
 V=\PP^2\setminus B.
 $$
-Step [](#uncountable-field-lemma){.pf-ref}, applied inside every nonempty open subset of $\PP^2$, shows that $V$ is dense. For $P_{r+1}\in V$, no collinear triple occurs initially or after any finite admissible word, which is the definition of general position. Every point of $V$ therefore satisfies (c) --- given that each of the countably many bad sets lies in a proper closed subset, which for $r\le8$ is step [](#properness-r-at-most-eight){.pf-ref}, for $r\ge9$ points on a cubic is step [](#properness-on-a-cubic){.pf-ref} under its hypothesis, and in the cases of step [](#part-c-open){.pf-ref} is not derived on this card. When one of the bad sets is dense in $\PP^2$, the closed set $Z_{\alpha_{w,T}}$ that contains it is all of $U$, and by step [](#effective-line-class-is-not-general){.pf-ref} no point $P_{r+1}$ gives a set in general position. Part (c) is therefore proved on this card for $r\le8$ and for $r\ge9$ under the hypothesis of step [](#properness-on-a-cubic){.pf-ref}, and not in the cases of step [](#part-c-open){.pf-ref}.
+Step [](#uncountable-field-lemma){.pf-ref}, applied inside every nonempty open subset of $\PP^2$, shows that $V$ is dense. For $P_{r+1}\in V$, no collinear triple occurs initially or after any finite admissible word, which is the definition of general position. The properness needed here is supplied for every $r$ and every characteristic by step [](#terminal-effectivity-is-proper){.pf-ref}. Every point of $V$ therefore satisfies (c). Conversely, if one bad effectivity locus were all of $U$, step [](#effective-line-class-is-not-general){.pf-ref} would show that no added point gives a general-position configuration. Part (c) is proved on this card in full.
 :::
 
 :::
 
-::: {.pf-step #part-c-open}
-Part (c) is not proved on this card in two cases: $r\ge10$ points that lie on no cubic, and, in characteristic $p>0$, $r\ge9$ points that lie on exactly one cubic when that cubic is cuspidal. In both cases part (c) for $P_1,\ldots,P_r$ is equivalent to the following statement: for every word $w$ and every triple $T$ there is a point $P\in U$ such that the class $\alpha_{w,T}$ is not the class of an effective divisor on $Y_P$. No source listed for this card proves part (c).
+::: {.pf-step #terminal-effectivity-is-proper}
+For every fixed configuration $P_1,\ldots,P_r$ in general position, every finite word $w$, and every terminal triple $T$, the effectivity locus $Z_{\alpha_{w,T}}$ is not all of $U$. Thus its complement in $U$ is nonempty open in every characteristic. In particular no uniformly bad word exists, regardless of whether the fixed points lie on a cubic or of whether such a cubic is cuspidal.
 
 ::: pf-proof
-The equivalence is the last assertion of step [](#effective-line-class-is-not-general){.pf-ref}, which holds for every $r$. Steps [](#properness-r-at-most-eight){.pf-ref} and [](#properness-r-nine){.pf-ref} prove, under their hypotheses, more than part (c) needs: $Z_\alpha\ne U$ for every root $\alpha$. By step [](#effective-root-for-every-point){.pf-ref} that stronger statement is false for $r\ge15$, for a root that is none of the classes $\alpha_{w,T}$; so a proof for large $r$ has to use that the class has the form $\alpha_{w,T}$. Step [](#properness-on-a-cubic){.pf-ref} uses it through the irreducible curve of class $\alpha_{w,T}$, and it needs a cubic through $P_1,\ldots,P_r$ and $P$, which exists for some $P$ only when $P_1,\ldots,P_r$ lie on a cubic. When that cubic is cuspidal and the characteristic is positive, step [](#cuspidal-cubic-every-point-fails){.pf-ref} shows that the points of the cubic can all fail, so the point $P$ has to be taken off the cubic. If two cubics pass through all of $P_1,\ldots,P_r$, then $r=9$ and they span the pencil of cubics through eight of the points, whose general member is nonsingular by the proof of step [](#smooth-cubic){.pf-ref}; so the second case is that of a single cubic through the points, which is cuspidal.
+Write $\alpha_{w,T}=D-me$, where $D$ is pulled back from $X_r$ and $e$ is the moving exceptional class. From $\alpha_{w,T}^2=-2$ and $K_{Y_P}\cdot\alpha_{w,T}=0$ we get
+$$
+D^2=m^2-2,\qquad K_{X_r}\cdot D=-m .
+$$
+Two numbered results of M. Nagata, *On rational surfaces II*, will be used. Proposition 3 says that the fixed points are special precisely when a numerical type similar to $(1;1,1,1,0,\ldots,0)$ has a nonempty effective complete virtual linear system. Theorem 2a says that every irreducible exceptional curve of the first kind on a blow-up of points in general position has pre-exceptional numerical type.
 
-What the sources print is the generic-point statement, Lemma 2.5 of Nagata, that independent generic points over the prime field are non-special with respect to Cremona transformations; its proof keeps the transformed points generic over the prime field and says nothing about the position of one further point with the first $r$ fixed. Hartshorne's hint for (c) is the countable-union lemma for an uncountable field, which neither source prints. The proof of part (c) on this card is therefore the card's own, and it is complete for $r\le8$ and for $r\ge9$ under the hypothesis of step [](#properness-on-a-cubic){.pf-ref}. Of the solution sets retained for the book, two print part (c), and neither proves it: Egbert, V.4.15, which treats the tuple $(P_1,\ldots,P_r)$ as a point of $(\PP^2)^r$ and does not address the fibre over a fixed tuple, and Yang Pi-Yeh, solution 5.4.15, whose argument uses part (a), the criterion for six points, for general $r$. The other sets retained for the book stop before Chapter V: Borcherds and Troiani at Chapter I, Cais, Sam, Lomont and Park at Chapter IV, and Stein, Saglam--Chris and Kim in Chapter III.
+::: {.pf-step #shortest-terminal-word}
+If some $Z_{\alpha_{w,T}}=U$, then after replacing $(w,T)$ by a shortest such pair, the word $w$ is nonempty and there are a point $P_0\in W_w$ and a centre $a$ of the last quadratic step which lies outside $T$. Every proper prefix of $w$ is collinearity-free at $P_0$.
+
+::: pf-proof
+The word is admissible on a nonempty open subset of $U$. Otherwise let $v$ be a longest proper prefix with $W_v\ne\emptyset$. The next step fails throughout $W_v$, whose finitely many collinearity conditions therefore cover it. Since $W_v$ is irreducible, one terminal triple $T'$ is collinear throughout $W_v$. The strict transform of its line and the exceptional curves for any further labels on that line make $\alpha_{v,T'}$ effective throughout $W_v$. Closedness of $Z_{\alpha_{v,T'}}$ in $U$ then gives $Z_{\alpha_{v,T'}}=U$, contradicting minimality because $v$ is shorter than $w$.
+
+There are finitely many shorter pairs $(v,T')$. Remove their effectivity loci from $W_w$; each is a proper closed subset by minimality, and choose $P_0$ in the remaining nonempty open set. If a proper-prefix triple were collinear at $P_0$, the same strict-line construction would put $P_0$ in one of the removed loci. Hence every proper-prefix stage at $P_0$ is collinearity-free. In particular, every quadratic triangle has no other current point on a side.
+
+The empty word is impossible. If $T$ includes the moving point, effectivity of $h-e_a-e_b-e$ would put $P$ on the fixed line through the other two points, which $U$ excludes. If $T$ contains only fixed labels, the class is the pullback from $X_r$ of a special-line type, which would be effective there by pushing the representative forward, contrary to Nagata's Proposition 3.
+
+Write $w=w'\tau$, with centres $a,b,c$ of $\tau$. At $P_0$, effectivity of $\alpha_{w,T}$ gives collinearity of $T$ by the coefficient comparison in step [](#effective-line-class-is-not-general){.pf-ref}. The three new fundamental points of $\tau$ are noncollinear, so $T$ is not all three centres. Relabel the centres so that $a\notin T$.
+:::
 :::
 
+::: {.pf-step #collision-effective-class}
+Let $A=e_{w,a}$ at $P_0$. Then $A$ is the strict transform of the last side line $bc$, and $D-mA$ is effective on the original fixed surface $X_r$.
+
+::: pf-proof
+Because $P_0$ is not on the side $bc$, $A$ is disjoint from the moving exceptional curve $e$ and remains an irreducible $(-1)$-curve after contracting $e$. Since $a\notin T$, $\alpha_{w,T}\cdot A=0$, hence $D\cdot A=0$. Contract $A$ by $\sigma:X_r\to S$, and put $R=\sigma(A)$. Orthogonality gives $D=\sigma^*D_S$ for a class $D_S$ on $S$.
+
+For $P\in U\setminus A$, the contraction also descends to
+$$
+\sigma_P:Y_P\longrightarrow S_{\sigma(P)}:=\operatorname{Bl}_{\sigma(P)}S .
+$$
+Let $\rho_P:S_{\sigma(P)}\to S$ be the blow-up. Every effective representative of $\alpha_{w,T}$ pushes forward to an effective representative of
+$$
+\widetilde\alpha(P)=\rho_P^*D_S-me_{\sigma(P)} .
+$$
+The set of such points $Q=\sigma(P)$ has $R$ in its closure. Cohomology semicontinuity, applied to the same fixed class $\widetilde\alpha$ on the moving blow-ups $\operatorname{Bl}_Q S$, makes $\widetilde\alpha(R)$ effective on $\operatorname{Bl}_R S$. But $\operatorname{Bl}_R S=X_r$, $e_R=A$, and $\rho_R^*D_S=D$, so $\gamma:=D-mA$ is effective on $X_r$. No irreducibility of the limit is needed.
+:::
+:::
+
+::: {.pf-step #collision-class-is-terminal}
+The effective class $\gamma=D-mA$ has the same special-line numerical type as $\alpha_{w,T}$, which contradicts the fixed configuration being in general position.
+
+::: pf-proof
+The class $\gamma$ has $\gamma^2=-2$ and $K_{X_r}\cdot\gamma=0$ by the displayed identities and $D\cdot A=0$. Nagata's Theorem 2a applies to the irreducible $(-1)$-curve $A$ on $X_r$. After a sequence $u$ of quadratic numerical basis changes and permutations involving only fixed labels, $A$ becomes an original exceptional class $e_i$. Extend $u$ by the identity on the auxiliary moving label $\infty$, so that $e_\infty=e$. Put $D'=u(D)$. Then $D'\cdot e_i=0$, and the coefficients of $D'$ at both $e_i$ and $e_\infty$ are zero.
+
+Let $p$ be the transposition of $i$ and $\infty$. Direct substitution gives
+$$
+p(D'-me)=D'-me_i=p(u(\alpha_{w,T}))=u(\gamma).
+$$
+The right side has zero coefficient at the auxiliary label, so deleting or inserting that zero label causes no change. Thus $\gamma$ is related to $\alpha_{w,T}$ by quadratic basis changes and permutations of numerical types. Since $\alpha_{w,T}$ is similar to $(1;1,1,1,0,\ldots,0)$, so is $\gamma$. It is effective on $X_r$, so Nagata's Proposition 3 says that the fixed points are special, a contradiction. Therefore no $Z_{\alpha_{w,T}}$ equals $U$.
+:::
+:::
+
+:::
 :::
 
 ::: {.pf-step #every-negative-curve-is-exceptional}
@@ -1262,7 +1333,7 @@ This is the second half of Theorem 4a of Nagata: if $r\ge9$ and the $P_i$ are no
 :::
 
 ::: pf-qed
-Steps [](#general-position-six-points){.pf-ref} and [](#general-position-preserved-under-sequence){.pf-ref} prove (a) and (b). Steps [](#uncountable-field-lemma){.pf-ref}, [](#bad-locus-proper-closed){.pf-ref} and [](#dense-general-position-extension){.pf-ref} carry (c): the properness they rest on is step [](#properness-r-at-most-eight){.pf-ref} for $r\le8$ and step [](#properness-on-a-cubic){.pf-ref} for $r\ge9$ under its hypothesis; in the two cases of step [](#part-c-open){.pf-ref} it is not derived, and part (c) is not proved on this card in those cases. Steps [](#every-negative-curve-is-exceptional){.pf-ref}, [](#classes-are-pre-exceptional){.pf-ref}, [](#count-fifty-six-and-two-forty){.pf-ref} and [](#part-d){.pf-ref} prove (d), and step [](#part-e){.pf-ref} proves the starred (e).
+Steps [](#general-position-six-points){.pf-ref} and [](#general-position-preserved-under-sequence){.pf-ref} prove (a) and (b). For part (c), step [](#terminal-effectivity-is-proper){.pf-ref} proves that every terminal effectivity locus is proper in $U$, and steps [](#bad-locus-closed){.pf-ref}, [](#uncountable-field-lemma){.pf-ref}, and [](#dense-general-position-extension){.pf-ref} give the required dense set $V$ in every characteristic, with no restriction on $r$ or on the cubic through any of the fixed points. Steps [](#every-negative-curve-is-exceptional){.pf-ref}, [](#classes-are-pre-exceptional){.pf-ref}, [](#count-fifty-six-and-two-forty){.pf-ref} and [](#part-d){.pf-ref} prove (d), and step [](#part-e){.pf-ref} proves the starred (e).
 :::
 
 :::
