@@ -917,6 +917,24 @@ audit:
     unresolved type-transfer defect are recorded in step part-c-open and in
     COMPLAINTS.md, not retained as a claimed proof.
 
+- event: solution-written
+  by: kimi
+  date: 2026-12-03
+  note: >-
+    Issue #157, restricted determinant work only: the new step
+    quartic-line-determinants proves the exact rank equivalence for
+    quartic badness on a line, not the general nonvanishing that would
+    exclude it. Degenerate parameters and the endpoint convention are
+    included explicitly. The necessary distinction from the original
+    moving-centre problem is retained: a numerical determinant calculation
+    does not itself certify the actual configuration or terminal word.
+    The small-$r$ cases are not inferred from it, and general part (c) is
+    not claimed. A single exact configuration on a nonsingular conic was
+    checked with SymPy: the determinant factored as
+    $376233984000\,t^8(12t-1)$, which is not identically zero and so does
+    not supply a vanishing example. No general nonvanishing certificate
+    was obtained. The old false collision proof remains withdrawn.
+
 ---
 
 ::: {.problem}
@@ -1091,6 +1109,21 @@ If the points are not in general position, the proof of step [](#bad-locus-root-
 Conversely, let $P_1,\ldots,P_r,P$ be in general position and fix $(w,T)$. By the definition of general position every step of $w$ is an admissible transformation, so by Example V.4.2.3 the terminal basis $h',e'_1,\ldots,e'_{r+1}$ consists of the class of the pullback of a line and the classes of the exceptional curves $E'_j$ for a blowing-down of $Y_P$ to a plane with centres $R_1,\ldots,R_{r+1}$, distinct ordinary points no three of which are collinear. Suppose that $D$ is an effective divisor of class $\alpha_{w,T}$. Write $D=D_0+\sum_ja_jE'_j$ with $a_j\ge0$ and no $E'_j$ a component of $D_0$. The image of $D_0$ in the plane is an effective divisor of degree $D\cdot h'=1$, so it is a line $\Lambda$, and $D_0$ is the strict transform of $\Lambda$, of class $h'-\sum_{R_j\in\Lambda}e'_j$ (Proposition V.3.6). For $s\in T$, comparing the coefficients of $e'_s$ in the two expressions for the class of $D$ gives $a_s=0$ and $R_s\in\Lambda$. So the three points $R_s$ with $s\in T$ are collinear, a contradiction.
 
 Let $k$ be uncountable. If $Z_{\alpha_{w,T}}\ne U$ for every $(w,T)$, then each of these sets is a proper closed subset of the irreducible set $U$ by step [](#bad-locus-closed){.pf-ref}, each set $B(w,T)$ of step [](#bad-locus-proper-closed){.pf-ref} lies in $Z_{\alpha_{w,T}}$ by the proof of step [](#bad-locus-root-class){.pf-ref}, and step [](#dense-general-position-extension){.pf-ref} gives part (c). If $Z_{\alpha_{w,T}}=U$ for some $(w,T)$, then no point of $U$ makes $P_1,\ldots,P_r,P$ a set in general position, and no point outside $U$ does, because such a point is one of the $P_i$ or lies on a line $P_iP_j$. So no dense set $V$ exists.
+:::
+
+:::
+
+::: {.pf-step #quartic-line-determinants}
+For a set $Z$ of nine distinct points, put
+$$B_4(Z)=\{P\in\PP^2:\text{some effective quartic contains }Z\text{ and has multiplicity at least }3\text{ at }P\}.$$
+If a line $\Lambda$ is disjoint from $Z$, then $\Lambda\subseteq B_4(Z)$ is equivalent to identical vanishing of a $9\times9$ determinant; if $\Lambda$ meets $Z$ in exactly one point, it is equivalent to identical vanishing of an $8\times8$ determinant. These are exact coefficient conditions, valid in every characteristic. They relate the determinant problem to the bad locus, but do not prove nonvanishing or, by themselves, supply the terminal word of the original problem.
+
+::: pf-proof
+Write $\Lambda=\{z=0\}$, $P(t)=[1:t:0]$, and put $s=y-tx$. In the linear coordinates $(x,s,z)$ the point is $P(t)=[1:0:0]$. A quartic has multiplicity at least three there precisely when its expansion has no terms of degree less than three in $(s,z)$. The remaining monomials are
+$$xs^3,\quad xs^2z,\quad xsz^2,\quad xz^3,\quad s^4,\quad s^3z,\quad s^2z^2,\quad sz^3,\quad z^4.$$
+The value of a form in this space at each of the nine points is obtained by substituting that point and $s_i=y_i-tx_i$ into these nine monomials. At a fixed parameter $t$, the $9\times9$ evaluation matrix is singular exactly when there is a nonzero form in the space vanishing at all nine points. Thus identical vanishing of its determinant is equivalent to every $P(t)$ belonging to $B_4(Z)$; the missing endpoint is included by closedness of $B_4(Z)$.
+
+If $\Lambda\cap Z=\{Q\}$, place $Q=[0:1:0]$. The condition $Q\in C$ is precisely vanishing of the coefficient of $s^4$. Omitting that one basis element leaves the other eight, and evaluation at the remaining eight points gives the $8\times8$ determinant whose identical vanishing is likewise equivalent to $\Lambda\subseteq B_4(Z)$. This calculation is valid at degenerate parameter values because the basis itself varies algebraically in $t$; at any exceptional value a row may have fewer nonzero terms, and the determinant may consequently be zero there without being identically zero. Conversely, a nonzero row evaluation does not establish global nonvanishing. A proof of properness still has to rule out identical vanishing, and an example of identical vanishing would additionally have to prove the original configuration's Cremona-general position and realize an actual moving-centre word rather than merely exhibit a numerical root. No such identification is asserted here.
 :::
 
 :::
