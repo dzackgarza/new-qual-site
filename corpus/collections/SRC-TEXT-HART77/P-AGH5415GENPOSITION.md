@@ -877,6 +877,25 @@ audit:
     Theorem III.12.8; Nagata, Proposition 3 and Theorem 2a at their numbered
     statements. Independent mathematical review is recorded separately.
 
+- event: source-corrected
+  by: kimi
+  date: 2026-12-03
+  note: >-
+    Independent mathematical review found a last-centre defect in the new
+    collision proof. The original selection "a\notin T" did not ensure that
+    the opposite side missed a moving point which was itself a centre. The
+    step now disposes of the cases $N\cap T=\{a\}$ and $N\cap T=\{a,b\}$:
+    respectively, they give a shorter effective terminal class and the
+    difference of two distinct irreducible $(-1)$-curves, which is not
+    effective. With no last centre in $T$, if the moving point is a centre,
+    the opposite side joins the other two centres and misses it; otherwise
+    the moving point lies on at most one side, whose deletion leaves two
+    eligible opposite sides. The contraction, limiting effectivity and
+    numerical-type transfer are unchanged. The source status remains that
+    every $r$ and characteristic is covered, now including the repaired
+    last-centre case. Read in this pass: the same numbered statements of
+    Nagata, Proposition 3 and Theorem 2a.
+
 ---
 
 ::: {.problem}
@@ -1231,7 +1250,7 @@ $$
 Two numbered results of M. Nagata, *On rational surfaces II*, will be used. Proposition 3 says that the fixed points are special precisely when a numerical type similar to $(1;1,1,1,0,\ldots,0)$ has a nonempty effective complete virtual linear system. Theorem 2a says that every irreducible exceptional curve of the first kind on a blow-up of points in general position has pre-exceptional numerical type.
 
 ::: {.pf-step #shortest-terminal-word}
-If some $Z_{\alpha_{w,T}}=U$, then after replacing $(w,T)$ by a shortest such pair, the word $w$ is nonempty and there are a point $P_0\in W_w$ and a centre $a$ of the last quadratic step which lies outside $T$. Every proper prefix of $w$ is collinearity-free at $P_0$.
+If some $Z_{\alpha_{w,T}}=U$, then after replacing $(w,T)$ by a shortest such pair, the word $w$ is nonempty and there are a point $P_0\in W_w$ and a centre $a$ of the last quadratic step which lies outside $T$. Every proper prefix of $w$ is collinearity-free at $P_0$, the side $A=e_{w,a}$ misses $P_0$, and no last centre belongs to $T$.
 
 ::: pf-proof
 The word is admissible on a nonempty open subset of $U$. Otherwise let $v$ be a longest proper prefix with $W_v\ne\emptyset$. The next step fails throughout $W_v$, whose finitely many collinearity conditions therefore cover it. Since $W_v$ is irreducible, one terminal triple $T'$ is collinear throughout $W_v$. The strict transform of its line and the exceptional curves for any further labels on that line make $\alpha_{v,T'}$ effective throughout $W_v$. Closedness of $Z_{\alpha_{v,T'}}$ in $U$ then gives $Z_{\alpha_{v,T'}}=U$, contradicting minimality because $v$ is shorter than $w$.
@@ -1240,7 +1259,11 @@ There are finitely many shorter pairs $(v,T')$. Remove their effectivity loci fr
 
 The empty word is impossible. If $T$ includes the moving point, effectivity of $h-e_a-e_b-e$ would put $P$ on the fixed line through the other two points, which $U$ excludes. If $T$ contains only fixed labels, the class is the pullback from $X_r$ of a special-line type, which would be effective there by pushing the representative forward, contrary to Nagata's Proposition 3.
 
-Write $w=w'\tau$, with centres $a,b,c$ of $\tau$. At $P_0$, effectivity of $\alpha_{w,T}$ gives collinearity of $T$ by the coefficient comparison in step [](#effective-line-class-is-not-general){.pf-ref}. The three new fundamental points of $\tau$ are noncollinear, so $T$ is not all three centres. Relabel the centres so that $a\notin T$.
+Write $w=w'\tau$, with centres $a,b,c$ of $\tau$, and let $N=\{a,b,c\}$. At $P_0$, effectivity of $\alpha_{w,T}$ gives collinearity of $T$ by the coefficient comparison in step [](#effective-line-class-is-not-general){.pf-ref}. The three new fundamental points of $\tau$ are noncollinear, so $N$ is not contained in $T$.
+
+If $N\cap T=\{a\}$, then $\alpha_{w,T}=\alpha_{w',T}$, whose effectivity contradicts minimality. If $N\cap T=\{a,b\}$, then $\alpha_{w,T}=e_{w',c}-e_{w',x}$, where $x$ is the third label of $T$: this is the difference of two distinct effective irreducible $(-1)$-curves and cannot be effective. Hence no last centre belongs to $T$.
+
+Choose $a$ as follows. If $P_0$ is one of the centres, take $a$ to be that centre. Its opposite side joins the other two centres and does not contain $P_0$. Otherwise $P_0$ lies on at most one side of the nondegenerate centre triangle. Deleting that side leaves two centres; choose $a$ to be either one. In both cases $a\notin T$ and $P_0$ is not on the opposite side $A=e_{w,a}$.
 :::
 :::
 
