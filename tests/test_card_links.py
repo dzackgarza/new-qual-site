@@ -2,8 +2,11 @@
 
 from __future__ import annotations
 
+from pathlib import Path
+
 import pytest
 from conftest import fixture_repo, run_qualc
+from test_wiki_publication import LinkCollector
 
 TARGET = """---
 schema: qual/card@1
@@ -55,3 +58,23 @@ def test_an_unlabelled_card_link_shows_the_title(page: str) -> None:
 
 def test_an_authored_label_is_kept(page: str) -> None:
     assert 'class="wikilink">the covering argument</a>' in " ".join(page.split())
+
+
+def test_card_wiki_path_resolves_at_every_rendering_location(tmp_path: Path) -> None:
+    source = SOURCE.replace("By [[T-TARGET]]", "By [[Algebra/appendix/proofs|the appendix]]")
+    work = fixture_repo(tmp_path, {"T-TARGET.md": TARGET, "T-SOURCE.md": source})
+    chapter = work / "wiki" / "Algebra" / "appendix"
+    chapter.mkdir()
+    (chapter / "index.md").write_text("---\norder: 1\n---\n\n# Appendix\n")
+    (chapter / "proofs.md").write_text("---\norder: 1\n---\n\n# Proofs\n\n[[T-SOURCE]]\n")
+    result = run_qualc("build", work)
+    assert result.returncode == 0, result.stderr
+    site = work / "build" / "quarto" / "_site"
+    destination = site / "wiki" / "algebra" / "appendix" / "proofs.html"
+    assert destination.is_file()
+    for page in (site / "tag" / "T-SOURCE.html", destination):
+        links = LinkCollector()
+        links.feed(page.read_text())
+        hrefs = [href for href, classes, text in links.links if text == "the appendix" and "wikilink" in classes.split()]
+        assert len(hrefs) == 1
+        assert (page.parent / hrefs[0]).resolve() == destination.resolve()
