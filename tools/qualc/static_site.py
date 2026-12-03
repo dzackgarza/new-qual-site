@@ -13,6 +13,8 @@ from pathlib import Path
 from typing import Literal, assert_never
 from urllib.parse import quote, unquote, urlsplit
 
+from .certificates import Certificate
+
 
 @dataclass(frozen=True)
 class AssetCatalog:
@@ -125,11 +127,6 @@ class PublicationNavigation:
     links: tuple[NavigationLink, ...]
     current_key: str
     position: ReadingPosition
-    # Where this page is filed, from the listing that owns it down to the page
-    # itself. Stated by the caller rather than walked out of `parent`, because
-    # `parent` means one thing in the wiki (the folder above) and another in a
-    # guide (the section this one assumes), and a breadcrumb that means either
-    # depending on the page means neither.
     trail: tuple[Crumb, ...]
 
 
@@ -139,8 +136,7 @@ class SearchDocument:
 
     Each filter pair is one `axis, value`; an axis may repeat, because a card is
     filed under several topics. `meta` carries what a listing shows about the
-    page and cannot work out from the filters -- how much of a collection is
-    solved, say, and `sort` carries the key a listing puts its rows in order by
+    page and cannot work out from the filters, and `sort` carries the key a listing puts its rows in order by
     when the reader has typed nothing to rank them against. All three are
     written into attributes rather than into text, so nothing here is added to
     what the page says.
@@ -195,11 +191,6 @@ class NotFoundPage:
 
 PageChrome = StandardPage | SubjectPage | AuthoredPage | NotFoundPage
 
-# The 404 page is the one page served at a path that is not its own, so its
-# links need a `<base>` naming the site root. Its stylesheet and script have to
-# be created by the same code: written as static tags, Chrome's preload scanner
-# fetches them relative to the requested path before the base exists, and both
-# come back 404.
 SITE_ROOT_BASE = """<script>
     var root = location.hostname.endsWith(".github.io") ? "/" + location.pathname.split("/")[1] + "/" : "/";
     document.head.appendChild(Object.assign(document.createElement("base"), {href: root}));
@@ -337,51 +328,17 @@ def _source_links(meta: dict[str, object], relative_path: Path) -> str:
     return '<div class="page-source-links">' + "".join(links) + "</div>"
 
 
-# The three words a problem page may state, capitalised for the sentence.
-STATUS_LABELS = {"certified": "Certified", "reviewed": "Reviewed", "draft": "Draft"}
-
-
-def _proof_status(meta: dict[str, object], relative_path: Path) -> str:
-    """The one line that says what this problem's proof is.
-
-    Three states, and the page says which one without a reader having to
-    compare the card's `review:` field against a table in `proofs/README.md`:
-    certified, with the certificates linked and the checking tool named;
-    reviewed; or draft. `meta["proof_status"]` is the catalog's derived word, so
-    the page cannot disagree with the crawl that checks it is there.
-
-    A card is certified only when a certificate row proves its whole statement,
-    so a card that is not certified may still have rows, and those rows prove a
-    part of it. The line says so instead of listing them under the bare status
-    word, which would read as a claim about the whole statement.
-    """
-    status = meta.get("proof_status")
-    if not isinstance(status, str) or status not in STATUS_LABELS:
-        return ""
-    parts = [STATUS_LABELS[status]]
-    raw = meta.get("certificates")
+def _proof_references(certificates: tuple[Certificate, ...], relative_path: Path) -> str:
+    """Link mathematical proof artifacts, with the scope of each reference."""
     links = []
-    for item in raw if isinstance(raw, list) else ():
-        if not isinstance(item, dict):
-            continue
-        file = item.get("file")
-        tool = item.get("tool")
-        if not isinstance(file, str) or not isinstance(tool, str):
-            continue
-        # A Lean certificate is a link to a file at a named commit of this
-        # repository, or a declaration on lean-categories main. Only the
-        # Sage and GAP certificates are local files.
-        if file.startswith("https://"):
-            href = escape(file, quote=True)
-        else:
-            href = escape(_relative_url(relative_path, Path(file)), quote=True)
-        links.append(f'{escape(tool)} <a href="{href}"><code>{escape(file)}</code></a>')
-    if links:
-        if status == "certified":
-            parts.append(" — " + ", ".join(links))
-        else:
-            parts.append(" — certificates cover part of this statement only: " + ", ".join(links))
-    return f'<div class="page-fact page-status" data-status="{escape(status, quote=True)}"><dt>Status</dt><dd>{"".join(parts)}</dd></div>'
+    for certificate in certificates:
+        file = certificate.file
+        href = escape(file if file.startswith("https://") else _relative_url(relative_path, Path(file)), quote=True)
+        scope = " (part of the statement)" if certificate.covers == "part" else ""
+        links.append(f'{escape(certificate.tool)} <a href="{href}"><code>{escape(file)}</code></a>{scope}')
+    if not links:
+        return ""
+    return f'<div class="page-fact"><dt>Proof references</dt><dd>{", ".join(links)}</dd></div>'
 
 
 def _metadata(meta: dict[str, object], relative_path: Path) -> str:
@@ -390,20 +347,26 @@ def _metadata(meta: dict[str, object], relative_path: Path) -> str:
         "topics": "Topics",
         "institutions": "Seen at",
         "years": "Years",
-        "review": "Status",
     }
     rows = []
-    # A problem page states its derived status instead of echoing the authored
-    # `review:` field: two statuses on one page is the confusion this avoids.
-    status = _proof_status(meta, relative_path)
     for key, label in labels.items():
         value = meta.get(key)
-        if status and key == "review":
-            continue
         if isinstance(value, str) and value:
             rows.append(f'<div class="page-fact"><dt>{escape(label)}</dt><dd>{escape(value)}</dd></div>')
-    if status:
-        rows.append(status)
+    records = meta.get("certificates", [])
+    certificates: list[Certificate] = []
+    if not isinstance(records, list):
+        raise ValueError("Expected a list of certificate records")
+    for item in records:
+        if not isinstance(item, dict):
+            raise ValueError("Expected a certificate record")
+        file, tool, covers = item.get("file"), item.get("tool"), item.get("covers")
+        if not isinstance(file, str) or not isinstance(tool, str) or not isinstance(covers, str):
+            raise ValueError("Certificate records require file, tool, and covers strings")
+        certificates.append(Certificate(file=file, tool=tool, covers=covers))
+    references = _proof_references(tuple(certificates), relative_path)
+    if references:
+        rows.append(references)
     links = _source_links(meta, relative_path)
     if links:
         rows.append(f'<div class="page-fact"><dt>Source</dt><dd>{links}</dd></div>')
@@ -537,10 +500,6 @@ def _wiki_tree(
     navigation: PublicationNavigation,
 ) -> str:
     roots, children = _navigation_structure(navigation)
-    # The wiki's own index is filed beside the subjects rather than above them,
-    # so it arrived as one more root and the tree listed "Wiki" among Prelims,
-    # Algebra and the rest -- a page shown as a peer of its own children. It is
-    # the tree's root, so it is the heading the tree hangs under.
     own_route = navigation.trail[0].route
     own = next((link for link in roots if link.target == PageTarget(own_route)), None)
     roots = [link for link in roots if link is not own]
@@ -569,10 +528,6 @@ def _wiki_tree(
                 case PageTarget():
                     anchor = _current_navigation_link(relative_path, link) if link.key == navigation.current_key else _navigation_link(relative_path, link)
                     if children[link.key]:
-                        # The folder's own page is the summary. Plain text
-                        # keeps the disclosure triangle beside the label; an
-                        # <a> inside <summary> shifts the triangle above it
-                        # and intercepts clicks meant to toggle.
                         open_attribute = " open" if link.key in open_directories or link.key == navigation.current_key else ""
                         nested = branch(children[link.key])
                         items.append(f"<li><details{open_attribute}><summary>{anchor}</summary>{nested}</details></li>")
@@ -611,8 +566,6 @@ def _breadcrumbs(
         return f'<li><a href="{target}" aria-current="page">{escape(step.title)}</a></li>'
 
     steps = navigation.trail
-    # A page that is its own root has nowhere to go up to, and a one-item
-    # breadcrumb only repeats the heading under it.
     if len(steps) < 2:
         return ""
     return '<nav class="breadcrumbs" aria-label="Breadcrumb"><ol>' + "".join(crumb(step) for step in steps[:-1]) + current_crumb(steps[-1]) + "</ol></nav>"
@@ -715,7 +668,7 @@ def _publish_metadata_assets(
     need the same publication step explicitly. External URLs are already
     deployable and require no local copy.
 
-    A certificate under `proofs/` is one of those resources: the status line
+    A certificate under `proofs/` is one of those resources: a proof reference
     links the file that checks the card, and a link to a file the site does not
     publish is a link the crawler would report broken -- correctly.
     """
@@ -761,9 +714,6 @@ def _rewrite_body(
 
     def replace(match: re.Match[str]) -> str:
         attribute = match.group("attribute")
-        # `body` is already HTML. Pandoc therefore hands us `&amp;` inside an
-        # href query string; decode the attribute before URL parsing and escape
-        # it exactly once again when the rewritten attribute is emitted.
         raw_url = unescape(match.group("url"))
         parsed = urlsplit(raw_url)
         if parsed.scheme or parsed.netloc or raw_url.startswith(("#", "data:", "mailto:")):
@@ -789,13 +739,6 @@ def _rewrite_body(
     return pattern.sub(replace, body)
 
 
-# The in-page Contents rail. Pandoc's fragment writer leaves authored headings
-# without an id, so the rail used to be built in the browser: app.js read the
-# rendered <h2>/<h3>, slugified an id onto each, and cloned the node into the
-# aside. That is work the build can do once. Here the same pass runs over the
-# finished body HTML: every heading outside the relation/footer apparatus takes
-# an id (written back so the anchor resolves) and earns a Contents entry that
-# reuses the heading's own rendered markup, mathematics included.
 _RELATION_SECTION = re.compile(r'<section class="relation-group"[\s\S]*?</section>')
 _HEADING = re.compile(r"<h([23])(\s[^>]*)?>([\s\S]*?)</h\1>")
 _TAG = re.compile(r"<[^>]+>")
@@ -871,7 +814,6 @@ def page_document(
     except KeyError:
         raw_title = "Qual Corpus"
     title = raw_title if isinstance(raw_title, str) else "Qual Corpus"
-    # The tab cannot typeset TeX; emit supplies the title set as plain text.
     raw_tab_title = meta.get("tab_title", title)
     tab_title = raw_tab_title if isinstance(raw_tab_title, str) else title
     document_title = tab_title if tab_title == "Qual Corpus" else f"{tab_title} · Qual Corpus"
@@ -954,7 +896,7 @@ def page_document(
       <a class="site-brand" href="{prefix}index.html">Qual Corpus</a>
       <div class="site-links">
         <a href="{prefix}problems.html">Problems</a>
-        <a href="{prefix}problems.html?solution=unsolved">Unsolved</a>
+        <a href="{prefix}problems.html?solution=available">With solutions</a>
         <a href="{prefix}sources.html">Sources</a>
         <a href="{prefix}guides.html">Guides</a>
         <a href="{prefix}wiki/index.html">Wiki</a>

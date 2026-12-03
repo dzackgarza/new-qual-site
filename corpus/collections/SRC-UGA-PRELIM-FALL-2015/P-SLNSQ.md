@@ -41,7 +41,7 @@ Describe the construction of a field with eight elements.
 
     So we can pick one of the degree 3 ones to obtain our desired field:
   $$
-  GF(8) = \frac{\FF_2[t]}{\generators{t^3+t+1}}. \qed
+  GF(8) = \frac{\FF_2[t]}{\generators{t^3+t+1}}.
   $$
     **General Principle** Trinomials of the form $x^n + ax^{<n} + b$ with $a,b \in \FF_p$ are usually irreducible.
 :::

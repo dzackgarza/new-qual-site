@@ -554,6 +554,6 @@ card in the layout `STYLE-08` fixes, and commit it before selecting the next car
 `just sample-unsolved COLLECTION [n] [section]` samples unsolved card IDs from one collection in
 source order.
 
-# Proof status: the three words a problem page states
+# Internal proof and audit records
 
 Before you add a certificate row to `proofs/README.md`, change a card's `review:` field, or add or correct an `audit:` event or a dated `COMPLAINTS.md` record (`QUAL-11`), read [docs/agents/proof-status.md](docs/agents/proof-status.md).

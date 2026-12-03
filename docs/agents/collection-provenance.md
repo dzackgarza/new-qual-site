@@ -26,11 +26,11 @@ set.
   links to `problems.html?area=<subject>` even when it has no narrower topics.
   Resources, workshop indexes, and other non-topical pages may omit `topics:`
   and therefore get no automatic problem link.
-- A collection page keeps source identity, provenance, completion state, and
+- A collection page keeps source identity and provenance and
   **enumerates the authored source contents in source order**, preserving
   section structure, problem links, and authored appearance locators. This is
-  the principal purpose of the collection page. Collection classification and
-  status use the same metadata band as every other card. Provenance resources
+  the principal purpose of the collection page. Collection classification uses
+  the same metadata band as every other card. Provenance resources
   belong there too as compact typed links (PDF, Markdown extraction, source
   page); never expose a repository-relative asset path as reader-facing prose.
   The page may additionally deep-link with `collection=SRC-...` so the same

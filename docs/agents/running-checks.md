@@ -2,7 +2,7 @@
 
 During implementation, use `just test-file FILE [CASE]` for one small file or exact
 pytest node suffix. It runs serially, preserves native JUnit and the complete output,
-and has a 60-second process bound. `just test-prepare` prepares locked dependencies
+and has a 60-second process bound. `just test-prepare` prepares locked dependencies and the headless Chromium test browser
 explicitly when needed; the focused command does not install them or compile the corpus.
 
 Pytest no longer starts xdist workers implicitly for every selection. The complete

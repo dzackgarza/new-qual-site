@@ -31,7 +31,6 @@ from urllib.parse import quote, unquote, urlencode, urlsplit
 import panflute as pf
 import yaml
 
-from .certificates import STATUSES
 from .index import load_areas
 from .lamport import LamportError, apply_lamport
 from .model import (
@@ -665,9 +664,8 @@ def _transcluded_listing(con: sqlite3.Connection, card: sqlite3.Row, inline_cach
     """
     if card["kind"] != "collection":
         return []
-    problems, _solved = _collection_counts(con).get(card["id"], (0, 0))
-    status_counts = _collection_status_counts(con).get(card["id"], {})
-    return _collection_listing(card["id"], _collection_rows(con, card["id"]), problems, inline_cache, status_counts, base="")
+    problems = _collection_counts(con).get(card["id"], 0)
+    return _collection_listing(card["id"], _collection_rows(con, card["id"]), problems, inline_cache, base="")
 
 
 def _transclude(card: sqlite3.Row, counts: Counter[str], listing: list[pf.Block]) -> pf.Div:
@@ -793,7 +791,6 @@ class CardPageData:
     backlinks: dict[str, list[sqlite3.Row]]
     solved: frozenset[str]
     certificates: dict[str, list[sqlite3.Row]]
-    audit: dict[str, list[sqlite3.Row]]
 
 
 def load_card_page_data(con: sqlite3.Connection) -> CardPageData:
@@ -867,9 +864,6 @@ def load_card_page_data(con: sqlite3.Connection) -> CardPageData:
     certificates: dict[str, list[sqlite3.Row]] = {}
     for row in _rows(con, "select card_id, file, tool, covers from card_certificates order by card_id, ordinal"):
         certificates.setdefault(row["card_id"], []).append(row)
-    audit: dict[str, list[sqlite3.Row]] = {}
-    for row in _rows(con, "select card_id, event, actor, date, note from card_audit order by card_id, ordinal"):
-        audit.setdefault(row["card_id"], []).append(row)
     return CardPageData(
         terms=terms,
         facets=facets,
@@ -877,7 +871,6 @@ def load_card_page_data(con: sqlite3.Connection) -> CardPageData:
         backlinks=backlinks,
         solved=solved,
         certificates=certificates,
-        audit=audit,
     )
 
 
@@ -1135,7 +1128,6 @@ def _card_meta(
         "subtitle": card["id"],
         "area": ", ".join(area_names[a] for a in areas),
         "topics": ", ".join(topics),
-        "review": card["review"],
         "categories": sorted(set(topics + areas + institutions + years)),
     }
     if institutions:
@@ -1152,66 +1144,12 @@ def _asked_meta(data: CardPageData, card: sqlite3.Row, area_names: dict[str, str
     areas = _page_terms(data, card["id"], "area")
     topics = _page_terms(data, card["id"], "topic")
     meta = _card_meta(card, area_names, areas, topics, institutions, years)
-    meta["proof_status"] = card["status"]
     certificates = _page_rows(data.certificates, card["id"])
     if certificates:
         meta["certificates"] = [
             {"file": row["file"], "tool": row["tool"], "covers": row["covers"]} for row in certificates
         ]
-    audit = _page_rows(data.audit, card["id"])
-    if audit:
-        meta["audit"] = [{"date": row["date"], "event": row["event"], "by": row["actor"], "note": row["note"]} for row in audit]
     return meta
-
-
-_MONTHS = (
-    "January",
-    "February",
-    "March",
-    "April",
-    "May",
-    "June",
-    "July",
-    "August",
-    "September",
-    "October",
-    "November",
-    "December",
-)
-
-
-def _human_date(iso: str) -> str:
-    """`2026-02-11` as `11 February 2026`; anything else stays as written."""
-    parts = iso.split("-")
-    if len(parts) != 3 or not all(part.isdigit() for part in parts):
-        return iso
-    year, month, day = (int(part) for part in parts)
-    if not 1 <= month <= 12:
-        return iso
-    return f"{day} {_MONTHS[month - 1]} {year}"
-
-
-def _audit_json(rows: list[sqlite3.Row]) -> list[dict]:
-    """The card's dated audit events, at the foot of its page.
-
-    The list is what the audit trail is for: who did what to this card, and
-    when. It sits after the mathematics rather than in the header band because
-    the notes are paragraphs, and a reader who came for the problem should reach
-    it last.
-    """
-    if not rows:
-        return []
-    items = []
-    for row in rows:
-        note = f'<span class="audit-note">{html.escape(row["note"])}</span>' if row["note"] else ""
-        items.append(
-            f'<li><time datetime="{html.escape(row["date"], quote=True)}">{html.escape(_human_date(row["date"]))}</time> '
-            f'<span class="audit-event">{html.escape(row["event"])}</span> '
-            f'<span class="audit-by">{html.escape(row["actor"])}</span>'
-            f"{note}</li>"
-        )
-    block = f'<section class="audit-events"><h2>Audit trail</h2><ol>{"".join(items)}</ol></section>'
-    return [{"t": "RawBlock", "c": ["html", block]}]
 
 
 def asked_json(
@@ -1240,7 +1178,6 @@ def asked_json(
             wiki_mentions.get(card["id"], []),
         )
     )
-    body.extend(_audit_json(_page_rows(data.audit, card["id"])))
     return _asked_meta(data, card, area_names), body
 
 
@@ -1521,15 +1458,15 @@ def write_pages(
 
 
 
-def _collection_counts(con: sqlite3.Connection) -> dict[str, tuple[int, int]]:
-    """Each collection's distinct problems and solved problems, child collections included.
+def _collection_counts(con: sqlite3.Connection) -> dict[str, int]:
+    """Each collection's distinct problems, child collections included.
 
     A compilation lists its child collections as entries; their problems are
     the compilation's too. `union` keeps each (collection, problem) pair once,
     so a problem reached twice counts once.
     """
     return {
-        row["collection_id"]: (row["problems"], row["solved"])
+        row["collection_id"]: row["problems"]
         for row in _rows(
             con,
             """
@@ -1539,40 +1476,12 @@ def _collection_counts(con: sqlite3.Connection) -> dict[str, tuple[int, int]]:
               select reach.collection_id, cp.problem_id
               from reach join collection_problems cp on cp.collection_id=reach.member
             )
-            select reach.collection_id, count(*) as problems,
-              sum(reach.member in (select card_id from sections where section_kind='solution')) as solved
+            select reach.collection_id, count(*) as problems
             from reach join cards listed on listed.id=reach.member and listed.kind='problem'
             group by reach.collection_id
             """,
         )
     }
-
-
-def _collection_status_counts(con: sqlite3.Connection) -> dict[str, dict[str, int]]:
-    """How many of each collection's problems are certified, reviewed and draft.
-
-    The same recursive reach `_collection_counts` uses: a compilation listing a
-    child collection owns that collection's problems, and a problem reached
-    twice counts once. A status a collection has none of is still a count, so
-    every collection reports all three.
-    """
-    counts: dict[str, dict[str, int]] = {}
-    for row in _rows(
-        con,
-        """
-        with recursive reach(collection_id, member) as (
-          select collection_id, problem_id from collection_problems
-          union
-          select reach.collection_id, cp.problem_id
-          from reach join collection_problems cp on cp.collection_id=reach.member
-        )
-        select reach.collection_id, listed.status, count(*) as problems
-        from reach join cards listed on listed.id=reach.member and listed.kind='problem'
-        group by reach.collection_id, listed.status
-        """,
-    ):
-        counts.setdefault(row["collection_id"], {})[row["status"]] = row["problems"]
-    return counts
 
 
 def _collection_rows(con: sqlite3.Connection, collection_id: str) -> list[sqlite3.Row]:
@@ -1598,7 +1507,6 @@ def collection_page(
     repo_root: Path,
     area_names: dict[str, str],
     problem_count: int,
-    status_counts: dict[str, int],
 ) -> Page:
     listed = _collection_rows(con, src["id"])
     provenance = [
@@ -1620,7 +1528,6 @@ def collection_page(
         listed,
         problem_count,
         inline_cache,
-        status_counts,
     )
 
 
@@ -1688,7 +1595,6 @@ def _collection_listing(
     listed: list[sqlite3.Row],
     problem_count: int,
     inline_cache: dict[str, list[pf.Inline]],
-    status_counts: dict[str, int],
     base: str = "../",
 ) -> list[pf.Block]:
     """Render the collection's authored source-order contents.
@@ -1729,17 +1635,6 @@ def _collection_listing(
             attributes={"data-pagefind-ignore": ""},
         )
     )
-    if problem_count:
-        chips = "".join(
-            f'<span class="status-count" data-status="{status}">{status_counts.get(status, 0)} {status}</span>'
-            for status in STATUSES
-        )
-        blocks.append(
-            pf.RawBlock(
-                f'<div class="status-counts" data-pagefind-ignore>{chips}</div>',
-                format="html",
-            )
-        )
     if listed:
         by_section: list[tuple[str | None, list[sqlite3.Row]]] = []
         for row in listed:
@@ -2022,23 +1917,13 @@ def index_page(
         select
           (select count(*) from cards where kind='problem') as asked,
           (select count(*) from exam_sources) as sittings,
-          (select count(distinct institution) from source_institutions) as institutions,
-          (select count(*) from cards where kind='problem'
-             and id in (select card_id from sections where section_kind = 'solution')) as solved
+          (select count(distinct institution) from source_institutions) as institutions
         """,
     )[0]
-    by_status = {
-        row["status"]: row["problems"]
-        for row in _rows(con, "select status, count(*) as problems from cards where kind='problem' group by status")
-    }
     intro = (
         f"Past qualifying-exam problems, with the sources and notes to work them. "
         f"{scale['asked']:,} problems, from {scale['sittings']:,} exam sittings "
-        f"at {scale['institutions']} institutions and from textbooks, homework sets and compiled scans. "
-        f"{scale['solved']:,} carry a written solution.\n\n"
-        f"Of them, {by_status.get('certified', 0):,} are certified by a file under `proofs/` "
-        f"(elaborated in Lean, or an exact Sage or GAP computation), "
-        f"{by_status.get('reviewed', 0):,} are reviewed, and {by_status.get('draft', 0):,} are drafts.\n\n"
+        f"at {scale['institutions']} institutions and from textbooks, homework sets and compiled scans.\n\n"
     )
     links = (
         "[Problems](problems.html)\n"
@@ -2105,7 +1990,7 @@ def problem_browser_page(
     """The one problem browser, rendered by DataTables + SearchPanes."""
     del con, area_names
     return {"title": "Problems"}, [
-        pf.Para(pf.Str("Qualifying-exam problems organized by source, subject, topic, and solution status.")),
+        pf.Para(pf.Str("Qualifying-exam problems organized by source, subject, and topic.")),
         _practice_controls(),
         _data_table(
             "problem-table",
@@ -2119,7 +2004,6 @@ def problem_browser_page(
                 "Year",
                 "Collection",
                 "Section",
-                "Solution",
                 "Order",
             ),
         ),
@@ -2174,7 +2058,7 @@ def collection_problem_index(
                     "collection_title": row["collection_title"],
                     "collection_section": row["section_name"] or "",
                     "collection_locator": locator,
-                    "solution_status": "Solved" if row["problem_id"] in data.solved else "Unsolved",
+                    **({"solution_url": f"tag/{row['problem_id']}.html"} if row["problem_id"] in data.solved else {}),
                 },
                 "filters": filters,
             }
@@ -2214,7 +2098,7 @@ def problem_table_data(
                 "years": years,
                 "collections": collections,
                 "section": "",
-                "solutionStatus": "Solved" if card["id"] in data.solved else "Unsolved",
+                **({"solutionUrl": f"tag/{card['id']}.html"} if card["id"] in data.solved else {}),
                 "order": _listing_sort(data, card),
             }
         )
@@ -2250,7 +2134,7 @@ def source_table_data(
     counts = _collection_counts(con)
     for row in sources:
         area_ids = _page_terms(data, row["id"], "area")
-        problems, solved = counts.get(row["id"], (0, 0))
+        problems = counts.get(row["id"], 0)
         rows.append(
             {
                 "id": row["id"],
@@ -2260,7 +2144,7 @@ def source_table_data(
                 "areas": [area_names[area] for area in area_ids],
                 "institution": row["institution_name"],
                 "year": str(row["year"]) if row["year"] is not None else "",
-                "worked": f"{solved} / {problems} solved" if problems else "No problems listed",
+                "problemCount": problems,
                 "order": f"{list(SOURCE_KIND_HEADINGS).index(row['source_kind']):02d}|{row['institution']}|{row['year'] or 0:04d}|{row['term_rank']}|{row['exam_area']}",
             }
         )
@@ -2351,7 +2235,7 @@ def source_index_page(
         pf.Para(pf.Str(f"Sources for qualifying-exam problems: {len(collections)} collections in all.")),
         _data_table(
             "source-table",
-            ("Source", "Type", "Area", "Institution", "Year", "Worked", "Order"),
+            ("Source", "Type", "Area", "Institution", "Year", "Problems", "Order"),
         ),
     ]
     return {"title": "Sources"}, blocks
@@ -2725,16 +2609,9 @@ def project(
 
     pages: list[PageItem] = []
     counts = _collection_counts(con)
-    status_counts = _collection_status_counts(con)
-
-    def worked_fact(collection_id: str) -> str:
-        problems, solved = counts.get(collection_id, (0, 0))
-        return f"{problems} problems, {solved} solved" if problems else "no problems listed"
-
     collection_facts = {
         row["id"]: (
             row["source_kind"],
-            worked_fact(row["id"]),
             f"{list(SOURCE_KIND_HEADINGS).index(row['source_kind']):02d}|{row['institution']}|{row['year'] or 0:04d}|{row['term_rank']}|{row['area']}",
         )
         for row in _rows(
@@ -2749,7 +2626,7 @@ def project(
         )
     }
     for src in _rows(con, "select * from cards where kind='collection'"):
-        kind, worked, order = collection_facts.get(src["id"], ("", "", ""))
+        kind, order = collection_facts.get(src["id"], ("", ""))
         pages.append(
             (
                 collection_page(
@@ -2758,8 +2635,7 @@ def project(
                     inline_cache,
                     site.parent,
                     area_names,
-                    counts.get(src["id"], (0, 0))[0],
-                    status_counts.get(src["id"], {}),
+                    counts.get(src["id"], 0),
                 ),
                 out / src["route"] / f"{src['id']}.qmd",
                 StandardPage(
@@ -2769,7 +2645,7 @@ def project(
                             src,
                             (("source_kind", kind),) if kind else (),
                         ),
-                        (("worked", worked),) if worked else (),
+                        (),
                         (("listing", order),),
                     )
                 ),

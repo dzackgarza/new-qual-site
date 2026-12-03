@@ -1,7 +1,7 @@
-# Proof status: the three words a problem page states
+# Internal proof and audit records
 
 Solution status says whether a solution is written. Proof status says what
-backs it, and every rendered problem page states one of three:
+backs it. These are private authoring records, with three derived proof states:
 
 - **certified** — `proofs/README.md` lists a certificate row for the card, in
   section 1 (a Lean declaration on lean-categories main) or section 2 (an exact
@@ -12,21 +12,25 @@ backs it, and every rendered problem page states one of three:
   `review:` field is `reviewed`.
 - **draft** — neither.
 
-The status is derived at build time and stored nowhere. The two authored
+The status is derived at build time into the internal catalog's `cards.status`
+column, not stored as a separate authored field. The two authored
 sources are the card's `review:` field and the certificate tables of
 `proofs/README.md`, so adding a certificate means adding its row to one of
 those tables and nothing on the card. A second `certificate:` field on the card
 would drift from the file; `qualc check` reads the tables instead, and fails on
 a row naming a card no card carries, a file that is not there, or a row whose
-`Covers` cell neither says `the statement` nor says `part`. The certificate file
-is published beside the pages and linked from the status line, which names the
-tool that checks it; a card that is not certified but has rows says on its page
-that the certificates cover part of its statement only.
+`Covers` cell neither says `the statement` nor says `part`. A certificate file may be published and linked as a mathematical proof
+reference, with the scope of that specific reference accurately stated.
+Do not publish review or derived status, completion counters, or audit metadata.
+The public browser may link to problems that actually contain solution text,
+without labelling their completion state.
 
 Nothing in the tables outside sections 1 and 2 certifies a card: section 6's
 repairs table names certificate files while saying no certificate exists for
-what it lists. A card's audit events (`audit:`) render on its page with their
-dates, at the foot, under `Audit trail`. An event dated before the commit that
+what it lists. A card's audit events (`audit:`) are private authoring records,
+retained in the authored card and internal catalog, not emitted into public
+pages or page metadata (`QUAL-08`). Reader-relevant mathematical errata and
+references belong in authored remarks. An event dated before the commit that
 carries it is a record, not a draft: the local gate refuses a commit that
 changes or deletes one, so a correction is a new event dated the commit's date
 (`QUAL-11`, issue #147). Events dated the commit's own day are still in flight.
