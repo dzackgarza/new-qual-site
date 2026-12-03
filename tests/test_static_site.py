@@ -388,7 +388,6 @@ def test_exams_lists_the_sittings_of_a_year_in_the_order_they_were_sat(
     work = static_site
 
     site = work / "build" / "quarto" / "_site"
-    # SRC-UGA-FIX is the fixture corpus's own Spring 2019 sitting.
     sittings = ["SRC-UGA-FIX", "SRC-UGA-FALL-2019", "SRC-UGA-SPRING-2020"]
     keyed = sorted(
         sittings, key=lambda name: listing_key(site / "exam" / f"{name}.html")
@@ -431,7 +430,6 @@ def test_the_problem_browser_groups_by_area_and_leads_with_prose_titles(
     assert prose.startswith("algebra\t"), prose
     assert prose < formula, (prose, formula)
 
-    # DataTables owns presentation; the build supplies data and a stable sort key.
     page = (site / "problems.html").read_text()
     assert 'id="problem-table"' in page
     assert "listing-row" not in page
@@ -454,8 +452,6 @@ def test_the_source_index_lists_every_collection_under_its_kind(
     work = built_fixture
 
     site = work / "build" / "quarto" / "_site"
-    # A sitting is under `exam/`. A compilation, a homework sheet and a textbook
-    # are not exams, and calling their pages exams is what `source/` fixes.
     filed = {
         "exam/SRC-UGA-FIX.html": "university-exam",
         "source/SRC-NEILNOTES.html": "compilation",
@@ -523,7 +519,7 @@ def test_a_card_area_is_labelled_by_the_subject_registry(tmp_path: Path) -> None
     assert area == "Abstract Algebra"
 
 
-def test_unsolved_problems_are_a_navigation_view_with_prefilled_solution_submission(
+def test_solution_navigation_and_prefilled_submission_without_status_labels(
     static_site: Path,
 ) -> None:
     work = static_site
@@ -531,20 +527,29 @@ def test_unsolved_problems_are_a_navigation_view_with_prefilled_solution_submiss
     site = work / "build" / "quarto" / "_site"
     home_links = LinkCollector()
     home_links.feed((site / "index.html").read_text())
-    assert "problems.html?solution=unsolved" in home_links.hrefs
+    assert "problems.html?solution=available" in home_links.hrefs
 
     rows = {
         row["id"]: row
         for row in json.loads((site / "problems.json").read_text())["rows"]
     }
-    assert rows["PRB-INDEXP"]["solutionStatus"] == "Solved"
-    assert rows["P-CENTER"]["solutionStatus"] == "Unsolved"
+    assert rows["PRB-INDEXP"]["solutionUrl"] == rows["PRB-INDEXP"]["url"]
+    assert "solutionUrl" not in rows["P-CENTER"]
+    assert all("solutionStatus" not in row for row in rows.values())
+    for row in rows.values():
+        if "solutionUrl" in row:
+            assert 'qual-solution' in (site / row["solutionUrl"]).read_text()
+    collections = json.loads((site / "collection-problems.json").read_text())
+    for source in collections.values():
+        for item in source["items"]:
+            assert "solution_status" not in item["meta"]
+            assert item["meta"].get("solution_url") == rows[item["id"]].get("solutionUrl")
 
     script = (site / "assets" / "scripts" / "catalog-tables.js").read_text()
-    assert 'values("solution")' in script
-    assert 'data: "solutionStatus"' in script
-    # Zero rows of a known status is a count, reported as such, not a bad filter.
-    assert '`No ${unmatched.join(" or ").toLowerCase()} problems.`' in script
+    assert 'params.get("solution") === "available"' in script
+    assert 'rows.filter((row) => row.solutionUrl)' in script
+    assert 'solutionStatus' not in script
+
 
     unsolved = LinkCollector()
     unsolved.feed((site / "tag" / "P-CENTER.html").read_text())
@@ -639,7 +644,6 @@ def test_problem_pagination_is_library_owned(built_fixture: Path) -> None:
     assert "moreButton" not in app
     assert "pageLength: 50" in table_script
     assert 'bottomEnd: "paging"' in table_script
-    # A facet pane opens only over a column that some loaded row fills.
     assert "if (!filled) column.searchPanes.show = false;" in table_script
 
 
@@ -664,8 +668,6 @@ def test_a_subject_is_called_what_its_wiki_branch_calls_it(static_site: Path) ->
     assert "location.replace(target.href)" in legacy
     assert 'new URL("problems.html",document.baseURI)' in legacy
 
-    # There is no second area vocabulary on a generator page: the browser data
-    # above owns both matching ids and their display names.
 
 
 def test_the_build_emits_a_contents_rail_from_authored_headings(
@@ -701,7 +703,6 @@ def test_the_build_emits_a_contents_rail_from_authored_headings(
         h.attrs["id"] for h in body.find_all("h3")
     }
     assert heading_ids == {"groups", "sylow", "rings"}
-    # The same rail is offered as a disclosure where the layout hides the rail.
     assert built.root.find_all("details", **{"class": "page-toc-narrow"}) != []
 
 
@@ -753,7 +754,6 @@ def static_site(tmp_path_factory: pytest.TempPathFactory) -> Path:
             ),
         },
     )
-    # An unsolved problem listed on the fixture's own exam.
     legacy = work / "corpus" / "EXE-CENTER.md"
     (work / "corpus" / "P-CENTER.md").write_text(
         legacy.read_text().replace("id: EXE-CENTER", "id: P-CENTER", 1)
@@ -765,7 +765,6 @@ def static_site(tmp_path_factory: pytest.TempPathFactory) -> Path:
             "  area: algebra\n  problems:\n  - id: P-CENTER\n    comment: Problem 7\n  date:\n",
         )
     )
-    # A subject named by its wiki branch rather than by its area id.
     branch = work / "wiki" / "Algebra" / "index.md"
     branch.write_text(
         branch.read_text().replace("title: Algebra", "title: Abstract Algebra")
@@ -785,7 +784,8 @@ def test_a_source_counts_only_the_problem_cards_it_lists(static_site: Path) -> N
         row["id"]: row
         for row in json.loads((site / "sources.json").read_text())["rows"]
     }
-    assert rows["SRC-PACKET"]["worked"] == "0 / 2 solved"
+    assert rows["SRC-PACKET"]["problemCount"] == 2
+    assert all("worked" not in row for row in rows.values())
 
 
 def test_an_institution_is_named_by_the_vocabulary(static_site: Path) -> None:

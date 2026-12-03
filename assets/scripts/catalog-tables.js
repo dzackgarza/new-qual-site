@@ -10,15 +10,7 @@
   syncLibraryTheme();
   darkScheme.addEventListener("change", syncLibraryTheme);
   const params = new URLSearchParams(location.search);
-  // One value per repeated parameter: vocabulary names such as
-  // "University of California, Berkeley" contain commas.
   const values = (key) => params.getAll(key).filter(Boolean);
-  const solutionLabel = (value) => {
-    const normalized = value.toLowerCase();
-    if (normalized === "solved") return "Solved";
-    if (normalized === "unsolved") return "Unsolved";
-    return value;
-  };
   const escapeHtml = (value) =>
     String(value)
       .replaceAll("&", "&amp;")
@@ -35,9 +27,6 @@
     await window.MathJax?.typesetPromise?.([node]);
   };
   const pane = (column, rows) => (rows.length ? { column, rows } : null);
-  // SearchPanes silently drops a preselected value that no row carries, so a
-  // URL filter that matches nothing would widen to every row. A pane none of
-  // whose values occur makes the result empty instead, and the table says why.
   const unmatchedValues = (rows, columns, preSelect) =>
     preSelect
       .filter(({ column, rows: wanted }) => {
@@ -76,10 +65,14 @@
           years: item.filters.year || [],
           collections: [source.title],
           section: item.meta.collection_section || "",
-          solutionStatus: item.meta.solution_status,
+          solutionUrl: item.meta.solution_url,
           order,
         }));
       }
+    }
+
+    if (params.get("solution") === "available") {
+      rows = rows.filter((row) => row.solutionUrl);
     }
 
     const preSelect = [
@@ -101,7 +94,6 @@
               (collection) => payload.collectionNames[collection] || collection,
             ),
       ),
-      pane(9, values("solution").map(solutionLabel)),
     ].filter(Boolean);
 
     const columns = [
@@ -153,38 +145,22 @@
           searchPanes: { orthogonal: "sp", show: !collectionMode },
         },
         { data: "section", visible: false, searchable: false },
-        {
-          data: "solutionStatus",
-          visible: false,
-          searchPanes: { show: true },
-        },
         { data: "order", visible: false, searchable: false },
     ];
-    // A pane over a column no loaded row fills would list only an empty-table
-    // row (collection mode loads one source, which may carry no year).
     columns.forEach((column) => {
       if (!column.searchPanes?.show) return;
       const filled = rows.some((row) => [].concat(row[column.data] ?? []).some((value) => value !== ""));
       if (!filled) column.searchPanes.show = false;
     });
     const unmatched = unmatchedValues(rows, columns, preSelect);
-    // A known solution status with no rows is a count of zero, not a bad filter.
-    const onlySolution =
-      preSelect.length === 1 &&
-      preSelect[0].column === 9 &&
-      unmatched.every((value) => value === "Solved" || value === "Unsolved");
-    const emptyProblems = onlySolution
-      ? `No ${unmatched.join(" or ").toLowerCase()} problems.`
-      : emptyMessage("problems", unmatched);
-
     const table = new DataTable(problemTable, {
       data: unmatched.length ? [] : rows,
-      language: unmatched.length ? { emptyTable: emptyProblems } : {},
+      language: unmatched.length ? { emptyTable: emptyMessage("problems", unmatched) } : {},
       deferRender: true,
       pageLength: 50,
       lengthMenu: [25, 50, 100],
       search: { search: params.get("q") || "" },
-      order: [[10, "asc"]],
+      order: [[9, "asc"]],
       columns,
       rowGroup: collectionMode ? { dataSrc: "section" } : false,
       searchPanes: {
@@ -304,7 +280,7 @@
         },
         { data: "institution", searchPanes: { show: true } },
         { data: "year", searchPanes: { show: true } },
-        { data: "worked", searchPanes: { show: false } },
+        { data: "problemCount", searchPanes: { show: false } },
         { data: "order", visible: false, searchable: false },
     ];
     const unmatched = unmatchedValues(payload.rows, columns, preSelect);

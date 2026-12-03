@@ -157,12 +157,6 @@ sections:
     return work
 
 
-# Parametrized over the *schema union*, not over the fixture directory. Driving
-# it from the directory meant a kind with no fixture was simply never tested,
-# and the gap was covered by a separate assertion that the fixture set was
-# complete -- which proved something about the test suite rather than about the
-# compiler. Now a kind added to the union with no fixture fails as an unparseable
-# kind, which is a claim about behaviour.
 @pytest.mark.parametrize("kind", sorted(card_kinds()))
 def test_every_kind_parses(kind: str) -> None:
     """Each kind individually, so a failure names the kind that broke."""
@@ -308,8 +302,6 @@ def test_compilation_sections_are_the_collection_listing_and_central_problem_ind
     assert item["meta"]["collection_section"] == "Day 1"
     assert item["meta"]["collection_locator"] == ""
 
-    # A compilation names its institution as an exam does, and the browser and
-    # source table carry the vocabulary's name for it.
     assert parsed.source.institution == "uga"
     assert item["filters"]["institution"] == ["University of Georgia"]
     sources = {row["id"]: row for row in json.loads((work / "build" / "quarto" / "_site" / "sources.json").read_text())["rows"]}
@@ -340,11 +332,10 @@ def test_compilation_section_may_list_a_collection_without_putting_it_in_problem
     rows = con.execute("select section_name, problem_id from collection_problems where collection_id='SRC-NEIL-NESTED'").fetchall()
     assert rows == [("Day 1", "SRC-UGA-FIX")]
 
-    # The compilation's count is its child's problems: P-INDEXP and E-CENTER.
     nested_html = (work / "build" / "quarto" / "_site" / "source" / "SRC-NEIL-NESTED.html").read_text()
     assert '<div class="collection-count" data-pagefind-ignore="">\n<p>2 problems.</p>' in nested_html
     sources = {row["id"]: row for row in json.loads((work / "build" / "quarto" / "_site" / "sources.json").read_text())["rows"]}
-    assert sources["SRC-NEIL-NESTED"]["worked"].endswith(" / 2 solved")
+    assert sources["SRC-NEIL-NESTED"]["problemCount"] == 2
 
 
 def test_compilation_rejects_problems_and_sections(tmp_path: Path) -> None:
@@ -426,7 +417,6 @@ def test_collection_page_lists_problems_and_links_the_central_browser(collection
     assert "Problem 3" in exam_qmd
     assert "problems.html?collection=SRC-UGA-LIST" in exam_qmd
 
-    # The count is singular, and outside the paragraph the drop cap takes.
     exam_html = (work / "build" / "quarto" / "_site" / "exam" / "SRC-UGA-LIST.html").read_text()
     assert '<div class="collection-count" data-pagefind-ignore="">\n<p>1 problem.</p>' in exam_html
 
@@ -454,15 +444,13 @@ def test_collection_page_renders_provenance_links(collections_site: Path) -> Non
     exam_html = (work / "build" / "quarto" / "_site" / "exam" / "SRC-UGA-FIX.html").read_text()
     assert "<dt>Area</dt><dd>Algebra</dd>" in exam_html
     assert "<dt>Topics</dt><dd>Groups</dd>" in exam_html
-    assert "<dt>Status</dt><dd>draft</dd>" in exam_html
+    assert "<dt>Status</dt>" not in exam_html
     assert "<dt>Source</dt>" in exam_html
     assert 'href="https://www.math.uga.edu/past-qualifying-exams-1" aria-label="past-qualifying-exams-1: Source"' in exam_html
     assert 'href="https://www.math.uga.edu/sites/default/files/inline-files/8000e.pdf" aria-label="8000e: PDF source"' in exam_html
     assert 'href="../assets/attachments/fixture-paper.pdf" aria-label="fixture-paper: PDF source"' in exam_html
-    # The extraction beside the PDF is the chip's target, not the bulk extracted/ copy.
     assert 'href="../assets/attachments/fixture-paper_extracted.md" aria-label="fixture-paper: Markdown extraction"' in exam_html
     assert "extracted/fixture-paper.md" not in exam_html
-    # Several documents: each chip group is preceded by its document's name, once.
     assert exam_html.count('<span class="page-source-document">fixture-paper</span>') == 1
     assert ">assets/attachments/fixture-paper.pdf<" not in exam_html
     local_pdf = work / "assets" / "attachments" / "fixture-paper.pdf"
@@ -501,9 +489,6 @@ def test_each_source_variant_lands_in_its_own_table(built_fixture: Path) -> None
             assert not spilled, f"{variant} must not also appear in {other}: {spilled}"
 
 
-# The audit block: who wrote the solution, who checked the statement against the
-# original source, whether that check required correcting the authored statement,
-# who reviewed the solution, and when each of those happened.
 AUDIT_BLOCK = """review: draft
 audit:
 - event: solution-written
@@ -667,9 +652,6 @@ def test_appearance_comment_belongs_to_the_collection(collections_site: Path) ->
         ("SRC-UGA-FIX", "E-CENTER", None),
     ]
 
-    # Both numbers reach the reader, each next to the source that uses it. An
-    # entry with no comment names its collection alone: a position in the list
-    # is not a locator the source printed.
     appearances = (work / "build" / "quarto" / "_site" / "tag" / "P-INDEXP.html").read_text()
     assert "Algebra homework 3, Spring 2020, Problem 5" in appearances
     assert "UGA Algebra qualifying exam, Spring 2019, Problem 6" in appearances
@@ -679,7 +661,7 @@ def test_appearance_comment_belongs_to_the_collection(collections_site: Path) ->
     assert '<div class="card-statement">' in uncommented
     assert "<dt>Area</dt>" in uncommented
     assert "<dt>Topics</dt>" in uncommented
-    assert "<dt>Status</dt>" in uncommented
+    assert "<dt>Status</dt>" not in uncommented
 
 
 def test_textbook_source_is_not_exam_metadata_and_stays_separate_from_guide_appearances(collections_site: Path) -> None:
