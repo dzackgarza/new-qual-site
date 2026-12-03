@@ -51,13 +51,11 @@ from .tex import mark_definienda
 WIKI_BATCH_SIZE = 8
 
 
-# citeproc reports a key no entry defines as a warning and renders it as
-# `**key?**`, which would reach the page. The message is the only place the key
-# is named, so the warning is classified rather than the AST inspected.
 CITEPROC_MISSING = "Citeproc: citation "
 
 
 def _citation_diagnostic(warning: str, path: Path) -> Diagnostic:
+    """Classify citeproc warnings, whose message identifies the missing citation key."""
     if warning.startswith(CITEPROC_MISSING):
         return Diagnostic(DiagnosticCode.UNKNOWN_CITATION, str(path), warning)
     return Diagnostic(DiagnosticCode.READER_WARNING, str(path), warning)
@@ -75,15 +73,13 @@ class WikiPage:
     topics: tuple[str, ...]
 
 
-# Obsidian anchors a block by putting `^<id>` on the line after it. Pandoc has
-# no such syntax and reads it as an ordinary paragraph, so the marker reached the
-# page as literal text and every `...#^<id>` link into it dangled.
 BLOCK_MARKER = re.compile(r"\A\^[0-9a-zA-Z]+\Z")
 
 
 def anchor_block_markers(element: pf.Element, doc: pf.Doc) -> pf.Element | pf.RawBlock:
     """Turn a block-id marker paragraph into the anchor it was standing in for.
 
+    Pandoc does not recognize the Obsidian marker syntax.
     The anchor keeps the marker's own spelling, `^<id>`, so the authored links
     resolve as written instead of every one of them needing a rewrite.
     """
@@ -96,9 +92,6 @@ def anchor_block_markers(element: pf.Element, doc: pf.Doc) -> pf.Element | pf.Ra
     return pf.RawBlock(f'<span id="{head.text}"></span>', format="html")
 
 
-# `\cref[label]{text}` is a LaTeX cross-reference. Pandoc reads it as raw TeX
-# and the HTML writer drops raw TeX whole, so both the reference and the words
-# it was made of left the page -- ten of them as empty list items.
 CREF = re.compile(r"\\cref\[([^\]]*)\]\{([^}]*)\}")
 
 
@@ -116,6 +109,7 @@ def _text_inlines(text: str) -> list[pf.Inline]:
 def unpack_cross_references(element: pf.Element, doc: pf.Doc) -> pf.Element | list[pf.Inline]:
     """Replace a `\\cref` with the words it displays.
 
+    Pandoc reads the reference as raw TeX, which the HTML writer drops.
     It is not turned into a link. The labels these name -- `CauchyTheorem` and
     the like -- are defined nowhere: `\\label{}` does not occur in `wiki/` at
     all, so there is no target to resolve against, and choosing which page each
@@ -139,17 +133,13 @@ def discover(root: Path) -> list[Path]:
     return sorted(root.rglob("*.md"))
 
 
-# A page's filename is authored for Obsidian, where "992 Extra_Questions.md" is
-# ordinary, and it became the URL a reader copies: literal spaces and mixed case,
-# percent-encoded on the way out. The filename stays as authored and the route is
-# slugged, so the source keeps reading like the vault and the URL keeps reading
-# like a URL.
 SLUG_SEPARATORS = re.compile(r"[\s_]+")
 SLUG_DROP = re.compile(r"[^a-z0-9-]+")
 SLUG_RUNS = re.compile(r"-{2,}")
 
 
 def slug(name: str) -> str:
+    """Keep authored filenames intact while producing readable URL components."""
     slug = SLUG_RUNS.sub("-", SLUG_DROP.sub("-", SLUG_SEPARATORS.sub("-", name.casefold()))).strip("-")
     if not slug:
         raise ValueError(f"page name slugs to nothing: {name!r}")
@@ -221,18 +211,14 @@ def _topics(metadata: dict[str, object], path: Path) -> tuple[str, ...] | Diagno
     return tuple(cast(list[str], topics))
 
 
-# `[[page]]: some words` reads to Markdown as a link reference definition --
-# `[` followed by `[page]: some words` -- so the reader consumes the line and
-# the item renders empty. The words are not dropped by a filter here; they never
-# survive parsing, which is why nothing downstream notices. Four list items on
-# three pages were silently blank before this check existed. A definition only
-# starts a block, so the pattern is anchored after indentation, list markers and
-# block-quote markers; mid-paragraph `[[page]]: words` renders intact.
 SWALLOWED_BY_REFERENCE_DEFINITION = re.compile(r"^[ \t]*(?:(?:[-*+>]|\d+[.)])[ \t]+)*\[\[[^\]]*\]\]\s*:")
 
 
 def validate_wiki_sources(root: Path) -> list[Diagnostic]:
-    """Authored spellings the Markdown reader throws away without complaining."""
+    """Reject block-start wikilink colons swallowed as Markdown link definitions.
+
+    Mid-paragraph wikilink colons survive parsing and are valid.
+    """
     errors: list[Diagnostic] = []
     for path in discover(root):
         for number, line in enumerate(path.read_text().splitlines(), start=1):
@@ -396,12 +382,11 @@ def _resolved_or_dropped(page: WikiPage, fragment: str, unresolved: list[str]) -
     return ""
 
 
-# Pandoc's smart punctuation turns the apostrophe in a heading into `’`, and the
-# link into that heading is still typed with `'`. The two spell one heading.
 SMART_PUNCTUATION = str.maketrans({"’": "'", "‘": "'", "“": '"', "”": '"', "–": "-", "—": "-"})
 
 
 def _fragment_key(value: str) -> str:
+    """Match typed heading punctuation against Pandoc smart punctuation."""
     return value.translate(SMART_PUNCTUATION).strip().casefold()
 
 
@@ -475,6 +460,7 @@ def _page_target(
     by_normalized: dict[str, list[WikiPage]],
     by_stem: dict[str, list[WikiPage]],
 ) -> WikiPage:
+    """Resolve a qualified path exactly; never fall back to an unrelated stem."""
     key = _normal_key(urlsplit(raw).path)
     if key.endswith(".html"):
         key = key.removesuffix(".html")
@@ -509,8 +495,6 @@ def _page_target(
         return normalized_matches[0]
     if len(normalized_matches) > 1:
         raise AmbiguousPageReference(raw)
-    # A path names one page; matching only its last component would send
-    # `algebraic-geometry/toric/examples` to `topology/point-set/examples`.
     if "/" in urlsplit(raw).path:
         raise MissingPageReference(raw)
     stem = Path(key).stem
@@ -529,12 +513,6 @@ def _page_target(
     raise MissingPageReference(raw)
 
 
-# A citation is still a `Cite` at this point. citeproc ran with
-# `link-citations`, so every key a citation names, each key of
-# `[@Hat02; @Mun00]` included, is its own `Link` to `#ref-<key>` inside the
-# `Cite`. The textbook collection cards are keyed on the same string,
-# uppercased; a key with no textbook card goes to its entry on the site
-# bibliography page, which carries the same `ref-<key>` anchors.
 TEXTBOOK_CARD = "SRC-TEXT-{}"
 BIBLIOGRAPHY_PAGE = "bibliography.html"
 CITATION_ANCHOR = "#ref-"
@@ -543,6 +521,7 @@ CITATION_ANCHOR = "#ref-"
 def _cited_work_links(
     card_target: Callable[[str], str | None],
 ) -> Callable[[pf.Element, pf.Doc], None]:
+    """Route each citeproc citation anchor to its collection or bibliography entry."""
     def visit(element: pf.Element, doc: pf.Doc) -> None:
         del doc
         if not isinstance(element, pf.Link) or not isinstance(element.parent, pf.Cite):
@@ -577,11 +556,6 @@ def _asset_target(raw: str, assets: AssetCatalog) -> Path:
     return Path("assets") / source.relative_to(assets.root)
 
 
-# The pages of the site that are neither cards nor wiki pages. A wiki page that
-# names one is pointing out of the wiki; without this the resolver reads the
-# name as a missing wiki page and fails the build. Written site-root-relative,
-# which is the form `write_page` turns into a URL from wherever the page sits.
-# `index.html` is not here: the wiki has one of its own.
 SITE_PAGES = frozenset({"problems.html", "generate.html", "sources.html", "guides.html", BIBLIOGRAPHY_PAGE})
 
 
@@ -595,6 +569,10 @@ def _canonical_target(
     assets: AssetCatalog,
     unresolved: list[str],
 ) -> str:
+    """Resolve local targets to site-root routes, preserving exact dotted card IDs.
+
+    Site pages are distinct from wiki pages; the wiki owns its own index.
+    """
     parsed = urlsplit(raw)
     if parsed.scheme or parsed.netloc or raw.startswith(("#", "data:", "mailto:")):
         return raw
@@ -602,8 +580,6 @@ def _canonical_target(
     if path in SITE_PAGES:
         return path
     if path in card_routes:
-        # Exact card id: dotted ids like E-SS1.EX-19 are card ids, not paths,
-        # so stem-stripping below would truncate them at the last dot.
         return card_routes[path].as_posix()
     card_key = Path(_normal_key(path)).stem
     if path.startswith("tag/"):
@@ -624,20 +600,8 @@ def _canonical_target(
     return target
 
 
-# A card title is a sentence of mathematics often enough -- "A set $U \\subseteq
-# X$ is closed in $X$ iff ..." -- and it becomes the text of the link that names
-# the card. MathJax typesets inside the anchor, so the link decoration runs
-# through subscripts and the operator spacing opens up around it. The class says
-# which anchors those are; `styles.css` owns what to do about it.
 MATH_LINK_CLASS = "qual-link-math"
 
-# A link to a wiki path that names no page is a page the book still owes, the
-# red link of a wiki: a chapter's syllabus links each topic to its entry page
-# before the page is written. Only a path reference qualifies -- one with a
-# directory in it, the form `STYLE-09` prescribes for page links. A bare name
-# is a card id or a page stem, and one that resolves to nothing is a typo, so
-# it stays an error. The reference renders as text the reader can see is not
-# yet a page, and every one is named on stderr.
 UNWRITTEN_PAGE_CLASS = "qual-link-unwritten"
 
 
@@ -694,7 +658,11 @@ def resolve_links(
     card_titles: dict[str, str],
     assets: AssetCatalog,
 ) -> list[Diagnostic]:
-    """Resolve every local page/card/asset link in-place; return failures."""
+    """Resolve local page/card/asset links in-place; return failures.
+
+    A qualified missing page is marked as unwritten; an unknown bare name
+    is an error. The math-link class supports decoration around MathJax text.
+    """
 
     by_key, by_normalized, by_stem = _page_indexes(pages)
     pages_by_route = {page.route.as_posix(): page for page in pages}
@@ -779,7 +747,12 @@ def resolve_links(
 
 
 def link_targets(pages: list[WikiPage]) -> dict[str, Path]:
-    return {page.route.as_posix(): page.route for page in pages}
+    """Map emitted routes and qualified authored wiki paths to their actual destinations."""
+    targets = {page.route.as_posix(): page.route for page in pages}
+    for page in pages:
+        if page.source_rel.parent != Path("."):
+            targets.setdefault(page.source_rel.with_suffix("").as_posix(), page.route)
+    return targets
 
 
 def _link_paths(page: WikiPage) -> list[str]:
