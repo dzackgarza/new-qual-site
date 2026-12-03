@@ -48,8 +48,7 @@ create table cards (
 -- order. Derived at build time from the README, never authored on the card.
 -- `covers` is the row's own word for what it proves: `the statement` or `part`.
 create table card_certificates (card_id text not null, ordinal integer not null, file text not null, tool text not null, covers text not null);
--- A problem's audit events, in the order authored. Dates are ISO strings so a
--- page can print one without guessing its type.
+-- A problem's private audit events, in the order authored, with ISO dates.
 create table card_audit (card_id text not null, ordinal integer not null, event text not null, actor text not null, date text not null, note text);
 create table classifications (card_id text not null, axis text not null, term text not null);
 create table relations (source_id text not null, kind text not null, target_id text not null);
@@ -165,9 +164,6 @@ def validate(
             )
         by_id[p.card.id] = p
 
-    # The registry's own checks — unknown cards, dead links, unnamed coverage and
-    # rows in a section that certifies nothing — live with the registry, so the
-    # proof-artifact entry point runs the same rules without the pandoc build.
     errors.extend(certificate.registry_errors(root, certificates or {}, set(by_id)))
 
     for p in parsed:
@@ -185,7 +181,6 @@ def validate(
                     )
                 )
         if isinstance(p.card, CollectionCard):
-            # One registry check per variant, matching the union.
             source = p.card.source
             institution = source.institution if isinstance(source, (ExamSource, CompilationSource)) else None
             if institution is not None and institution not in vocab["institutions"]:
@@ -276,10 +271,6 @@ def build(
         certified = certificates.get(c.id, ())
         con.execute(
             "insert into cards values (?,?,?,?,?,?,?,?,?,?)",
-            # ponytail: JSON in one column, not a side table like `classifications`.
-            # Prompts are only ever read back whole and in order, and the side
-            # tables carry no position column -- ordering them would mean adding
-            # one, which is more invention than a `json.loads` on the way out.
             (
                 c.id,
                 c.kind,
@@ -287,8 +278,6 @@ def build(
                 getattr(c, "slogan", None),
                 json.dumps([typeset_dashes(prompt) for prompt in c.prompts]),
                 c.review,
-                # The reader-facing status. Derived here once so the page, the
-                # listing counts and the crawler read the same word.
                 certificate.status(c.review, certified),
                 p.source_path,
                 p.ast,

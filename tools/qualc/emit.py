@@ -793,7 +793,6 @@ class CardPageData:
     backlinks: dict[str, list[sqlite3.Row]]
     solved: frozenset[str]
     certificates: dict[str, list[sqlite3.Row]]
-    audit: dict[str, list[sqlite3.Row]]
 
 
 def load_card_page_data(con: sqlite3.Connection) -> CardPageData:
@@ -867,9 +866,6 @@ def load_card_page_data(con: sqlite3.Connection) -> CardPageData:
     certificates: dict[str, list[sqlite3.Row]] = {}
     for row in _rows(con, "select card_id, file, tool, covers from card_certificates order by card_id, ordinal"):
         certificates.setdefault(row["card_id"], []).append(row)
-    audit: dict[str, list[sqlite3.Row]] = {}
-    for row in _rows(con, "select card_id, event, actor, date, note from card_audit order by card_id, ordinal"):
-        audit.setdefault(row["card_id"], []).append(row)
     return CardPageData(
         terms=terms,
         facets=facets,
@@ -877,7 +873,6 @@ def load_card_page_data(con: sqlite3.Connection) -> CardPageData:
         backlinks=backlinks,
         solved=solved,
         certificates=certificates,
-        audit=audit,
     )
 
 
@@ -1158,60 +1153,7 @@ def _asked_meta(data: CardPageData, card: sqlite3.Row, area_names: dict[str, str
         meta["certificates"] = [
             {"file": row["file"], "tool": row["tool"], "covers": row["covers"]} for row in certificates
         ]
-    audit = _page_rows(data.audit, card["id"])
-    if audit:
-        meta["audit"] = [{"date": row["date"], "event": row["event"], "by": row["actor"], "note": row["note"]} for row in audit]
     return meta
-
-
-_MONTHS = (
-    "January",
-    "February",
-    "March",
-    "April",
-    "May",
-    "June",
-    "July",
-    "August",
-    "September",
-    "October",
-    "November",
-    "December",
-)
-
-
-def _human_date(iso: str) -> str:
-    """`2026-02-11` as `11 February 2026`; anything else stays as written."""
-    parts = iso.split("-")
-    if len(parts) != 3 or not all(part.isdigit() for part in parts):
-        return iso
-    year, month, day = (int(part) for part in parts)
-    if not 1 <= month <= 12:
-        return iso
-    return f"{day} {_MONTHS[month - 1]} {year}"
-
-
-def _audit_json(rows: list[sqlite3.Row]) -> list[dict]:
-    """The card's dated audit events, at the foot of its page.
-
-    The list is what the audit trail is for: who did what to this card, and
-    when. It sits after the mathematics rather than in the header band because
-    the notes are paragraphs, and a reader who came for the problem should reach
-    it last.
-    """
-    if not rows:
-        return []
-    items = []
-    for row in rows:
-        note = f'<span class="audit-note">{html.escape(row["note"])}</span>' if row["note"] else ""
-        items.append(
-            f'<li><time datetime="{html.escape(row["date"], quote=True)}">{html.escape(_human_date(row["date"]))}</time> '
-            f'<span class="audit-event">{html.escape(row["event"])}</span> '
-            f'<span class="audit-by">{html.escape(row["actor"])}</span>'
-            f"{note}</li>"
-        )
-    block = f'<section class="audit-events"><h2>Audit trail</h2><ol>{"".join(items)}</ol></section>'
-    return [{"t": "RawBlock", "c": ["html", block]}]
 
 
 def asked_json(
@@ -1240,7 +1182,6 @@ def asked_json(
             wiki_mentions.get(card["id"], []),
         )
     )
-    body.extend(_audit_json(_page_rows(data.audit, card["id"])))
     return _asked_meta(data, card, area_names), body
 
 
