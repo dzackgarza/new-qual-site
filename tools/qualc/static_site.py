@@ -10,7 +10,7 @@ from datetime import UTC, datetime
 from functools import cache
 from html import escape, unescape
 from pathlib import Path
-from typing import Literal, assert_never, cast
+from typing import Literal, assert_never
 from urllib.parse import quote, unquote, urlsplit
 
 from .certificates import Certificate
@@ -353,9 +353,18 @@ def _metadata(meta: dict[str, object], relative_path: Path) -> str:
         value = meta.get(key)
         if isinstance(value, str) and value:
             rows.append(f'<div class="page-fact"><dt>{escape(label)}</dt><dd>{escape(value)}</dd></div>')
-    records = cast(list[dict[str, str]], meta.get("certificates", []))
-    certificates = tuple(Certificate(file=item["file"], tool=item["tool"], covers=item["covers"]) for item in records)
-    references = _proof_references(certificates, relative_path)
+    records = meta.get("certificates", [])
+    certificates: list[Certificate] = []
+    if not isinstance(records, list):
+        raise ValueError("Expected a list of certificate records")
+    for item in records:
+        if not isinstance(item, dict):
+            raise ValueError("Expected a certificate record")
+        file, tool, covers = item.get("file"), item.get("tool"), item.get("covers")
+        if not isinstance(file, str) or not isinstance(tool, str) or not isinstance(covers, str):
+            raise ValueError("Certificate records require file, tool, and covers strings")
+        certificates.append(Certificate(file=file, tool=tool, covers=covers))
+    references = _proof_references(tuple(certificates), relative_path)
     if references:
         rows.append(references)
     links = _source_links(meta, relative_path)
