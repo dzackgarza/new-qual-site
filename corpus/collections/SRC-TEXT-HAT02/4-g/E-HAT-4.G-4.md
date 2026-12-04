@@ -71,6 +71,18 @@ audit:
     removed. Not checked: no certificate; the infinite-$J(e)$ case, and the comparison between the
     realization of the subcomplex diagram and that of any open thickening of the cover, are not
     written out.
+- event: solution-written
+  by: chatgpt
+  date: 2026-12-04
+  note: >-
+    Replaced the invalid skeletal pushout proof and its finiteness restriction for
+    issue #202. Verified Exercise 4 and Propositions 4G.1–4G.2 and Corollary 4G.3 in
+    Hatcher, and the common neighborhood construction and intersection identity in
+    his Appendix, Proposition A.5 and the following paragraph. The proof now
+    compares the canonical projections for the subcomplex cover and its open
+    thickening over the same nerve. Ramras, Variations on the Nerve Theorem,
+    Definition 5.1 and Proposition 5.4, independently confirms the neighborhood
+    properties (DOI 10.1007/s00454-025-00809-3). The exercise statement is unchanged.
 ---
 
 ::: {.problem}
@@ -79,65 +91,74 @@ Show that Proposition 4G.2 and its corollary hold also for CW complexes and cove
 :::
 
 ::: {.solution}
-No retained solution set covers this exercise: Sam's set stops at §4.3, and the retained sets that reach further record no solution for §4.G. The argument is the card's own, from Proposition 4G.1, Proposition 4G.2, Corollary 4G.3 and Proposition 0.18.
+
+Let $\mathcal K=(K_i)_{i\in I}$ be any indexed cover of the CW complex $X$ by subcomplexes. For each nonempty finite $\sigma\subseteq I$, put $K_\sigma=\bigcap_{i\in\sigma}K_i$. The nerve $N(\mathcal K)$ has simplices precisely those $\sigma$ with $K_\sigma\ne\varnothing$. Its barycentric subdivision is the base of the complex of spaces $X_{\mathcal K}$, with vertex spaces $K_\sigma$ and maps $K_\sigma\hookrightarrow K_\tau$ for nonempty $\tau\subseteq\sigma$. The realization $\Delta X_{\mathcal K}$ can be described as the quotient of the disjoint union of the products $K_\sigma\times\Delta^\sigma$, where $\Delta^\sigma$ is the simplex on $\sigma$, glued along the faces by the inclusions of intersections [@Hat02, Proposition 4G.2]. Write $p_{\mathcal K}:\Delta X_{\mathcal K}\to X$ for the map induced by the first-coordinate projections followed by inclusion into $X$. Use the same notation for an open cover.
 
 ::: pf
 
-::: {.pf-step #setup}
-Let $X$ be a CW complex covered by a family of subcomplexes $X_i$, $i\in I$, such that each cell of $X$ lies in only finitely many of the $X_i$; for a finite nonempty $\sigma\subset I$ let $X_\sigma=\bigcap_{i\in\sigma}X_i$, a subcomplex, and let $p:\Delta X_{\mathcal U}\to X$ be the realization of the diagram $\{X_\sigma\}$, the map that forgets the simplex coordinate.
+::: {.pf-step #neighborhoods}
+
+There is an assignment $A\mapsto U(A)$ on subcomplexes of $X$ such that $U(A)$ is open, $A\hookrightarrow U(A)$ is a homotopy equivalence, $U(\varnothing)=\varnothing$, and
+$$
+U\left(\bigcap_{j=1}^m A_j\right)=\bigcap_{j=1}^m U(A_j)
+\qquad(m\geq 1)
+$$
+for all finite families of subcomplexes.
 
 ::: pf-proof
-The realization is the one of §4.G: over a simplex $\sigma$ of the nerve it is the iterated mapping cylinder of the string of inclusions $X_{\sigma_0}\hookleftarrow\cdots$ read from the diagram of finite intersections, and $p$ is the map to $X$ which is the inclusion on each vertex space. The hypothesis that each cell lies in finitely many members is what makes the index sets $J(e)$ of step [](#cell){.pf-ref} finite; the printed exercise states only that the cover is by subcomplexes, and Hatcher's hint that CW complexes are paracompact supplies local finiteness of the cover, which implies the hypothesis for a locally finite cover. With infinitely many members through one cell the same proof runs with an infinite simplex in place of $K_e$, which is also contractible, but the card proves the finite case.
-:::
+
+Fix characteristic maps for every cell of $X$ and use the neighborhoods $U(A)=N_\varepsilon(A)$ from [@Hat02, Proposition A.5], with $\varepsilon_\alpha=1/2$ for every cell and every $A$. These are open neighborhoods that deformation retract onto $A$. In dimension zero the construction starts with $A\cap X^0$; at each positive-dimensional cell not belonging to $A$, it adds only the outer radial collar lying over points of the previously constructed neighborhood in the boundary's image. Consequently the construction adds nothing for $A=\varnothing$.
+
+For the same choices of characteristic maps and radii, the intersection identity $N_\varepsilon(A)\cap N_\varepsilon(B)=N_\varepsilon(A\cap B)$ for subcomplexes $A,B$ is stated immediately after [@Hat02, Proposition A.5]. Induction on $m$ gives the displayed identity, since finite intersections of subcomplexes are again subcomplexes. In particular the assignment is order-preserving: if $A\subseteq B$, then $U(A)=U(A)\cap U(B)$.
+
 :::
 
-::: {.pf-step #cell}
-For a cell $e$ of $X$, $J(e)=\{i:e\subset X_i\}$ is finite, and $p^{-1}(\operatorname{int}e)$ is homeomorphic to $\operatorname{int}e\times K_e$ over $\operatorname{int}e$, where $K_e$ is the simplex on the nonempty finite subsets of $J(e)$; hence $p$ restricts to a homotopy equivalence over $\operatorname{int}e$.
-
-::: pf-proof
-$e\subset X_i$ holds if and only if $\operatorname{int}e\subset X_i$, because $X_i$ is a subcomplex, so $J(e)$ is the set of members containing $e$. A finite $\sigma$ satisfies $e\subset X_\sigma$ exactly when $\sigma\subset J(e)$, so the pieces of the realization lying over $\operatorname{int}e$ are the products $\operatorname{int}e\times\operatorname{int}\Delta^{\cardinality{\sigma}-1}$ over the nonempty finite $\sigma\subset J(e)$, glued along the face inclusions, and their union is $\operatorname{int}e\times K_e$. The simplex $K_e$ is contractible, so the projection $\operatorname{int}e\times K_e\to\operatorname{int}e$ is a homotopy equivalence.
-:::
 :::
 
-::: {.pf-step #attach}
-Let $Y^n=p^{-1}(X^n)$. Then $Y^n$ is obtained from $Y^{n-1}$ by attaching $K_e\times D^n$ along $K_e\times S^{n-1}$ for each $n$-cell $e$, and the attaching map for $e$ is homotopic, as a map into $Y^{n-1}$, to one that ignores the factor $K_e$.
+::: {.pf-step #comparison}
+
+The cover $\mathcal U=(U(K_i))_{i\in I}$ is open, has the same nerve as $\mathcal K$, and the inclusions of intersections induce a homotopy equivalence $f:\Delta X_{\mathcal K}\to\Delta X_{\mathcal U}$.
 
 ::: pf-proof
-A point of $X^n$ lies either in $X^{n-1}$ or in the interior of a single $n$-cell, so $Y^n$ is the union of $Y^{n-1}$ and the pieces $K_e\times D^n$ of step [](#cell){.pf-ref}; what a piece contributes over the boundary sphere is the fibre over the boundary, which is $K_e$ again by the same computation with $\operatorname{int}e$ replaced by a point of the boundary, and it is attached by the face inclusions into the simplices of the nerve, giving a map $K_e\times S^{n-1}\to Y^{n-1}$. Since $K_e$ is contractible, the projection $K_e\times S^{n-1}\to S^{n-1}$ is a homotopy equivalence, and the attaching map is homotopic to the composite $K_e\times S^{n-1}\to S^{n-1}\to X^{n-1}\subset Y^{n-1}$ that it induces at a point of $K_e$.
-:::
+
+Every $K_i$ is contained in $U(K_i)$, so these open sets cover $X$. For each nonempty finite $\sigma\subseteq I$, step [](#neighborhoods){.pf-ref} gives
+$$
+U_\sigma=\bigcap_{i\in\sigma}U(K_i)=U(K_\sigma).
+$$
+Hence $U_\sigma$ is empty if and only if $K_\sigma$ is empty. The nerves agree as simplicial complexes on the same index set. For every simplex $\sigma$ of this nerve, the inclusion $j_\sigma:K_\sigma\hookrightarrow U_\sigma$ is a homotopy equivalence by step [](#neighborhoods){.pf-ref}. For each face $\tau\subseteq\sigma$, the square formed by $j_\sigma,j_\tau$ and the two face inclusions commutes, since all four maps are inclusions into subspaces of $X$. These inclusions therefore give a map of complexes of spaces over the common barycentric subdivision. By [@Hat02, Proposition 4G.1], the induced map $f$ is a homotopy equivalence.
+
 :::
 
-::: {.pf-step #pushout}
-If $A\hookrightarrow B$ is a cofibration and $A\to A'$ is a homotopy equivalence, then the map $A'\to B\cup_A A'$ into the pushout is a homotopy equivalence.
-
-::: pf-proof
-Let $g:A'\to A$ be a homotopy inverse and $H$ a homotopy from $g$ followed by the map $A\to A'$ to the identity of $A'$. By the homotopy extension property of the cofibration, applied to the map $A\times I\to A'$ given by $H$ on $A\times\{0\}$ and by $A\to A'$ on $A\times\{1\}$ extended constantly, the homotopy can be chosen to be stationary on the image of $A$ throughout; then $g$ and the given map $A\to A'$ are homotopic rel the image of $A$, and the two pushouts along homotopic maps are homotopy equivalent by Proposition 0.18. Taking $g$ to be the identity of $A$ on that image, the pushout $B\cup_A A'$ becomes $B\cup_A A$ with $A$ attached by the identity, and the map $A'\to B\cup_A A'$ is then homotopic to the map that sends $A'$ to $A\subset B$ by $g$ followed by the unit, whose composite with the map $B\cup_A A\to B$ is the identity, while the other composite is homotopic to the identity by the homotopy $H$ used on the $A'$ part and the identity on $B$.
-:::
 :::
 
-::: {.pf-step #induction}
-For each $n$, $p:Y^n\to X^n$ is a homotopy equivalence.
+::: {.pf-step #projection}
 
-::: pf-proof
-For $n=-1$ both spaces are empty. Suppose $p:Y^{n-1}\to X^{n-1}$ is a homotopy equivalence. By step [](#attach){.pf-ref} and Proposition 0.18, attaching the $n$-cells of $Y$ along maps homotopic to those that ignore the factors $K_e$ does not change the homotopy type, so $Y^n\simeq Y^{n-1}\cup_{X^{n-1}}X^n$; and the inclusion $X^{n-1}\hookrightarrow X^n$ is a cofibration, so step [](#pushout){.pf-ref} applied to $X^{n-1}\hookrightarrow Y^{n-1}$ gives $Y^{n-1}\cup_{X^{n-1}}X^n\simeq X^n$. The map $p$ realizes these equivalences, so it is a homotopy equivalence on the $n$-skeleton.
-:::
-:::
-
-::: {.pf-step #colimit}
-$p:\Delta X_{\mathcal U}\to X$ is a homotopy equivalence.
+The canonical map $p_{\mathcal K}:\Delta X_{\mathcal K}\to X$ is a homotopy equivalence.
 
 ::: pf-proof
-For each $k$, $\pi_k(\Delta X_{\mathcal U})=\varinjlim_n\pi_k(Y^n)$ and $\pi_k(X)=\varinjlim_n\pi_k(X^n)$, because a map from the compact space $S^k$ or $S^k\times I$ into a CW complex has image in a finite subcomplex (and so in some skeleton). By step [](#induction){.pf-ref} the maps $p_*:\pi_k(Y^n)\to\pi_k(X^n)$ are isomorphisms for all $n$, so on the direct limits $p_*$ is an isomorphism for every $k$, and $p$ is a homotopy equivalence by Theorem 4.5, the complexes being CW.
-:::
+
+The map $f$ of step [](#comparison){.pf-ref} sends a point represented by $(x,t)\in K_\sigma\times\Delta^\sigma$ to the point represented by $(j_\sigma(x),t)\in U_\sigma\times\Delta^\sigma$. Both projections send these representatives to $x\in X$; thus
+$$
+p_{\mathcal K}=p_{\mathcal U}\circ f.
+$$
+Every CW complex is paracompact, and $\mathcal U$ is an open cover, so $p_{\mathcal U}$ is a homotopy equivalence by [@Hat02, Proposition 4G.2]. The composite of this map and $f$ is a homotopy equivalence. Only finite intersections were used, so this argument applies to arbitrary indexed covers, including covers with infinitely many members containing a given cell.
+
 :::
 
-::: {.pf-step #nerve}
-If every nonempty $X_\sigma$ is contractible, then $X$ is homotopy equivalent to the realization of the nerve of the cover.
+:::
+
+::: pf-step
+
+If every nonempty finite intersection $K_\sigma$ is contractible, then $X$ is homotopy equivalent to the geometric realization of $N(\mathcal K)$.
 
 ::: pf-proof
-Choose $x_\sigma\in X_\sigma$ and let $c_\sigma:X_\sigma\to\{x_\sigma\}$ be the constant map, a homotopy equivalence; the $c_\sigma$ form a map of complexes of spaces from $\{X_\sigma\}$ to the constant diagram $\{*\}_\sigma$ over the same base, the nerve of the cover. Proposition 4G.1 states that a map of complexes of spaces which is a homotopy equivalence on every vertex space induces a homotopy equivalence of realizations, so $\Delta X_{\mathcal U}\simeq\Delta\{*\}$, and $\Delta\{*\}$ is the realization of the nerve. Composing with step [](#colimit){.pf-ref} gives $X\simeq N(\mathcal U)$, which is Corollary 4G.3 for covers by subcomplexes.
-:::
+
+Over the same barycentric subdivision, form the constant complex of spaces with one-point vertex spaces and identity edge maps. The unique maps $K_\sigma\to *$ commute with every face inclusion and are homotopy equivalences by the contractibility hypothesis. Applying [@Hat02, Proposition 4G.1] gives a homotopy equivalence from $\Delta X_{\mathcal K}$ to the realization of the constant complex of spaces. The latter realization is the geometric realization of the barycentric subdivision of $N(\mathcal K)$, homeomorphic to the geometric realization of the nerve itself. Combining this equivalence with step [](#projection){.pf-ref} proves the corollary [@Hat02, Corollary 4G.3].
+
 :::
 
 :::
+
+:::
+
 :::
