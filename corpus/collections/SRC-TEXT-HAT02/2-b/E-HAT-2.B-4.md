@@ -362,8 +362,6 @@ In the unit sphere $S^{p+q-1} \subset \RR^{p+q}$ let $S^{p-1}$ and $S^{q-1}$ be 
 :::
 
 ::: {.solution}
-The argument for part (a) is transcribed from the two published solutions named in the Sources remark at the end; the argument for part (b) is the card's own. Searches run on 2026-11-20 found no published proof of part (b) as printed — the queries and their negative results are recorded in the entry of that date in `COMPLAINTS.md` — so the obligation recorded there on 2026-11-16 stands. The book results used are Hatcher, *Algebraic Topology* (2002), §2.B Exercise 4, its printed hint §2.B Exercise 3, and Invariance of Domain, Theorem 2B.3.
-
 Write points of $S^{p+q-1}$ as $(x,y)\in\RR^p\oplus\RR^q$ and put $n=p+q$. Then
 $$
 S^{p-1}=\{(x,0):\norm{x}=1\},
@@ -372,7 +370,7 @@ S^{q-1}=\{(0,y):\norm{y}=1\},
 $$
 so $S^{p-1}\cap S^{q-1}=\emptyset$ and both are contained in $S^{n-1}$.
 
-The exercise is read as printed, for all $p,q\ge0$: at $p=0$ the sphere $S^{p-1}$ is the empty sphere $S^{-1}$ and $\partial D^0=\emptyset$, and at $q=0$ likewise, and step [](#degenerate){.pf-ref} settles those two cases. The rest of the argument assumes $p,q\ge1$, where $S^{p-1}$ and $S^{q-1}$ are nonempty spheres in $S^{n-1}$. The results of the book used are Exercise 3 of §2.B — for a pair of subspaces $(D,S)\subset(D^n,S^{n-1})$ homeomorphic to $(D^k,S^{k-1})$ with $D\cap S^{n-1}=S$, the inclusion $S^{n-1}-S\hookrightarrow D^n-D$ induces an isomorphism on homology — and Invariance of Domain, Theorem 2B.3, in the two degenerate cases. Part (a) is steps [](#s1){.pf-ref} and [](#s2){.pf-ref}, transcribed from the two published solutions named in the Sources remark at the end; part (b) is the rest, and no published proof of part (b) as printed was located.
+The statement is for all $p,q\ge0$: at $p=0$ the sphere $S^{p-1}$ is the empty sphere $S^{-1}$ and $\partial D^0=\emptyset$, and at $q=0$ likewise, and step [](#degenerate){.pf-ref} settles those two cases. The rest of the argument assumes $p,q\ge1$, where $S^{p-1}$ and $S^{q-1}$ are nonempty spheres in $S^{n-1}$. Two results of the book are used: Exercise 3 of §2.B [@Hat02, §2.B, Exercise 3] — for a pair of subspaces $(D,S)\subset(D^n,S^{n-1})$ homeomorphic to $(D^k,S^{k-1})$ with $D\cap S^{n-1}=S$, the inclusion $S^{n-1}-S\hookrightarrow D^n-D$ induces an isomorphism on homology — and, in the two degenerate cases, Invariance of Domain, Theorem 2B.3 [@Hat02, Theorem 2B.3].
 
 ::: pf
 
@@ -389,7 +387,7 @@ Write $X=S^{p+q-1}-S^{p-1}$, on which $y\ne0$, and put
 $$
 \phi(u,v)=\frac{(v,u)}{\sqrt{1+\norm{v}^2}},\qquad (u,v)\in S^{q-1}\times\RR^p .
 $$
-The vector $\phi(u,v)$ has norm one and its last $q$ coordinates are $u/\sqrt{1+\norm{v}^2}\ne0$, so $\phi$ maps into $X$, and it is continuous because the denominator never vanishes. These are the map and the observations of the solution to §2.B Exercise 4(a), where the formula is written out in coordinates as
+The vector $\phi(u,v)$ has norm one and its last $q$ coordinates are $u/\sqrt{1+\norm{v}^2}\ne0$, so $\phi$ maps into $X$, and it is continuous because the denominator never vanishes. These are the map and the observations of Koukpari's solution to §2.B Exercise 4(a) [@Kou24, §2.B Exercise 4(a)], where the formula is written out in coordinates as
 $$
 (s_{p+1},\ldots,s_{p+q},v_1,\ldots,v_p)\longmapsto\frac{(v_1,\ldots,v_p,s_{p+1},\ldots,s_{p+q})}{\sqrt{s_{p+1}^2+\cdots+s_{p+q}^2+v_1^2+\cdots+v_p^2}} .
 $$
@@ -401,9 +399,7 @@ which is continuous on $X$, and the two composites are the identity. For the fir
 $$
 \phi\phi^{-1}(x,y)=\frac{(x,y)}{\norm y\sqrt{1+\norm x^2/\norm y^2}}=\frac{(x,y)}{\sqrt{\norm y^2+\norm x^2}}=(x,y).
 $$
-That the inverse is continuous and that the composites are the identity is what that source leaves as "clearly we have a continuous map (with continuous inverse), since the denominator in the image is never zero", and it is checked here.
-
-tom Dieck, §2.8.3, displays the same homeomorphism, in the direction of $\phi$ and with the two blocks of coordinates in the opposite order: for $S^{m+n+1}\subset\RR^{m+1}\oplus\RR^{n+1}$ and $(m,n)=(q-1,p-1)$ his map is $(x,y)\mapsto(\sqrt{1-\norm y^2}\,x,y)$, restricted to $\norm y<1$, with $x$ the unit vector in the direction of the last $q$ coordinates of the image and $y$ the first $p$. The reparametrization $y\mapsto y/\sqrt{1+\norm y^2}$ of the $\RR^p$ factor, a homeomorphism of $\RR^p$ onto the open unit ball, carries his formula to $\phi$. The exponent printed there in the target, $S^m\times E^n$, is one too small; the statement in question and the correction are recorded in the Sources remark.
+tom Dieck, §2.8.3 [@Die08, §2.8.3], displays the same homeomorphism, in the direction of $\phi$ and with the two blocks of coordinates in the opposite order: for $S^{m+n+1}\subset\RR^{m+1}\oplus\RR^{n+1}$ and $(m,n)=(q-1,p-1)$ his map is $(x,y)\mapsto(\sqrt{1-\norm y^2}\,x,y)$, restricted to $\norm y<1$, with $x$ the unit vector in the direction of the last $q$ coordinates of the image and $y$ the first $p$; the target exponent of the source's statement, $S^m\times E^n$, is one short of the $E^{n+1}$ that formula uses. The reparametrization $y\mapsto y/\sqrt{1+\norm y^2}$ of the $\RR^p$ factor, a homeomorphism of $\RR^p$ onto the open unit ball, carries his formula to $\phi$.
 
 :::
 
@@ -415,7 +411,7 @@ Hence $S^{p+q-1}-S^{p-1}$ deformation retracts onto the coordinate sphere $S^{q-
 
 ::: pf-proof
 
-Under the homeomorphism $\phi$ of step [](#s1){.pf-ref} the coordinate sphere $S^{q-1}$ of $X$ corresponds to $S^{q-1}\times\{0\}$, because $\phi(u,0)=(0,u)$. The linear contraction $H(u,v,t)=(u,(1-t)v)$ retracts $S^{q-1}\times\RR^p$ onto that subspace through maps of it into itself and fixes it pointwise, so it is a deformation retraction; conjugating it by $\phi$ gives one of $X$ onto $S^{q-1}$. That is the argument of the solution to §2.B Exercise 4(a): $S^{q-1}\times\RR^p$ deformation retracts to $S^{q-1}\times\{0\}=S^{q-1}$, hence by that homeomorphism $X$ deformation retracts to $S^{q-1}$. It gives the $h$-equivalence of $X$ with $S^{q-1}$ stated in tom Dieck, §2.8.3.
+Under the homeomorphism $\phi$ of step [](#s1){.pf-ref} the coordinate sphere $S^{q-1}$ of $X$ corresponds to $S^{q-1}\times\{0\}$, because $\phi(u,0)=(0,u)$. The linear contraction $H(u,v,t)=(u,(1-t)v)$ retracts $S^{q-1}\times\RR^p$ onto that subspace through maps of it into itself and fixes it pointwise, so it is a deformation retraction; conjugating it by $\phi$ gives one of $X$ onto $S^{q-1}$. That is the argument of Koukpari's solution to §2.B Exercise 4(a) [@Kou24, §2.B Exercise 4(a)]: $S^{q-1}\times\RR^p$ deformation retracts to $S^{q-1}\times\{0\}=S^{q-1}$, hence by that homeomorphism $X$ deformation retracts to $S^{q-1}$. It gives the $h$-equivalence of $X$ with $S^{q-1}$ stated in tom Dieck, §2.8.3 [@Die08, §2.8.3].
 
 :::
 
@@ -432,7 +428,7 @@ $$
 g(\operatorname{int}D^q)=g(D^q)-g(\partial D^q)=g(D^q)-S^{q-1}=g(D^q)\cap\operatorname{int}D^q .
 $$
 
-*That set is open in $\operatorname{int}D^q$.* The interior $\operatorname{int}D^q$ is homeomorphic to $\RR^q$, and $g$ restricts to an injective continuous map of it into $\RR^q$; by Invariance of Domain, Theorem 2B.3, its image is open.
+*That set is open in $\operatorname{int}D^q$.* The interior $\operatorname{int}D^q$ is homeomorphic to $\RR^q$, and $g$ restricts to an injective continuous map of it into $\RR^q$; by Invariance of Domain, Theorem 2B.3 [@Hat02, Theorem 2B.3], its image is open.
 
 *It is closed in $\operatorname{int}D^q$.* The set $g(D^q)$ is compact, hence closed in the Hausdorff space $D^q$, so $g(D^q)\cap\operatorname{int}D^q$ is closed in the open subspace $\operatorname{int}D^q$.
 
@@ -454,7 +450,7 @@ is a generator.
 
 ::: pf-proof
 
-The argument of this step is the card's own, applied to the $h$-equivalences of Koukpari's Exercise 2.B.4 and tom Dieck's §2.8.3: by steps [](#s1){.pf-ref} and [](#s2){.pf-ref} the coordinate sphere $S^{q-1}$ is a deformation retract of $S^{n-1}-S^{p-1}$, so its fundamental reduced homology class generates $\widetilde H_{q-1}$ there. For $q=1$ this class is the difference of the two points of $S^0$.
+By steps [](#s1){.pf-ref} and [](#s2){.pf-ref}, the $h$-equivalence of $X$ with $S^{q-1}$ makes the coordinate sphere $S^{q-1}$ a deformation retract of $S^{n-1}-S^{p-1}$, so its fundamental reduced homology class generates $\widetilde H_{q-1}$ there. For $q=1$ this class is the difference of the two points of $S^0$.
 
 :::
 
@@ -465,9 +461,7 @@ The argument of this step is the card's own, applied to the $h$-equivalences of 
 Let $f:D^p\to D^n$ and $g:D^q\to D^n$ be disjoint embeddings with $f(\partial D^p)=S^{p-1}$ and $g(\partial D^q)=S^{q-1}$. Then $D^n$ contains disjoint embedded disks $\widehat D^p$ and $\widehat D^q$ with $\partial\widehat D^p=S^{p-1}$ and $\partial\widehat D^q=S^{q-1}$ which are proper, that is $\widehat D^p\cap S^{n-1}=S^{p-1}$ and $\widehat D^q\cap S^{n-1}=S^{q-1}$.
 
 ::: pf-proof
-The argument of this step is the card's own: no published proof of part (b) was located.
-
-Let $D_2$ be the closed ball of radius $2$ about the origin, so $D^n\subset D_2$. A point of $D^n$ has norm at most $1$, so an embedding whose boundary is $S^{p-1}$ extends to a proper disk in $D_2$.
+Let $D_2$ be the closed ball of radius $2$ about the origin, so $D^n\subset D_2$. Step [](#collar-extension){.pf-ref} extends $f$ to an embedding $F:D^p\to D_2$ with $F(D^p)\cap\partial D_2=2S^{p-1}$, and step [](#collar-rescale){.pf-ref} halves $F(D^p)$ into a disk proper in $(D^n,S^{n-1})$.
 
 ::: {.pf-step #collar-extension}
 
@@ -478,8 +472,6 @@ $$
 defines an embedding $F:D^p\to D_2$ with $F(\partial D^p)=2S^{p-1}$ and $F(D^p)\cap\partial D_2=2S^{p-1}$.
 
 ::: pf-proof
-The argument of this step is the card's own: no published proof of part (b) was located.
-
 *Well defined.* For $\norm x\le\tfrac12$ the point $2x$ lies in $D^p$, so $F(x)\in f(D^p)\subset D^n$. For $\tfrac12\le\norm x\le1$ one has $x/\norm x\in\partial D^p$, so $f(x/\norm x)\in S^{p-1}$ has norm one and $\norm{F(x)}=2\norm x\in[1,2]$. At $\norm x=\tfrac12$ the two formulas coincide, since then $2x=x/\norm x$ and $2\norm x=1$. Both pieces are continuous and their domains are closed and cover $D^p$, so $F$ is continuous by the pasting lemma.
 
 *Injective.* On the first piece $F=f\circ(2\,\cdot\,)$ is injective. On the second write $x=ru$ with $u\in\partial D^p$ and $\tfrac12\le r\le1$, so that $F(x)=2r\,f(u)$ and $\norm{F(x)}=2r$ because $\norm{f(u)}=1$; then $2r\,f(u)=2r'f(u')$ gives $r=r'$ and, by injectivity of $f$, $u=u'$. If $x$ is in the first piece and $x'$ in the second with $F(x)=F(x')$, then $\norm{F(x)}\le1$ and $\norm{F(x')}=2\norm{x'}\ge1$, so both equal $1$; hence $\norm{x'}=\tfrac12$ and $F(x')=f(x'/\norm{x'})=f(2x')$, while $F(x)=f(2x)$, and injectivity of $f$ gives $2x=2x'$, that is $x=x'$. So the two pieces agree on their overlap and nowhere else.
@@ -495,8 +487,6 @@ Since $D^p$ is compact and $D_2$ is Hausdorff, $F$ is an embedding. For $\norm x
 $F(D^p)\cap G(D^q)=\emptyset$.
 
 ::: pf-proof
-The argument of this step is the card's own: no published proof of part (b) was located.
-
 The inner pieces are $f(D^p)$ and $g(D^q)$, disjoint by hypothesis. The outer pieces are the cones
 $$
 \{ts: s\in S^{p-1},\ 1\le t\le2\},
@@ -514,8 +504,6 @@ which are disjoint because $S^{p-1}\cap S^{q-1}=\emptyset$. For an inner and an 
 After the scaling $y\mapsto y/2$, the disks $F(D^p)/2$ and $G(D^q)/2$ lie in $D^n$, are disjoint, have boundaries $S^{p-1}$ and $S^{q-1}$, and are proper.
 
 ::: pf-proof
-The argument of this step is the card's own: no published proof of part (b) was located.
-
 Dividing by $2$ maps $D_2$ onto $D^n$ and $\partial D_2$ onto $S^{n-1}$, and is a homeomorphism, so it preserves embedded disks and disjointness. By step [](#collar-extension){.pf-ref}, $F(D^p)\cap\partial D_2=2S^{p-1}$, so
 $$
 \bigl(F(D^p)/2\bigr)\cap S^{n-1}=S^{p-1}=\partial\bigl(F(D^p)/2\bigr),
@@ -535,7 +523,7 @@ and likewise for $G(D^q)/2$ and $S^{q-1}$.
 There are no disjoint embeddings $f:D^p\to D^n$, $g:D^q\to D^n$ with $f(\partial D^p)=S^{p-1}$, $g(\partial D^q)=S^{q-1}$ and $f(D^p)\cap S^{n-1}=S^{p-1}$, $g(D^q)\cap S^{n-1}=S^{q-1}$.
 
 ::: pf-proof
-The argument of this step is the card's own: no published proof of part (b) was located, and what it takes from §2.B Exercise 3  is the isomorphism of that exercise, proved on `E-HAT-2.B-3`.
+The isomorphism applied here is that of §2.B Exercise 3 [@Hat02, §2.B, Exercise 3], proved in [[E-HAT-2.B-3|Exercise 2.B.3]].
 
 Put $D=f(D^p)$ and $E=g(D^q)$. Exercise 3 of §2.B applies to the pair $(D,S^{p-1})\subset(D^n,S^{n-1})$, whose hypothesis $D\cap S^{n-1}=S^{p-1}$ holds by assumption, and says that $S^{n-1}-S^{p-1}\hookrightarrow D^n-D$ induces an isomorphism on homology. By step [](#s3){.pf-ref} the class $[S^{q-1}]$ generates the left-hand group in degree $q-1$, so its image generates $\widetilde H_{q-1}(D^n-D)$ and is nonzero. But $E=g(D^q)$ is homeomorphic to $D^q$, hence contractible, so $\widetilde H_{q-1}(E)=0$; the inclusion $S^{q-1}=\partial E\hookrightarrow D^n-D$ is the composite $\partial E\hookrightarrow E\hookrightarrow D^n-D$, so $[S^{q-1}]$ maps to zero in $\widetilde H_{q-1}(D^n-D)$. This contradicts the nonvanishing, so no such pair exists.
 
@@ -560,13 +548,9 @@ Suppose $f,g$ are as in the exercise. If $p=0$ or $q=0$ the claim is step [](#de
 :::
 
 ::: {.remark title="Sources"}
-Hatcher, *Algebraic Topology* (2002), read in `tmp/sources/hatcher-2002-algebraic-topology.md`: the statement is Exercise 4 of §2.B, and it carries no hypothesis on the two disks beyond disjointness; its printed hint is Exercise 3 of §2.B, whose hypothesis $D\cap S^{n-1}=S$ is what step [](#collar){.pf-ref} arranges; Invariance of Domain is Theorem 2B.3.
+The statement is Exercise 4 of §2.B [@Hat02, §2.B, Exercise 4]. Its hint is Exercise 3 of §2.B, whose hypothesis $D\cap S^{n-1}=S$ is what step [](#collar){.pf-ref} arranges; the two degenerate cases of part (b) use Invariance of Domain, Theorem 2B.3 [@Hat02, Theorem 2B.3].
 
-Part (a) is transcribed from two published solutions.
+tom Dieck, §2.8.3 [@Die08, §2.8.3], takes $S_0^m=S^{m+n+1}\cap(\RR^{m+1}\times0)$ and $S_1^n=S^{m+n+1}\cap(0\times\RR^{n+1})$, states that $X=S^{m+n+1}-S_1^n$ is homeomorphic to $S^m\times E^n$, displays the homeomorphism $(x,y)\mapsto(\sqrt{1-\norm y^2}\,x,y)$, and concludes that $X$ is $h$-equivalent to $S^m$. The target exponent in the source is one too small: the $y$ of the formula lies in the second block $\RR^{n+1}$ of the ambient $\RR^{m+n+2}$, and $(1-\norm y^2)\norm x^2+\norm y^2=1$ for $\norm x=1$ puts the image on $S^{m+n+1}$, which the map covers exactly for $\norm y<1$; the statement is therefore $S^m\times E^{n+1}$, with $E^k$ the open unit ball of $\RR^k$. Under $(m,n)=(q-1,p-1)$ its first block is the last $q$ coordinates of the image and its second block the first $p$, which with $E^p\cong\RR^p$ is part (a) of the exercise.
 
-**Tammo tom Dieck, *Algebraic Topology*, EMS Textbooks in Mathematics, European Mathematical Society 2008**, §2.8.3 "Complements of spheres", read in `tmp/sources/tomdieck-algebraic-topology-ranicki.md`. For $S_0^m=S^{m+n+1}\cap(\RR^{m+1}\times0)$ and $S_1^n=S^{m+n+1}\cap(0\times\RR^{n+1})$ it states that $X=S^{m+n+1}-S_1^n$ is homeomorphic to $S^m\times E^n$, displays the homeomorphism $(x,y)\mapsto(\sqrt{1-\norm y^2}\,x,y)$, and concludes that $X$ is $h$-equivalent to $S^m$. The exponent printed there in the target is one too small: the printed $y$ lies in the second block $\RR^{n+1}$ of the ambient $\RR^{m+n+2}$, and $(1-\norm y^2)+\norm y^2=1$ puts $(x,y)\mapsto(\sqrt{1-\norm y^2}\,x,y)$ on $S^{m+n+1}$, its image being the complement exactly for $\norm y<1$, so the statement is $S^m\times E^{n+1}$; nothing else in the passage is affected. With $(m,n)=(q-1,p-1)$ that is part (a) as printed, his first block being the last $q$ coordinates of the image and his second block the first $p$.
-
-**Tiam Koukpari, *Hatcher's Algebraic Topology - Solutions*** (IMPA), solution to §2.B Exercise 4, read in `tmp/sources/koukpari-hatcher-solutions.md`. It displays the homeomorphism $\phi(u,v)=(v,u)/\sqrt{1+\norm v^2}$ from $S^{q-1}\times\RR^p$ onto $S^{p+q-1}-S^{p-1}$, checks that the image misses $S^{p-1}$ and that the denominator in it does not vanish, and reads the deformation retraction off $S^{q-1}\times\RR^p\to S^{q-1}\times\{0\}=S^{q-1}$. Both sources display $\phi$, and the inverse and the two composites in step [](#s1){.pf-ref} are the check this one leaves as evident.
-
-Part (b) has no located published proof of the statement as printed, and its proof on this card is the card's own. Koukpari's solution to Exercise 2.B.4(b) assumes the inclusion $S^{p-1}=D^p\cap S^{p+q-1}$ as "the assumption of the question", which Hatcher's printed statement does not give, and under that hypothesis its ladder is the argument of step [](#proper-case){.pf-ref}. tom Dieck's §2.8.3 continues with the two standard circles in $S^3$, that $W=S^1\times\{0\}$ spans no disk in the complement of the axis $Z$ because it is a nonzero class in $\pi_1$ of that complement, which is the linking obstruction in its $\pi_1$ form and not the exercise. The one Math StackExchange thread on part (b), question 666444, carries a commutative-diagram sketch as its accepted answer and no complete argument. The published-solution obligation of issue #123 for part (b) therefore remains open, and `COMPLAINTS.md` records it on 2026-11-16 and again on 2026-11-20, the later entry carrying the queries run that day and their negative results.
+Koukpari's solution to §2.B Exercise 4(a) [@Kou24, §2.B Exercise 4(a)] displays the homeomorphism $\phi:S^{q-1}\times\RR^p\to S^{p+q-1}-S^{p-1}$ of step [](#s1){.pf-ref} in coordinates, checks that its image misses $S^{p-1}$ and that the denominator in it does not vanish, and reads the deformation retraction off $S^{q-1}\times\RR^p\to S^{q-1}\times\{0\}=S^{q-1}$. Its solution to part (b) [@Kou24, §2.B Exercise 4(b)] assumes, in its own words, "the assumption of the question states that $S^{p-1}=D^p\cap S^{p+q-1}$ and/or $S^{q-1}=D^q\cap S^{p+q-1}$". Exercise 3 of §2.B enters its ladder applied to the pair $(D^q,S^{q-1})\subset(D^{p+q},S^{p+q-1})$, so the condition that ladder needs is $D^q\cap S^{p+q-1}=S^{q-1}$; Exercise 4 of §2.B states neither condition [@Hat02, §2.B, Exercise 4]. Under that hypothesis the ladder is the argument of step [](#proper-case){.pf-ref} with the two disks exchanged, so that solution does not prove part (b) as the exercise states it; step [](#collar){.pf-ref} is what replaces the given disks by ones satisfying the condition.
 :::

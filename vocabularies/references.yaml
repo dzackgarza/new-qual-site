@@ -1,26 +1,6 @@
 # The works the authored text cites, exported from the Zotero library by
 # tools/sync_bibliography.py. Do not edit: add the work to Zotero instead.
 references:
-- id: Abb16
-  author:
-  - family: Abbott
-    given: Stephen
-  call-number: QA300 .A18 2015
-  citation-key: Abb16
-  collection-title: Undergraduate texts in mathematics
-  DOI: 10.1007/978-1-4939-2712-8
-  edition: Second edition, corrected at 2nd printing
-  ISBN: 978-1-4939-2712-8
-  issued:
-  - year: 2016
-  language: en
-  number-of-pages: '312'
-  publisher: Springer
-  publisher-place: New York Heidelberg Dordrecht London
-  source: K10plus ISBN
-  title: Understanding Analysis
-  type: book
-  volume: '1'
 - id: Ahl73
   author:
   - family: Ahlfors
@@ -231,6 +211,23 @@ references:
   publisher-place: Hoboken, NJ
   source: Library of Congress ISBN
   title: Abstract Algebra
+  type: book
+- id: Die08
+  author:
+  - family: Dieck
+    given: Tammo
+    dropping-particle: tom
+  call-number: QA612 .D53 2008
+  citation-key: Die08
+  collection-title: EMS textbooks in mathematics
+  ISBN: 978-3-03719-048-7
+  issued:
+  - year: 2008
+  number-of-pages: '567'
+  publisher: European Mathematical Society
+  publisher-place: Zürich
+  source: Library of Congress ISBN
+  title: Algebraic topology
   type: book
 - id: EH00
   author:
@@ -453,23 +450,28 @@ references:
   title: Differential Topology
   type: book
 - id: GP82
+  accessed:
+  - year: 2026
+    month: 11
+    day: 20
   author:
   - family: Gruson
     given: Laurent
   - family: Peskine
     given: Christian
   citation-key: GP82
-  container-title: Annales scientifiques de l'École Normale Supérieure
+  container-title: Annales scientifiques de l'École normale supérieure
+  container-title-short: Ann. Sci. LÉcole Norm. Supér.
   DOI: 10.24033/asens.1431
+  ISSN: 0012-9593, 1873-2151
   issue: '3'
   issued:
   - year: 1982
-  language: fr
   page: 401–418
-  source: Numdam
+  source: DOI.org (Crossref)
   title: Genre des courbes de l'espace projectif. II
   type: article-journal
-  URL: https://www.numdam.org/item/ASENS_1982_4_15_3_401_0/
+  URL: http://www.numdam.org/item?id=ASENS_1982_4_15_3_401_0
   volume: '15'
 - id: Har07
   accessed:
@@ -515,19 +517,16 @@ references:
   - family: Hartshorne
     given: Robin
   citation-key: Har82
-  collection-number: '592'
-  collection-title: Séminaire Bourbaki
-  container-title: Astérisque
+  collection-number: 92-93
+  collection-title: Astérisque
+  container-title: Séminaire Bourbaki, Vol. 1981/1982, Exp. 592
   issued:
   - year: 1982
-  language: fr
-  note: Exposé no. 592
+  note: 'Uploaded from Open Math project new-qual-site: tmp/sources/hartshorne-1982-genre-courbes-bourbaki-592.pdf'
   page: 301–313
-  source: Numdam
-  title: Genre des courbes algébriques dans l'espace projectif [d'après L. Gruson et C. Peskine]
-  type: article-journal
-  URL: https://www.numdam.org/item/SB_1981-1982__24__301_0/
-  volume: 92-93
+  publisher: Société mathématique de France
+  title: Genre des courbes algébriques dans l'espace projectif
+  type: chapter
 - id: Har92
   accessed:
   - year: 2026
@@ -700,6 +699,16 @@ references:
   source: Library of Congress ISBN
   title: Birational Geometry of Algebraic Varieties
   type: book
+- id: Kou24
+  author:
+  - family: Koukpari
+    given: Tiam
+  citation-key: Kou24
+  issued:
+  - year: 2024
+  title: Hatcher's Algebraic Topology - Solutions
+  type: document
+  URL: https://raw.githubusercontent.com/tkoukpari/topology/b2bfa46b5bb5549f53c60d86488274aff5e158aa/Topology.pdf
 - id: Lan10
   author:
   - family: Lang
@@ -796,9 +805,12 @@ references:
   citation-key: McM17
   issued:
   - year: 2017
+    month: 12
+    day: 4
   note: Course notes, Harvard University, Math 213a
   title: Advanced Complex Analysis
   type: document
+  URL: https://people.math.harvard.edu/~ctm/home/text/class/harvard/213a/17/html/home/course/course.pdf
 - id: Mil08a
   accessed:
   - year: 2026
