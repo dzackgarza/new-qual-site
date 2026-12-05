@@ -1,39 +1,18 @@
-"""Every problem page states its proof status, and the crawler holds it to that.
-
-Issue #113: the site rendered nearly 14,000 draft cards and the few dozen
-certified ones with no way for a reader to tell them apart, except by comparing
-each page against the certificate tables of `proofs/README.md`. The status is derived from two
-authored sources -- the card's `review:` field and those tables -- and stated on
-the page; the counts follow on the collection and index pages.
-
-Issue #142: a certificate row proves a claim, not necessarily the whole claim of
-the card it names. Each row's `Covers` cell says which, and a card is certified
-only when a row says it covers the card's statement. `E-HAT-3.A-2` and
-`E-HAT-3.A-6` were read as certified by rows whose own text says that the case of
-an arbitrary abelian group is not proved; issue #134 supplied the row that
-covers each statement, on lean-categories, and they are certified now.
-
-The pages this module builds and reads are `tag/P-DRAFT-ONE.html`,
-`tag/P-REVIEWED-ONE.html`, `tag/P-PART-ONE.html` and
-`tag/P-CERTIFIED-ONE.html`, one per status (and one for a card whose rows
-prove a part of it). They are fixture cards rather than corpus cards so the test
-does not have to build 14,000 pages to say what a status line is.
-"""
+"""Internal proof records remain authoritative; public pages link mathematics without publishing those records."""
 
 from __future__ import annotations
 
 import re
-import shutil
 import sqlite3
+import subprocess
 import urllib.error
 import urllib.request
 from pathlib import Path
 
 import pytest
+import yaml
 from conftest import ROOT, diagnostic_codes, fixture_repo, run_qualc
 from qualc import certificates
-from qualc import crawl as crawl_module
-from qualc import static_site
 from qualc.crawl import crawl
 from qualc.diagnostics import DiagnosticCode
 
@@ -66,6 +45,10 @@ Let $G$ be a group of order $p^2$. Show that $G$ is abelian.
 ::: solution
 The centre is nontrivial, and $G/Z(G)$ is cyclic, so $G$ is abelian.
 :::
+
+::: remark
+The corresponding assertion for groups of prime-cubed order is false.
+:::
 """
 
 COLLECTION = """---
@@ -97,9 +80,6 @@ Three problems, one per proof status.
 :::
 """
 
-# The card whose only certificate proves a part of its statement: the row says
-# so, so the card is not certified. Its own sheet keeps the counts of the first
-# collection unchanged.
 PART_COLLECTION = """---
 schema: qual/card@1
 id: SRC-STATUS-PART
@@ -128,11 +108,6 @@ whole statement.
 :::
 """
 
-# Section 1's table is the certificate registry, and this row is what certifies
-# P-CERTIFIED-ONE. Nothing on the card says so. Section 6's table mentions the
-# same file while stating that no certificate exists for what it lists, which is
-# why it must not certify P-REVIEWED-ONE. The `Covers` cell of P-PART-ONE's row
-# is what keeps that card a draft.
 CERTIFICATE_README = """# Proof artifacts
 
 ## 1. Group lemmas proved in Lean
@@ -163,9 +138,6 @@ CARDS = {
 
 def _repo(tmp_path: Path) -> Path:
     work = fixture_repo(tmp_path, CARDS)
-    # The shared nav links `wiki/index.html`, and the fixture corpus has branches
-    # without a root page. Writing it keeps the crawler's answer about the status
-    # lines the only thing it has to report.
     (work / "wiki" / "index.md").write_text("---\ntitle: Wiki\norder: 1\n---\n\n# Wiki\n")
     (work / "proofs" / "cards").mkdir(parents=True)
     (work / "proofs" / "README.md").write_text(CERTIFICATE_README)
@@ -194,31 +166,22 @@ def flat(text: str) -> str:
 
 
 @pytest.mark.parametrize(
-    ("name", "status", "label"),
+    ("card_id", "status"),
     (
-        ("tag/P-DRAFT-ONE.html", "draft", "Draft"),
-        ("tag/P-REVIEWED-ONE.html", "reviewed", "Reviewed"),
-        ("tag/P-CERTIFIED-ONE.html", "certified", "Certified"),
+        ("P-DRAFT-ONE", "draft"),
+        ("P-REVIEWED-ONE", "reviewed"),
+        ("P-CERTIFIED-ONE", "certified"),
+        ("P-PART-ONE", "draft"),
     ),
 )
-def test_a_problem_page_states_which_of_the_three_its_proof_is(
-    built: Path,
-    name: str,
-    status: str,
-    label: str,
-) -> None:
-    """The status line is on the page, and it is the status the sources give.
-
-    `review: reviewed` is the card's own word; the certified card is a draft by
-    `review:` and certified by the README's table, which is exactly the case
-    where a reader could not have worked the answer out.
-    """
-    text = page(built, name)
-
-    assert f'class="page-fact page-status" data-status="{status}"' in text
-    assert f"<dd>{label}" in text
-    # The authored field is not echoed beside the derived status.
-    assert "<dt>Status</dt><dd>draft</dd>" not in text
+def test_proof_status_remains_private(built: Path, card_id: str, status: str) -> None:
+    with sqlite3.connect(built.parents[1] / "catalog.sqlite") as con:
+        assert con.execute("select status from cards where id = ?", (card_id,)).fetchone() == (status,)
+    text = page(built, f"tag/{card_id}.html")
+    assert 'class="page-fact page-status"' not in text
+    assert "<dt>Status</dt>" not in text
+    meta = yaml.safe_load(page(built.parent, f"tag/{card_id}.qmd").split("---\n", 2)[1])
+    assert {"review", "proof_status", "audit"}.isdisjoint(meta)
 
 
 def test_a_certified_page_links_its_certificate_and_names_the_tool(built: Path) -> None:
@@ -227,7 +190,6 @@ def test_a_certified_page_links_its_certificate_and_names_the_tool(built: Path) 
     assert 'href="../proofs/cards/CertifiedOne.lean"' in text
     assert "<code>proofs/cards/CertifiedOne.lean</code>" in text
     assert "Lean <a href=" in text
-    # The link resolves because the build publishes the file beside the pages.
     assert (built / "proofs" / "cards" / "CertifiedOne.lean").is_file()
 
 
@@ -245,9 +207,9 @@ def test_a_row_that_proves_part_of_the_statement_leaves_the_card_a_draft(built: 
     """
     text = page(built, "tag/P-PART-ONE.html")
 
-    assert 'class="page-fact page-status" data-status="draft"' in text
-    assert "<dd>Draft" in text
-    assert "certificates cover part of this statement only" in text
+    assert "page-status" not in text
+    assert "<dt>Proof references</dt>" in text
+    assert "(part of the statement)" in text
     assert 'href="../proofs/cards/PartOne.lean"' in text
 
     con = sqlite3.connect(built.parents[1] / "catalog.sqlite")
@@ -311,39 +273,58 @@ def test_every_certificate_row_of_the_registry_says_what_it_proves() -> None:
     assert unnamed == set()
 
 
-def test_the_audit_events_are_listed_with_their_dates(built: Path) -> None:
-    text = page(built, "tag/P-CERTIFIED-ONE.html")
+@pytest.mark.parametrize("suffix", ("html", "qmd"))
+def test_audit_history_stays_private(built: Path, suffix: str) -> None:
+    expected = [
+        ("source-checked", "claude", "2026-02-11", "The statement was compared with the printed exercise."),
+        ("solution-written", "claude", "2026-02-12", None),
+    ]
+    cards = ("P-DRAFT-ONE", "P-REVIEWED-ONE", "P-PART-ONE", "P-CERTIFIED-ONE")
+    with sqlite3.connect(built.parents[1] / "catalog.sqlite") as con:
+        for card_id in cards:
+            assert con.execute(
+                "select event, actor, date, note from card_audit where card_id = ? order by ordinal",
+                (card_id,),
+            ).fetchall() == expected
 
-    assert '<section class="audit-events">' in text
-    assert '<time datetime="2026-02-11">11 February 2026</time>' in text
-    assert '<time datetime="2026-02-12">12 February 2026</time>' in text
-    assert '<span class="audit-event">source-checked</span>' in text
-    assert '<span class="audit-event">solution-written</span>' in text
-    assert '<span class="audit-by">claude</span>' in text
+    private_tokens = (
+        "Audit trail",
+        "audit-events",
+        "source-checked",
+        "solution-written",
+        "claude",
+        "2026-02-11",
+        "2026-02-12",
+        "11 February 2026",
+        "12 February 2026",
+        "The statement was compared with the printed exercise.",
+    )
+    root = built if suffix == "html" else built.parent
+    for card_id in cards:
+        text = page(root, f"tag/{card_id}.{suffix}")
+        for token in private_tokens:
+            assert token not in text, f"{card_id}.{suffix} exposes {token!r}"
+        if suffix == "qmd":
+            assert "audit" not in yaml.safe_load(text.split("---\n", 2)[1])
+        assert "The corresponding assertion for groups of prime-cubed order is false." in flat(text)
 
 
-def test_the_collection_page_counts_each_status(built: Path) -> None:
-    text = page(built, "source/SRC-STATUS-SHEET.html")
-
-    for status in ("certified", "reviewed", "draft"):
-        assert f'<span class="status-count" data-status="{status}">1 {status}</span>' in text
-
-
-def test_the_index_page_counts_each_status(built: Path) -> None:
-    """The three counts on the home page are the catalog's, not prose.
-
-    Counted here from the built catalog and looked for in the page, so a stale
-    sentence fails instead of passing on its wording.
-    """
-    con = sqlite3.connect(built.parents[1] / "catalog.sqlite")
-    counts = dict(con.execute("select status, count(*) from cards where kind='problem' group by status"))
-    con.close()
-
-    text = flat(page(built, "index.html"))
-
-    assert f"{counts['certified']:,} are certified" in text
-    assert f"{counts['reviewed']:,} are reviewed" in text
-    assert f"{counts['draft']:,} are drafts" in text
+def test_collection_and_home_do_not_publish_completion_counts(built: Path) -> None:
+    for suffix, root in (("html", built), ("qmd", built.parent)):
+        collection = page(root, f"source/SRC-STATUS-SHEET.{suffix}")
+        home = flat(page(root, f"index.{suffix}"))
+        assert 'status-count' not in collection
+        assert 'data-status=' not in collection
+        assert 'data-pagefind-meta="worked:' not in collection
+        assert 'carry a written solution' not in home
+        for phrase in ("are certified", "are reviewed", "are drafts"):
+            assert phrase not in home
+        if suffix == "qmd":
+            assert "review" not in yaml.safe_load(collection.split("---\n", 2)[1])
+    with sqlite3.connect(built.parents[1] / "catalog.sqlite") as con:
+        assert dict(con.execute("select status, count(*) from cards where kind='problem' group by status")) == {
+            "certified": 1, "reviewed": 1, "draft": 4,
+        }
 
 
 def test_a_certificate_table_naming_a_missing_file_is_a_corpus_error(tmp_path: Path) -> None:
@@ -427,41 +408,11 @@ def test_only_a_row_that_covers_the_statement_certifies(tmp_path: Path) -> None:
     assert certificates.status("draft", part + whole) == "certified"
 
 
-def test_the_crawl_fails_on_a_problem_page_with_no_status_line(built: Path, tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
-    """A page that drops its status line is the failure #113 recorded.
-
-    The status line is removed from `tag/P-DRAFT-ONE.html` as a template
-    regression would leave it: the page still renders and no longer says which
-    of the three the proof is.
-    """
-    site = tmp_path / "_site"
-    shutil.copytree(built, site)
-    stripped = site / "tag" / "P-DRAFT-ONE.html"
-    stripped.write_text(re.sub(r'<div class="page-fact page-status" data-status="[^"]*">.*?</div>', "", stripped.read_text()))
-    assert "page-status" not in stripped.read_text()
-
-    # The untouched copy is the control: the same site, crawled the same way,
-    # passes. Without it this test would pass on a crawler that always failed.
-    assert crawl_module.main(["--links-only", "--site", str(built)]) == 0
-    assert "no proof status" not in capsys.readouterr().out
-
-    result = crawl(site)
-
-    assert result.missing_status == ("tag/P-DRAFT-ONE.html",)
-    assert crawl_module.main(["--links-only", "--site", str(site)]) == 1
-    assert "no proof status: tag/P-DRAFT-ONE.html" in capsys.readouterr().out
-
-
 def test_the_crawl_passes_the_built_site(built: Path) -> None:
-    """Every problem page of a normal build has its status line.
-
-    Link resolution is `tests/test_static_site.py`'s claim; this asserts only
-    that the new check does not fire on a build that has nothing wrong with it.
-    """
     result = crawl(built)
-
-    assert result.missing_status == ()
+    assert not result.broken
     assert (built / "tag" / "P-CERTIFIED-ONE.html").resolve() in result.seen
+
 
 
 LINK_README = """# Proof artifacts
@@ -563,35 +514,20 @@ def test_a_declaration_on_lean_category_main_is_checked_over_http(monkeypatch: p
     )
 
 
-def test_the_status_line_links_a_certificate_url() -> None:
-    """A Lean certificate that is a link is linked as one, not as a local file.
-
-    The relative-URL form the status line builds for the Sage and GAP files
-    would mangle a `https://` certificate into a broken relative path, so a link
-    certificate is emitted as the URL it is.
-    """
-    url = "https://github.com/dzackgarza/new-qual-site/blob/16c09abaa4/proofs/cards/One.lean"
-    meta = {"proof_status": "certified", "certificates": [{"file": url, "tool": "Lean"}]}
-
-    line = static_site._proof_status(meta, Path("tag/P-ONE.html"))
-
-    assert f'<a href="{url}"><code>{url}</code></a>' in line
-    assert "../../../" not in line
-
-
-def test_the_status_line_says_when_the_certificates_prove_a_part() -> None:
-    """A draft with certificates is not certified, and the line says why.
-
-    Listing the files under the word `Draft` alone would read as though they had
-    settled the card; the line says that they cover part of the statement.
-    """
-    meta = {
-        "proof_status": "draft",
-        "certificates": [{"file": "proofs/cards/One.lean", "tool": "Lean", "covers": "part"}],
-    }
-
-    line = static_site._proof_status(meta, Path("tag/P-ONE.html"))
-
-    assert 'data-status="draft"' in line
-    assert "certificates cover part of this statement only" in line
-    assert 'href="../proofs/cards/One.lean"' in line
+def test_a_proof_reference_links_a_certificate_url(tmp_path: Path) -> None:
+    work = _repo(tmp_path)
+    subprocess.run(["git", "init", str(work)], check=True)
+    subprocess.run(["git", "-C", str(work), "add", "proofs/cards/CertifiedOne.lean"], check=True)
+    subprocess.run(
+        ["git", "-C", str(work), "-c", "user.name=Fixture", "-c", "user.email=fixture@example.invalid",
+         "-c", "commit.gpgsign=false", "-c", "core.hooksPath=/dev/null", "commit", "-m", "Certificate fixture"],
+        check=True,
+    )
+    revision = subprocess.check_output(["git", "-C", str(work), "rev-parse", "HEAD"], text=True).strip()
+    url = f"https://github.com/dzackgarza/new-qual-site/blob/{revision}/proofs/cards/CertifiedOne.lean"
+    registry = work / "proofs" / "README.md"
+    registry.write_text(registry.read_text().replace("`cards/CertifiedOne.lean`", f"<{url}>", 1))
+    result = run_qualc("build", work)
+    assert result.returncode == 0, result.stderr
+    page = (work / "build" / "quarto" / "_site" / "tag" / "P-CERTIFIED-ONE.html").read_text()
+    assert f'<a href="{url}"><code>{url}</code></a>' in page

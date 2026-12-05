@@ -854,6 +854,110 @@ audit:
     supplied by the residuation argument. The dated event keeps its text as QUAL-11 requires, and
     nothing on the card changes.
 
+- event: solution-written
+  by: kimi
+  date: 2026-12-03
+  note: >-
+    Issue #157, including absorbed issue #180: the new step
+    terminal-effectivity-is-proper proves the fixed-fibre assertion for every $r$
+    and every characteristic. A shortest universally effective word gives a
+    last-step side line whose centre is outside the terminal triple. It is a
+    fixed $(-1)$-curve disjoint from the moving exceptional curve and
+    orthogonal to $D$. Contracting it and applying cohomology semicontinuity to
+    the moving blow-ups gives an effective class $D-mA$ on the original fixed
+    blow-up, without assuming an irreducible limit. Nagata's Theorem 2a reduces
+    $A$ to a fixed exceptional class using fixed labels only; the auxiliary
+    transposition identifies the numerical type of $D-mA$ with the original
+    terminal type, and Nagata's Proposition 3 supplies the contradiction. The
+    proof uses no cubic, no torsion finiteness, no arbitrary-root assertion, and
+    no residual with negative multiplicities treated as effective. Existing
+    proofs for $r\le8$, $r=9$, points on a cubic, and the separating example
+    remain unchanged. Consumer language now says that properness and part (c)
+    are proved in full. Read for this event: Hartshorne, Exercise V.4.15 and
+    Theorem III.12.8; Nagata, Proposition 3 and Theorem 2a at their numbered
+    statements. Independent mathematical review is recorded separately.
+
+- event: source-corrected
+  by: kimi
+  date: 2026-12-03
+  note: >-
+    Independent mathematical review found a last-centre defect in the new
+    collision proof. The original selection "a\notin T" did not ensure that
+    the opposite side missed a moving point which was itself a centre. The
+    step now disposes of the cases $N\cap T=\{a\}$ and $N\cap T=\{a,b\}$:
+    respectively, they give a shorter effective terminal class and the
+    difference of two distinct irreducible $(-1)$-curves, which is not
+    effective. With no last centre in $T$, if the moving point is a centre,
+    the opposite side joins the other two centres and misses it; otherwise
+    the moving point lies on at most one side, whose deletion leaves two
+    eligible opposite sides. The contraction, limiting effectivity and
+    numerical-type transfer are unchanged. The source status remains that
+    every $r$ and characteristic is covered, now including the repaired
+    last-centre case. Read in this pass: the same numbered statements of
+    Nagata, Proposition 3 and Theorem 2a.
+
+- event: source-corrected
+  by: kimi
+  date: 2026-12-03
+  note: >-
+    The proposed general collision proof is withdrawn. A later independent
+    review gave an explicit word for which $A\cdot e=1$ and $D\cdot A=2\ne0$,
+    so the asserted contraction does not exist when the moving point was a
+    centre earlier. A separate review pointed out that deleting the auxiliary
+    label after transposing fixed and moving labels need not preserve the
+    special-line similarity class; no parabolic argument proves it. Therefore
+    the head and QED are restored to the proved ranges, and the collision step
+    is removed rather than retained as a conditional solution. Part (c) stays
+    proved for $r\le8$ in every characteristic, and for $r\ge9$ under the
+    noncuspidal-cubic or characteristic-zero hypothesis. The $r\ge10$ no-cubic
+    case and the positive-characteristic unique-cuspidal-cubic case remain
+    open. The two earlier 2026-12-03 events claiming a complete general proof
+    are superseded by this correction; every dated record is left unchanged.
+    The explicit numerical counterexample to the attempted argument and the
+    unresolved type-transfer defect are recorded in step part-c-open and in
+    COMPLAINTS.md, not retained as a claimed proof.
+
+- event: solution-written
+  by: kimi
+  date: 2026-12-03
+  note: >-
+    Issue #157, restricted determinant work only: the new step
+    quartic-line-determinants proves the exact rank equivalence for
+    quartic badness on a line, not the general nonvanishing that would
+    exclude it. Degenerate parameters and the endpoint convention are
+    included explicitly. The necessary distinction from the original
+    moving-centre problem is retained: a numerical determinant calculation
+    does not itself certify the actual configuration or terminal word.
+    The small-$r$ cases are not inferred from it, and general part (c) is
+    not claimed. A single exact configuration on a nonsingular conic was
+    checked with SymPy: the determinant factored as
+    $376233984000\,t^8(12t-1)$, which is not identically zero and so does
+    not supply a vanishing example. No general nonvanishing certificate
+    was obtained. The old false collision proof remains withdrawn.
+- event: solution-written
+  by: kimi
+  date: 2026-12-03
+  note: >-
+    Issue #157, one bounded geometric advance. The new step
+    quartic-general-position-nonvanishing proves in every characteristic that
+    $B_4(Z)$ is a proper closed subset of $\PP^2$ when the nine points have
+    no three collinear and no six on a conic. Secant degeneration gives a
+    cubic through the other seven points with a double point on the secant.
+    The conics through five of those seven are forced into the cubic at their
+    intersection with the secant and hence are tangent to it. A pencil thus
+    has three tangent members, so all its members are tangent, and its three
+    line-pair members put the diagonal points of a complete quadrangle on the
+    secant. The diagonal determinant is $2abc$, checked symbolically. In
+    characteristic $2$ the three diagonal points lie on one line, whose
+    coefficients determine the fourth vertex projectively; comparing two
+    choices of that vertex gives the contradiction. This proves whole-plane
+    nonvanishing under the stated geometric hypotheses, not nonvanishing of
+    either line-restricted determinant in quartic-line-determinants, and does
+    not supply an actual terminal moving-centre word. The original acceptance
+    remains open. All previously established cases are unchanged, and the
+    withdrawn side-intersection and auxiliary-label-transfer arguments remain
+    withdrawn.
+
 ---
 
 ::: {.problem}
@@ -896,7 +1000,7 @@ The two conditions the exercise's parts (d) and (e) turn on are Nagata's:
 - a virtual linear system $L$ is exceptional exactly when it is irreducible with $I(L)=-1$ and $vg(L)=0$, by Proposition 2; for an irreducible curve $C$ on $X$ its class is exceptional exactly when $C\cong\PP^1$ and $C^2=-1$, which is the definition of an irreducible curve of the first kind;
 - a numerical type $(d,m_1,\ldots,m_r)$ is *pre-exceptional* when it is similar to $(1,1,1,0,\ldots,0)$ with $r-2$ zeros, which is the type of $r$ base points with $d=1$, $m_1=m_2=1$ and $m_3=\cdots=m_r=0$, the class of a line through two of the points, so that $I=-1$ and $vg=0$; and by Theorem 3a  a virtually connected system with $I=-1$ and $vg=0$ is of pre-exceptional type.
 
-The steps below transcribe (a) from Yang Pi-Yeh, Solution 5.4.15(a), for the "only if" direction, and from the proof of Proposition V.4.10, Case 2, for the "if" direction; (b) from Yang, Solution 5.4.15; and (d) and (e) from Nagata, Theorems 2a and 4a, with the count from Dolgachev, Proposition 8.2.15. The proof of (c) is the card's own, and no source listed for the card proves part (c) for any $r$: it establishes part (c) for $r\le8$ in every characteristic, under the hypothesis of (c) that $k$ is uncountable, in step [](#properness-r-at-most-eight){.pf-ref}, with a second proof for $r\le7$ over $\CC$ in step [](#properness-r-at-most-seven){.pf-ref}, and for every $r\ge9$ in step [](#properness-on-a-cubic){.pf-ref} when the points lie on a cubic and either $k$ has characteristic $0$ or that cubic is not cuspidal. At $r=9$ the cubic hypothesis costs nothing, since nine points always lie on a cubic, and step [](#properness-r-nine){.pf-ref} is a second proof for that case. Part (c) is not proved here in two cases: $r\ge10$ points that lie on no cubic, and, in characteristic $p>0$, $r\ge9$ points that lie on exactly one cubic when that cubic is cuspidal. Step [](#effective-line-class-is-not-general){.pf-ref} turns part (c) into a statement about countably many divisor classes, and step [](#part-c-open){.pf-ref} states it for these two cases.
+The steps below transcribe (a) from Yang Pi-Yeh, Solution 5.4.15(a), for the "only if" direction, and from the proof of Proposition V.4.10, Case 2, for the "if" direction; (b) from Yang, Solution 5.4.15; and (d) and (e) from Nagata, Theorems 2a and 4a, with the count from Dolgachev, Proposition 8.2.15. The proof of (c) is the card's own, and no source listed for the card proves part (c) in the fixed-fibre form that the exercise requires. The card establishes (c) for $r\le8$ in every characteristic under its uncountability hypothesis, with a second proof for $r\le7$ over $\CC$ in step [](#properness-r-at-most-seven){.pf-ref}, and for every $r\ge9$ in step [](#properness-on-a-cubic){.pf-ref} when the points lie on a noncuspidal cubic, or on any cubic in characteristic $0$. It remains unproved for $r\ge10$ points on no cubic and, in positive characteristic, for $r\ge9$ points whose only cubic is cuspidal. Step [](#effective-line-class-is-not-general){.pf-ref} gives a valid reduction to countably many terminal effectivity loci. The proposed collision reduction is not a proof for those remaining cases: independent review found that the required disjoint side and numerical-type transfer do not exist in general.
 
 For part (c), fix $P_1,\ldots,P_r$ in general position, let $X_r$ be their blow-up, and let $U\subseteq\PP^2$ be the complement of the points $P_i$ and of the lines $P_iP_j$; $U$ is open and dense, and it is also an open subset of $X_r$. For $P\in U$ let $Y_P=\Bl_PX_r$, with $\Pic Y_P$ free on $h,e_1,\ldots,e_r,e$, where $e$ is the class of the exceptional curve over $P$, so that $K_{Y_P}=-3h+\sum_ie_i+e$ (Hartshorne, Propositions V.3.2 and V.3.3). A root is a class $\alpha$ with $\alpha^2=-2$ and $K\cdot\alpha=0$, and for a root $\alpha$ we put $Z_\alpha=\{P\in U:\alpha\text{ is the class of an effective divisor on }Y_P\}$.
 
@@ -935,7 +1039,7 @@ For the "if" direction, suppose that no three of the six points are collinear an
 Let $k$ be uncountable. A nonempty open subset of $\PP_k^2$ cannot be covered by countably many proper closed subsets.
 
 ::: pf-proof
-This step and the steps after it that carry (c) are the card's own: no source listed for this card proves (c) for any $r$, and the two that print an argument for it are named in step [](#part-c-open){.pf-ref}.
+This step and the steps after it that carry (c) are the card's own: no source listed for this card proves (c) in the required fixed-fibre form. The two retained sets that print an argument for it do not prove that form.
 
 Let $U\subseteq\PP^2$ be nonempty open and let
 $$
@@ -961,14 +1065,14 @@ Fix $P_1,\ldots,P_r$ in general position. For a finite word $w$ of triples of la
 $$
 (P_1,\ldots,P_r,P),
 $$
-which means that before each step of $w$ no three of the current $r+1$ points are collinear. Then $W_w$ is open in $U$, and for every triple $T$ of labels the set $B(w,T)$ of points $P\in W_w$ for which the terminal triple $T$ is collinear is closed in $W_w$. So $B(w,T)$ is a locally closed subset of $\PP^2$, and it lies in a proper closed subset of $\PP^2$ exactly when $W_w=\emptyset$ or $B(w,T)\ne W_w$. This step does not prove that in general; steps [](#properness-r-at-most-eight){.pf-ref}, [](#properness-r-nine){.pf-ref} and [](#properness-on-a-cubic){.pf-ref} prove under their hypotheses that $B(w,T)$ lies in a proper closed subset, and in the cases of step [](#part-c-open){.pf-ref} that is the one point of part (c) that this card leaves open.
+which means that before each step of $w$ no three of the current $r+1$ points are collinear. Then $W_w$ is open in $U$, and for every triple $T$ of labels the set $B(w,T)$ of points $P\in W_w$ for which the terminal triple $T$ is collinear is closed in $W_w$. So $B(w,T)$ is a locally closed subset of $\PP^2$, and it lies in a proper closed subset of $\PP^2$ exactly when $W_w=\emptyset$ or $B(w,T)\ne W_w$. The general properness assertion is not proved on this card. Steps [](#properness-r-at-most-eight){.pf-ref}, [](#properness-r-nine){.pf-ref} and [](#properness-on-a-cubic){.pf-ref} prove it under their hypotheses. The proposed collision reduction is not a proof for every word.
 
 ::: pf-proof
 The proof is by induction on the length of $w$, together with the statement that the terminal configuration of $w$ is given on $W_w$, locally, by a morphism to $(\PP^2)^{r+1}$. For the empty word $W_w=U$ and the configuration is $(P_1,\ldots,P_r,P)$. Let $A,B,C$ be the centres of a step. On an open set where coordinate vectors of $A,B,C$ are chosen regularly, let $M$ be the matrix with those columns; it is invertible because $A,B,C$ are not collinear. In the coordinates $M^{-1}x$ the centres are the coordinate points and the quadratic transformation is $(x:y:z)\mapsto(yz:zx:xy)$ [[P-AGH46CREMONA]]. The three new points $Q_A,Q_B,Q_C$ are the coordinate points of the target, and a point on none of the lines $AB$, $BC$, $CA$ has an image whose coordinates are polynomials in the coordinates of $A,B,C$ and of the point. Another choice of coordinate vectors changes the target by a projective transformation, which preserves collinearity. So on $W_w$ the configuration after each step is locally a morphism to $(\PP^2)^{r+1}$. Collinearity of the triple $T$ is the vanishing of a $3\times3$ determinant in the coordinates of the terminal points, so $B(w,T)$ is closed in $W_w$. For a further step $\tau$ the set $W_{w\tau}$ is the complement in $W_w$ of the finite union of the sets $B(w,T)$ over all triples $T$, so it is open in $W_w$, hence in $U$.
 
 $U$ is irreducible, so a nonempty $W_w$ is dense in $\PP^2$, and a closed subset of $W_w$ is dense in $\PP^2$ exactly when it is $W_w$. This gives the criterion for $B(w,T)$ to lie in a proper closed subset of $\PP^2$.
 
-Whether $B(w,T)\ne W_w$ is a separate question, and one case of it is proved here. If no centre triple of $w$ contains the label of $P$, then $w$ acts on the fixed configuration by part (b), so the terminal positions of $P_1,\ldots,P_r$ have no three collinear, and the terminal position of $P$ is $T(P)$ for the composite $T$ of the quadratic transformations of $w$, a birational map of $\PP^2$. A terminal triple not containing $P$ therefore imposes a condition independent of $P$, which is empty; one containing $P$ imposes $T(P)\in L$ for the line $L$ through the other two terminal points, and $T^{-1}(L)$ is a proper closed subset because $T$ is dominant and $L$ is proper. The same conclusion holds if $P$ occurs as a centre only in the last step. Let that step be centred at $Q,X,Y$ with $Q$ the image of $P$ and $X,Y$ the images of fixed labels; by part (b) the configuration before it is $(C_0,Q)$ with $C_0$ in general position and $Q$ a birational function of $P$. In adapted coordinates $Q=(1:0:0)$, $X=(0:1:0)$, $Y=(0:0:1)$, the images of the three centres are $(1:0:0),(0:1:0),(0:0:1)$, and the image of a point $a$ is $(y_az_a:z_ax_a:x_ay_a)$. A terminal triple containing $Q$ and two points $a,b$ of $C_0$ imposes that $a,b,Q$ be collinear, a line in $Q$; one containing $Q,X$ and $a$ imposes $x_a y_a=0$, that is $a\in XY$ or $a\in QY$ --- the first false because $a,X,Y$ are three points of the general-position configuration $C_0$, the second a line in $Q$ --- and one containing $X,Y,a$ imposes $y_a z_a=0$, the same two alternatives with $QX$ in place of $QY$; one containing only points of $C_0$ imposes that $Q$ lie on the conic through those points and $X,Y$, five points of a general-position configuration, which is a conic. Each is a proper closed condition in $Q$, hence in $P$. A word that uses $P$ as a centre and then continues past that step is not treated here. The natural route for it is induction on the length of $w$, pulling a terminal collinearity back through the last quadratic transformation --- a target line meets the inverse images of the three target base points as a conic, so the condition becomes one of a triple of configuration points lying on a conic through three others, of which collinearity is the degenerate case --- and that forces a stronger induction hypothesis, on incidences with curves of every degree, which is not written out here. So this step does not prove in general that $B(w,T)$ lies in a proper closed subset: step [](#dense-general-position-extension){.pf-ref} is complete *given* it, and in the cases of step [](#part-c-open){.pf-ref} part (c) is therefore not proved on this card. The case $r\le7$ over $\CC$ is proved in step [](#properness-r-at-most-seven){.pf-ref}, where the Del Pezzo criterion puts every one of these sets in a proper closed subset, the case $r\le8$ in step [](#properness-r-at-most-eight){.pf-ref}, the case $r=9$ in step [](#properness-r-nine){.pf-ref}, and the case of points on a cubic in step [](#properness-on-a-cubic){.pf-ref}. What is proved without it is (a), (b), and everything in (d) and (e).
+Whether $B(w,T)\ne W_w$ is a separate question, and one case of it is proved here. If no centre triple of $w$ contains the label of $P$, then $w$ acts on the fixed configuration by part (b), so the terminal positions of $P_1,\ldots,P_r$ have no three collinear, and the terminal position of $P$ is $T(P)$ for the composite $T$ of the quadratic transformations of $w$, a birational map of $\PP^2$. A terminal triple not containing $P$ therefore imposes a condition independent of $P$, which is empty; one containing $P$ imposes $T(P)\in L$ for the line $L$ through the other two terminal points, and $T^{-1}(L)$ is a proper closed subset because $T$ is dominant and $L$ is proper. The same conclusion holds if $P$ occurs as a centre only in the last step. Let that step be centred at $Q,X,Y$ with $Q$ the image of $P$ and $X,Y$ the images of fixed labels; by part (b) the configuration before it is $(C_0,Q)$ with $C_0$ in general position and $Q$ a birational function of $P$. In adapted coordinates $Q=(1:0:0)$, $X=(0:1:0)$, $Y=(0:0:1)$, the images of the three centres are $(1:0:0),(0:1:0),(0:0:1)$, and the image of a point $a$ is $(y_az_a:z_ax_a:x_ay_a)$. A terminal triple containing $Q$ and two points $a,b$ of $C_0$ imposes that $a,b,Q$ be collinear, a line in $Q$; one containing $Q,X$ and $a$ imposes $x_a y_a=0$, that is $a\in XY$ or $a\in QY$ --- the first false because $a,X,Y$ are three points of the general-position configuration $C_0$, the second a line in $Q$ --- and one containing $X,Y,a$ imposes $y_a z_a=0$, the same two alternatives with $QX$ in place of $QY$; one containing only points of $C_0$ imposes that $Q$ lie on the conic through those points and $X,Y$, five points of a general-position configuration, which is a conic. Each is a proper closed condition in $Q$, hence in $P$. The case of a word that uses $P$ as a centre and then continues is not covered in general by the proposed collision reduction. In particular, a side of a last triangle can meet the moving exceptional curve when $P$ was a centre earlier, and then $D$ need not be orthogonal to that side. The special cases $r\le7$ over $\CC$, $r\le8$, $r=9$, and points on a cubic are proved in steps [](#properness-r-at-most-seven){.pf-ref}, [](#properness-r-at-most-eight){.pf-ref}, [](#properness-r-nine){.pf-ref}, and [](#properness-on-a-cubic){.pf-ref}, respectively. The two remaining cases are identified in step [](#part-c-open){.pf-ref}.
 :::
 
 :::
@@ -1028,6 +1132,56 @@ If the points are not in general position, the proof of step [](#bad-locus-root-
 Conversely, let $P_1,\ldots,P_r,P$ be in general position and fix $(w,T)$. By the definition of general position every step of $w$ is an admissible transformation, so by Example V.4.2.3 the terminal basis $h',e'_1,\ldots,e'_{r+1}$ consists of the class of the pullback of a line and the classes of the exceptional curves $E'_j$ for a blowing-down of $Y_P$ to a plane with centres $R_1,\ldots,R_{r+1}$, distinct ordinary points no three of which are collinear. Suppose that $D$ is an effective divisor of class $\alpha_{w,T}$. Write $D=D_0+\sum_ja_jE'_j$ with $a_j\ge0$ and no $E'_j$ a component of $D_0$. The image of $D_0$ in the plane is an effective divisor of degree $D\cdot h'=1$, so it is a line $\Lambda$, and $D_0$ is the strict transform of $\Lambda$, of class $h'-\sum_{R_j\in\Lambda}e'_j$ (Proposition V.3.6). For $s\in T$, comparing the coefficients of $e'_s$ in the two expressions for the class of $D$ gives $a_s=0$ and $R_s\in\Lambda$. So the three points $R_s$ with $s\in T$ are collinear, a contradiction.
 
 Let $k$ be uncountable. If $Z_{\alpha_{w,T}}\ne U$ for every $(w,T)$, then each of these sets is a proper closed subset of the irreducible set $U$ by step [](#bad-locus-closed){.pf-ref}, each set $B(w,T)$ of step [](#bad-locus-proper-closed){.pf-ref} lies in $Z_{\alpha_{w,T}}$ by the proof of step [](#bad-locus-root-class){.pf-ref}, and step [](#dense-general-position-extension){.pf-ref} gives part (c). If $Z_{\alpha_{w,T}}=U$ for some $(w,T)$, then no point of $U$ makes $P_1,\ldots,P_r,P$ a set in general position, and no point outside $U$ does, because such a point is one of the $P_i$ or lies on a line $P_iP_j$. So no dense set $V$ exists.
+:::
+
+:::
+
+::: {.pf-step #quartic-line-determinants}
+For a set $Z$ of nine distinct points, put
+$$B_4(Z)=\{P\in\PP^2:\text{some effective quartic contains }Z\text{ and has multiplicity at least }3\text{ at }P\}.$$
+If a line $\Lambda$ is disjoint from $Z$, then $\Lambda\subseteq B_4(Z)$ is equivalent to identical vanishing of a $9\times9$ determinant; if $\Lambda$ meets $Z$ in exactly one point, it is equivalent to identical vanishing of an $8\times8$ determinant. These are exact coefficient conditions, valid in every characteristic. They relate the determinant problem to the bad locus, but do not prove nonvanishing or, by themselves, supply the terminal word of the original problem.
+
+::: pf-proof
+Write $\Lambda=\{z=0\}$, $P(t)=[1:t:0]$, and put $s=y-tx$. In the linear coordinates $(x,s,z)$ the point is $P(t)=[1:0:0]$. A quartic has multiplicity at least three there precisely when its expansion has no terms of degree less than three in $(s,z)$. The remaining monomials are
+$$xs^3,\quad xs^2z,\quad xsz^2,\quad xz^3,\quad s^4,\quad s^3z,\quad s^2z^2,\quad sz^3,\quad z^4.$$
+The value of a form in this space at each of the nine points is obtained by substituting that point and $s_i=y_i-tx_i$ into these nine monomials. At a fixed parameter $t$, the $9\times9$ evaluation matrix is singular exactly when there is a nonzero form in the space vanishing at all nine points. Thus identical vanishing of its determinant is equivalent to every $P(t)$ belonging to $B_4(Z)$; the missing endpoint is included by closedness of $B_4(Z)$.
+
+If $\Lambda\cap Z=\{Q\}$, place $Q=[0:1:0]$. The condition $Q\in C$ is precisely vanishing of the coefficient of $s^4$. Omitting that one basis element leaves the other eight, and evaluation at the remaining eight points gives the $8\times8$ determinant whose identical vanishing is likewise equivalent to $\Lambda\subseteq B_4(Z)$. This calculation is valid at degenerate parameter values because the basis itself varies algebraically in $t$; at any exceptional value a row may have fewer nonzero terms, and the determinant may consequently be zero there without being identically zero. Conversely, a nonzero row evaluation does not establish global nonvanishing. A proof of properness still has to rule out identical vanishing, and an example of identical vanishing would additionally have to prove the original configuration's Cremona-general position and realize an actual moving-centre word rather than merely exhibit a numerical root. No such identification is asserted here.
+:::
+
+:::
+
+::: {.pf-step #quartic-general-position-nonvanishing}
+Let $Z$ be nine distinct points of $\PP^2$, with no three collinear and no six on a conic. Then $B_4(Z)$ is a proper closed subset of $\PP^2$ in every characteristic. In particular, no nonempty open subset of $\PP^2$ lies in $B_4(Z)$, which is the whole-plane nonvanishing assertion for the quartic jet determinant under these geometric hypotheses. This does not prove that either line-restricted determinant of step [](#quartic-line-determinants){.pf-ref} is not identically zero: a proper closed $B_4(Z)$ can still contain a line. Identical vanishing of the relevant determinant remains necessary and sufficient for containment of the line described there, and passing from such vanishing to an original moving-centre word would still require the additional geometric identification named in that step.
+
+::: pf-proof
+The set $B_4(Z)$ is closed: quartics form a projective space, passage through $Z$ and multiplicity at least three at $P$ are closed coefficient conditions in the pair $(P,[C])$, and the projection from this incidence to $P$ is proper. Assume, for a contradiction, that $B_4(Z)=\PP^2$.
+
+Fix distinct $A,B\in Z$, put $\Lambda=\overline{AB}$, and let $J=Z\setminus\{A,B\}$, a set of seven points with no three collinear and no six on a conic. For $P\in\Lambda\setminus\{A,B\}$, choose a quartic $C_P$ through $Z$ with multiplicity at least three at $P$. Unless $\Lambda$ is a component of $C_P$, its intersection with $\Lambda$ has degree at least $3+1+1=5>4$. Hence $C_P$ has $\Lambda$ as a component, and removing it leaves an effective cubic $Q_P$ through $J$ with $\operatorname{mult}_P Q_P\ge2$.
+
+Let $S\subseteq J$ consist of five points and let $D_S$ be the conic through them. Two distinct conics through $S$ cannot meet in only four points, so they would have a common component. If that component were a line, it would carry at most two points of $S$; at least three others would then force the residual component lines to coincide as well, making the two conics identical. Hence the conic through $S$ is unique, and it is nonsingular, since a singular or reducible conic would put three points of $S$ on a line. Write $\{j_1,j_2\}=J\setminus S$; the hypothesis that no six points of $Z$ lie on a conic gives $j_1,j_2,A,B\notin D_S$. Now let $P\in\Lambda\cap D_S$. Such a $P$ is distinct from $A$ and $B$, so the cubic $Q_P$ of the previous paragraph exists. If $D_S$ were not a component of $Q_P$, its intersection divisor with $Q_P$ would have degree $6$ but would contain the five points of $S$ and at least two intersections at $P$, since $Q_P$ is singular at $P$ and $D_S$ is smooth there. Therefore $Q_P=D_S+\ell$ for a line $\ell$. The two points $j_1,j_2$ lie on $\ell$, so $\ell=\overline{j_1j_2}$. Since $Q_P$ is singular at $P$ while $D_S$ is smooth there, $P$ also lies on $\ell$. Consequently the degree-two divisor $\Lambda\cap D_S$ is supported at the single point $\Lambda\cap\overline{j_1j_2}$; that is, $D_S$ is tangent to $\Lambda$ there.
+
+Fix four points $T\subseteq J$ and write $\{a,b,c\}=J\setminus T$. Four points with no three collinear impose independent conditions on conics, so the conics through $T$ form a pencil. No member has $\Lambda$ as a component: the other component would contain all four points of $T$, since $\Lambda$ contains none of them. Restriction to $\Lambda$ therefore gives a pencil of binary quadratic forms. Let $D_{ab}$, $D_{ac}$ and $D_{bc}$ be the conics through $T\cup\{c\}$, $T\cup\{b\}$ and $T\cup\{a\}$, respectively. The preceding paragraph shows that they are tangent to $\Lambda$. They are distinct members of the pencil: equality of two would put six points of $J$ on one conic. Tangency to $\Lambda$ is the vanishing of the discriminant, a quadratic form on the pencil parameter. Three distinct members would make a nonzero quadratic vanish at three distinct projective parameters, so the discriminant vanishes identically. Hence every conic through $T$ is tangent to $\Lambda$.
+
+Write $T=\{d,e,f,g\}$. Three members of this pencil are the line pairs
+$$
+\overline{de}\cup\overline{fg},\qquad
+\overline{df}\cup\overline{eg},\qquad
+\overline{dg}\cup\overline{ef}.
+$$
+None of their component lines is $\Lambda$, because $\Lambda$ contains no point of $J$. The restriction of each line-pair conic to $\Lambda$ is a product of two linear forms, and its discriminant vanishes exactly when the two intersection points with $\Lambda$ coincide, or every point of $\Lambda$ is a zero. The latter alternative would force $\Lambda$ to be a component; hence the two lines in each pair meet on $\Lambda$. So the three diagonal points of the complete quadrangle $d,e,f,g$ lie on $\Lambda$.
+
+Take $d=[1:0:0]$, $e=[0:1:0]$, $f=[0:0:1]$ and $g=[a:b:c]$. No three collinear gives $abc\ne0$. The diagonal points are
+$$
+R_1=[-a:-b:0],\qquad R_2=[a:0:c],\qquad R_3=[0:b:c],
+$$
+whose determinant is $2abc$. If the characteristic is not $2$, this contradicts their collinearity on $\Lambda$.
+
+In characteristic $2$, all three lie on the line $L_g$ whose equation is
+$$
+-bc\,x+ac\,y+ab\,z=0,
+$$
+because substituting $R_3$ gives $2abc=0$. The points $R_1,R_2$ are distinct, so $\Lambda=L_g$. The coefficients of $L_g$ determine $g$ projectively: the ratios $a/b=(ac)/(bc)$ and $c/b=(ac)/(ab)$ are determined by the line. Fix $d,e,f$ and choose two distinct fourth points $g,h$ in $J\setminus\{d,e,f\}$. The argument applies to the conic pencils through $\{d,e,f,g\}$ and through $\{d,e,f,h\}$, and gives $L_g=\Lambda=L_h$; hence $g=h$, a contradiction. Thus $B_4(Z)\ne\PP^2$. The implications about the determinant conditions in the claim are exactly the rank equivalences of step [](#quartic-line-determinants){.pf-ref}; no stronger line-wise or moving-word conclusion is drawn.
 :::
 
 :::
@@ -1192,7 +1346,7 @@ Also exclude the finitely many original lines through pairs of the fixed points 
 $$
 V=\PP^2\setminus B.
 $$
-Step [](#uncountable-field-lemma){.pf-ref}, applied inside every nonempty open subset of $\PP^2$, shows that $V$ is dense. For $P_{r+1}\in V$, no collinear triple occurs initially or after any finite admissible word, which is the definition of general position. Every point of $V$ therefore satisfies (c) --- given that each of the countably many bad sets lies in a proper closed subset, which for $r\le8$ is step [](#properness-r-at-most-eight){.pf-ref}, for $r\ge9$ points on a cubic is step [](#properness-on-a-cubic){.pf-ref} under its hypothesis, and in the cases of step [](#part-c-open){.pf-ref} is not derived on this card. When one of the bad sets is dense in $\PP^2$, the closed set $Z_{\alpha_{w,T}}$ that contains it is all of $U$, and by step [](#effective-line-class-is-not-general){.pf-ref} no point $P_{r+1}$ gives a set in general position. Part (c) is therefore proved on this card for $r\le8$ and for $r\ge9$ under the hypothesis of step [](#properness-on-a-cubic){.pf-ref}, and not in the cases of step [](#part-c-open){.pf-ref}.
+Step [](#uncountable-field-lemma){.pf-ref}, applied inside every nonempty open subset of $\PP^2$, shows that $V$ is dense whenever every word/triple effectivity locus is proper in $U$. For $P_{r+1}\in V$, no collinear triple occurs initially or after any finite admissible word, which is the definition of general position. The properness is supplied for $r\le8$ in every characteristic by step [](#properness-r-at-most-eight){.pf-ref}, and for $r\ge9$ under the hypothesis of step [](#properness-on-a-cubic){.pf-ref}. Every point of $V$ in those cases therefore satisfies (c). Conversely, if one bad effectivity locus were all of $U$, step [](#effective-line-class-is-not-general){.pf-ref} would show that no added point gives a general-position configuration. The remaining cases are identified in step [](#part-c-open){.pf-ref} and are not proved by the proposed collision argument.
 :::
 
 :::
@@ -1202,6 +1356,8 @@ Part (c) is not proved on this card in two cases: $r\ge10$ points that lie on no
 
 ::: pf-proof
 The equivalence is the last assertion of step [](#effective-line-class-is-not-general){.pf-ref}, which holds for every $r$. Steps [](#properness-r-at-most-eight){.pf-ref} and [](#properness-r-nine){.pf-ref} prove, under their hypotheses, more than part (c) needs: $Z_\alpha\ne U$ for every root $\alpha$. By step [](#effective-root-for-every-point){.pf-ref} that stronger statement is false for $r\ge15$, for a root that is none of the classes $\alpha_{w,T}$; so a proof for large $r$ has to use that the class has the form $\alpha_{w,T}$. Step [](#properness-on-a-cubic){.pf-ref} uses it through the irreducible curve of class $\alpha_{w,T}$, and it needs a cubic through $P_1,\ldots,P_r$ and $P$, which exists for some $P$ only when $P_1,\ldots,P_r$ lie on a cubic. When that cubic is cuspidal and the characteristic is positive, step [](#cuspidal-cubic-every-point-fails){.pf-ref} shows that the points of the cubic can all fail, so the point $P$ has to be taken off the cubic. If two cubics pass through all of $P_1,\ldots,P_r$, then $r=9$ and they span the pencil of cubics through eight of the points, whose general member is nonsingular by the proof of step [](#smooth-cubic){.pf-ref}; so the second case is that of a single cubic through the points, which is cuspidal.
+
+The shortest-word collision argument proposed for these cases is not a proof. If the moving point has been a centre earlier, a last-step side can meet the moving exceptional curve, so $D$ need not be orthogonal to that side. With $r=7$ and $w=[(5,\infty,4),(\infty,1,2)]$, the class $\alpha_{w,T}=3h-e_1-\cdots-e_7-2e$ has $\alpha_{w,T}^2=-2$ and $K_{Y_P}\cdot\alpha_{w,T}=0$, but the side $A=2h-e_1-e_2-e_4-e_5-e$ satisfies $A\cdot e=1$ and $D\cdot A=2\ne0$. Thus the asserted contraction does not exist in the general case. The auxiliary-label transposition also does not prove that deleting the moving label preserves the special-line similarity class. Independent mathematical review found both defects, which remain open in this argument.
 
 What the sources print is the generic-point statement, Lemma 2.5 of Nagata, that independent generic points over the prime field are non-special with respect to Cremona transformations; its proof keeps the transformed points generic over the prime field and says nothing about the position of one further point with the first $r$ fixed. Hartshorne's hint for (c) is the countable-union lemma for an uncountable field, which neither source prints. The proof of part (c) on this card is therefore the card's own, and it is complete for $r\le8$ and for $r\ge9$ under the hypothesis of step [](#properness-on-a-cubic){.pf-ref}. Of the solution sets retained for the book, two print part (c), and neither proves it: Egbert, V.4.15, which treats the tuple $(P_1,\ldots,P_r)$ as a point of $(\PP^2)^r$ and does not address the fibre over a fixed tuple, and Yang Pi-Yeh, solution 5.4.15, whose argument uses part (a), the criterion for six points, for general $r$. The other sets retained for the book stop before Chapter V: Borcherds and Troiani at Chapter I, Cais, Sam, Lomont and Park at Chapter IV, and Stein, Saglam--Chris and Kim in Chapter III.
 :::
@@ -1262,7 +1418,7 @@ This is the second half of Theorem 4a of Nagata: if $r\ge9$ and the $P_i$ are no
 :::
 
 ::: pf-qed
-Steps [](#general-position-six-points){.pf-ref} and [](#general-position-preserved-under-sequence){.pf-ref} prove (a) and (b). Steps [](#uncountable-field-lemma){.pf-ref}, [](#bad-locus-proper-closed){.pf-ref} and [](#dense-general-position-extension){.pf-ref} carry (c): the properness they rest on is step [](#properness-r-at-most-eight){.pf-ref} for $r\le8$ and step [](#properness-on-a-cubic){.pf-ref} for $r\ge9$ under its hypothesis; in the two cases of step [](#part-c-open){.pf-ref} it is not derived, and part (c) is not proved on this card in those cases. Steps [](#every-negative-curve-is-exceptional){.pf-ref}, [](#classes-are-pre-exceptional){.pf-ref}, [](#count-fifty-six-and-two-forty){.pf-ref} and [](#part-d){.pf-ref} prove (d), and step [](#part-e){.pf-ref} proves the starred (e).
+Steps [](#general-position-six-points){.pf-ref} and [](#general-position-preserved-under-sequence){.pf-ref} prove (a) and (b). For part (c), the proposed collision reduction is not a proof of general properness. Steps [](#properness-r-at-most-eight){.pf-ref} and [](#properness-on-a-cubic){.pf-ref}, with the closedness and countable-union arguments, prove (c) for $r\le8$ in every characteristic and for $r\ge9$ under the stated noncuspidal-cubic or characteristic-zero hypothesis. The $r\ge10$ no-cubic case and the positive-characteristic case where the fixed points' only cubic is cuspidal remain open. Steps [](#every-negative-curve-is-exceptional){.pf-ref}, [](#classes-are-pre-exceptional){.pf-ref}, [](#count-fifty-six-and-two-forty){.pf-ref} and [](#part-d){.pf-ref} prove (d), and step [](#part-e){.pf-ref} proves the starred (e).
 :::
 
 :::

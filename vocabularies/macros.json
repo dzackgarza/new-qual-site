@@ -28,7 +28,10 @@
   "\\Ext": "\\operatorname{Ext}",
   "\\FF": "{ \\mathbf{F} }",
   "\\Field": "\\mathsf{Field}",
-  "\\Fieldsover": "{ \\mathsf{Fields}_{#1}}",
+  "\\Fieldsover": [
+    "{ \\mathsf{Fields}_{#1}}",
+    1
+  ],
   "\\Fil": "{\\operatorname{Fil}}",
   "\\Fix": "\\mathrm{Fix}",
   "\\Frac": "\\operatorname{Frac}",
@@ -104,7 +107,10 @@
   "\\Wedge": "\\bigwedge",
   "\\Wedgepower": "\\bigwedge\\nolimits",
   "\\ZZ": "{\\mathbf{Z}}",
-  "\\abs": "{\\left\\lvert {#1} \\right\\rvert}",
+  "\\abs": [
+    "{\\left\\lvert {#1} \\right\\rvert}",
+    1
+  ],
   "\\abuts": "\\Rightarrow",
   "\\actson": "\\curvearrowright",
   "\\alg": "\\Alg",
@@ -121,80 +127,152 @@
   "\\bigast": "\\mathop{\\Large\\ast}",
   "\\bigo": "{ \\mathsf{O}}",
   "\\blockseparator": "\\vert",
-  "\\cardinality": "{\\left\\lvert {#1} \\right\\rvert}",
+  "\\cardinality": [
+    "{\\left\\lvert {#1} \\right\\rvert}",
+    1
+  ],
   "\\cell": "{ \\mathrm{cell}}",
   "\\ch": "\\operatorname{ch}",
   "\\characteristic": "\\operatorname{char}",
   "\\circlegroup": "{\\mathbb{T}}",
   "\\cl": "{ \\operatorname{cl}}",
-  "\\closure": "\\overline{#1}",
+  "\\closure": [
+    "\\overline{#1}",
+    1
+  ],
   "\\codim": "\\operatorname{codim}",
   "\\coim": "\\operatorname{coim}",
   "\\coker": "\\operatorname{coker}",
   "\\colim": "\\operatorname*{colim}",
-  "\\conjugate": "{\\overline{{#1}}}",
+  "\\conjugate": [
+    "{\\overline{{#1}}}",
+    1
+  ],
   "\\containing": "\\supseteq",
-  "\\converges": "\\overset{#1}",
-  "\\convergesto": "\\overset{#1}\\too",
+  "\\converges": [
+    "\\overset{#1}",
+    1
+  ],
+  "\\convergesto": [
+    "\\overset{#1}\\too",
+    1
+  ],
   "\\convolve": "\\ast",
-  "\\correspond": "\\theset{\\substack{#1}}",
+  "\\correspond": [
+    "\\theset{\\substack{#1}}",
+    1
+  ],
   "\\covers": "\\rightrightarrows",
   "\\cross": "\\times",
   "\\csch": "\\operatorname{csch}",
-  "\\ctz": "\\, {{\\converges{{#1} \\to\\infty}\\longrightarrow 0}} \\,",
+  "\\ctz": [
+    "\\, {{\\converges{{#1} \\to\\infty}\\longrightarrow 0}} \\,",
+    1
+  ],
   "\\curl": "\\operatorname{curl}",
   "\\dA": "\\,dA",
   "\\dash": "{\\hbox{-}}",
-  "\\dd": "{\\frac{\\partial #1}{\\partial #2}\\,}",
-  "\\ddd": "{\\frac{d #1}{d #2}\\,}",
+  "\\dd": [
+    "{\\frac{\\partial #1}{\\partial #2}\\,}",
+    2
+  ],
+  "\\ddd": [
+    "{\\frac{d #1}{d #2}\\,}",
+    2
+  ],
   "\\decreasesto": "\\searrow",
   "\\del": "{\\partial}",
   "\\delbar": "{ \\bar{\\del}}",
   "\\depth": "\\operatorname{depth}",
-  "\\determinant": "{\\left\\lvert {#1} \\right\\rvert}",
+  "\\determinant": [
+    "{\\left\\lvert {#1} \\right\\rvert}",
+    1
+  ],
   "\\diag": "\\operatorname{diag}",
   "\\diam": "{\\operatorname{diam}}",
   "\\diracbar": "\\vert",
-  "\\disc": "{\\operatorname{disc}\\left( {#1} \\right)}",
+  "\\disc": [
+    "{\\operatorname{disc}\\left( {#1} \\right)}",
+    1
+  ],
   "\\disjoint": "{\\amalg}",
   "\\dist": "\\operatorname{dist}",
   "\\divergence": "{ \\nabla\\cdot }",
   "\\divides": "\\mathrel{|}",
   "\\divisorof": "\\operatorname{div}",
-  "\\divisorsupport": "{\\left\\lvert {#1} \\right\\rvert}",
+  "\\divisorsupport": [
+    "{\\left\\lvert {#1} \\right\\rvert}",
+    1
+  ],
   "\\dmu": "\\,d\\mu",
   "\\dom": "\\operatorname{dom}",
   "\\dr": "\\,dr",
   "\\dt": "\\,dt",
   "\\dtheta": "\\,d\\theta",
-  "\\dualof": "{ {#1}^{\\vee} }",
+  "\\dualof": [
+    "{ {#1}^{\\vee} }",
+    1
+  ],
   "\\dw": "\\,dw",
   "\\dx": "\\,dx",
   "\\dxi": "\\,d\\xi",
   "\\dy": "\\,dy",
   "\\dz": "\\,dz",
   "\\dzbar": "\\,d\\bar{z}",
-  "\\elementorder": "{\\left\\lvert {#1} \\right\\rvert}",
+  "\\elementorder": [
+    "{\\left\\lvert {#1} \\right\\rvert}",
+    1
+  ],
   "\\embeds": "\\hookrightarrow",
-  "\\entrymatrix": "{\\left\\lVert {#1} \\right\\rVert}",
+  "\\entrymatrix": [
+    "{\\left\\lVert {#1} \\right\\rVert}",
+    1
+  ],
   "\\envlist": "",
   "\\eps": "{\\varepsilon}",
   "\\ess": "{\\mathrm{ess}}",
   "\\evalfrom": "\\Big|",
-  "\\evaluated": "{\\left. {#1} \\right\\rvert}",
+  "\\evaluated": [
+    "{\\left. {#1} \\right\\rvert}",
+    1
+  ],
   "\\exactlydivides": "\\mathrel{\\Vert}",
-  "\\falling": "\\qty{#1}_{ \\qty{#2} }",
+  "\\falling": [
+    "\\qty{#1}_{ \\qty{#2} }",
+    2
+  ],
   "\\ff": "\\operatorname{ff}",
-  "\\fiberprod": "{#1} \\fiberproduct{#2} {#3}",
-  "\\fiberproduct": "\\underset{\\scriptscriptstyle {#1} }{\\times}",
-  "\\floor": "{\\left\\lfloor #1 \\right\\rfloor}",
-  "\\fourier": "\\widehat{#1}",
+  "\\fiberprod": [
+    "{#1} \\fiberproduct{#2} {#3}",
+    3
+  ],
+  "\\fiberproduct": [
+    "\\underset{\\scriptscriptstyle {#1} }{\\times}",
+    1
+  ],
+  "\\floor": [
+    "{\\left\\lfloor #1 \\right\\rfloor}",
+    1
+  ],
+  "\\fourier": [
+    "\\widehat{#1}",
+    1
+  ],
   "\\gal": "{ \\operatorname{Gal}}",
-  "\\generators": "\\left\\langle{#1}\\right\\rangle",
+  "\\generators": [
+    "\\left\\langle{#1}\\right\\rangle",
+    1
+  ],
   "\\given": "\\mathrel{\\vert}",
-  "\\globsec": "{\\Gamma\\qty{#1} }",
+  "\\globsec": [
+    "{\\Gamma\\qty{#1} }",
+    1
+  ],
   "\\grad": "\\operatorname{grad}",
-  "\\gradeddegree": "{\\left\\lvert {#1} \\right\\rvert}",
+  "\\gradeddegree": [
+    "{\\left\\lvert {#1} \\right\\rvert}",
+    1
+  ],
   "\\halfplane": "{\\mathbb{H}}",
   "\\halfspace": "{\\mathbb{H}}",
   "\\height": "\\operatorname{ht}",
@@ -205,32 +283,65 @@
   "\\im": "\\operatorname{im}",
   "\\injectivelim": "\\varinjlim",
   "\\injects": "\\hookrightarrow",
-  "\\inner": "{\\left\\langle {#1},~{#2} \\right\\rangle}",
-  "\\interiorof": "{ {#1}^{\\circ} }",
+  "\\inner": [
+    "{\\left\\langle {#1},~{#2} \\right\\rangle}",
+    2
+  ],
+  "\\interiorof": [
+    "{ {#1}^{\\circ} }",
+    1
+  ],
   "\\intersect": "\\cap",
   "\\into": "\\to",
-  "\\inverseof": "{ {#1}^{-1} }",
-  "\\invert": "{ \\left[ { \\scriptstyle \\frac{1}{#1} } \\right] }",
+  "\\inverseof": [
+    "{ {#1}^{-1} }",
+    1
+  ],
+  "\\invert": [
+    "{ \\left[ { \\scriptstyle \\frac{1}{#1} } \\right] }",
+    1
+  ],
   "\\irr": "{\\mathrm{irr}}",
   "\\irrationals": "{\\mathbb{P}}",
   "\\iso": "\\isomorphic",
   "\\isomorphic": "{ \\, \\mapsvia{\\sim}\\, }",
-  "\\jacobsonrad": "{J \\left( {#1} \\right) }",
+  "\\jacobsonrad": [
+    "{J \\left( {#1} \\right) }",
+    1
+  ],
   "\\kbar": "{ \\overline{k} }",
   "\\krulldim": "\\operatorname{krulldim}",
-  "\\kx": "k\\left[ x_1, \\cdots, x_{#1} \\right]",
+  "\\kx": [
+    "k\\left[ x_1, \\cdots, x_{#1} \\right]",
+    1
+  ],
   "\\kxnz": "k[x_0, \\cdots, x_{n}]",
   "\\laplacian": "\\Delta",
   "\\lcm": "\\operatorname{lcm}",
   "\\length": "\\operatorname{length}",
-  "\\linearsystem": "{\\left\\lvert {#1} \\right\\rvert}",
-  "\\localize": "\\left[ { \\scriptstyle \\inverseof{#1} } \\right]",
+  "\\linearsystem": [
+    "{\\left\\lvert {#1} \\right\\rvert}",
+    1
+  ],
+  "\\localize": [
+    "\\left[ { \\scriptstyle \\inverseof{#1} } \\right]",
+    1
+  ],
   "\\logd": "{ \\del^{\\scriptsize \\log} }",
   "\\mapsfrom": "\\mathrel{\\unicode{x21A4}}",
   "\\mapstofrom": "\\rightleftharpoons",
-  "\\mapsvia": "\\xrightarrow{#1}",
-  "\\matt": "{ \\begin{bmatrix} {#1} & {#2}  \\\\ {#3} & {#4} \\end{bmatrix} }",
-  "\\mattt": "{\n\\begin{bmatrix}\n  {#1} & {#2} & {#3}\n\\\\\n  {#4} & {#5} & {#6}\n\\\\\n  {#7} & {#8} & {#9}\n\\end{bmatrix}\n}",
+  "\\mapsvia": [
+    "\\xrightarrow{#1}",
+    1
+  ],
+  "\\matt": [
+    "{ \\begin{bmatrix} {#1} & {#2}  \\\\ {#3} & {#4} \\end{bmatrix} }",
+    4
+  ],
+  "\\mattt": [
+    "{\n\\begin{bmatrix}\n  {#1} & {#2} & {#3}\n\\\\\n  {#4} & {#5} & {#6}\n\\\\\n  {#7} & {#8} & {#9}\n\\end{bmatrix}\n}",
+    9
+  ],
   "\\mca": "{\\mathcal{A}}",
   "\\mcb": "{\\mathcal{B}}",
   "\\mcc": "{\\mathcal{C}}",
@@ -263,62 +374,128 @@
   "\\minpoly": "{\\operatorname{minpoly}}",
   "\\mm": "{\\mathfrak{m}}",
   "\\mobiusband": "{\\mathbb{M}}",
-  "\\mods": "\\modsleft{#1}",
-  "\\modsleft": "{}_{#1}\\Mod",
+  "\\mods": [
+    "\\modsleft{#1}",
+    1
+  ],
+  "\\modsleft": [
+    "{}_{#1}\\Mod",
+    1
+  ],
   "\\mspec": "\\operatorname{mSpec}",
-  "\\multiindexsize": "{\\left\\lvert {#1} \\right\\rvert}",
-  "\\nilrad": "{\\sqrt{0_{#1}} }",
-  "\\nonzeroof": "{ {#1}^{\\bullet} }",
-  "\\norm": "{\\left\\lVert {#1} \\right\\rVert}",
+  "\\multiindexsize": [
+    "{\\left\\lvert {#1} \\right\\rvert}",
+    1
+  ],
+  "\\nilrad": [
+    "{\\sqrt{0_{#1}} }",
+    1
+  ],
+  "\\nonzeroof": [
+    "{ {#1}^{\\bullet} }",
+    1
+  ],
+  "\\norm": [
+    "{\\left\\lVert {#1} \\right\\rVert}",
+    1
+  ],
   "\\normal": "{~\\trianglelefteq~}",
   "\\notdivides": "\\nmid",
   "\\nullity": "\\operatorname{nullity}",
   "\\octonions": "{\\mathbb{O}}",
   "\\one": "{\\unicode{x1D7D9}}",
-  "\\opcat": "{ {#1}^{\\operatorname{op}} }",
-  "\\operatorabs": "{\\left\\lvert {#1} \\right\\rvert}",
+  "\\opcat": [
+    "{ {#1}^{\\operatorname{op}} }",
+    1
+  ],
+  "\\operatorabs": [
+    "{\\left\\lvert {#1} \\right\\rvert}",
+    1
+  ],
   "\\order": "{\\operatorname{Ord}}",
   "\\p": "\\prime",
-  "\\partitionmesh": "{\\left\\lvert {#1} \\right\\rvert}",
-  "\\pnorm": "{\\left\\lVert {#1} \\right\\rVert}_{#2}",
+  "\\partitionmesh": [
+    "{\\left\\lvert {#1} \\right\\rvert}",
+    1
+  ],
+  "\\pnorm": [
+    "{\\left\\lVert {#1} \\right\\rVert}_{#2}",
+    2
+  ],
   "\\polys": "{\\mathbb{P}}",
   "\\presentationbar": "\\mathrel{\\vert}",
   "\\primes": "{\\mathbb{P}}",
   "\\projectivelim": "\\varprojlim",
   "\\projtangent": "{\\mathbb{T}}",
   "\\pt": "{\\operatorname{pt}}",
-  "\\qtext": "{\\quad \\operatorname{#1} \\quad}",
-  "\\qty": "\\left( #1 \\right)",
+  "\\qtext": [
+    "{\\quad \\operatorname{#1} \\quad}",
+    1
+  ],
+  "\\qty": [
+    "\\left( #1 \\right)",
+    1
+  ],
   "\\quaternions": "{\\mathbb{H}}",
   "\\quatprojective": "{\\mathbb{HP}}",
-  "\\rad": "\\sqrt{#1}",
+  "\\rad": [
+    "\\sqrt{#1}",
+    1
+  ],
   "\\rank": "\\operatorname{rank}",
-  "\\realization": "{\\left\\lvert {#1} \\right\\rvert}",
+  "\\realization": [
+    "{\\left\\lvert {#1} \\right\\rvert}",
+    1
+  ],
   "\\red": "{ \\text{red} }",
   "\\reg": "\\mathrm{reg}",
   "\\res": "\\operatorname{res}",
   "\\restrict": "\\vert",
-  "\\restricted": "{\\left. {#1} \\right\\rvert}",
-  "\\restrictionof": "{\\left.{{#1}} \\right|_{{#2}} }",
-  "\\rising": "\\qty{#1}^{ \\qty{#2} }",
+  "\\restricted": [
+    "{\\left. {#1} \\right\\rvert}",
+    1
+  ],
+  "\\restrictionof": [
+    "{\\left.{{#1}} \\right|_{{#2}} }",
+    2
+  ],
+  "\\rising": [
+    "\\qty{#1}^{ \\qty{#2} }",
+    2
+  ],
   "\\schur": "{\\mathbb{S}}",
   "\\sech": "{ \\mathrm{sech} }",
   "\\selfmap": "{\\circlearrowleft}",
   "\\semidirect": "\\rtimes",
-  "\\setmeasure": "{\\left\\lvert {#1} \\right\\rvert}",
+  "\\setmeasure": [
+    "{\\left\\lvert {#1} \\right\\rvert}",
+    1
+  ],
   "\\sgn": "\\operatorname{sgn}",
   "\\sheafhom": "\\mathop{\\mathcal{H}\\! \\mathit{om}}",
   "\\size": "{\\sharp}",
-  "\\slice": "_{/ {#1}}",
+  "\\slice": [
+    "_{/ {#1}}",
+    1
+  ],
   "\\sm": "\\setminus",
-  "\\smts": "\\setminus\\theset{ #1 }",
+  "\\smts": [
+    "\\setminus\\theset{ #1 }",
+    1
+  ],
   "\\smz": "\\setminus\\theset{0}",
   "\\sorgenfrey": "{\\mathbb{S}}",
   "\\spanof": "\\operatorname{span}",
   "\\st": "{~\\mathrel{\\Big\\vert}~}",
-  "\\subgroupindex": "{\\left\\lvert {#1} \\right\\rvert}",
+  "\\subgroupindex": [
+    "{\\left\\lvert {#1} \\right\\rvert}",
+    1
+  ],
   "\\suchthat": "\\st",
-  "\\sumpower": "{ {}^{ \\oplus{#1} }  }",
+  "\\sumpower": [
+    "{ {}^{ \\oplus{#1} }  }",
+    1
+  ],
   "\\supp": "\\operatorname{supp}",
   "\\surjects": "\\twoheadrightarrow",
   "\\surjectsvia": [
@@ -327,19 +504,40 @@
     ""
   ],
   "\\tensor": "\\otimes",
-  "\\tensorpower": "{ {}^{ \\scriptstyle\\otimes_{#1}^{#2} }  }",
-  "\\theset": "\\left\\{{#1}\\right\\}",
+  "\\tensorpower": [
+    "{ {}^{ \\scriptstyle\\otimes_{#1}^{#2} }  }",
+    2
+  ],
+  "\\theset": [
+    "\\left\\{{#1}\\right\\}",
+    1
+  ],
   "\\thetaseparator": "\\mathrel{\\vert}",
-  "\\thevector": "{\\left[ {#1} \\right]}",
+  "\\thevector": [
+    "{\\left[ {#1} \\right]}",
+    1
+  ],
   "\\too": "\\longrightarrow",
-  "\\totalvariation": "{\\left\\lvert {#1} \\right\\rvert}",
+  "\\totalvariation": [
+    "{\\left\\lvert {#1} \\right\\rvert}",
+    1
+  ],
   "\\tr": "{\\mathrm{tr}}",
   "\\trace": "\\operatorname{tr}",
   "\\trdeg": "{\\mathrm{trdeg}}",
-  "\\underlyingspace": "{\\left\\lvert {#1} \\right\\rvert}",
+  "\\underlyingspace": [
+    "{\\left\\lvert {#1} \\right\\rvert}",
+    1
+  ],
   "\\union": "\\cup",
-  "\\units": "{ {#1}^{\\times} }",
-  "\\vector": "\\mathbf{#1}",
+  "\\units": [
+    "{ {#1}^{\\times} }",
+    1
+  ],
+  "\\vector": [
+    "\\mathbf{#1}",
+    1
+  ],
   "\\verticalequals": "\\Vert",
   "\\vol": "\\operatorname{vol}",
   "\\wait": "{-}",

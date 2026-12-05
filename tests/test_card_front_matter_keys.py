@@ -74,4 +74,4 @@ def test_a_horizontal_rule_later_in_the_body_is_not_a_doubled_terminator(tmp_pat
     ).replace("Show that a group of prime order is cyclic.", "Show that a group of prime order is cyclic.\n\n---\n\nThen it is cyclic.")
     work = fixture_repo(tmp_path, {"P-TWOTITLES.md": card})
 
-    assert DiagnosticCode.CARD_UNREADABLE not in diagnostic_codes(work)
+    assert diagnostic_codes(work) == []

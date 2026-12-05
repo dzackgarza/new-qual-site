@@ -35,11 +35,8 @@ DFN_COMMAND = re.compile(r"\\dfn\{")
 DFN_CLASSES = "{.dfn .qual-dfn}"
 FENCED_CODE = re.compile(r"(?ms)^[ \t]*(`{3,}|~{3,}).*?^[ \t]*\1[`~]*[ \t]*$")
 INLINE_CODE = re.compile(r"(`+)(?:(?!\1).)+?\1", re.S)
-# A control word, or a control symbol such as the row separator `\\\\`, which is consumed
-# whole so that `\\\\c` is a row break before `c` and not a command `\\c`.
 TEX_CONTROL = re.compile(r"\\(?:([A-Za-z]+)|.)", re.S)
 RAW_TEX_FORMATS = ("tex", "latex")
-# Compiled to SVG by the emitter (`emit._compile_tikzcd`), not by the HTML writer.
 TIKZCD_START = "\\begin{tikzcd}"
 NOT_RENDERED = "Not rendering "
 
@@ -154,9 +151,8 @@ def _probe(kind: str, fmt: str, text: str, api: object) -> str:
 def macro_body(definition: str | list) -> str:
     """The replacement text of one `vocabularies/macros.json` entry.
 
-    A macro declared with an optional first parameter is stored as
-    `[body, parameters, default]`, the form MathJax's `macros` option takes;
-    every other macro is stored as its body alone.
+    Parameters are stored as `[body, parameters]`, with an optional first
+    parameter's default as a third item. Every other macro is its body alone.
     """
     return definition[0] if isinstance(definition, list) else definition
 

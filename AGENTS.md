@@ -379,10 +379,14 @@ statement are the opposite case: that is a duplicate, merged under `CARD-04`. Wh
 
 The order of work across copy, intake, mathematical repair, proof writing and
 publication is the sibling order of the
-[issue tree](https://github.com/dzackgarza/new-qual-site/issues/83): complete
-source-faithful proofs come first, their certification second, and reader-facing
-publication after both. A solution is not deferred to publication; it is the
-content publication renders.
+[issue tree](https://github.com/dzackgarza/new-qual-site/issues/83). Public
+tone, information, and professional authorial stance are the first substantive
+editorial obligation, ahead of mathematical correctness, completeness, and
+further mathematical authoring. Correcting impermissible public copy does not
+wait for mathematical repair or proof certification. Source-faithful proofs
+and independent certification remain required wherever the issue tree and
+the corpus's proof standard require them. A solution is not deferred to
+publication; it is the content publication renders.
 
 Within data issues, in order of urgency:
 1. Incorrect data — problem statements, titles, or classifications that are
@@ -554,6 +558,6 @@ card in the layout `STYLE-08` fixes, and commit it before selecting the next car
 `just sample-unsolved COLLECTION [n] [section]` samples unsolved card IDs from one collection in
 source order.
 
-# Proof status: the three words a problem page states
+# Internal proof and audit records
 
 Before you add a certificate row to `proofs/README.md`, change a card's `review:` field, or add or correct an `audit:` event or a dated `COMPLAINTS.md` record (`QUAL-11`), read [docs/agents/proof-status.md](docs/agents/proof-status.md).

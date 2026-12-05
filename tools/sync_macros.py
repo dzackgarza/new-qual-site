@@ -35,8 +35,9 @@ reads it, because every shortcut here has already cost the site a macro:
     stays correct for the LaTeX pipeline that also reads it.
 
 Keys carry the leading backslash, which is the name `qualc build` wants:
-`mathjax_header` rejects anything else. Arity is not written; it is read back
-off the `#1..#9` the body uses.
+`mathjax_header` rejects anything else. Every supported declaration with
+parameters carries its explicit count and optional default as `[body, count]`
+or `[body, count, default]`.
 """
 
 from __future__ import annotations
@@ -52,48 +53,17 @@ SEARCH_PATH = (PREAMBLE.parent / "macros",)
 
 COMMENT_RE = re.compile(r"(?<!\\)%.*")
 INPUT_RE = re.compile(r"\\input\{([^}]+)\}")
-# The optional groups are LaTeX's argument count and default first argument.
-# Both are captured: a declaration with a default has an optional parameter, and
-# a macro so declared is not its body alone. `\surjectsvia` is `[2][]`, and
-# reading only the body gave MathJax two mandatory parameters (#164).
 COMMAND_RE = re.compile(
     r"\\(?:(?:re)?newcommand|providecommand)\*?\s*\{?\\([A-Za-z]+)\}?\s*(?:\[(\d+)\])?(?:\[([^\]]*)\])?\s*\{"
 )
 OPERATOR_RE = re.compile(r"\\DeclareMathOperator\*?\s*\{?\\([A-Za-z]+)\}?\s*\{")
-# mathtools' `\DeclarePairedDelimiter\qty{(}{)}` defines `\qty{x}` as the scaled
-# pair around its argument, which MathJax writes with `\left` and `\right`.
 PAIRED_RE = re.compile(
     r"\\DeclarePairedDelimiter\s*\{?\\([A-Za-z]+)\}?\s*\{([^{}]*)\}\s*\{([^{}]*)\}"
 )
-# `\def` is a definition too. The preamble writes three macros with it, and the
-# corpus uses two of them, so `\rising{n}{k}` and `\falling{2n}{n}` reached the
-# page as red source. The parameter markers sit between the name and the body.
-DEF_RE = re.compile(r"\\def\s*\\([A-Za-z]+)\s*(?:#[1-9])*\s*\{")
-# A card's front-matter title is stored cut short at an ellipsis, and the cut
-# lands mid-name often enough to matter: `$\sq…` is `\sqrt` and `\I…` is `\Im`.
-# The committed vocabulary carried `\sq` and `\I` because of it. `[A-Za-z]` is
-# in the lookahead so a failed test cannot be satisfied by a shorter name.
+DEF_RE = re.compile(r"\\def\s*\\([A-Za-z]+)\s*((?:#[1-9])*)\s*\{")
 MACRO_USE_RE = re.compile(r"\\([A-Za-z]+)(?![A-Za-z\u2026])")
-# Paragraph-mode glue. MathJax has no `\hfill`, and `\qed` is written with one.
 TEX_ONLY = re.compile(r"\\hfill\b")
 
-# Preamble definitions MathJax cannot render, under the definition to use
-# instead. A body reaching MathJax with a construct it does not implement
-# renders as a red error box, not as a fallback, so the substitution has to
-# happen here rather than at the page.
-#
-# `\contradiction` is stmaryrd's `\lightning`, which MathJax lacks. U+21AF
-# DOWNWARDS ZIGZAG ARROW is the same sign. `\bigast` sizes `\ast` with `\text`
-# and `\Large`, and MathJax's `\text` reads neither; `\Large` in math mode is
-# the same glyph size.
-#
-# `\one` and `\indic` are built on `\mathbbm`, declared from `bbm.sty`; the
-# blackboard-bold digit is U+1D7D9. `\mapsfrom` reflects `\mapsto` with
-# `graphicx`, and draws U+21A4. `\varinjlim` and `\varprojlim` are renewed over
-# the amsmath originals in terms of `\varlim@` and `\nmlimits@`, which are
-# amsmath's own internals: MathJax already provides both, so its versions
-# stand. `\fps` is written with stmaryrd's `\llbracket` and `\rrbracket`, which
-# are U+27E6 and U+27E7. `\envlist` is vertical glue with no mathematics in it.
 UNRENDERABLE = {
     "bigast": "\\mathop{\\Large\\ast}",
     "contradiction": "\\mathord{\\unicode{x21AF}}",
@@ -104,9 +74,6 @@ UNRENDERABLE = {
     "envlist": "",
 }
 
-# Preamble macros that renew an amsmath original in terms of amsmath's own
-# internals. MathJax carries the originals, so its definitions are left to
-# stand: naming them here would define each macro as itself.
 NATIVE = frozenset({"varinjlim", "varprojlim"})
 
 USED_IN = ("corpus", "wiki")
@@ -168,24 +135,23 @@ def group_at(text: str, start: int) -> str:
 def definitions(text: str) -> dict[str, str | list]:
     """Every macro the preamble defines, under the definition that survives.
 
-    A macro declared with an optional first parameter is returned as
-    `[body, parameters, default]`, the form MathJax's `macros` option takes and
-    the one `tex_preamble` writes back as `\\newcommand{\\name}[n][default]{...}`.
-    Every other macro is its body alone, with the arity read off the `#1..#9` it
-    uses. `\\surjectsvia` is the one the corpus met: its body is two parameters,
-    but its declaration is `[2][]`, and only the declaration says so.
+    A declaration with parameters is returned as `[body, parameters]`, or as
+    `[body, parameters, default]` when its first parameter is optional. A
+    declaration without parameters is its body alone. The declaration supplies
+    these counts: `\\addbase` consumes one parameter without writing `#1` in its
+    replacement body, and `\\surjectsvia` declares an optional first parameter.
     """
     found: list[tuple[int, str, str | list]] = []
     for match in COMMAND_RE.finditer(text):
         body = group_at(text, match.end())
         count, default = match.group(2), match.group(3)
+        if default is not None and count is None:
+            raise ValueError(
+                f"\\{match.group(1)}: a default argument without a parameter count"
+            )
         entry: str | list = body
-        if default is not None:
-            if count is None:
-                raise ValueError(
-                    f"\\{match.group(1)}: a default argument without a parameter count"
-                )
-            entry = [body, int(count), default]
+        if count is not None and int(count):
+            entry = [body, int(count)] if default is None else [body, int(count), default]
         found.append((match.start(), match.group(1), entry))
     for match in OPERATOR_RE.finditer(text):
         found.append(
@@ -196,20 +162,23 @@ def definitions(text: str) -> dict[str, str | list]:
             )
         )
     for match in DEF_RE.finditer(text):
-        found.append((match.start(), match.group(1), group_at(text, match.end())))
+        body = group_at(text, match.end())
+        parameters = match.group(2)
+        entry = [body, parameters.count("#")] if parameters else body
+        found.append((match.start(), match.group(1), entry))
     for match in PAIRED_RE.finditer(text):
         found.append(
             (
                 match.start(),
                 match.group(1),
-                f"\\left{match.group(2)} #1 \\right{match.group(3)}",
+                [f"\\left{match.group(2)} #1 \\right{match.group(3)}", 1],
             )
         )
     return {name: body for _, name, body in sorted(found)}
 
 
 def body_of(entry: str | list) -> str:
-    """The replacement text of a definition, which may carry an optional default."""
+    """The replacement text of a definition, which may carry declared parameters."""
     return entry[0] if isinstance(entry, list) else entry
 
 
@@ -228,7 +197,7 @@ def main() -> int:
             used |= set(MACRO_USE_RE.findall(path.read_text()))
 
     frontier, keep = used & defined.keys(), {}
-    while frontier:  # a macro may be defined in terms of another
+    while frontier:
         name = frontier.pop()
         keep[name] = defined[name]
         frontier |= {
@@ -238,15 +207,12 @@ def main() -> int:
         }
 
     macros: dict[str, str | list] = {}
-    for name, body in sorted(keep.items()):
+    for name, entry in sorted(keep.items()):
         if name in NATIVE:
             continue
-        if name in UNRENDERABLE:
-            macros["\\" + name] = UNRENDERABLE[name]
-        elif isinstance(body, list):
-            macros["\\" + name] = [TEX_ONLY.sub("", body[0]).strip(), body[1], body[2]]
-        else:
-            macros["\\" + name] = TEX_ONLY.sub("", body).strip()
+        replacement = UNRENDERABLE.get(name, body_of(entry))
+        body = TEX_ONLY.sub("", replacement).strip()
+        macros["\\" + name] = [body, *entry[1:]] if isinstance(entry, list) else body
     mirror = ROOT / "vocabularies" / "macros.json"
     text = json.dumps(macros, indent=2, ensure_ascii=False) + "\n"
     if "--check" in sys.argv[1:]:

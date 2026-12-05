@@ -8,8 +8,6 @@ topics:
 
 # Splitting fields and normal extensions
 
-Normal extensions are the ones whose definition can be read off a single polynomial, and the price of that reading is that normality is not transitive through a tower.
-
 [[D-LZTAK]]
 
 [[FD-LHTRR]]
