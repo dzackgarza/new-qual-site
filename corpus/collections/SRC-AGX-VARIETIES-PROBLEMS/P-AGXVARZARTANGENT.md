@@ -262,7 +262,7 @@ $$
 
 :::
 
-::: {.pf-step #final-iso}
+::: {.pf-step}
 Therefore
 $$
 \boxed{
@@ -276,10 +276,6 @@ $$
 Step [](#tpx-equals-derivations){.pf-ref} identifies $T_pX$ with the derivation space, and step [](#der-iso-cotangent-dual){.pf-ref} identifies that derivation space with the dual of the cotangent space $\mfm_p/\mfm_p^2$.
 :::
 
-:::
-
-::: pf-qed
-Step [](#final-iso){.pf-ref} is the required canonical isomorphism.
 :::
 
 :::
