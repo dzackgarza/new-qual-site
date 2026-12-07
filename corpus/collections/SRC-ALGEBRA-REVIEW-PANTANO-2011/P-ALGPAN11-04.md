@@ -55,7 +55,7 @@ Thus $\varphi=\operatorname{id}_{\QQ}$.
 
 ::: pf-qed
 
-Step [](#s1){.pf-ref} proves that the identity is the only field automorphism of $\QQ$, so choice (B) is correct.
+The identity map of $\QQ$ is a field automorphism and, by step [](#s1){.pf-ref}, the only one: $\QQ$ has exactly one field automorphism, choice (B).
 
 :::
 
