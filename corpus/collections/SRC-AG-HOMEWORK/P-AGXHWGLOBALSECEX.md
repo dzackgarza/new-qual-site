@@ -15,11 +15,7 @@ review: draft
 ---
 
 ::: {.problem}
-For any open $U \subseteq X$ show that the functor
-$$
-\Gamma\qty{U, {-}}: \Sh(X) \to \mathsf{Ab}\mathsf{Grp}
-$$
-is left exact, but need not be exact.
+For any open $U \subseteq X$ show that the functor $\Gamma\qty{U,{-}}\colon\Sh(X)\to\Ab$ is left exact, but need not be exact.
 :::
 
 ::: {.solution}
