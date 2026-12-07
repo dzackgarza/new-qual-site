@@ -47,8 +47,6 @@ III. $x^m \odot x^n = x^{m+n}$ for each $x$ in $S$ and for all positive integers
 :::
 
 ::: {.solution}
-Assertions II and III must hold, while I need not.
-Hence the answer is $\boxed{\text{(D)}}$.
 
 ::: pf
 
@@ -117,7 +115,7 @@ Thus I is not forced by the stated axioms.
 
 ::: pf-qed
 
-Step [](#s1){.pf-ref} proves II, step [](#s2){.pf-ref} proves III, and step [](#s3){.pf-ref} gives a counterexample to I. Hence choice (D) is correct.
+Step [](#s1){.pf-ref} proves II, step [](#s2){.pf-ref} proves III, and step [](#s3){.pf-ref} gives a counterexample to I. Hence $\boxed{\text{(D)}}$.
 
 :::
 
