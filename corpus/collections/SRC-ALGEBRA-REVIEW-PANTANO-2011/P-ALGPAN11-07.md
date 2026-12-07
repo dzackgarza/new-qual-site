@@ -69,7 +69,7 @@ One has $1+2(a*b)=(1+2a)(1+2b)$. So $a*b=0$ if and only if $(1+2a)(1+2b)=1$. For
 :::
 
 ::: pf-qed
-Steps [](#s1){.pf-ref}, [](#s2){.pf-ref} and [](#s3){.pf-ref} show that exactly I and II are true: choice (C).
+Steps [](#s1){.pf-ref}, [](#s2){.pf-ref} and [](#s3){.pf-ref} show that exactly I and II are true: $\boxed{\text{(C)}}$.
 :::
 
 :::
