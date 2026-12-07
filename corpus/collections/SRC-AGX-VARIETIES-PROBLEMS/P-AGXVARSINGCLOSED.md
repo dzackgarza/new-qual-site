@@ -186,7 +186,7 @@ $$
 
 :::
 
-::: {.pf-step #minor-nonzero-regular}
+::: {.pf-step}
 At least one $c\times c$ minor of $J$ is a nonzero regular function
 on $X$.
 
@@ -252,7 +252,7 @@ Hence the singular locus is proper closed.
 
 :::
 
-::: {.pf-step #smooth-locus-dense-open}
+::: {.pf-step}
 The smooth locus
 $$
 X_{\reg}
@@ -270,11 +270,6 @@ $$
 $$
 :::
 
-:::
-
-::: pf-qed
-Steps [](#sing-locus-minors){.pf-ref}, [](#jacobian-rank-generic){.pf-ref}, [](#minor-nonzero-regular){.pf-ref}, [](#smooth-locus-contains-dx){.pf-ref} and [](#sing-locus-proper-closed){.pf-ref} prove that the singular locus is proper Zariski closed, and
-step [](#smooth-locus-dense-open){.pf-ref} gives the dense-open smooth locus.
 :::
 
 :::
