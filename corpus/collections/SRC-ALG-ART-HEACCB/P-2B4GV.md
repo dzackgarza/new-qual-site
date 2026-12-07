@@ -26,11 +26,13 @@ audit:
 ::: {.problem}
 Consider the $\ZZ\dash$submodule $N$ of $\ZZ^3$ spanned by
 $$
+\begin{aligned}
 f_1 &= [-1, 0, 1], \\
 f_2 &= [2,-3,1], \\
 f_3 &= [0, 3, 1], \\
-f_4 &= [3,1,5]
-.$$
+f_4 &= [3,1,5].
+\end{aligned}
+$$
 Find a basis for $N$ and describe $\ZZ^3/N$.
 :::
 
@@ -104,7 +106,7 @@ By step [](#s1){.pf-ref}, step [](#s2){.pf-ref}, and step [](#s3){.pf-ref}, the 
 
 :::
 
-::: {.pf-step #s5}
+::: {.pf-step}
 
 Therefore one basis for $N$ is
 $$
@@ -120,12 +122,6 @@ $$
 This follows immediately from step [](#s4){.pf-ref}.
 
 :::
-
-:::
-
-::: pf-qed
-
-Step [](#s5){.pf-ref} gives both the requested basis and the quotient.
 
 :::
 
