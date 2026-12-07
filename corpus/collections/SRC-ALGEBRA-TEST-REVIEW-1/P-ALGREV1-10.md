@@ -25,14 +25,13 @@ audit:
   note: "Proved a finite product tuple is a unit exactly when each coordinate is a unit, with inverse taken coordinatewise."
 ---
 ::: {.problem}
-Let $R_1,\dots,R_n$ be commutative rings with unity. Classify the following assertion as true, sometimes true, or false:
+Let $R_1,\ldots,R_n$ be commutative rings with unity. Classify the following assertion as true, sometimes true, or false:
 $$
 U(R_1\oplus\cdots\oplus R_n)=U(R_1)\oplus\cdots\oplus U(R_n).
 $$
 :::
 
 ::: {.solution}
-The assertion is **true**.
 
 ::: pf
 
@@ -76,19 +75,14 @@ is the inverse of $(r_1,\ldots,r_n)$. Therefore the tuple is a unit.
 
 :::
 
-::: {.pf-step #s3}
+::: pf-step
 
-Hence the unit group is the product of the unit groups.
+$\boxed{U(R_1\oplus\cdots\oplus R_n)=U(R_1)\oplus\cdots\oplus U(R_n)}$.
 
 ::: pf-proof
 
 Steps [](#s1){.pf-ref} and [](#s2){.pf-ref} give equality of the underlying sets, and the group law
-on both sides is coordinatewise multiplication. Therefore
-$$
-\boxed{
-U(R_1\oplus\cdots\oplus R_n)
-=U(R_1)\oplus\cdots\oplus U(R_n).}
-$$
+on both sides is coordinatewise multiplication.
 For finitely many rings, the direct sum and direct product are the same
 underlying ring.
 
@@ -96,11 +90,6 @@ underlying ring.
 
 :::
 
-::: pf-qed
-
-Step [](#s3){.pf-ref} proves the asserted equality, so the statement is true.
-
-:::
 
 :::
 
