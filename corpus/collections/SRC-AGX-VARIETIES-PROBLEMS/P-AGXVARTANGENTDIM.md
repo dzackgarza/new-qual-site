@@ -146,7 +146,7 @@ Step [](#tangent-space-formula){.pf-ref} identifies the left-hand side with $\di
 
 :::
 
-::: {.pf-step #equivalence-statement}
+::: {.pf-step}
 Therefore
 $$
 \boxed{
@@ -161,10 +161,6 @@ Step [](#smooth-tangent-dim-d){.pf-ref} gives equality at smooth points, while s
 singular point has strictly larger tangent dimension.
 :::
 
-:::
-
-::: pf-qed
-Steps [](#tangent-space-formula){.pf-ref}, [](#smooth-tangent-dim-d){.pf-ref}, [](#singular-tangent-dim-gt-d){.pf-ref} and [](#equivalence-statement){.pf-ref} prove both assertions.
 :::
 
 :::
