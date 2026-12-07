@@ -64,7 +64,6 @@ and right-multiplying by $b^{-1}$ gives
 $$
 ba=ab.
 $$
-Thus every pair of elements commutes and $G$ is abelian.
 
 :::
 
