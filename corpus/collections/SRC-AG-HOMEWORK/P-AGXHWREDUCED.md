@@ -15,7 +15,7 @@ review: draft
 ---
 
 ::: {.problem}
-Call $(X, \OO_X)\in \Sch$ **reduced** iff $\OO_X(U)$ has no nilpotents for every open $U$, and for $A\in \Ring$ define $A^{\red}\coloneqq A/\sqrt{0}$ to be $A$ modulo its ideal of nilpotents.
+Call $(X, \OO_X)\in \Sch$ \dfn{reduced} iff $\OO_X(U)$ has no nilpotents for every open $U$, and for $A\in \Ring$ define $A^{\red}\coloneqq A/\sqrt{0}$ to be $A$ modulo its ideal of nilpotents.
 
 (a) Show that $X$ is reduced iff for every $p\in X$, the local ring $\OO_{X, p}$ has no nilpotents.
 
