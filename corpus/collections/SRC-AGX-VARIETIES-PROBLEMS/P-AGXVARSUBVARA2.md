@@ -169,7 +169,7 @@ $$
 
 :::
 
-::: {.pf-step #classification-exhaustive}
+::: {.pf-step}
 There are no other nonempty irreducible closed subvarieties of
 $\AA^2_k$.
 
@@ -191,7 +191,7 @@ corresponds to the unit ideal, which is not prime.
 
 :::
 
-::: {.pf-step #curves-infinite-points}
+::: {.pf-step}
 Every irreducible plane curve
 $$
 C=V(f)
@@ -243,27 +243,6 @@ $$
 Distinct values of $c$ give distinct points, so $C(k)$ is infinite.
 :::
 
-:::
-
-::: {.pf-step #classification-summary}
-Therefore the complete classification is
-$$
-\boxed{
-\AA^2_k,\quad
-V(f)\text{ for irreducible nonconstant }f,\quad
-\text{and points}.
-}
-$$
-
-::: pf-proof
-Step [](#classification-exhaustive){.pf-ref} gives the exhaustive classification, and step [](#curves-infinite-points){.pf-ref} proves the
-additional cardinality assertion for the curve case.
-:::
-
-:::
-
-::: pf-qed
-Step [](#classification-summary){.pf-ref} is the required conclusion.
 :::
 
 :::
