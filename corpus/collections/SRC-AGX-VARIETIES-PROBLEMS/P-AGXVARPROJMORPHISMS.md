@@ -77,7 +77,6 @@ is an isomorphism.
 
 ::: {.solution}
 
-No retained solution set covers this problem: the collection's provenance is the problem list alone, so the argument is the card's own.
 Choose projective embeddings
 $$
 X\subseteq\PP^n_\CC,
@@ -141,7 +140,7 @@ This proves (a).
 
 :::
 
-::: {.pf-step #image-projective-subvariety}
+::: {.pf-step}
 The image $f(X)$ is a projective subvariety of $Y$.
 
 ::: pf-proof
@@ -160,7 +159,7 @@ Thus $f(X)$ is a projective variety, proving (b).
 
 :::
 
-::: {.pf-step #dominant-implies-surjective}
+::: {.pf-step}
 Every dominant morphism $f:X\to Y$ is surjective; in particular every birational morphism is surjective.
 
 ::: pf-proof
@@ -181,7 +180,7 @@ This proves (c).
 
 :::
 
-::: {.pf-step #global-functions-constant}
+::: {.pf-step}
 Every global regular function on $X$ is constant.
 
 ::: pf-proof
@@ -224,7 +223,7 @@ This proves (e).
 
 :::
 
-::: {.pf-step #birational-implies-field-iso}
+::: {.pf-step}
 If $f$ is birational, then
 $$
 f^*:\CC(Y)\longrightarrow\CC(X)
@@ -253,7 +252,7 @@ The isomorphism $U\cong V$ induces an isomorphism of these fields, and this is e
 
 :::
 
-::: {.pf-step #field-iso-implies-birational}
+::: {.pf-step}
 Conversely, let $f$ be dominant and suppose
 $$
 f^*:\CC(Y)\xrightarrow{\sim}\CC(X)
@@ -331,24 +330,7 @@ Thus $f$ is birational.
 
 :::
 
-::: {.pf-step #birational-criterion}
-For a dominant morphism $f:X\to Y$,
-$$
-\boxed{
-f\text{ is birational}
-\quad\Longleftrightarrow\quad
-f^*:\CC(Y)\xrightarrow{\sim}\CC(X).
-}
-$$
-
-::: pf-proof
-Step [](#birational-implies-field-iso){.pf-ref} proves the forward implication and step [](#field-iso-implies-birational){.pf-ref} proves the converse.
-This proves (f).
-:::
-
-:::
-
-::: {.pf-step #product-projective}
+::: {.pf-step}
 The product $X\cross Y$ is a projective variety.
 
 ::: pf-proof
@@ -388,10 +370,6 @@ Hence $\sigma(X\cross Y)$ is a projective variety isomorphic to $X\cross Y$.
 This proves (g).
 :::
 
-:::
-
-::: pf-qed
-Steps [](#f-is-projective){.pf-ref} and [](#f-proper-closed){.pf-ref} prove (a), step [](#image-projective-subvariety){.pf-ref} proves (b), step [](#dominant-implies-surjective){.pf-ref} proves (c), step [](#global-functions-constant){.pf-ref} proves (d), step [](#function-field-formula){.pf-ref} proves (e), steps [](#birational-implies-field-iso){.pf-ref}, [](#field-iso-implies-birational){.pf-ref} and [](#birational-criterion){.pf-ref} prove (f), and step [](#product-projective){.pf-ref} proves (g).
 :::
 
 :::
