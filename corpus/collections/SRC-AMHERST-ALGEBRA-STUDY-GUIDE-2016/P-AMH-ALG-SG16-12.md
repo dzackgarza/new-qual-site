@@ -83,19 +83,21 @@ Step [](#s1-1){.pf-ref} gives the only two possibilities, and step [](#s1-2){.pf
 :::
 
 ::: pf-step
-The disjoint-cycle decomposition is
+The order of $\sigma$ is
 $$
-\sigma=(1\ 4\ 6)(2\ 7\ 5\ 10\ 3),
-$$
-so
-$$
-\boxed{\operatorname{ord}(\sigma)=15}.
+\boxed{15}.
 $$
 
 ::: pf-proof
-The omitted points $8$ and $9$ are fixed by step [](#s1-3){.pf-ref}. The two displayed cycles have lengths $3$ and $5$, and they are disjoint. Therefore
+The omitted points $8$ and $9$ are fixed by step [](#s1-3){.pf-ref}, so $\sigma$ is the product of the disjoint cycles
 $$
-\operatorname{ord}(\sigma)=\operatorname{lcm}(3,5)=15.
+(1\ 4\ 6)
+\qquad\text{and}\qquad
+(2\ 7\ 5\ 10\ 3),
+$$
+of lengths $3$ and $5$. The order of a product of disjoint cycles is the least common multiple of their lengths, so
+$$
+\operatorname{ord}(\sigma)=\operatorname{lcm}(3,5).
 $$
 :::
 
