@@ -83,17 +83,14 @@ Hence $ab\in Z(R)$.
 
 :::
 
-::: {.pf-step #s3}
+::: pf-step
 
-Therefore $Z(R)$ is a subring of $R$.
+$\boxed{Z(R)\le R\text{ as a subring}}$.
 
 ::: pf-proof
 
 By step [](#s1){.pf-ref}, $Z(R)$ is an additive subgroup of $R$, and by step [](#s2){.pf-ref} it
-is closed under multiplication. Therefore
-$$
-\boxed{Z(R)\le R\text{ as a subring}.}
-$$
+is closed under multiplication.
 If $R$ has an identity and subrings are required to share it, then
 $1r=r=r1$ for every $r$, so $1\in Z(R)$ as well.
 
@@ -101,11 +98,6 @@ $1r=r=r1$ for every $r$, so $1\in Z(R)$ as well.
 
 :::
 
-::: pf-qed
-
-Step [](#s3){.pf-ref} is the required conclusion.
-
-:::
 
 :::
 
