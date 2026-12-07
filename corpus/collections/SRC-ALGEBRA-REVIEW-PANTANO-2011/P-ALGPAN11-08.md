@@ -2,7 +2,7 @@
 schema: qual/card@1
 id: P-ALGPAN11-08
 kind: problem
-title: Consequence of the identity (ab)^2 = a^2 b^2
+title: Consequence of the identity $(ab)^2 = a^2 b^2$
 classification:
   areas:
   - algebra
@@ -39,13 +39,12 @@ A group $G$ in which $(ab)^2=a^2b^2$ for all $a,b$ in $G$ is necessarily
 :::
 
 ::: {.solution}
-The group must be abelian, so the answer is $\boxed{\text{(D)}}$.
 
 ::: pf
 
-::: {.pf-step #s1}
+::: {.pf-step}
 
-Cancel in the given identity.
+If $(ab)^2=a^2b^2$ for all $a,b\in G$, then $G$ is abelian, which is choice $\boxed{\text{(D)}}$.
 
 ::: pf-proof
 
@@ -68,12 +67,6 @@ $$
 Thus every pair of elements commutes and $G$ is abelian.
 
 :::
-
-:::
-
-::: pf-qed
-
-Step [](#s1){.pf-ref} proves that $G$ is abelian, so choice (D) is correct.
 
 :::
 
