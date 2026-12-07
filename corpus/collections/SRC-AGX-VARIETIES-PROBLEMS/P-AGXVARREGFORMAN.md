@@ -113,7 +113,7 @@ Thus $\omega$ is a global section of the top differential sheaf.
 
 :::
 
-::: {.pf-step #omega-regular-nonvanishing}
+::: {.pf-step}
 The form
 $$
 \boxed{
@@ -137,7 +137,7 @@ particular, it is regular at every point and vanishes nowhere.
 
 :::
 
-::: {.pf-step #canonical-bundle-trivial}
+::: {.pf-step}
 Equivalently, the canonical bundle of affine space is trivial:
 $$
 \boxed{
@@ -160,11 +160,6 @@ $$
 which step [](#top-exterior-power-free){.pf-ref} trivializes by $\omega$.
 :::
 
-:::
-
-::: pf-qed
-Step [](#omega-regular-nonvanishing){.pf-ref} gives the requested everywhere regular differential $n$-form, and
-step [](#canonical-bundle-trivial){.pf-ref} records its canonical-bundle interpretation.
 :::
 
 :::
