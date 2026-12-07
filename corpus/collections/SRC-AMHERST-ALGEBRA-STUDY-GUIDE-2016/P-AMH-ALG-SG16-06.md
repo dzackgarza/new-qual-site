@@ -85,7 +85,7 @@ Thus $s^n\in C(s)$ for every $n$.
 :::
 
 ::: pf-step
-The subgroup $\langle s\rangle$ is normal in $C(s)$.
+$\boxed{\langle s\rangle\trianglelefteq C(s)}$.
 
 ::: pf-proof
 Let $g\in C(s)$ and let $h=s^n\in\langle s\rangle$. Since $g$ commutes with $s$, it commutes with every integer power $s^n$. Hence
@@ -96,10 +96,7 @@ ghg^{-1}
 =s^n
 =h.
 $$
-Therefore conjugation by every $g\in C(s)$ preserves $\langle s\rangle$, so
-$$
-\boxed{\langle s\rangle\trianglelefteq C(s)}.
-$$
+Therefore conjugation by every $g\in C(s)$ preserves $\langle s\rangle$.
 :::
 
 :::
