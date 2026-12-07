@@ -64,7 +64,7 @@ $$
 
 ::: pf
 
-::: {.pf-step #forward-implication}
+::: {.pf-step}
 Suppose that $X$ is irreducible. Then $I(X)$ is prime.
 
 ::: pf-proof
@@ -117,7 +117,7 @@ irreducibility. Hence $I(X)$ is prime.
 
 :::
 
-::: {.pf-step #converse-implication}
+::: {.pf-step}
 Suppose that $I(X)$ is prime. Then $X$ is irreducible.
 
 ::: pf-proof
@@ -130,28 +130,6 @@ every homogeneous prime $P$ with $V_+(P)$ nonempty [[P-AGXVARPROJIRR]].
 Therefore $X$ is irreducible.
 :::
 
-:::
-
-::: {.pf-step #equivalence-statement}
-Therefore
-$$
-\boxed{
-X\text{ is irreducible}
-\quad\Longleftrightarrow\quad
-I(X)\text{ is a homogeneous prime ideal}.
-}
-$$
-
-::: pf-proof
-Step [](#forward-implication){.pf-ref} proves the forward implication. Step [](#converse-implication){.pf-ref} proves the converse.
-The ideal $I(X)$ is homogeneous by its projective vanishing-ideal
-construction.
-:::
-
-:::
-
-::: pf-qed
-Step [](#equivalence-statement){.pf-ref} is the required equivalence.
 :::
 
 :::
