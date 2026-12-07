@@ -50,16 +50,13 @@ Write $K=k(z)=k(\PP^1)$.
 
 ::: pf
 
-::: {.pf-step #s1}
+::: pf-step
 
 Every Laurent polynomial extends uniquely to $\PP^1$.
 
 ::: pf-proof
 
-A Laurent polynomial $f$ is an element of the rational function field $K=k(z)$. A rational function on the nonsingular complete curve $\PP^1$ determines a morphism to $\PP^1$: at a point where $f$ is finite it has value $[f:1]$, and at a pole it has value $[1:0]$. Thus $f$ extends to a morphism
-$$
-\overline f:\PP^1\longrightarrow\PP^1.
-$$
+A Laurent polynomial $f$ is an element of the rational function field $K=k(z)$. A rational function on the nonsingular complete curve $\PP^1$ determines a morphism to $\PP^1$: at a point where $f$ is finite it has value $[f:1]$, and at a pole it has value $[1:0]$. Thus $f$ extends to a morphism $\overline f:\PP^1\to\PP^1$.
 
 The punctured affine line is a dense open subset of $\PP^1$. Since $\PP^1$ is separated, two morphisms $\PP^1\to\PP^1$ agreeing on a dense open subset agree everywhere. Hence the extension is unique.
 
@@ -87,7 +84,7 @@ Conversely, each of these has the inverse $w\mapsto(w-b)/a$ or $w\mapsto a/(w-b)
 
 :::
 
-::: {.pf-step #s3}
+::: pf-step
 
 The pullback on rational differentials is an isomorphism exactly for
 $$
@@ -96,33 +93,18 @@ $$
 
 ::: pf-proof
 
-The $K$-vector space of rational differentials is one-dimensional:
-$$
-\Omega_{\PP^1}=K\,dz.
-$$
+The $K$-vector space of rational differentials is one-dimensional, $\Omega_{\PP^1}=K\,dz$.
 For $h(z)\in K$, pullback by $\overline f$ is
 $$
 \overline f^{\,*}(h(z)\,dz)
 =h(f(z))\,df
 =h(f(z))f'(z)\,dz.
 $$
-Hence its image is
-$$
-\operatorname{im}(\overline f^{\,*})=f'(z)\,k(f(z))\,dz.
-$$
-If $f'(z)=0$, the pullback is zero and cannot be an isomorphism. If $f'(z)\ne0$, multiplication by $f'(z)$ is invertible in $K$, so the pullback is surjective exactly when
-$$
-k(f(z))=k(z).
-$$
+Hence its image is $\im(\overline f^{\,*})=f'(z)\,k(f(z))\,dz$.
+If $f'(z)=0$, the pullback is zero and cannot be an isomorphism. If $f'(z)\ne0$, multiplication by $f'(z)$ is invertible in $K$, so the pullback is surjective exactly when $k(f(z))=k(z)$.
 By step [](#s2){.pf-ref}, this holds exactly for the listed functions, and for them $f'$ is $a$ or $-az^{-2}$, which is nonzero. The pullback is injective in every case with $f'\ne0$, because $K\to K$, $h\mapsto h(f)f'$, is an injective field map followed by multiplication by a unit.
 
 :::
-
-:::
-
-::: pf-qed
-
-Step [](#s1){.pf-ref} proves the unique extension, step [](#s2){.pf-ref} classifies when $\overline f$ is an automorphism, and step [](#s3){.pf-ref} classifies when pullback on rational differentials is an isomorphism.
 
 :::
 
