@@ -29,7 +29,6 @@ Classify the following assertion as true, sometimes true, or false: in a factor 
 :::
 
 ::: {.solution}
-The assertion is **sometimes true**.
 
 ::: pf
 
@@ -74,27 +73,19 @@ Thus equal cosets need not have representatives of equal order.
 
 :::
 
-::: {.pf-step #s3}
+::: pf-step
 
-Conclude the classification.
+The assertion is $\boxed{\text{sometimes true}}$.
 
 ::: pf-proof
 
 Step [](#s1){.pf-ref} gives cases in which the assertion holds, while step [](#s2){.pf-ref} gives a
-case in which it fails. Therefore the correct classification is
-$$
-\boxed{\text{sometimes true}.}
-$$
+case in which it fails.
 
 :::
 
 :::
 
-::: pf-qed
-
-Step [](#s3){.pf-ref} is the requested classification.
-
-:::
 
 :::
 
