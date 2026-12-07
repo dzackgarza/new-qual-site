@@ -2,7 +2,7 @@
 schema: qual/card@1
 id: SRC-AG-EXAM-PROBLEMS-2015
 kind: collection
-title: Algebraic Geometry FS 15 exam guidelines and problems
+title: Algebraic geometry FS 15 exam guidelines and problems
 classification:
   areas: [algebraic-geometry]
   topics: []
