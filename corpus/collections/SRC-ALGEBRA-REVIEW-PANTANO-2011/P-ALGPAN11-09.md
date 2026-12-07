@@ -32,13 +32,12 @@ Which of the following must also be divisible by $11$?
 :::
 
 ::: {.solution}
-The answer is $\boxed{\text{(D)}\;4x-9y}$.
 
 ::: pf
 
 ::: pf-step
 
-Rewrite the hypothesis modulo $11$.
+If $3x+7y\equiv0\pmod{11}$, then $x\equiv5y\pmod{11}$.
 
 ::: pf-proof
 
@@ -55,9 +54,9 @@ $$
 
 :::
 
-::: {.pf-step #s2}
+::: {.pf-step}
 
-Test the listed linear expressions.
+The only listed expression divisible by $11$ for every admissible pair $(x,y)$ is $\boxed{\text{(D)}\;4x-9y}$.
 
 ::: pf-proof
 
@@ -68,12 +67,6 @@ $$
 The other options reduce respectively to $4y$, $6y+5$, $5y$, and $6y-1$ modulo $11$, none of which is forced to vanish for all admissible $y$.
 
 :::
-
-:::
-
-::: pf-qed
-
-Step [](#s2){.pf-ref} shows that $4x-9y$ is always divisible by $11$, so choice (D) is correct.
 
 :::
 
