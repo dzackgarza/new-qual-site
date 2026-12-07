@@ -63,7 +63,7 @@ This value occurs: the cyclic group $C_{35}$ contains a subgroup of order $7$ an
 
 ::: pf-qed
 
-Step [](#s1){.pf-ref} restricts the possible order to an odd multiple of $7$, and step [](#s2){.pf-ref} shows that among the choices exactly $35$ works. Hence $\boxed{\text{(C)}}$.
+Step [](#s1){.pf-ref} restricts the possible order to an odd multiple of $7$, and step [](#s2){.pf-ref} shows that among the choices exactly $\boxed{35}$ works, which is choice (C).
 
 :::
 
