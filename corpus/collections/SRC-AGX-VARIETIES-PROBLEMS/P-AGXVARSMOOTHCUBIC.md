@@ -50,11 +50,9 @@ Show that $C$ is an elliptic curve.
 
 ::: {.solution}
 
-No retained solution set covers this problem: the collection's provenance is the problem list alone, so the argument is the card's own.
-
 ::: pf
 
-::: {.pf-step #c-irreducible}
+::: {.pf-step}
 The smooth plane cubic $C$ is irreducible.
 
 ::: pf-proof
@@ -128,7 +126,7 @@ $$
 
 :::
 
-::: {.pf-step #c-elliptic}
+::: {.pf-step}
 The curve $C$ is elliptic.
 
 ::: pf-proof
@@ -139,12 +137,6 @@ $$
 $$
 :::
 
-:::
-
-::: pf-qed
-Step [](#c-irreducible){.pf-ref} verifies that the smooth cubic is an integral projective curve,
-step [](#genus-one){.pf-ref} computes its genus, and step [](#c-elliptic){.pf-ref} concludes that it is an elliptic
-curve.
 :::
 
 :::
