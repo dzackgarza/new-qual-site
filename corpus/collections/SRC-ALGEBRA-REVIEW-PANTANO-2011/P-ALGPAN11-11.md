@@ -52,7 +52,7 @@ In $G=\ZZ/3$ (written multiplicatively) with $a\ne e$, $a^3=e$ holds while (B), 
 :::
 
 ::: pf-qed
-By steps [](#s1){.pf-ref} and [](#s2){.pf-ref}, the answer is $\boxed{\text{(E)}}$.
+By steps [](#s1){.pf-ref} and [](#s2){.pf-ref}, the condition is $\boxed{a^3=e}$, which is choice (E).
 :::
 
 :::
