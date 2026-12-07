@@ -38,7 +38,6 @@ III. For every such homomorphism, there is an integer $k$ such that the homomorp
 :::
 
 ::: {.solution}
-All three assertions are true, so the answer is $\boxed{\text{(E)}}$.
 
 ::: pf
 
@@ -95,7 +94,7 @@ so $\varphi(z)=z^k$ for all $z\in G$.
 
 ::: pf-qed
 
-Step [](#s1){.pf-ref} proves I, step [](#s2){.pf-ref} proves II, and step [](#s3){.pf-ref} proves III. Hence choice (E) is correct.
+Step [](#s1){.pf-ref} proves I, step [](#s2){.pf-ref} proves II, and step [](#s3){.pf-ref} proves III. Hence $\boxed{\text{(E)}}$.
 
 :::
 
