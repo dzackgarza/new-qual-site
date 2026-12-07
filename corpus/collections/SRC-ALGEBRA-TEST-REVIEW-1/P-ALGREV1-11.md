@@ -29,7 +29,6 @@ Classify the following assertion as true, sometimes true, or false: in an integr
 :::
 
 ::: {.solution}
-The assertion is **sometimes true**.
 
 ::: pf
 
@@ -95,28 +94,19 @@ but $a\ne b$.
 
 :::
 
-::: {.pf-step #s3}
+::: pf-step
 
-Conclude the classification.
+The assertion is $\boxed{\text{sometimes true}}$.
 
 ::: pf-proof
 
-Step [](#s1){.pf-ref} gives a broad class of cases in which the implication is true,
-while step [](#s2){.pf-ref} gives a valid counterexample to the unrestricted statement.
-Hence
-$$
-\boxed{\text{sometimes true}.}
-$$
+Step [](#s1){.pf-ref} gives a class of cases in which the implication is true,
+while step [](#s2){.pf-ref} gives a counterexample to the unrestricted statement.
 
 :::
 
 :::
 
-::: pf-qed
-
-Step [](#s3){.pf-ref} is the requested classification.
-
-:::
 
 :::
 
