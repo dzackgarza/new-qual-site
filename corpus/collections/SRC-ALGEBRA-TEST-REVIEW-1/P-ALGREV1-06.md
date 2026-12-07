@@ -29,13 +29,12 @@ Let $R$ be a noncommutative ring and let $Z(R)$ be its center. Prove that the ad
 :::
 
 ::: {.solution}
-Suppose for contradiction that the additive quotient $R/Z(R)$ is cyclic.
 
 ::: pf
 
 ::: {.pf-step #s1}
 
-Choose a representative of an additive generator.
+If the additive group $R/Z(R)$ is cyclic, then it has the form $\langle a+Z(R)\rangle$ for some $a\in R$.
 
 ::: pf-proof
 
@@ -89,27 +88,19 @@ Hence $xy=yx$.
 
 :::
 
-::: {.pf-step #s3}
+::: pf-step
 
-This contradicts the hypothesis that $R$ is noncommutative.
+$\boxed{(R/Z(R),+)\text{ is not cyclic}}$.
 
 ::: pf-proof
 
-Step [](#s2){.pf-ref} shows that every pair of elements of $R$ commutes, so $R$ would be
-commutative. Therefore the assumption that $R/Z(R)$ is cyclic is impossible:
-$$
-\boxed{(R/Z(R),+)\text{ is not cyclic}.}
-$$
+Suppose that $R/Z(R)$ were cyclic. Step [](#s2){.pf-ref} then shows that every pair of
+elements of $R$ commutes, so $R$ would be commutative, contradicting the hypothesis.
 
 :::
 
 :::
 
-::: pf-qed
-
-Step [](#s3){.pf-ref} is the required conclusion.
-
-:::
 
 :::
 
