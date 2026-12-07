@@ -54,17 +54,12 @@ When the algorithm is used to find the greatest common divisor of `a` $= 273$ an
 :::
 
 ::: {.solution}
-The successive remainders are
-$$
-\boxed{53,4,1,0},
-$$
-so the answer is $\boxed{\text{(D)}}$.
 
 ::: pf
 
-::: {.pf-step #s1}
+::: {.pf-step}
 
-Execute the Euclidean algorithm.
+The successive values computed for $r$ are $\boxed{53,4,1,0}$, which is choice (D).
 
 ::: pf-proof
 
@@ -85,15 +80,8 @@ and finally
 $$
 4=4\cdot1+0.
 $$
-Thus the algorithm computes $r=53,4,1,0$ in order.
 
 :::
-
-:::
-
-::: pf-qed
-
-Step [](#s1){.pf-ref} yields the remainder sequence $53,4,1,0$, so choice (D) is correct.
 
 :::
 
