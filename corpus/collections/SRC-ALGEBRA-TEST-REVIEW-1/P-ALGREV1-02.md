@@ -29,7 +29,6 @@ Prove or disprove that $\operatorname{Inn}(G)\trianglelefteq\operatorname{Aut}(G
 :::
 
 ::: {.solution}
-The assertion is true.
 
 ::: pf
 
@@ -62,9 +61,9 @@ $$
 
 :::
 
-::: {.pf-step #s2}
+::: {.pf-step}
 
-Therefore $\operatorname{Inn}(G)$ is normal in $\operatorname{Aut}(G)$.
+$\boxed{\operatorname{Inn}(G)\trianglelefteq\operatorname{Aut}(G)}$.
 
 ::: pf-proof
 
@@ -74,18 +73,9 @@ $$
 \subseteq\operatorname{Inn}(G)
 $$
 for every $\varphi\in\operatorname{Aut}(G)$. Applying the same argument to
-$\varphi^{-1}$ gives the reverse inclusion. Thus
-$$
-\boxed{\operatorname{Inn}(G)\trianglelefteq\operatorname{Aut}(G).}
-$$
+$\varphi^{-1}$ gives the reverse inclusion.
 
 :::
-
-:::
-
-::: pf-qed
-
-Step [](#s2){.pf-ref} is the required conclusion.
 
 :::
 
