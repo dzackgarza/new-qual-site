@@ -63,32 +63,20 @@ $$
 
 :::
 
-::: {.pf-step #s1-3}
-Therefore $\varphi(g)=e_H$ for every $g\in G$.
+::: pf-step
+Therefore
+$$
+\boxed{\varphi\text{ is trivial}},
+$$
+that is, $\varphi(g)=e_H$ for every $g\in G$.
 
 ::: pf-proof
 By step [](#s1-1){.pf-ref} and step [](#s1-2){.pf-ref},
 $$
 \operatorname{ord}(\varphi(g))
-\mid\gcd(144,25)=1.
+\mid\gcd(144,25)=1,
 $$
-Thus
-$$
-\operatorname{ord}(\varphi(g))=1,
-$$
-so $\varphi(g)=e_H$.
-:::
-
-:::
-
-::: pf-step
-Hence
-$$
-\boxed{\varphi\text{ is trivial}}.
-$$
-
-::: pf-proof
-Step [](#s1-3){.pf-ref} holds for arbitrary $g\in G$.
+so $\operatorname{ord}(\varphi(g))=1$ for every $g\in G$.
 :::
 
 :::
