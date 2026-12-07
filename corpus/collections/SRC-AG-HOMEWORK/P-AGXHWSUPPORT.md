@@ -19,9 +19,9 @@ Let $\mcf\in \Sh(X)$ and $s\in \mcf(U)$ be a section, and define
 $$
 \begin{aligned}
 \supp s &\coloneqq \theset{p\in U \st s_p \neq 0} \subseteq U \\
-\supp \mcf &\coloneqq \theset{p\in X \st \mcf_p\neq 0} \subseteq  X
+\supp \mcf &\coloneqq \theset{p\in X \st \mcf_p\neq 0} \subseteq  X,
 \end{aligned}
-,$$
+$$
 where $s_p$ denotes the germ of $s$ in the stalk $\mcf_p$.
 Show that $\supp s$ is closed in $U$ but $\supp \mcf$ need not be closed in $X$.
 :::
@@ -83,4 +83,5 @@ The set $D(x)$ is a proper subset that contains the infinitely many closed point
 :::
 
 :::
+
 :::
