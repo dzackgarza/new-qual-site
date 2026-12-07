@@ -29,7 +29,6 @@ Classify the following assertion as true, sometimes true, or false: if $H\cong K
 :::
 
 ::: {.solution}
-The assertion is **sometimes true**.
 
 ::: pf
 
@@ -83,26 +82,18 @@ they are not isomorphic.
 
 :::
 
-::: {.pf-step #s3}
+::: pf-step
 
-Conclude the classification.
+The assertion is $\boxed{\text{sometimes true}}$.
 
 ::: pf-proof
 
-The assertion holds in step [](#s1){.pf-ref} and fails in step [](#s2){.pf-ref}. Hence
-$$
-\boxed{\text{sometimes true}.}
-$$
+The assertion holds in step [](#s1){.pf-ref} and fails in step [](#s2){.pf-ref}.
 
 :::
 
 :::
 
-::: pf-qed
-
-Step [](#s3){.pf-ref} is the requested classification.
-
-:::
 
 :::
 
