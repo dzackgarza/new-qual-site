@@ -31,13 +31,12 @@ Up to isomorphism, how many additive abelian groups $G$ of order $16$ have the p
 :::
 
 ::: {.solution}
-There are $\boxed{3}$ such groups, so the answer is $\boxed{\text{(D)}}$.
 
 ::: pf
 
-::: {.pf-step #s1}
+::: {.pf-step}
 
-Use the classification of finite abelian $2$-groups.
+Up to isomorphism there are exactly $\boxed{3}$ abelian groups of order $16$ with $4x=0$ for every element: $C_4\times C_4$, $C_4\times C_2\times C_2$ and $C_2^4$, which is choice (D).
 
 ::: pf-proof
 
@@ -58,12 +57,6 @@ $$
 These are pairwise nonisomorphic and exhaust the possibilities.
 
 :::
-
-:::
-
-::: pf-qed
-
-Step [](#s1){.pf-ref} gives exactly three isomorphism types, so choice (D) is correct.
 
 :::
 
