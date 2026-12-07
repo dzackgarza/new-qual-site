@@ -29,8 +29,6 @@ Prove or disprove that normal subgroups are closed under intersection.
 :::
 
 ::: {.solution}
-The assertion is true; in fact an arbitrary intersection of normal subgroups
-is normal.
 
 ::: pf
 
@@ -77,25 +75,17 @@ inclusion, so $gNg^{-1}=N$.
 
 :::
 
-::: {.pf-step #s3}
+::: {.pf-step}
 
-Therefore normal subgroups are closed under intersection.
+For every family of normal subgroups $\{N_i\}_{i\in I}$ of $G$, the intersection is normal: $\boxed{\bigcap_{i\in I}N_i\trianglelefteq G}$.
 
 ::: pf-proof
 
-Steps [](#s1){.pf-ref} and [](#s2){.pf-ref} show
-$$
-\boxed{\bigcap_{i\in I}N_i\trianglelefteq G.}
-$$
+Steps [](#s1){.pf-ref} and [](#s2){.pf-ref} show that $\bigcap_{i\in I}N_i$ is a
+subgroup of $G$ and is invariant under conjugation, hence normal.
 In particular, the intersection of any two normal subgroups is normal.
 
 :::
-
-:::
-
-::: pf-qed
-
-Step [](#s3){.pf-ref} is the required conclusion.
 
 :::
 
