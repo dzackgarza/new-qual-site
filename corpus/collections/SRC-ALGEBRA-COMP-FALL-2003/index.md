@@ -9,8 +9,7 @@ classification:
   topics: []
 relations: []
 review: draft
-provenance:
-- assets/attachments/Sample_Comp_Fa03Alg.pdf
+provenance: []
 source:
   source_kind: compilation
   problems:
