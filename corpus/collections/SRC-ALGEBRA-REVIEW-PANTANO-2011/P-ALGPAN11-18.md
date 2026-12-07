@@ -25,9 +25,9 @@ audit:
   note: Replaced the misattached scan of test 1, problem 49 with a transcription of test 1, problem 60 from ALGEBRA_REVIEW1.pdf page 5, describing its pentagram figure.
 ---
 ::: {.problem}
-The source shows a regular pentagram: a five-pointed star drawn by joining each vertex of a regular pentagon to the two vertices not adjacent to it.
+A regular pentagram is the five-pointed star drawn by joining each vertex of a regular pentagon to the two vertices not adjacent to it.
 
-The group of symmetries of the regular pentagram shown above is isomorphic to the
+The group of symmetries of the regular pentagram is isomorphic to the
 
 (A) symmetric group $S_5$
 
@@ -41,13 +41,12 @@ The group of symmetries of the regular pentagram shown above is isomorphic to th
 :::
 
 ::: {.solution}
-The symmetry group is the dihedral group of order $10$, so the answer is $\boxed{\text{(E)}}$.
 
 ::: pf
 
-::: {.pf-step #s1}
+::: {.pf-step}
 
-Determine the symmetries.
+The symmetry group of the regular pentagram is the dihedral group of order $10$, which is $\boxed{\text{(E)}}$.
 
 ::: pf-proof
 
@@ -62,12 +61,6 @@ $$
 Thus the group has the presentation of $D_5$ and has order $10$.
 
 :::
-
-:::
-
-::: pf-qed
-
-Step [](#s1){.pf-ref} identifies the symmetry group as the dihedral group of order $10$, so choice (E) is correct.
 
 :::
 
