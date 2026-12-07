@@ -37,6 +37,24 @@ Show that there is a morphism of schemes $X_{\mathrm{red}} \to X$ which is a hom
 Show that there is a unique morphism $g: X \to Y_{\mathrm{red}}$ such that $f$ is obtained by composing $g$ with the natural map $Y_{\mathrm{red}} \to Y$.
 :::
 
+::: {.hint}
+(a) A section that is zero in every stalk is zero, by the sheaf axiom.
+
+(b)
+
+- Cover by affines.
+
+- $\sqrt{0_{R}} \leq \mfp$ for every $\mfp\in \Spec R$.
+
+- $R_{\red}\coloneqq R/\sqrt{0_{R}}$ is a quotient, and localization commutes with quotients.
+
+- Maps $R\to S$ with $S$ reduced factor through $R_{\red}$.
+
+- Sheafification has the same stalks, and an isomorphism on stalks is an isomorphism of sheaves.
+
+- Pushforwards of reduced sheaves are reduced.
+:::
+
 ::: {.solution}
 
 ::: pf

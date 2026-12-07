@@ -26,7 +26,7 @@ source:
     problems:
     - id: P-AGXHWDISTINGOPEN
       comment: Hartshorne II.2.1
-    - id: P-AGXHWREDUCED
+    - id: P-AGH223REDUCED
       comment: Hartshorne II.2.3
     - id: P-AGH225SPECZ
       comment: Hartshorne II.2.5
