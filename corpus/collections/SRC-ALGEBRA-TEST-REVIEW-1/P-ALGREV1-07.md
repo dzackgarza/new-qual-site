@@ -40,7 +40,7 @@ into the $2$-primary and $5$-primary parts.
 
 ::: {.pf-step #s1}
 
-Classify the abelian groups of order $2^3$.
+Up to isomorphism there are exactly three abelian groups of order $2^3$, one for each partition of $3$.
 
 ::: pf-proof
 
@@ -63,7 +63,7 @@ $$
 
 ::: {.pf-step #s2}
 
-Classify the abelian groups of order $5^2$.
+Up to isomorphism there are exactly two abelian groups of order $5^2$, one for each partition of $2$.
 
 ::: pf-proof
 
@@ -82,15 +82,9 @@ $$
 
 :::
 
-::: {.pf-step #s3}
+::: pf-step
 
-Combine the independent primary components.
-
-::: pf-proof
-
-Every finite abelian group of order $200$ is uniquely the direct product of
-one group from step [](#s1){.pf-ref} and one group from step [](#s2){.pf-ref}. Thus there are exactly
-$3\cdot2=6$ isomorphism types:
+The abelian groups of order $200$ are exactly
 $$
 \boxed{
 \begin{aligned}
@@ -102,16 +96,15 @@ $$
 &\ZZ_2\times\ZZ_2\times\ZZ_2\times\ZZ_5\times\ZZ_5.
 \end{aligned}}
 $$
-The primary decomposition theorem also shows that no two groups in this list
-are isomorphic.
+
+::: pf-proof
+
+Every finite abelian group of order $200$ is the internal direct product of its Sylow
+$2$-subgroup and its Sylow $5$-subgroup, and those are groups from step [](#s1){.pf-ref} and
+step [](#s2){.pf-ref} respectively, so it is isomorphic to exactly one product of a group
+from each step. That gives $3\cdot2=6$ isomorphism types, and no two of them are isomorphic.
 
 :::
-
-:::
-
-::: pf-qed
-
-Step [](#s3){.pf-ref} gives the complete classification up to isomorphism.
 
 :::
 
