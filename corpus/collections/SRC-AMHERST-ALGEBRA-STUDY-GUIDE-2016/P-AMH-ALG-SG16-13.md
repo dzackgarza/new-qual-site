@@ -26,7 +26,7 @@ Let $\sigma$ be the permutation $(4\ 2\ 1)(6\ 1\ 3\ 2)$ in $S_6$.
 :::
 
 ::: {.solution}
-Use the convention that the rightmost cycle acts first.
+The convention in force is that the rightmost cycle acts first.
 
 ::: pf
 
@@ -49,12 +49,7 @@ and
 $$
 2\mapsto6\mapsto4\mapsto2.
 $$
-The point $5$ is fixed. Hence the nontrivial disjoint cycles are exactly
-$$
-(1\ 3)
-\qquad\text{and}\qquad
-(2\ 6\ 4).
-$$
+The point $5$ is fixed.
 :::
 
 :::
@@ -69,18 +64,17 @@ $$
 Disjoint cycles commute, and the order of a product of disjoint cycles is the least common multiple of their lengths. By step [](#s1-1){.pf-ref},
 $$
 \operatorname{ord}(\sigma)
-=\operatorname{lcm}(2,3)
-=6.
+=\operatorname{lcm}(2,3).
 $$
 :::
 
 :::
 
 ::: pf-step
-The permutation $\sigma$ is odd.
+The permutation $\sigma$ is $\boxed{\text{odd}}$.
 
 ::: pf-proof
-A $2$-cycle is odd, while a $3$-cycle is even because it is a product of two transpositions. By step [](#s1-1){.pf-ref}, $\sigma$ is the product of one odd permutation and one even permutation, hence is odd.
+A $2$-cycle is odd, while a $3$-cycle is even because it is a product of two transpositions. By step [](#s1-1){.pf-ref}, $\sigma$ is the product of one odd permutation and one even permutation, and the sign is multiplicative.
 :::
 
 :::
