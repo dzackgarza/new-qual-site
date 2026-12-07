@@ -77,7 +77,7 @@ Step [](#s1-2){.pf-ref} gives
 $$
 x^{42}N=N,
 $$
-which is equivalent to $x^{42}\in N$.
+and a coset $gN$ equals $N$ exactly when $g\in N$.
 :::
 
 :::
