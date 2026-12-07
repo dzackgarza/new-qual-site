@@ -41,8 +41,6 @@ Show that there are precisely three fields $E \subset F$ such that $[E : \QQ] = 
 
 ::: {.solution}
 
-The collection retains its solution set as `assets/attachments/final2011-solns.pdf`, whose Problem 5 is this exercise: it takes the real cube root $x$ of $(-1+\sqrt{a^2-4})/2$, shows the six displayed roots are distinct because $a\ne\pm2$, gets $F=\QQ(x,\omega)$, builds the order-six $\psi$ with $\psi(x)=\omega/x$ and $\psi(\omega)=\omega^2$, uses complex conjugation, and concludes $D_{12}$ and the three cubic subfields. The card's steps follow that route.
-
 ::: pf
 
 ::: {.pf-step #s1-1}
@@ -306,7 +304,7 @@ In particular, $h$ is irreducible over $\QQ$.
 
 :::
 
-::: {.pf-step #s1-11}
+::: {.pf-step}
 The three degree-$3$ fields are exactly
 $$
 \boxed{\QQ(u_0),\quad\QQ(u_1),\quad\QQ(u_2)}.
@@ -320,10 +318,6 @@ $$
 Since $\cardinality{\Gal(F/\QQ)}=12$, this gives $\cardinality{N(H)}=4=\cardinality{H}$, hence $N(H)=H$. Thus distinct points in the three-element Galois orbit have distinct stabilizers. Their stabilizers are therefore exactly the three Sylow $2$-subgroups from step [](#s1-8){.pf-ref}, and their fixed fields are precisely the three degree-$3$ fields from step [](#s1-9){.pf-ref}.
 :::
 
-:::
-
-::: pf-qed
-Step [](#s1-2){.pf-ref} proves part (a), step [](#s1-7){.pf-ref} proves part (b), and step [](#s1-9){.pf-ref} through step [](#s1-11){.pf-ref} prove part (c).
 :::
 
 :::
