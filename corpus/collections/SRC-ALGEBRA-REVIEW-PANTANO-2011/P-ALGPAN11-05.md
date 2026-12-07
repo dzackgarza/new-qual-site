@@ -2,7 +2,7 @@
 schema: qual/card@1
 id: P-ALGPAN11-05
 kind: problem
-title: Proper subgroup of the integers containing three of p, p+q, pq, p^q, q^p
+title: Proper subgroup of the integers containing three of $p$, $p+q$, $pq$, $p^q$, $q^p$
 classification:
   areas:
   - algebra
@@ -45,7 +45,7 @@ The answer is $\boxed{\text{(E)}\;p,\ pq,\ p^q}$.
 
 ::: pf
 
-::: {.pf-step #s1}
+::: {.pf-step}
 
 Construct the required proper subgroup.
 
@@ -62,7 +62,7 @@ It contains $p$, $pq$, and $p^q$.
 
 :::
 
-::: {.pf-step #s2}
+::: {.pf-step}
 
 The other two listed elements are not in $J$.
 
@@ -81,12 +81,6 @@ $$
 exactly $p,pq,p^q$ lie in $J$.
 
 :::
-
-:::
-
-::: pf-qed
-
-Step [](#s1){.pf-ref} exhibits a proper subgroup containing $p,pq,p^q$, and step [](#s2){.pf-ref} shows that the other listed elements are excluded. Hence choice (E) is correct.
 
 :::
 
