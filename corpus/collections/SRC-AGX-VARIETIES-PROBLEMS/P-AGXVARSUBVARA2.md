@@ -243,6 +243,8 @@ $$
 Distinct values of $c$ give distinct points, so $C(k)$ is infinite.
 :::
 
+:::
+
 ::: {.pf-step}
 Therefore the complete classification is
 $$
@@ -256,8 +258,6 @@ $$
 ::: pf-proof
 Step [](#classification-exhaustive){.pf-ref} gives the exhaustive classification, and step [](#curves-infinite-points){.pf-ref} proves the
 additional cardinality assertion for the curve case.
-:::
-
 :::
 
 :::
