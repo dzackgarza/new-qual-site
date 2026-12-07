@@ -2,7 +2,7 @@
 schema: qual/card@1
 id: P-ALGPAN11-11
 kind: problem
-title: When x maps to a x a^2 is a homomorphism
+title: When $x\mapsto axa^2$ is a homomorphism
 classification:
   areas:
   - algebra
@@ -52,7 +52,7 @@ In $G=\ZZ/3$ (written multiplicatively) with $a\ne e$, $a^3=e$ holds while (B), 
 :::
 
 ::: pf-qed
-By steps [](#s1){.pf-ref} and [](#s2){.pf-ref}, the answer is choice (E).
+By steps [](#s1){.pf-ref} and [](#s2){.pf-ref}, the answer is $\boxed{\text{(E)}}$.
 :::
 
 :::
