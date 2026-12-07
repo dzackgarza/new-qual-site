@@ -44,7 +44,7 @@ Determine whether each statement is true or false.
 
 ::: pf
 
-::: {.pf-step #s1}
+::: pf-step
 
 Statement (a) is $\boxed{\text{false}}$.
 
@@ -66,7 +66,7 @@ is the natural inclusion, so it is injective, but $j$ is not surjective because 
 
 :::
 
-::: {.pf-step #s2}
+::: pf-step
 
 Statement (b) is $\boxed{\text{false}}$.
 
@@ -88,7 +88,7 @@ is not surjective because $t^{-1}$ is not in its image.
 
 :::
 
-::: {.pf-step #s3}
+::: pf-step
 
 Statement (c) is $\boxed{\text{true}}$.
 
@@ -116,7 +116,7 @@ with $a\ne0$, and therefore $f(x)=ax+b$.
 
 :::
 
-::: {.pf-step #s4}
+::: pf-step
 
 Statement (d) is $\boxed{\text{false}}$.
 
@@ -135,12 +135,6 @@ $$
 so $F$ is an isomorphism. But $F$ is not affine linear because its second coordinate contains the quadratic term $x^2$.
 
 :::
-
-:::
-
-::: pf-qed
-
-Step [](#s1){.pf-ref}, step [](#s2){.pf-ref}, step [](#s3){.pf-ref}, and step [](#s4){.pf-ref} determine all four truth values and justify each one.
 
 :::
 
