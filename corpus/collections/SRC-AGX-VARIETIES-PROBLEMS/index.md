@@ -79,5 +79,5 @@ source:
     kind: unknown
 ---
 
-Questions on varieties, from the Zariski topology and the Nullstellensatz through dimension, smoothness and normality, projective varieties, divisor class groups, and the canonical bundle.
-The examples include the cuspidal and nodal cubics, the quadric cone, the Segre quadric, the Weierstrass cubic, and cyclic quotient singularities.
+Questions on varieties, from the Zariski topology and the Nullstellensatz through dimension, smoothness and normality, projective varieties, divisors, and the canonical bundle.
+The Examples section treats the cuspidal and nodal cubics, the quadric cone, the Segre quadric, the Weierstrass cubic, and cyclic quotient singularities.
