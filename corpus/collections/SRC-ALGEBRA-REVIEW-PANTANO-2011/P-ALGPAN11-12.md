@@ -37,7 +37,6 @@ III. $\{a+b\sqrt5 \mid a\text{ and }b\text{ are real numbers and }a^2+b^2\le1\}$
 :::
 
 ::: {.solution}
-Exactly I and II are subrings of $\RR$, choice (B).
 
 ::: pf
 
@@ -95,21 +94,15 @@ Thus III is not closed under addition.
 
 :::
 
-::: {.pf-step #s4}
+::: {.pf-step}
 
-Therefore exactly I and II are subrings of $\RR$.
+The subrings of $\RR$ among the three listed sets are exactly I and II: $\boxed{\text{(B)}}$.
 
 ::: pf-proof
 
 Step [](#s1){.pf-ref} and step [](#s2){.pf-ref} prove that I and II are subrings, while step [](#s3){.pf-ref} rules out III.
 
 :::
-
-:::
-
-::: pf-qed
-
-Step [](#s4){.pf-ref} gives the requested classification.
 
 :::
 
