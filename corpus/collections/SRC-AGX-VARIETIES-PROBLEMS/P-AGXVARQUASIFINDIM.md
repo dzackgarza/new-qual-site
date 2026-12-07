@@ -61,7 +61,7 @@ with its reduced induced structure.
 
 ::: pf
 
-::: {.pf-step #z-affine-g-dominant-qf}
+::: {.pf-step}
 The closed subset $Z$ is an affine variety, and the induced morphism
 $$
 g:X\longrightarrow Z
@@ -144,7 +144,7 @@ $\dim Y$.
 
 :::
 
-::: {.pf-step #dim-x-le-dim-y}
+::: {.pf-step}
 Therefore
 $$
 \boxed{\dim X\leq\dim Y.}
@@ -161,11 +161,6 @@ $$
 $$
 :::
 
-:::
-
-::: pf-qed
-Steps [](#z-affine-g-dominant-qf){.pf-ref}, [](#dim-x-le-dim-z){.pf-ref}, [](#dim-z-le-dim-y){.pf-ref} and [](#dim-x-le-dim-y){.pf-ref} prove that a quasi-finite morphism of affine varieties
-cannot raise dimension.
 :::
 
 :::
