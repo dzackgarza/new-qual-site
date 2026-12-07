@@ -157,7 +157,7 @@ closed subsets.
 
 :::
 
-::: {.pf-step #cofinite-conclusion}
+::: {.pf-step}
 Therefore the Zariski topology on $\operatorname{Specm}k[x]$ is the
 cofinite topology.
 
@@ -174,10 +174,6 @@ and this is the special case of
 [[P-AGXVARCURVECOFIN|the cofinite topology on an irreducible curve]].
 :::
 
-:::
-
-::: pf-qed
-Step [](#cofinite-conclusion){.pf-ref} is the required conclusion.
 :::
 
 :::
