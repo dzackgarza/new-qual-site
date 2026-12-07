@@ -106,7 +106,7 @@ proper.
 
 :::
 
-::: {.pf-step #pi2-closed}
+::: {.pf-step}
 The projection $\pi_2$ is a closed map in the Zariski topology.
 
 ::: pf-proof
@@ -115,10 +115,6 @@ particular, without any further base change, it sends closed subsets to
 closed subsets. Step [](#pi2-proper){.pf-ref} therefore implies that $\pi_2$ is closed.
 :::
 
-:::
-
-::: pf-qed
-Steps [](#product-closed-immersion){.pf-ref}, [](#pi2-projective){.pf-ref} and [](#pi2-proper){.pf-ref} prove properness, and step [](#pi2-closed){.pf-ref} proves Zariski closedness.
 :::
 
 :::
