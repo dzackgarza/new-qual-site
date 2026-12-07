@@ -32,7 +32,7 @@ Show that every element of $K$ has a unique $p$th root in $K$.
 
 ::: pf
 
-::: {.pf-step #s1}
+::: {.pf-step}
 
 Determine all intermediate fields of $L=\QQ(\alpha,i)$ over $\QQ$.
 
@@ -146,7 +146,7 @@ $$
 
 :::
 
-::: {.pf-step #s2}
+::: {.pf-step}
 
 Every element of a finite field $K$ of order $p^n$ has a unique $p$-th root in $K$.
 
@@ -182,12 +182,5 @@ Uniqueness follows from injectivity of Frobenius.
 
 :::
 
-::: pf-qed
-
-Step [](#s1){.pf-ref} gives all intermediate fields in part (a), and step [](#s2){.pf-ref} proves the unique $p$-th-root statement in part (b).
-
 :::
-
-:::
-
 :::
