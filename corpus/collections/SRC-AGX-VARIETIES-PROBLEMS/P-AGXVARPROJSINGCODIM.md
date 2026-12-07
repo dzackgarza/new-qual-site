@@ -167,7 +167,7 @@ smooth point of $X$.
 
 :::
 
-::: {.pf-step #codim-bound}
+::: {.pf-step}
 If $X$ is normal, every irreducible component $Z$ of
 $\operatorname{Sing}(X)$ has
 $$
@@ -189,11 +189,6 @@ Thus codimension one cannot occur, and every component has codimension at
 least two.
 :::
 
-:::
-
-::: pf-qed
-Steps [](#sing-intersect-chart){.pf-ref}, [](#chart-sing-proper-closed){.pf-ref}, [](#sing-closed){.pf-ref} and [](#sing-proper){.pf-ref} prove that the singular locus is proper Zariski closed.
-Steps [](#codim-one-smooth){.pf-ref} and [](#codim-bound){.pf-ref} prove the codimension bound under normality.
 :::
 
 :::
