@@ -2,7 +2,7 @@
 schema: qual/card@1
 id: P-ALGFINAL11-03
 kind: problem
-title: Irreducible but nonprime elements in Z[sqrt(-5)]
+title: Irreducible but nonprime elements in $\ZZ[\sqrt{-5}]$
 classification:
   areas: [algebra]
   topics:
@@ -62,17 +62,13 @@ $(3+\sqrt{-5})(3-\sqrt{-5})=14$ is divisible by $7$. If $7\mid 3\pm\sqrt{-5}$, t
 
 :::
 
-::: {.pf-step #s4}
+::: {.pf-step}
 (b) $\ZZ[\sqrt{-5}]$ is not a principal ideal domain.
 
 ::: pf-proof
 A principal ideal domain is a unique factorization domain, and in a unique factorization domain every irreducible element is prime. Steps [](#s2){.pf-ref} and [](#s3){.pf-ref} give an irreducible element that is not prime.
 :::
 
-:::
-
-::: pf-qed
-Steps [](#s2){.pf-ref} and [](#s3){.pf-ref} prove (a), and step [](#s4){.pf-ref} answers (b).
 :::
 
 :::
