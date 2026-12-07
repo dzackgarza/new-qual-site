@@ -32,13 +32,12 @@ Which of the following could NOT be the order of the subgroup of $G$ generated b
 :::
 
 ::: {.solution}
-The order cannot be $30$, so the answer is choice (A).
 
 ::: pf
 
 ::: {.pf-step}
 
-Any finite generated subgroup containing $H$ and $K$ has order divisible by $60$; in particular the order $30$ cannot occur, which is $\boxed{\text{(A)}}$.
+Any finite generated subgroup containing $H$ and $K$ has order divisible by $60$; in particular the order $\boxed{30}$ cannot occur, which is choice (A).
 
 ::: pf-proof
 
