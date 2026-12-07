@@ -117,7 +117,7 @@ points whose neighborhoods must be separated.
 
 :::
 
-::: {.pf-step #equivalence-statement}
+::: {.pf-step}
 Therefore
 $$
 \boxed{
@@ -133,10 +133,6 @@ A variety is nonempty, so it must then be a singleton. Step [](#singleton-hausdo
 converse.
 :::
 
-:::
-
-::: pf-qed
-Step [](#equivalence-statement){.pf-ref} is the required conclusion.
 :::
 
 :::
