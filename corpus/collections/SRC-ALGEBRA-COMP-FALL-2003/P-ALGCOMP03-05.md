@@ -38,7 +38,7 @@ $$
 
 ::: pf
 
-::: {.pf-step #s1}
+::: {.pf-step}
 
 If $A$ is nilpotent, then $A^n=0$.
 
@@ -104,7 +104,7 @@ $$
 
 :::
 
-::: {.pf-step #s3}
+::: {.pf-step}
 
 $A$ is nilpotent if and only if $\operatorname{tr}(A^p)=0$ for $1\le p\le n$.
 
@@ -158,12 +158,6 @@ $$
 $$
 
 :::
-
-:::
-
-::: pf-qed
-
-Step [](#s1){.pf-ref} proves part (a), step [](#s2){.pf-ref} proves part (b), and step [](#s3){.pf-ref} proves part (c).
 
 :::
 
