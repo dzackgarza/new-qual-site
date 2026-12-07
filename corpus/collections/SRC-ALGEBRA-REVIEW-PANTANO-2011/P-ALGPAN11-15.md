@@ -39,7 +39,6 @@ For which of the following rings is it possible for the product of two nonzero e
 :::
 
 ::: {.solution}
-The answer is $\boxed{\text{(C)}}$, the ring $C([0,1],\RR)$ of continuous real-valued functions.
 
 ::: pf
 
@@ -80,7 +79,7 @@ None of them has nonzero zero divisors.
 
 ::: pf-qed
 
-Step [](#s1){.pf-ref} shows that choice (C) has nonzero zero divisors, and step [](#s2){.pf-ref} rules out every other choice.
+Step [](#s1){.pf-ref} shows that choice (C), the ring $C([0,1],\RR)$ of continuous real-valued functions, has nonzero zero divisors, and step [](#s2){.pf-ref} rules out every other choice: $\boxed{\text{(C)}}$.
 
 :::
 
