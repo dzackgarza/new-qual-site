@@ -15,10 +15,7 @@ review: draft
 ---
 ::: {.problem}
 Let $A\in \Ring$ and $X\coloneqq\Spec(A)$, and for $f\in A$ let $D(f)\coloneqq V(\generators{f})^c$.
-Show that there is an isomorphism of ringed spaces
-$$
-(D(f), \restrictionof{\OO_X}{D(f)}) \iso \Spec(A_f)
-.$$
+Show that there is an isomorphism of ringed spaces $(D(f), \restrictionof{\OO_X}{D(f)}) \iso \Spec(A_f)$.
 :::
 
 ::: {.solution}
@@ -30,9 +27,10 @@ Let $S=\{1,f,f^2,\ldots\}$ and let $\lambda:A\to A_f=S^{-1}A$ be the localizatio
 
 Contraction along $\lambda$ gives a bijection
 $$
-\phi:\Spec(A_f)\longrightarrow D(f),
-\qquad
-\mathfrak q\longmapsto\lambda^{-1}(\mathfrak q).
+\begin{aligned}
+\phi\colon\Spec(A_f)&\longrightarrow D(f),\\
+\mathfrak q&\longmapsto\lambda^{-1}(\mathfrak q).
+\end{aligned}
 $$
 
 ::: pf-proof
@@ -51,10 +49,7 @@ Thus contraction has the stated image and is bijective, with inverse $\mathfrak 
 
 ::: {.pf-step #s2}
 
-For every $g\in A$,
-$$
-\phi^{-1}(D(g)\cap D(f))=D(g/1)\subseteq\Spec(A_f).
-$$
+For every $g\in A$, $\phi^{-1}(D(g)\cap D(f))=D(g/1)\subseteq\Spec(A_f)$.
 
 ::: pf-proof
 
@@ -78,11 +73,7 @@ The map $\phi$ is a homeomorphism.
 
 ::: pf-proof
 
-The sets $D(g)\cap D(f)$ form a basis for the subspace topology on $D(f)$, while the sets $D(h)$ form a basis for $\Spec(A_f)$. Every element $h\in A_f$ has the form $g/f^n$, and
-$$
-D(g/f^n)=D(g/1)
-$$
-because $f/1$ is a unit in $A_f$. Step [](#s2){.pf-ref} therefore identifies basis opens on the two spaces under the bijection $\phi$, proving that both $\phi$ and $\phi^{-1}$ are continuous.
+The sets $D(g)\cap D(f)$ form a basis for the subspace topology on $D(f)$, while the sets $D(h)$ form a basis for $\Spec(A_f)$. Every element $h\in A_f$ has the form $g/f^n$, and $D(g/f^n)=D(g/1)$ because $f/1$ is a unit in $A_f$. Step [](#s2){.pf-ref} therefore identifies basis opens on the two spaces under the bijection $\phi$, proving that both $\phi$ and $\phi^{-1}$ are continuous.
 
 :::
 
@@ -90,29 +81,18 @@ because $f/1$ is a unit in $A_f$. Step [](#s2){.pf-ref} therefore identifies bas
 
 ::: {.pf-step #s4}
 
-On corresponding basis opens there are canonical ring isomorphisms
-$$
-\mathcal O_{\Spec(A_f)}(D(g/1))
-\cong
-\restrictionof{\mathcal O_X}{D(f)}(D(g)\cap D(f)).
-$$
+On corresponding basis opens there are canonical ring isomorphisms $\OO_{\Spec(A_f)}(D(g/1))\cong\restrictionof{\OO_X}{D(f)}(D(g)\cap D(f))$.
 
 ::: pf-proof
 
-By the definition of the structure sheaf on an affine scheme,
-$$
-\mathcal O_{\Spec(A_f)}(D(g/1))=(A_f)_{g/1}.
-$$
+By the definition of the structure sheaf on an affine scheme, $\OO_{\Spec(A_f)}(D(g/1))=(A_f)_{g/1}$.
 Since $D(g)\cap D(f)=D(fg)$ inside $\Spec(A)$,
 $$
-\restrictionof{\mathcal O_X}{D(f)}(D(g)\cap D(f))
-=\mathcal O_X(D(fg))
+\restrictionof{\OO_X}{D(f)}(D(g)\cap D(f))
+=\OO_X(D(fg))
 =A_{fg}.
 $$
-Localization is transitive, and both rings canonically identify with the localization of $A$ in which both $f$ and $g$ are inverted:
-$$
-(A_f)_{g/1}\cong A_{fg}.
-$$
+Localization is transitive, and both rings canonically identify with the localization of $A$ in which both $f$ and $g$ are inverted, $(A_f)_{g/1}\cong A_{fg}$.
 These isomorphisms commute with restriction maps because all restriction maps on distinguished opens are the canonical localization homomorphisms.
 
 :::
@@ -121,12 +101,7 @@ These isomorphisms commute with restriction maps because all restriction maps on
 
 ::: {.pf-step #s5}
 
-The basis isomorphisms of step [](#s4){.pf-ref} determine an isomorphism of sheaves
-$$
-\mathcal O_{\Spec(A_f)}
-\cong
-\phi^{-1}\!\left(\restrictionof{\mathcal O_X}{D(f)}\right).
-$$
+The basis isomorphisms of step [](#s4){.pf-ref} determine an isomorphism of sheaves $\OO_{\Spec(A_f)}\cong\phi^{-1}\qty{\restrictionof{\OO_X}{D(f)}}$.
 
 ::: pf-proof
 
@@ -136,25 +111,15 @@ Distinguished opens form a basis closed under finite intersections. An isomorphi
 
 :::
 
-::: {.pf-step #s6}
+::: pf-step
 
-Hence
-$$
-\boxed{(D(f),\restrictionof{\mathcal O_X}{D(f)})\cong\Spec(A_f)}
-$$
-as ringed spaces.
+Hence $\boxed{(D(f),\restrictionof{\OO_X}{D(f)})\cong\Spec(A_f)}$ as ringed spaces.
 
 ::: pf-proof
 
 Step [](#s3){.pf-ref} gives the homeomorphism of underlying spaces, and step [](#s5){.pf-ref} identifies the structure sheaves under that homeomorphism. Together they define the required isomorphism of ringed spaces.
 
 :::
-
-:::
-
-::: pf-qed
-
-Step [](#s6){.pf-ref} is the desired conclusion.
 
 :::
 
