@@ -31,13 +31,12 @@ If the finite group $G$ contains a subgroup of order seven but no element (other
 :::
 
 ::: {.solution}
-The order could be $35$, so the answer is $\boxed{\text{(C)}}$.
 
 ::: pf
 
 ::: {.pf-step #s1}
 
-Necessary divisibility conditions.
+If a finite group $G$ has a subgroup of order $7$ and no element of order $2$, then $7\mid\cardinality{G}$ and $\cardinality{G}$ is odd.
 
 ::: pf-proof
 
@@ -51,7 +50,7 @@ By Cauchy's theorem, $\cardinality{G}$ must therefore be odd.
 
 ::: {.pf-step #s2}
 
-Check the choices and exhibit an example.
+Among the five choices the only odd multiple of $7$ is $35$, and $C_{35}$ has a subgroup of order $7$ and no element of order $2$.
 
 ::: pf-proof
 
@@ -64,7 +63,7 @@ This value occurs: the cyclic group $C_{35}$ contains a subgroup of order $7$ an
 
 ::: pf-qed
 
-Step [](#s1){.pf-ref} restricts the possible order to an odd multiple of $7$, and step [](#s2){.pf-ref} shows that among the choices exactly $35$ works. Hence choice (C) is correct.
+Step [](#s1){.pf-ref} restricts the possible order to an odd multiple of $7$, and step [](#s2){.pf-ref} shows that among the choices exactly $35$ works. Hence $\boxed{\text{(C)}}$.
 
 :::
 
