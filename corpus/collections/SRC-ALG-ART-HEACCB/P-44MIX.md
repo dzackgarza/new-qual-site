@@ -99,7 +99,7 @@ Multiplying the prime powers slotwise gives the displayed invariant factors, and
 
 :::
 
-::: {.pf-step #s4}
+::: {.pf-step}
 
 Suppose $\operatorname{char}k=3$. Then $p=q$, and the elementary divisors are
 $$
@@ -122,7 +122,7 @@ Aligning these exponent lists gives the stated invariant factors.
 
 :::
 
-::: {.pf-step #s5}
+::: {.pf-step}
 
 Suppose $\operatorname{char}k=5$. Put $r=x-2$. Then
 $$
@@ -149,7 +149,7 @@ Thus the exponent lists are $p:(1,3)$, $q:(2,3,4)$, and $r:(2,2,4)$. Padding and
 
 :::
 
-::: {.pf-step #s6}
+::: {.pf-step}
 
 Suppose $\operatorname{char}k=2$. Then
 $$
@@ -177,7 +177,7 @@ Since $p$ and $q$ are coprime, the last summand splits into $R/(q)\oplus R/(p^4)
 
 :::
 
-::: {.pf-step #s7}
+::: {.pf-step}
 
 These cases exhaust all fields $k$.
 
@@ -186,12 +186,6 @@ These cases exhaust all fields $k$.
 By step [](#s1){.pf-ref}, the only possible collisions among $p$, $q$, and the factors of $c$ occur in characteristics $2,3,5$. Outside those characteristics, step [](#s2){.pf-ref} and step [](#s3){.pf-ref} apply regardless of whether $c$ is irreducible or splits.
 
 :::
-
-:::
-
-::: pf-qed
-
-Step [](#s2){.pf-ref} and step [](#s3){.pf-ref} give the generic case, while step [](#s4){.pf-ref}, step [](#s5){.pf-ref}, and step [](#s6){.pf-ref} give the exceptional characteristics; step [](#s7){.pf-ref} shows that these cases are exhaustive.
 
 :::
 
