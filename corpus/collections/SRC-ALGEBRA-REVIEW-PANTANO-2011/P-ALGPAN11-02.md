@@ -131,12 +131,6 @@ Step [](#s1){.pf-ref}, step [](#s2){.pf-ref}, and step [](#s4){.pf-ref} rule out
 
 :::
 
-::: pf-qed
-
-The preceding conclusion gives the complete classification.
-
-:::
-
 :::
 
 :::
