@@ -41,7 +41,6 @@ You may use the Segre embedding.
 :::
 
 ::: {.solution}
-This is Problem 1 of the Fall 2015 algebraic geometry examination, retained in this repository as `assets/attachments/AG Exam Problems.pdf`; the statement below is its wording.
 Write a matrix in coordinates as
 $$
 M=\begin{pmatrix}
