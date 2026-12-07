@@ -34,8 +34,6 @@ Let $G$ be a group of order $105$.
 :::
 
 ::: {.solution}
-This is Problem 1 of the Math 553 Final Examination, 2011, retained in this repository as `assets/attachments/final2011-solns.pdf`; the statement below is its wording.
-
 ::: pf
 
 ::: {.pf-step #s1}
@@ -56,7 +54,7 @@ By step [](#s1){.pf-ref}, one of $F$, $S$ is normal, so $FS$ is a subgroup. As $
 
 :::
 
-::: {.pf-step #s3}
+::: {.pf-step}
 (c) $F$ and $S$ are normal in $G$.
 
 ::: pf-proof
@@ -65,17 +63,13 @@ The cyclic group $FS$ has exactly one subgroup of order $5$ and one of order $7$
 
 :::
 
-::: {.pf-step #s4}
+::: {.pf-step}
 (d) There are exactly two groups of order $105$ up to isomorphism: $\ZZ/105$ and $(\ZZ/7\rtimes\ZZ/3)\times\ZZ/5$.
 
 ::: pf-proof
 Let $T$ be a Sylow $3$-subgroup. Since $S\trianglelefteq G$, $TS$ is a subgroup of order $21$, and it meets the normal subgroup $F$ trivially, so $G=F\rtimes TS$. As $\cardinality{\Aut(F)}=4$ is prime to $21$, the action $TS\to\Aut(F)$ is trivial, and $G\cong F\times TS$. The groups of order $21$ are $\ZZ/21$ and the nonabelian $\ZZ/7\rtimes\ZZ/3$, because $3\mid 7-1$. This gives the two groups listed, and they are not isomorphic because only the first is abelian.
 :::
 
-:::
-
-::: pf-qed
-Steps [](#s1){.pf-ref}, [](#s2){.pf-ref}, [](#s3){.pf-ref} and [](#s4){.pf-ref} answer (a), (b), (c) and (d).
 :::
 
 :::
