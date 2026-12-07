@@ -79,7 +79,7 @@ None of them has nonzero zero divisors.
 
 ::: pf-qed
 
-Step [](#s1){.pf-ref} shows that choice (C), the ring $C([0,1],\RR)$ of continuous real-valued functions, has nonzero zero divisors, and step [](#s2){.pf-ref} rules out every other choice: $\boxed{\text{(C)}}$.
+Step [](#s1){.pf-ref} shows that the ring $\boxed{C([0,1],\RR)}$ of continuous real-valued functions has nonzero zero divisors, and step [](#s2){.pf-ref} rules out every other listed ring, leaving choice (C).
 
 :::
 
