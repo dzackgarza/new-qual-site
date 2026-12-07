@@ -9,8 +9,7 @@ classification:
 relations: []
 review: draft
 completion: complete
-provenance:
-- assets/attachments/final2011-solns.pdf
+provenance: []
 source:
   source_kind: compilation
   problems:
