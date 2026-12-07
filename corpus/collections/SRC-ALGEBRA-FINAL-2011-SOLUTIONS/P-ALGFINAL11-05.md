@@ -2,7 +2,7 @@
 schema: qual/card@1
 id: P-ALGFINAL11-05
 kind: problem
-title: Galois group of X^6+aX^3+1
+title: Galois group of $X^6+aX^3+1$
 classification:
   areas: [algebra]
   topics:
