@@ -32,13 +32,12 @@ Which of the following intersections is nonempty?
 :::
 
 ::: {.solution}
-The nonempty intersection is $\boxed{\text{(C)}\;P_{12}\cap P_{20}}$.
 
 ::: pf
 
-::: {.pf-step #s1}
+::: {.pf-step}
 
-Exhibit an element of choice (C).
+The intersection $P_{12}\cap P_{20}$ is nonempty.
 
 ::: pf-proof
 
@@ -53,9 +52,9 @@ we have $60\in P_{12}\cap P_{20}$.
 
 :::
 
-::: {.pf-step #s2}
+::: {.pf-step}
 
-The other intersections are empty.
+Every other listed intersection is empty, so the only nonempty one is $\boxed{\text{(C)}\;P_{12}\cap P_{20}}$.
 
 ::: pf-proof
 
@@ -69,15 +68,7 @@ An equality $ap=bq$ with $p,q$ prime forces the prime factors of $a,b$ to match 
 
 - $5p=25q$ gives $p=5q$, impossible for primes.
 
-Thus only (C) is nonempty.
-
 :::
-
-:::
-
-::: pf-qed
-
-Step [](#s1){.pf-ref} proves that choice (C) has nonempty intersection, and step [](#s2){.pf-ref} rules out every other choice.
 
 :::
 
