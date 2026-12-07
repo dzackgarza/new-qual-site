@@ -30,7 +30,6 @@ Prove the following standard theorem about subgroups: that $H\cap K$ is a subgro
 :::
 
 ::: {.solution}
-This is item 1 of the Subgroups section, dated January 2012, of the Amherst study guide, retained in this repository as `assets/attachments/Study_Guide_for_Algebra.pdf`; the statement below is its wording.
 
 ::: pf
 
