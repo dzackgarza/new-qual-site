@@ -82,12 +82,6 @@ Step [](#s1){.pf-ref} shows that (A), (B), (C), and (E) are cyclic and that (D) 
 
 :::
 
-::: pf-qed
-
-The preceding conclusion identifies the unique noncyclic choice.
-
-:::
-
 :::
 
 :::
