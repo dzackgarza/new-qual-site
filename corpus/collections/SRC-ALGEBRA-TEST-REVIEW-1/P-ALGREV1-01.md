@@ -36,8 +36,6 @@ Prove or disprove that $\QQ^*$ under multiplication is isomorphic to $\RR^*$ und
 :::
 
 ::: {.solution}
-This is item 1 of the review sheet, retained in this repository as `assets/attachments/Review1.pdf`; the statement below is its wording.
-The two groups are not isomorphic.
 
 ::: pf
 
@@ -68,26 +66,17 @@ countable, a contradiction. Thus $\RR^*$ is uncountable.
 
 :::
 
-::: {.pf-step #s3}
+::: {.pf-step}
 
-Therefore no group isomorphism can exist.
+No group isomorphism $\QQ^*\to\RR^*$ exists; that is, $\boxed{\QQ^*\not\cong\RR^*}$.
 
 ::: pf-proof
 
 A group isomorphism is, in particular, a bijection of the underlying sets.
 Steps [](#s1){.pf-ref} and [](#s2){.pf-ref} show that the two underlying sets have different
-cardinalities. Hence
-$$
-\boxed{\QQ^*\not\cong\RR^*.}
-$$
+cardinalities, so no such bijection exists.
 
 :::
-
-:::
-
-::: pf-qed
-
-Step [](#s3){.pf-ref} is the required conclusion.
 
 :::
 
