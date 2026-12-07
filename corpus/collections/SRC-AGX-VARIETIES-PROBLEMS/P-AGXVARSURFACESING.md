@@ -125,7 +125,7 @@ has rank $1$.
 
 :::
 
-::: {.pf-step #singularity-criterion}
+::: {.pf-step}
 The point $P$ is singular if and only if
 $$
 \boxed{
@@ -222,7 +222,7 @@ a projective line: the tangent line to $C$ at $P$.
 
 :::
 
-::: {.pf-step #tangent-line-equation}
+::: {.pf-step}
 The tangent line at a smooth point $P$ has equation
 $$
 \boxed{
@@ -240,11 +240,6 @@ line. Step [](#radial-vector-in-kernel){.pf-ref} verifies explicitly that the li
 This proves (b).
 :::
 
-:::
-
-::: pf-qed
-Step [](#singularity-criterion){.pf-ref} proves the singularity criterion, and step [](#tangent-line-equation){.pf-ref} proves the
-tangent-line formula.
 :::
 
 :::
