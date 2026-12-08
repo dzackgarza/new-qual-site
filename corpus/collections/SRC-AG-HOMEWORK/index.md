@@ -37,7 +37,3 @@ source:
 ---
 
 A homework sheet of exercises from [@Har77, Chapter II]: sheaves, their stalks and supports, and the first properties of affine schemes.
-
-::: {.remark}
-The document is Robin Hartshorne, *Algebraic Geometry*, Graduate Texts in Mathematics 52, Springer, whose Chapter II this homework sheet is drawn from; the list names it by DOI. The same DOI is the list of `SRC-TEXT-HART77`, which is the point of it: one book genuinely holds both collections' problems, and the sheet is a selection from the book rather than a separate publication.
-:::
