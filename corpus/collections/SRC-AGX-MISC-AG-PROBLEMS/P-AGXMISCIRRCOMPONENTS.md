@@ -39,21 +39,11 @@ Find the irreducible components of the following algebraic sets over $\CC$.
 ::: pf
 
 ::: {.pf-step #factorization-y4-x2}
-In part (a), the first equation factors as
-$$
-y^4-x^2
-=
-(y^2-x)(y^2+x).
-$$
-Hence every point lies on one of the two branches
-$$
-x=y^2
-\qquad\text{or}\qquad
-x=-y^2.
-$$
+In part (a), the first equation factors as $y^4-x^2=(y^2-x)(y^2+x)$. Hence every
+point lies on one of the two branches $x=y^2$ or $x=-y^2$.
 
 ::: pf-proof
-This is the displayed factorization over $\CC$.
+Expanding the right-hand side gives $y^4-x^2$.
 :::
 
 :::
@@ -71,20 +61,14 @@ y^4-y^6-y^4+y^6\\
 &=0.
 \end{aligned}
 $$
-Thus the entire parabola
-$$
-C=V(x+y^2)
-$$
-lies in the algebraic set.
+Thus the entire parabola $C=V(x+y^2)$ lies in the algebraic set.
 :::
 
 :::
 
 ::: {.pf-step #branch-pos-roots}
-On the branch $x=y^2$, the second equation vanishes exactly at
-$$
-(0,0),\qquad(1,1),\qquad(1,-1).
-$$
+On the branch $x=y^2$, the second equation vanishes exactly at the three points
+$(0,0)$, $(1,1)$ and $(1,-1)$.
 
 ::: pf-proof
 Substituting $x=y^2$ gives
@@ -97,41 +81,23 @@ y^4-y^6+y^4-y^6\\
 2y^4(1-y^2).
 \end{aligned}
 $$
-Over $\CC$ this vanishes exactly when
-$$
-y=0,\quad y=1,\quad\text{or}\quad y=-1.
-$$
-Since $x=y^2$, these give the three displayed points.
+Over $\CC$ this vanishes exactly when $y=0$, $y=1$ or $y=-1$, and since $x=y^2$
+these are exactly $(0,0)$, $(1,1)$ and $(1,-1)$.
 :::
 
 :::
 
-::: {.pf-step #components-part-a}
+::: pf-step
 The irreducible components in part (a) are
-$$
-\boxed{
-V(x+y^2),\qquad
-\{(1,1)\},\qquad
-\{(1,-1)\}.
-}
-$$
+$\boxed{V(x+y^2),\ \{(1,1)\},\ \{(1,-1)\}}$.
 
 ::: pf-proof
 By steps [](#factorization-y4-x2){.pf-ref}, [](#branch-neg-vanishes){.pf-ref} and [](#branch-pos-roots){.pf-ref}, the algebraic set is
-$$
-C\cup\{(1,1),(1,-1)\}.
-$$
-The point $(0,0)$ from step [](#branch-pos-roots){.pf-ref} already lies on $C$.
+$C\cup\{(1,1),(1,-1)\}$. The point $(0,0)$ from step [](#branch-pos-roots){.pf-ref} already lies on $C$.
 
-The curve $C$ is irreducible because
-$$
-\CC[x,y]/(x+y^2)\cong\CC[y]
-$$
-is an integral domain. Each singleton is irreducible and neither
-$(1,1)$ nor $(1,-1)$ lies on $C$, since
-$$
-1+(\pm1)^2=2\ne0.
-$$
+The curve $C$ is irreducible because $\CC[x,y]/(x+y^2)\cong\CC[y]$ is an
+integral domain. Each singleton is irreducible and neither
+$(1,1)$ nor $(1,-1)$ lies on $C$, since $1+(\pm1)^2=2\ne0$.
 Therefore none of the three listed irreducible closed subsets is contained
 in another, so they are precisely the irreducible components.
 :::
@@ -139,125 +105,62 @@ in another, so they are precisely the irreducible components.
 :::
 
 ::: {.pf-step #parametrize-z2-y3}
-In part (b), every point satisfying
-$$
-z^2=y^3
-$$
-either has $y=z=0$, or can be written uniquely in the form
-$$
-y=t^2,\qquad z=t^3
-$$
-with $t=z/y$.
+In part (b), every point satisfying $z^2=y^3$ either has $y=z=0$, or can be written
+uniquely in the form $y=t^2$, $z=t^3$ with $t=z/y$.
 
 ::: pf-proof
 If $y=0$, then $z^2=0$, so $z=0$.
 
-If $y\ne0$, put
+If $y\ne0$, put $t=z/y$. Then
 $$
-t=\frac zy.
-$$
-Then
-$$
-t^2
-=
-\frac{z^2}{y^2}
-=
-\frac{y^3}{y^2}
-=y,
-$$
-and therefore
-$$
-t^3=ty=\frac zy\,y=z.
+\begin{aligned}
+t^2&=\frac{z^2}{y^2}=\frac{y^3}{y^2}=y,\\
+t^3&=ty=\frac zy\,y=z.
+\end{aligned}
 $$
 :::
 
 :::
 
 ::: {.pf-step #locus-yz-zero}
-On the locus $y=z=0$, the first equation imposes no condition on
-$x$, giving the line
-$$
-L=V(y,z).
-$$
+On the locus $y=z=0$, the first equation imposes no condition on $x$, giving the
+line $L=V(y,z)$.
 
 ::: pf-proof
-If $y=z=0$, then
-$$
-y^2-xz=0
-$$
-for every $x\in\CC$. Hence this locus is exactly the $x$-axis.
+If $y=z=0$, then $y^2-xz=0$ for every $x\in\CC$. Hence this locus is exactly the
+$x$-axis.
 :::
 
 :::
 
 ::: {.pf-step #away-from-origin-locus}
-Away from $y=z=0$, the first equation forces $x=t$, so the
-remaining points lie on
-$$
-C'=V(y-x^2,\ z-x^3).
-$$
+Away from $y=z=0$, the first equation forces $x=t$, so the remaining points lie on
+$C'=V(y-x^2,z-x^3)$.
 
 ::: pf-proof
-Using step [](#parametrize-z2-y3){.pf-ref},
-$$
-y=t^2,\qquad z=t^3
-$$
-with $t\ne0$. The equation
-$$
-y^2=xz
-$$
-becomes
-$$
-t^4=xt^3.
-$$
-Since $t\ne0$, this gives $x=t$. Thus such a point is
-$$
-(t,t^2,t^3).
-$$
-Conversely every point of this form satisfies both original equations,
-including $t=0$. Its image is exactly
-$$
-V(y-x^2,z-x^3).
-$$
+Using step [](#parametrize-z2-y3){.pf-ref}, $y=t^2$ and $z=t^3$ with $t\ne0$. The
+equation $y^2=xz$ becomes $t^4=xt^3$. Since $t\ne0$, this gives $x=t$. Thus such a
+point is $(t,t^2,t^3)$.
+
+Conversely every point of this form satisfies both original equations, including
+$t=0$. Its image is exactly $V(y-x^2,z-x^3)$.
 :::
 
 :::
 
-::: {.pf-step #components-part-b}
-The irreducible components in part (b) are
-$$
-\boxed{
-V(y,z),\qquad
-V(y-x^2,\ z-x^3).
-}
-$$
+::: pf-step
+The irreducible components in part (b) are $\boxed{V(y,z),\ V(y-x^2,z-x^3)}$.
 
 ::: pf-proof
 Steps [](#parametrize-z2-y3){.pf-ref}, [](#locus-yz-zero){.pf-ref} and [](#away-from-origin-locus){.pf-ref} show that the algebraic set is $L\cup C'$.
-Moreover,
-$$
-\CC[x,y,z]/(y,z)\cong\CC[x]
-$$
-and
-$$
-\CC[x,y,z]/(y-x^2,z-x^3)\cong\CC[x],
-$$
-so both $L$ and $C'$ are irreducible.
+Moreover, $\CC[x,y,z]/(y,z)\cong\CC[x]$ and
+$\CC[x,y,z]/(y-x^2,z-x^3)\cong\CC[x]$, so both $L$ and $C'$ are irreducible.
 
 They are distinct and neither contains the other: for example
-$$
-(1,0,0)\in L\sm C',
-\qquad
-(1,1,1)\in C'\sm L.
-$$
+$(1,0,0)\in L\sm C'$ and $(1,1,1)\in C'\sm L$.
 Thus they are exactly the irreducible components.
 :::
 
-:::
-
-::: pf-qed
-Step [](#components-part-a){.pf-ref} gives the components in part (a), and step [](#components-part-b){.pf-ref} gives the
-components in part (b).
 :::
 
 :::
