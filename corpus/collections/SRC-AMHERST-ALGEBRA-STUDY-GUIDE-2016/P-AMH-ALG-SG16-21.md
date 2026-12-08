@@ -48,7 +48,7 @@ $$
 
 :::
 
-::: {.pf-step #s1-2}
+::: pf-step
 Multiplication in $R/I$ is commutative.
 
 ::: pf-proof
@@ -62,7 +62,6 @@ $$
 &=(I+b)(I+a).
 \end{aligned}
 $$
-Thus any two elements of $R/I$ commute.
 :::
 
 :::
