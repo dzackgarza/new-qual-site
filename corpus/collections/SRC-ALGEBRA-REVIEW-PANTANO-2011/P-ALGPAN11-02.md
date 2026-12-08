@@ -48,7 +48,6 @@ $F_4=\{a+b\sqrt[4]2:a,b\in\QQ\}$.
 :::
 
 ::: {.solution}
-Only $F_3$ is a subfield of $\RR$, choice (B).
 
 ::: pf
 
