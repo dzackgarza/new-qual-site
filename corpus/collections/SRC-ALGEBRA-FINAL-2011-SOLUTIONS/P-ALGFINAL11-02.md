@@ -63,17 +63,13 @@ By step [](#s2){.pf-ref}, $\cardinality{R/xR}=N(x)$ is prime. Hence the additive
 
 :::
 
-::: {.pf-step #s4}
+::: {.pf-step}
 (d) If $p=a^2+nb^2=c^2+nd^2$ with $a,b,c,d>0$, then $a=c$ and $b=d$.
 
 ::: pf-proof
 Put $x=a+b\sqrt{-n}$ and $y=c+d\sqrt{-n}$. By step [](#s3){.pf-ref}, $x$ is prime in $R$, and $x\mid p=y\bar y$, so $x\mid y$ or $x\mid\bar y$. The norm is multiplicative, because $\overline{uv}=\bar u\bar v$. If $y=xu$ or $\bar y=xu$, taking norms gives $N(u)=1$. Write $u=r+s\sqrt{-n}$; then $r^2+ns^2=1$ with $n>1$ forces $u=\pm1$. So $y=\pm x$ or $\bar y=\pm x$. Comparing the coefficients, whose signs are fixed by $a,b,c,d>0$, only $y=x$ is possible. Hence $a=c$ and $b=d$.
 :::
 
-:::
-
-::: pf-qed
-Steps [](#s1){.pf-ref}, [](#s2){.pf-ref}, [](#s3){.pf-ref} and [](#s4){.pf-ref} answer (a), (b), (c) and (d).
 :::
 
 :::
