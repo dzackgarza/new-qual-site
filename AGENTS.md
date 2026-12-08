@@ -1,11 +1,11 @@
 ## Mandatory shared Spec Kit workflow
 
-Every authorized repository assignment, including research, review, diagnosis, bug fixes and small source edits, uses the shared [Spec Kit workflow runbook](https://github.com/dzackgarza/ai/blob/main/spec-kit/workflows/README.md). Before work, ensure the global `speckit-flow` command and native Spec Kit project are available; use the runbook to provision missing global tools once per host. For OpenMath-assigned research-programme work, the existing allocator binds the actual next ready task round from the repository's approved Spec Kit features, task order and prerequisites. A separately authorized planner uses `research-plan`; an execution worker uses `research-task` with the assigned feature, exact task IDs, approved planning revision, authority locator and authenticated allocation from the shared runbook. Use the domain qual-corpus for mathematical content and editorial tasks; software for product and site features. The domain is a standard for planning and independent review, not a separate execution workflow. The executor follows the fixed-task implementation skill and does not select a new task, regenerate planning artifacts or change acceptance. A genuine planning defect returns to its authorized planner. Before a new run, fast-forward the shared `~/ai` checkout, preserving unrelated work. Continue a correct run with `speckit-flow next RUN_ID` in its actual workspace. Preserve retired run evidence and reassign only the same unfinished obligation; follow actual prerequisites before later work. Preserve the original acceptance, existing work order, and any owner pause. Use itree to select issue-owned work; execute every stage returned by the native workflow, with its required skills, global Frontier hooks, project hooks, convergence and contribution alignment, until verified delivery or a genuine recorded blocker. Do not manually select stages, start a substitute workflow, skip a stage, or copy the shared workflows or Frontier into this repository. Reuse the run and its work-unit identity on handoff. Separately assigned findings-only work has its own stable identity; it does not authorize repairs to the reviewed artifact. The existing constitution, mathematical requirements, work order and evidence obligations remain binding. For issue-owned work, the issue retains original requirements and evidence; its linked approved Spec Kit feature owns executable tasks and completion. Preserve the existing repository selection authority and owner pauses. A missing or defective plan goes to the separately authorized planner, not the execution worker.
+Every authorized repository assignment, including research, review, diagnosis, bug fixes and small source edits, uses the shared [owner-sdd workflow](https://github.com/dzackgarza/ai/blob/main/spec-kit/workflows/README.md). Before work, ensure the global `speckit-flow` command and native Spec Kit project are available; use the runbook to provision missing global tools once per host. Start or resume `speckit-flow start <stable-work-unit-identity>` in the owning repository/worktree. Use itree to select issue-owned work; execute every stage returned by the native workflow, with its required skills, global Frontier hooks, project hooks, convergence and contribution alignment, until verified delivery or a genuine recorded blocker. Do not manually select stages, start a substitute workflow, skip a stage, or copy Frontier or owner-sdd into this repository. Reuse the run and its work-unit identity on handoff. Independent review assignments use their own stable identity tied to the exact reviewed result; they do not advance the implementation run or authorize repairs. The existing constitution, mathematical requirements, work order and evidence obligations remain binding.
 
 > **Planning migration — Spec Kit and itree**
 >
-> Select the work-unit issue with itree. A separately authorized planner prepares its Spec Kit artifacts; execution consumes the approved task list.
-> The issue body and comments retain the original requirements and evidence; its linked Spec Kit feature owns executable tasks and completion.
+> Select the work-unit issue with itree. Use Spec Kit to plan and execute the work.
+> The issue body and comments hold the current plan, tasks, progress and evidence.
 > Earlier instructions that assign this work to vault cards or a separate task list
 > identify records to migrate. Match each obligation to its owning issue. Preserve
 > task IDs, order, prerequisites, acceptance criteria and evidence. Verify the transfer
@@ -58,7 +58,7 @@ agent-memory add --scope project --type context --title <title> --content <conte
 agent-memory add --scope project --type reference --title <title> --content <content>
 ```
 
-A separately authorized planner prepares each itree work unit. Its GitHub issue owns the original requirements and evidence; its linked Spec Kit feature owns the executable plan, ordered tasks and completion. An execution worker consumes that approved feature without replanning.
+Use Spec Kit to plan each itree work unit. Its GitHub issue owns the current plan, tasks and progress.
 
 Use `agent-memory retrieve <key>`, `agent-memory update <key>`, and `agent-memory delete <key>` for memory CRUD.
 
@@ -342,6 +342,15 @@ the batch. A commit is not a claim that everything is finished; the message can 
 still pending. What it buys is that a stall, a kill or an ended turn costs a wait and nothing
 else, rather than taking the work with it.
 
+A candidate that needs independent review is the exception. On the shared `main` checkout, another
+stream's path-limited commit publishes every earlier commit in its ancestry, so committing an
+unreviewed candidate can publish it before that review. Keep the candidate edits in the working tree,
+preserve the other streams' edits and record the open review in the native run. Obtain the actual
+verdict first. A correction that only applies its findings stays uncommitted until that boundary allows
+delivery. Only then make the exact-path commit and verify the published blobs. This shared-checkout
+exception takes precedence over the general checkpoint rule above and does not discard evidence:
+the working tree, source patch, native records and independent report retain it until acceptance.
+
 Commit in coherent groups as you go, not in one batch at the end. One collection transcribed is a commit; there is no reason for the second collection's work to ride on the first one's gate.
 
 ## What a tool may do
@@ -379,14 +388,10 @@ statement are the opposite case: that is a duplicate, merged under `CARD-04`. Wh
 
 The order of work across copy, intake, mathematical repair, proof writing and
 publication is the sibling order of the
-[issue tree](https://github.com/dzackgarza/new-qual-site/issues/83). Public
-tone, information, and professional authorial stance are the first substantive
-editorial obligation, ahead of mathematical correctness, completeness, and
-further mathematical authoring. Correcting impermissible public copy does not
-wait for mathematical repair or proof certification. Source-faithful proofs
-and independent certification remain required wherever the issue tree and
-the corpus's proof standard require them. A solution is not deferred to
-publication; it is the content publication renders.
+[issue tree](https://github.com/dzackgarza/new-qual-site/issues/83): complete
+source-faithful proofs come first, their certification second, and reader-facing
+publication after both. A solution is not deferred to publication; it is the
+content publication renders.
 
 Within data issues, in order of urgency:
 1. Incorrect data — problem statements, titles, or classifications that are
@@ -558,6 +563,6 @@ card in the layout `STYLE-08` fixes, and commit it before selecting the next car
 `just sample-unsolved COLLECTION [n] [section]` samples unsolved card IDs from one collection in
 source order.
 
-# Internal proof and audit records
+# Proof status: the three words a problem page states
 
 Before you add a certificate row to `proofs/README.md`, change a card's `review:` field, or add or correct an `audit:` event or a dated `COMPLAINTS.md` record (`QUAL-11`), read [docs/agents/proof-status.md](docs/agents/proof-status.md).
