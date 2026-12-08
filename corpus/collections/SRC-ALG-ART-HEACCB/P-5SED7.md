@@ -32,7 +32,7 @@ Let $R$ be a PID.
 
 ::: pf
 
-::: {.pf-step #s1}
+::: {.pf-step}
 
 The irreducible $R$-modules are exactly
 $$
@@ -54,7 +54,7 @@ If $R$ is a field, the unique irreducible module up to isomorphism is $R=R/(0)$.
 
 :::
 
-::: {.pf-step #s2}
+::: {.pf-step}
 
 Without finite generation, part (b) is not classified by the PID structure theorem.
 
@@ -80,7 +80,7 @@ Hence $\QQ$ is indecomposable.
 
 :::
 
-::: {.pf-step #s3}
+::: {.pf-step}
 
 With the additional hypothesis that $M$ is finitely generated, the indecomposable $R$-modules are exactly
 $$
@@ -106,12 +106,6 @@ A local ring has only the idempotents $0$ and $1$: if $e^2=e$, then $e(1-e)=0$, 
 Therefore $R/(p^n)$ is indecomposable.
 
 :::
-
-:::
-
-::: pf-qed
-
-Step [](#s1){.pf-ref} classifies the irreducible modules. Step [](#s2){.pf-ref} explains why part (b) has no structure-theorem classification under the stated hypotheses, and step [](#s3){.pf-ref} gives the standard classification under the additional finite-generation hypothesis.
 
 :::
 
