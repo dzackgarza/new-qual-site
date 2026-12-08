@@ -40,18 +40,15 @@ Express $Y$ as the image of $\AA^1$ under a continuous map.
 ::: {.pf-step #image-contained-in-y}
 The polynomial map
 $$
-\phi:\AA^1_\CC\longrightarrow\AA^2_\CC,
-\qquad
-t\longmapsto(t^2,t^3)
+\begin{aligned}
+\phi:\AA^1_\CC&\longrightarrow\AA^2_\CC,\\
+t&\longmapsto(t^2,t^3)
+\end{aligned}
 $$
 has image contained in $Y$.
 
 ::: pf-proof
-For every $t\in\CC$,
-$$
-(t^2)^3-(t^3)^2=t^6-t^6=0.
-$$
-Hence $\phi(t)\in Y$.
+For every $t\in\CC$, $(t^2)^3-(t^3)^2=t^6-t^6=0$. Hence $\phi(t)\in Y$.
 :::
 
 :::
@@ -60,66 +57,32 @@ Hence $\phi(t)\in Y$.
 The map $\phi:\AA^1_\CC\to Y$ is surjective.
 
 ::: pf-proof
-Let
+Let $(x,y)\in Y$, so $x^3=y^2$. By step [](#image-contained-in-y){.pf-ref}
+it is enough to find $t$ with $\phi(t)=(x,y)$. If $x=0$, then $y=0$ and
+$(x,y)=\phi(0)$. If $x\ne0$, put $t=y/x$. Then
 $$
-(x,y)\in Y,
-\qquad
-x^3=y^2.
-$$
-If $x=0$, then $y=0$, and
-$$
-(x,y)=\phi(0).
-$$
-
-If $x\ne0$, put
-$$
-t=\frac yx.
-$$
-Then
-$$
-t^2
-=
-\frac{y^2}{x^2}
-=
-\frac{x^3}{x^2}
-=x
-$$
-and
-$$
-t^3
-=
-t\,t^2
-=
-\frac yx\,x
-=y.
+\begin{aligned}
+t^2&=\frac{y^2}{x^2}=\frac{x^3}{x^2}=x,\\
+t^3&=t\,t^2=\frac yx\,x=y.
+\end{aligned}
 $$
 Thus $(x,y)=\phi(t)$.
 :::
 
 :::
 
-::: {.pf-step #y-irreducible}
+::: pf-step
 The variety $Y$ is irreducible.
 
 ::: pf-proof
 The affine line $\AA^1_\CC$ is irreducible because its coordinate ring
 $\CC[t]$ is an integral domain. The polynomial map $\phi$ is a morphism,
 hence continuous in the Zariski topology. A continuous image of an
-irreducible topological space is irreducible, and step [](#phi-surjective){.pf-ref} gives
-$$
-\phi(\AA^1_\CC)=Y.
-$$
-Therefore
-$$
-\boxed{Y\text{ is irreducible}.}
-$$
+irreducible topological space is irreducible, and step
+[](#phi-surjective){.pf-ref} gives $\phi(\AA^1_\CC)=Y$. Therefore
+$\boxed{Y\text{ is irreducible}}$.
 :::
 
-:::
-
-::: pf-qed
-Steps [](#image-contained-in-y){.pf-ref} and [](#phi-surjective){.pf-ref} identify $Y$ as the image of the irreducible affine line,
-and step [](#y-irreducible){.pf-ref} applies the irreducible-image criterion.
 :::
 
 :::
