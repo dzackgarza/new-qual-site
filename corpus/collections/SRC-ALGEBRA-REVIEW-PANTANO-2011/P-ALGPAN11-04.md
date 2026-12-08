@@ -31,7 +31,6 @@ If $F$ is the field of rational numbers, then the number of distinct automorphis
 :::
 
 ::: {.solution}
-Every field automorphism of $\QQ$ is the identity, so the answer is $\boxed{\text{(B)}\ 1}$.
 
 ::: pf
 
@@ -53,12 +52,17 @@ Thus $\varphi=\operatorname{id}_{\QQ}$.
 
 :::
 
-::: pf-qed
+::: pf-step
 
-The identity map of $\QQ$ is a field automorphism and, by step [](#s1){.pf-ref}, the only one: $\QQ$ has exactly one field automorphism, choice (B).
+The number of distinct automorphisms of $\QQ$ is $\boxed{1}$.
+
+::: pf-proof
+
+The identity map of $\QQ$ is a field automorphism, and by step [](#s1){.pf-ref} it is the only one.
 
 :::
 
 :::
 
+:::
 :::
