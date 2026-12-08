@@ -342,6 +342,15 @@ the batch. A commit is not a claim that everything is finished; the message can 
 still pending. What it buys is that a stall, a kill or an ended turn costs a wait and nothing
 else, rather than taking the work with it.
 
+A candidate that needs independent review is the exception. On the shared `main` checkout, another
+stream's path-limited commit publishes every earlier commit in its ancestry, so committing an
+unreviewed candidate can publish it before that review. Keep the candidate edits in the working tree,
+preserve the other streams' edits and record the open review in the native run. Obtain the actual
+verdict first. A correction that only applies its findings stays uncommitted until that boundary allows
+delivery. Only then make the exact-path commit and verify the published blobs. This shared-checkout
+exception takes precedence over the general checkpoint rule above and does not discard evidence:
+the working tree, source patch, native records and independent report retain it until acceptance.
+
 Commit in coherent groups as you go, not in one batch at the end. One collection transcribed is a commit; there is no reason for the second collection's work to ride on the first one's gate.
 
 ## What a tool may do
