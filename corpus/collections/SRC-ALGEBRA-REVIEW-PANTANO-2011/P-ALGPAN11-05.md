@@ -41,13 +41,12 @@ Which three elements are in $J$?
 :::
 
 ::: {.solution}
-The answer is $\boxed{\text{(E)}\;p,\ pq,\ p^q}$.
 
 ::: pf
 
-::: {.pf-step}
+::: {.pf-step #s1}
 
-Construct the required proper subgroup.
+$p\ZZ$ is a proper subgroup of $\ZZ$ containing $p$, $pq$ and $p^q$.
 
 ::: pf-proof
 
@@ -55,16 +54,15 @@ Take
 $$
 J=p\ZZ.
 $$
-This is proper because $p$ is prime.
-It contains $p$, $pq$, and $p^q$.
+It is proper because $p$ is prime, and $p$, $pq$ and $p^q$ are multiples of $p$.
 
 :::
 
 :::
 
-::: {.pf-step}
+::: {.pf-step #s2}
 
-The other two listed elements are not in $J$.
+Neither $p+q$ nor $q^p$ lies in $p\ZZ$.
 
 ::: pf-proof
 
@@ -74,11 +72,22 @@ $$
 p\mid(p+q)\iff p\mid q,
 $$
 which is false.
-Therefore among
+
+:::
+
+:::
+
+::: pf-step
+
+Therefore the elements of $\{p,p+q,pq,p^q,q^p\}$ that lie in $p\ZZ$ are exactly
 $$
-\{p,p+q,pq,p^q,q^p\}
+\boxed{p,\ pq,\ p^q},
 $$
-exactly $p,pq,p^q$ lie in $J$.
+which is choice (E).
+
+::: pf-proof
+
+Step [](#s1){.pf-ref} places $p$, $pq$ and $p^q$ in $p\ZZ$, and step [](#s2){.pf-ref} excludes the other two.
 
 :::
 
