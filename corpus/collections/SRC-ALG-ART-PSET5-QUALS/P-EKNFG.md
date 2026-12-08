@@ -114,7 +114,7 @@ Therefore every $F$-embedding of $K$ into $\overline F$ preserves $K$, which is 
 
 :::
 
-::: {.pf-step #s5}
+::: {.pf-step}
 
 Hence
 $$
@@ -128,12 +128,6 @@ $$
 Combine step [](#s2){.pf-ref} and step [](#s4){.pf-ref}.
 
 :::
-
-:::
-
-::: pf-qed
-
-Step [](#s5){.pf-ref} is the required equivalence.
 
 :::
 
