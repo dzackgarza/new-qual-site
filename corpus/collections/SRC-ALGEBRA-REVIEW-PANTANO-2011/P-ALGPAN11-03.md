@@ -46,11 +46,12 @@ A finite direct product of cyclic groups is cyclic exactly when the factor order
 
 ::: {.pf-step #s1}
 
-Apply the criterion to the five choices.
+The factor orders in (A), (B), (C) and (E) are pairwise coprime, while
+those in (D) are not.
 
 ::: pf-proof
 
-The orders in (A), (B), (C), and (E) are pairwise coprime:
+For (A), (B), (C) and (E) the greatest common divisors are
 $$
 \gcd(17,11)=1,
 \quad \gcd(17,11)=\gcd(17,5)=\gcd(11,5)=1,
@@ -76,7 +77,7 @@ Hence the answer is $\boxed{\text{(D)}}$.
 
 ::: pf-proof
 
-Step [](#s1){.pf-ref} shows that (A), (B), (C), and (E) are cyclic and that (D) is not.
+By the criterion above and the pairwise coprime orders found in step [](#s1){.pf-ref}, the products in (A), (B), (C) and (E) are cyclic and $G_{22}\times G_{33}$ is not.
 
 :::
 
