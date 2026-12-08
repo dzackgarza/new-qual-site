@@ -34,7 +34,7 @@ $\ker T\neq 0$. Since $T\neq 0$, some $\vector x_0$ has $T\vector x_0\neq\vector
 
 :::
 
-::: {.pf-step #s2}
+::: {.pf-step}
 Choose a linear functional $\varphi\colon V\to k$ with $\varphi(\vector w)=1$, and define
 $$
 S\colon V\to V,
@@ -54,7 +54,7 @@ because $\vector v\in\ker T$ by step [](#s1){.pf-ref}.
 
 :::
 
-::: {.pf-step #s3}
+::: {.pf-step}
 $S\circ T\neq 0$.
 
 ::: pf-proof
@@ -64,10 +64,6 @@ ST\vector x_0 = S\vector w = \varphi(\vector w)\,\vector v = \vector v \neq \vec
 $$
 :::
 
-:::
-
-::: pf-qed
-Steps [](#s2){.pf-ref} and [](#s3){.pf-ref} give the required map $S$.
 :::
 
 :::
