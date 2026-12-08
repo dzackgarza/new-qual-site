@@ -87,7 +87,7 @@ This follows from the direct-sum decomposition in step [](#s1){.pf-ref}. The dim
 
 :::
 
-::: {.pf-step #s4}
+::: {.pf-step}
 
 In the basis from step [](#s3){.pf-ref}, the matrix of $A$ is
 $$
@@ -106,21 +106,15 @@ By step [](#s2){.pf-ref}, each $u_i$ is an eigenvector with eigenvalue $1$ and e
 
 :::
 
-::: {.pf-step #s5}
+::: {.pf-step}
 
 Equivalently, the minimal polynomial of $A$ divides $x(x-1)$, which has distinct roots, so $A$ is diagonalizable.
 
 ::: pf-proof
 
-The equation $A^2=A$ gives $A(A-I)=0$, hence $m_A(x)\mid x(x-1)$. A matrix whose minimal polynomial splits into distinct linear factors is diagonalizable, consistent with the explicit basis above.
+The equation $A^2=A$ gives $A(A-I)=0$, hence $m_A(x)\mid x(x-1)$. A matrix whose minimal polynomial splits into distinct linear factors is diagonalizable.
 
 :::
-
-:::
-
-::: pf-qed
-
-Step [](#s4){.pf-ref} gives the requested explicit diagonal matrix similar to $A$; step [](#s5){.pf-ref} gives the equivalent minimal-polynomial criterion.
 
 :::
 
