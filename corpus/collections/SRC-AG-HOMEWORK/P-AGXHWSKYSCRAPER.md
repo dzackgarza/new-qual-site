@@ -15,7 +15,7 @@ review: draft
 ---
 
 ::: {.problem}
-Let $X\in \Top$, $A\in \mathsf{Ab}\mathsf{Grp}$, $p\in X$, and define the skyscraper sheaf by
+Let $X\in \Top$, $A\in \Ab$, $p\in X$, and define the \dfn{skyscraper sheaf} by
 $$
 \iota_p(A)(U) \coloneqq
 \begin{cases}
