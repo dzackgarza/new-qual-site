@@ -39,6 +39,18 @@ Put durable mathematical errata on the owning card and durable policy in CONTRIB
 
 ## Mathematical issues and source questions
 
+## 2026-12-08: `P-EGKRW` proved its statement only for a finite direct sum, and unbound its indices
+
+- **Object and need:** `P-EGKRW` states "Let `I = (2, x)` be an ideal in `R = ZZ[x]`, and show that `I` is not a direct sum of nontrivial cyclic `R`-modules." The statement places no finiteness on the direct sum. The card's third step, as first written, supposed `I ≅ C_1 ⊕ ⋯ ⊕ C_t` for a finite `t` and concluded `t = 1` from `rank_R I = t`; nothing excluded an infinite family, so the argument did not reach the statement as printed.
+
+- **Observed evidence:** the BASE card's step `#s3` ("If `I` were a direct sum of nontrivial cyclic modules, then in fact `I` would be cyclic") opened its proof with the displayed finite sum and never invoked finite generation of `I` or rank additivity for infinite direct sums. The same step used `t` and `i` without declaring them, against `SYM-1`. Found by independent reading in this repository's T003 editorial pass, not by a check.
+
+- **Impact and owner:** the affected card is `P-EGKRW`; the theorem is true and the rank computation is correct for finite families, so this is a proof-scope defect rather than a false statement. A reader relying on the card for the unrestricted claim would be relying on an unproved case. The owner of the repair is this card's solution.
+
+- **Uncertainty:** verified on this tree by reading both the BASE and the corrected card. The statement's printed form is the card's own; no source text was consulted, and no source is claimed. Nothing here questions the truth of the theorem, only the scope of the written proof.
+
+- **Repair:** the card's step `#s3` now takes an index set `J` and a decomposition `I ≅ ⊕_{j∈J} C_j`; each `C_j` embeds in the torsionfree `I` and is free of rank one by `#s2`; tensoring with `K = Frac R` commutes with direct sums, so `K ⊗_R I ≅ ⊕_{j∈J} K`, `rank_R I = |J|`, and `rank_R I = 1` forces `J` to be a singleton. This covers finite and infinite families at once and binds every index. The repair is commit `5c218bad06` on this branch; publication follows the coordinator's one-path procedure. The terminal `pf-qed` deleted in the same commit is the separate `STYLE-08` repair, not part of this record.
+
 ## 2026-12-08: `P-5SED7` answers part (b) only under finite generation, while its printed statement asks for all indecomposable modules
 
 - **Object and need:** `P-5SED7` states "Let $R$ be a PID. (a) Classify irreducible $R$-modules up to isomorphism. (b) Classify indecomposable $R$-modules up to isomorphism." Part (b) as printed places no finiteness hypothesis on the module. The card's boxed answer for (b) is $R$ and $R/(p^n)$, and that answer is stated only under an added hypothesis.
