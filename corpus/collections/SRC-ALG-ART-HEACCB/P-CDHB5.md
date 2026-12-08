@@ -36,7 +36,7 @@ There is a $\ZZ$-action on $A$ defined by repeated addition.
 
 ::: pf-proof
 
-For $a\in A$, define
+For $a\in A$ and $n\in\ZZ$, define
 $$
 n\cdot a=
 \begin{cases}
@@ -79,14 +79,18 @@ This $\ZZ$-module structure is unique.
 
 ::: pf-proof
 
-Let $A$ carry any $\ZZ$-module structure. The module axiom gives $1\cdot a=a$. For $n>0$,
+For every $a\in A$, any $\ZZ$-module structure on $A$ satisfies $1\cdot a=a$ by the module axiom. For $n>0$,
 $$
 n\cdot a=(\underbrace{1+\cdots+1}_{n\text{ terms}})\cdot a
 =\underbrace{a+\cdots+a}_{n\text{ terms}},
 $$
-and
+for $n=0$ the scalar distributivity law gives
 $$
-(-n)\cdot a=-(n\cdot a).
+0\cdot a=(0+0)\cdot a=0\cdot a+0\cdot a,
+$$
+so $0\cdot a=0$ after cancelling in the group, and
+$$
+(-n)\cdot a=-(n\cdot a)\qquad(n>0).
 $$
 Thus the scalar action is forced to be exactly the action constructed in step [](#s1){.pf-ref}.
 
@@ -94,7 +98,7 @@ Thus the scalar action is forced to be exactly the action constructed in step []
 
 :::
 
-::: {.pf-step #s4}
+::: {.pf-step}
 
 Therefore every abelian group admits $\boxed{\text{a unique }\ZZ\text{-module structure}}$.
 
@@ -103,12 +107,6 @@ Therefore every abelian group admits $\boxed{\text{a unique }\ZZ\text{-module st
 Existence is step [](#s2){.pf-ref} and uniqueness is step [](#s3){.pf-ref}.
 
 :::
-
-:::
-
-::: pf-qed
-
-Step [](#s4){.pf-ref} is the required conclusion.
 
 :::
 
