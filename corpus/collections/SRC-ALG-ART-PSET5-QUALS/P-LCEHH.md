@@ -36,7 +36,7 @@ and $E=L^{H_1}$, $K=L^{H_2}$.
 
 ::: pf
 
-::: {.pf-step #s1}
+::: {.pf-step}
 $E=\QQ(\sqrt2)$ and $K=\QQ(\sqrt[4]{2})$.
 
 ::: pf-proof
@@ -45,7 +45,7 @@ Since $\sigma^2(\sqrt[4]{2})=-\sqrt[4]{2}$, the element $\sqrt2=(\sqrt[4]{2})^2$
 
 :::
 
-::: {.pf-step #s2}
+::: {.pf-step}
 $E/F$ and $K/E$ are normal.
 
 ::: pf-proof
@@ -54,17 +54,13 @@ By the Galois correspondence, $E/F$ is normal if and only if $H_1\trianglelefteq
 
 :::
 
-::: {.pf-step #s3}
+::: {.pf-step}
 $K/F$ is not normal.
 
 ::: pf-proof
 By the Galois correspondence, $K/F$ is normal if and only if $H_2\trianglelefteq D_4$. But $\sigma\tau\sigma^{-1}=\tau\sigma^{-2}=\tau\sigma^2\notin H_2$. Equivalently, $x^4-2$ has the root $\sqrt[4]{2}$ in $K\subseteq\RR$ but not the root $i\sqrt[4]{2}$.
 :::
 
-:::
-
-::: pf-qed
-By steps [](#s1){.pf-ref}, [](#s2){.pf-ref} and [](#s3){.pf-ref}, the tower $\QQ\subseteq\QQ(\sqrt2)\subseteq\QQ(\sqrt[4]{2})\subseteq\QQ(\sqrt[4]{2},i)$ has the required properties.
 :::
 
 :::
