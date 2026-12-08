@@ -72,15 +72,19 @@ If $I$ were a direct sum of nontrivial cyclic modules, then in fact $I$ would be
 
 ::: pf-proof
 
-Suppose
+Let $J$ be an index set and suppose
 $$
-I\cong C_1\oplus\cdots\oplus C_t
+I\cong\bigoplus_{j\in J}C_j
 $$
-with each $C_i$ nonzero and cyclic. Each direct summand is torsionfree because $I$ is torsionfree, hence $C_i\cong R$ by step [](#s2){.pf-ref}. Therefore
+with each $C_j$ nonzero and cyclic. Each $C_j$ is a submodule of the torsionfree module $I$, hence torsionfree, so $C_j\cong R$ by step [](#s2){.pf-ref}. Tensoring with $K$ commutes with direct sums, so
 $$
-\operatorname{rank}_R I=t.
+K\otimes_R I\cong\bigoplus_{j\in J}K,
 $$
-By step [](#s1){.pf-ref} this rank is $1$, so $t=1$ and $I$ is cyclic.
+and therefore
+$$
+\operatorname{rank}_R I=\dim_K(K\otimes_RI)=|J|.
+$$
+By step [](#s1){.pf-ref} this rank is $1$, so $J$ is a singleton and $I$ is cyclic.
 
 :::
 
@@ -102,7 +106,7 @@ This is a contradiction.
 
 :::
 
-::: {.pf-step #s5}
+::: {.pf-step}
 
 Hence
 $$
@@ -114,12 +118,6 @@ $$
 By step [](#s3){.pf-ref} such a decomposition would make $I$ cyclic, contradicting step [](#s4){.pf-ref}.
 
 :::
-
-:::
-
-::: pf-qed
-
-Step [](#s5){.pf-ref} is the required conclusion.
 
 :::
 
