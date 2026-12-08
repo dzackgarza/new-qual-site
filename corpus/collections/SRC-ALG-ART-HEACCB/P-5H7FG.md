@@ -70,7 +70,7 @@ The eigenvalues $2$ and $1$ have algebraic multiplicity $1$. Direct row reductio
 
 :::
 
-::: {.pf-step #s3}
+::: {.pf-step}
 
 Therefore the Jordan canonical form is
 $$
@@ -108,7 +108,7 @@ The size-$2$ Jordan block at $-1$ forces the exponent $2$ of $x+1$, while the ei
 
 :::
 
-::: {.pf-step #s5}
+::: {.pf-step}
 
 Hence $A$ has a single invariant factor, namely $m_A(x)$, so its rational canonical form is the companion matrix
 $$
@@ -127,15 +127,9 @@ The invariant factors multiply to the characteristic polynomial and the largest 
 $$
 m_A(x)=x^4-x^3-3x^2+x+2,
 $$
-the displayed matrix is its standard companion matrix.
+the displayed matrix is its companion matrix.
 
 :::
-
-:::
-
-::: pf-qed
-
-Step [](#s3){.pf-ref} gives the Jordan canonical form, and step [](#s5){.pf-ref} gives the rational canonical form.
 
 :::
 
