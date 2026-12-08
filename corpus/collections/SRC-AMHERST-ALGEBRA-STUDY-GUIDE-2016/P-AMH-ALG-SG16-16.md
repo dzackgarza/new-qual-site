@@ -32,7 +32,7 @@ Note: If you use other technical terms like "closed," "subring," "subgroup," etc
 
 ::: pf
 
-::: {.pf-step #s1}
+::: pf-step
 
 A subset $I\subseteq R$ is a two-sided ideal if and only if all three
 conditions hold:
@@ -42,14 +42,6 @@ conditions hold:
 (b) For all $x,y\in I$, one has $x-y\in I$.
 
 (c) For all $x\in I$ and $r\in R$, one has $rx\in I$ and $xr\in I$.
-
-::: pf-proof
-
-These conditions are explicit and contain no undefined auxiliary term such as
-“subgroup” or “closed under subtraction.”  Steps [](#s2){.pf-ref}, [](#s3){.pf-ref} and [](#s4){.pf-ref} verify that they
-are exactly the usual two-sided ideal axioms.
-
-:::
 
 :::
 
@@ -84,8 +76,7 @@ gives
 $$
 x+y=x-(-y)\in I.
 $$
-Thus $I$ is an additive subgroup of the underlying additive group of $R$,
-with the subgroup property written out explicitly.
+Thus $I$ is an additive subgroup of the additive group of $R$.
 
 :::
 
@@ -103,8 +94,6 @@ rx\in I
 \qquad\text{and}\qquad
 xr\in I.
 $$
-Thus multiplication by an arbitrary ring element on either side preserves
-$I$.
 
 :::
 
@@ -130,9 +119,7 @@ which proves (b).  The two-sided ideal absorption axiom is precisely (c).
 ::: pf-qed
 
 Steps [](#s2){.pf-ref}, [](#s3){.pf-ref} and [](#s4){.pf-ref} show that conditions (a)--(c) imply the usual two-sided ideal
-axioms, and step [](#s5){.pf-ref} proves the converse.  Therefore the three explicit
-conditions in step [](#s1){.pf-ref} give the requested definition without invoking any
-further technical term.
+axioms, and step [](#s5){.pf-ref} proves the converse.
 
 :::
 
