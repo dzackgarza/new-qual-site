@@ -82,7 +82,7 @@ We argue by induction on the dimension. The result is trivial in dimension $1$. 
 
 :::
 
-::: {.pf-step #s4}
+::: {.pf-step}
 
 Let $v_1,\dots,v_n$ be such an orthonormal eigenbasis with eigenvalues $\lambda_1,\dots,\lambda_n\in\RR$. Put
 $$
@@ -104,12 +104,6 @@ $$
 which is equivalent to $A=PDP^{-1}$.
 
 :::
-
-:::
-
-::: pf-qed
-
-Step [](#s1){.pf-ref} proves that all eigenvalues are real, and step [](#s4){.pf-ref} gives the required diagonalization with orthogonal columns.
 
 :::
 
