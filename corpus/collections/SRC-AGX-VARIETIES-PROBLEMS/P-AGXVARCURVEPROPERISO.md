@@ -41,11 +41,7 @@ audit:
 
 ::: {.problem}
 Let $X$ and $Y$ be smooth projective curves over $\CC$. Show that every
-birational morphism
-$$
-f:X\longrightarrow Y
-$$
-is an isomorphism.
+birational morphism $f\colon X\longrightarrow Y$ is an isomorphism.
 :::
 
 ::: {.solution}
@@ -56,29 +52,33 @@ is an isomorphism.
 Both $X$ and $Y$ are normal.
 
 ::: pf-proof
-A smooth variety is regular, and every regular local ring is integrally
-closed. Hence smooth varieties are normal.
+A variety smooth over $\CC$ is regular, since smoothness of $X\to\Spec\CC$ of
+relative dimension $n$ means that every geometric fibre, here $X$ itself, is a
+regular scheme ([[D-MORSM|smooth morphisms]], criterion 4), and a regular local
+ring is normal ([[D-QJ5M9|normal domains and schemes]]). Hence $X$ and $Y$ are
+normal.
 :::
 
 :::
 
-::: {.pf-step #fibers-are-singletons}
-Every fiber of $f$ consists of a single point.
+::: {.pf-step #f-is-surjective-with-singleton-fibres}
+The morphism $f$ is surjective, and every fibre of $f$ is a single point.
 
 ::: pf-proof
-By step [](#x-y-normal){.pf-ref}, $Y$ is normal, so Zariski's Main Theorem applies to the
-birational morphism
-$$
-f:X\longrightarrow Y:
-$$
-every fiber $f^{-1}(y)$ is connected, and a fiber which is not a singleton
-has positive dimension.
+Since $f$ is birational it is dominant, and since $X$ and $Y$ are projective it
+is proper, so its image is a closed and dense subset of the irreducible curve
+$Y$; hence $f$ is surjective, and every fibre is nonempty.
 
-Suppose some fiber had positive dimension. It is a closed subset of the
-irreducible curve $X$. Every proper closed subset of a curve has dimension
-$0$, so a positive-dimensional fiber must equal $X$. Then $f$ would be
-constant, contradicting birationality. Thus no fiber has positive dimension.
-Zariski's Main Theorem therefore forces every fiber to be a singleton.
+By [[T-MORZMT|Zariski's main theorem]], applied to the birational projective
+morphism $f\colon X\to Y$ with $Y$ normal (step [](#x-y-normal){.pf-ref}), every
+fibre of $f$ is connected, and a fibre which is not a single point has positive
+dimension.
+
+Suppose that some fibre had positive dimension. A fibre is a closed subset of
+$X$, and $X$ is an irreducible curve of dimension $1$, so every proper closed
+subset of $X$ has dimension $0$; a positive-dimensional fibre is therefore $X$,
+and then $f$ is constant, contradicting birationality. Hence no fibre has positive dimension,
+and every fibre, being nonempty, is a single point.
 :::
 
 :::
@@ -88,54 +88,42 @@ The morphism $f$ is finite.
 
 ::: pf-proof
 Since $X$ and $Y$ are projective, $f$ is proper and of finite type. By step
-[](#fibers-are-singletons){.pf-ref} all fibers are finite, so $f$ is quasi-finite. A proper quasi-finite
-morphism is finite. Hence $f$ is finite.
+[](#f-is-surjective-with-singleton-fibres){.pf-ref} all fibres are finite, so $f$
+is quasi-finite, and a proper quasi-finite morphism is finite
+([[PR-MORFINCHAR|finite morphisms as proper quasi-finite morphisms]]). Hence $f$
+is finite.
 :::
 
 :::
 
 ::: {.pf-step #finite-birational-isomorphism}
-A finite birational morphism onto the normal variety $Y$ is an
-isomorphism.
+A finite birational morphism onto the normal variety $Y$ is an isomorphism.
 
 ::: pf-proof
-Let
-$$
-V=\Spec A\subseteq Y
-$$
-be affine. Since $f$ is finite,
-$$
-f^{-1}(V)=\Spec B
-$$
-for a finite $A$-algebra $B$.
+Let $V=\Spec A\subseteq Y$ be affine. Since $f$ is finite (step
+[](#f-is-finite){.pf-ref}), $f^{-1}(V)=\Spec B$ for a finite $A$-algebra $B$.
 
-Birationality identifies the function fields
-$$
-K(X)\cong K(Y)=K,
-$$
-and under this identification the inclusion induced by $f$ places
-$$
-A\subseteq B\subseteq K.
-$$
-Because $B$ is finite over $A$, every element of $B$ is integral over $A$.
-By step [](#x-y-normal){.pf-ref}, $Y$ is normal, so $A$ is integrally closed in its fraction
-field $K$. Therefore
-$$
-B\subseteq A.
-$$
-Together with $A\subseteq B$, this gives
-$$
-A=B.
-$$
-Thus $f^{-1}(V)\to V$ is an isomorphism for every affine open $V\subseteq Y$.
-These local isomorphisms show that $f$ is an isomorphism.
+Birationality identifies the function fields $K(X)\cong K(Y)=K$, and under this
+identification the inclusion induced by $f$ places $A\subseteq B\subseteq K$,
+with $B$ integral over $A$ because $B$ is finite over $A$. By step
+[](#x-y-normal){.pf-ref}, $Y$ is normal, so $A$ is integrally closed in its
+fraction field $K$ ([[D-DEFINTCL|integrally closed domains]]). Therefore
+$B\subseteq A$, and together with $A\subseteq B$ this gives $A=B$.
+
+Thus $f^{-1}(V)\to V$ is an isomorphism for every affine open $V\subseteq Y$,
+and these local isomorphisms show that $f$ is an isomorphism.
 :::
 
 :::
 
-::: pf-qed
-Step [](#f-is-finite){.pf-ref} makes $f$ finite, and step [](#finite-birational-isomorphism){.pf-ref} uses birationality and normality of
-$Y$ to conclude that $f$ is an isomorphism.
+::: {.pf-step}
+$f$ is an isomorphism.
+
+::: pf-proof
+The morphism $f$ is finite by step [](#f-is-finite){.pf-ref} and birational by
+hypothesis, so step [](#finite-birational-isomorphism){.pf-ref} applies.
+:::
+
 :::
 
 :::
