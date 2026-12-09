@@ -98,7 +98,7 @@ every fibre.
 :::
 
 ::: {.pf-step #fibre-isomorphic-p1}
-For every fibre $C=X_y$, the line bundle $\mcl_y$ is isomorphic to
+For every fibre $C\coloneqq X_y$, the line bundle $\mcl_y$ is isomorphic to
 $\OO_{\PP^1}(1)$ after identifying $C\cong\PP^1_{\kappa(y)}$, and its
 complete linear system defines an isomorphism $C\xrightarrow{\sim}\PP\qty{H^0(C,\mcl_y)}$.
 
