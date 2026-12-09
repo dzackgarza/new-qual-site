@@ -30,11 +30,7 @@ $$(f(s)=0 \text{ for all } s\in S) \Rightarrow f=0.$$
 ::: pf
 
 ::: {.pf-step #s1}
-(a) Nullstellensatz: the maps
-$$
-V: \{\text{radical ideals of }F[X]\} \leftrightarrow \{\text{closed subsets of }X\} : I,
-$$
-$V(J) = \{x\in X \mid f(x)=0\ \forall f\in J\}$ and $I(S) = \{f\in F[X] \mid f(x)=0\ \forall x\in S\}$, are mutually inverse inclusion-reversing bijections.
+(a) Nullstellensatz: the maps $\V: \{\text{radical ideals of }F[X]\} \leftrightarrow \{\text{closed subsets of }X\} : \I$, where $\V(J) = \{x\in X \mid f(x)=0\ \forall f\in J\}$ and $\I(S) = \{f\in F[X] \mid f(x)=0\ \forall x\in S\}$, are mutually inverse inclusion-reversing bijections.
 
 ::: pf-proof
 This is the statement of the theorem.
@@ -43,10 +39,10 @@ This is the statement of the theorem.
 :::
 
 ::: {.pf-step #s2}
-(a) $\overline S = V(I(S))$ for every $S\subseteq X$.
+(a) $\overline S = \V(\I(S))$ for every $S\subseteq X$.
 
 ::: pf-proof
-$S \subseteq V(I(S))$ and $V(I(S))$ is closed, so $\overline S \subseteq V(I(S))$. Conversely, every closed set containing $S$ has the form $V(J)$ with $J=\sqrt J$, and $S\subseteq V(J)$ gives $J=I(V(J))\subseteq I(S)$ by step [](#s1){.pf-ref}, so $V(I(S)) \subseteq V(J)$. Hence $V(I(S)) \subseteq \overline S$.
+$S \subseteq \V(\I(S))$ and $\V(\I(S))$ is closed, so $\overline S \subseteq \V(\I(S))$. Conversely, every closed set containing $S$ has the form $\V(J)$ with $J=\sqrt J$, and $S\subseteq \V(J)$ gives $J=\I(\V(J))\subseteq \I(S)$ by step [](#s1){.pf-ref}, so $\V(\I(S)) \subseteq \V(J)$. Hence $\V(\I(S)) \subseteq \overline S$.
 :::
 
 :::
@@ -55,7 +51,7 @@ $S \subseteq V(I(S))$ and $V(I(S))$ is closed, so $\overline S \subseteq V(I(S))
 (a) $S$ is dense if and only if every $f\in F[X]$ vanishing on $S$ is $0$.
 
 ::: pf-proof
-The stated property says $I(S)=(0)$. By steps [](#s1){.pf-ref} and [](#s2){.pf-ref}, $\overline S = X \iff V(I(S)) = X \iff I(S) = I(X) = (0)$.
+The stated property says $\I(S)=(0)$. By steps [](#s1){.pf-ref} and [](#s2){.pf-ref}, $\overline S = X \iff \V(\I(S)) = X \iff \I(S) = \I(X) = (0)$.
 :::
 
 :::
@@ -69,17 +65,13 @@ The coordinate ring of the product is $F[X\times Y] = F[X]\otimes F[Y]$. Let $\t
 
 :::
 
-::: {.pf-step #s5}
+::: {.pf-step}
 (c) $\ZZ^n$ is dense in $F^n$.
 
 ::: pf-proof
-Since $\operatorname{char}F=0$, $\ZZ$ is an infinite subset of $F$, and a nonzero polynomial in $F[x]$ has finitely many roots, so $\ZZ$ is dense in $F$ by step [](#s3){.pf-ref}. Step [](#s4){.pf-ref} and induction on $n$ give density of $\ZZ^n=\ZZ^{n-1}\times\ZZ$ in $F^n$.
+Since $\characteristic F=0$, $\ZZ$ is an infinite subset of $F$, and a nonzero polynomial in $F[x]$ has finitely many roots, so $\ZZ$ is dense in $F$ by step [](#s3){.pf-ref}. Step [](#s4){.pf-ref} and induction on $n$ give density of $\ZZ^n=\ZZ^{n-1}\times\ZZ$ in $F^n$.
 :::
 
-:::
-
-::: pf-qed
-Steps [](#s3){.pf-ref}, [](#s4){.pf-ref} and [](#s5){.pf-ref} prove (a), (b) and (c).
 :::
 
 :::
