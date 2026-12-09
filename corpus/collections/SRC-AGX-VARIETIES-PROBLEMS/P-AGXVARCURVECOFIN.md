@@ -40,9 +40,7 @@ audit:
 ---
 
 ::: {.problem}
-Let $k$ be an algebraically closed field of characteristic zero, and let $C$
-be a curve over $k$. Show that the Zariski topology on $C$ is the cofinite
-topology.
+Let $k$ be an algebraically closed field of characteristic zero, and let $C$ be a curve over $k$. Show that the Zariski topology on $C$ is the cofinite topology.
 :::
 
 ::: {.solution}
@@ -53,33 +51,11 @@ topology.
 Every proper Zariski closed subset of $C$ is finite.
 
 ::: pf-proof
-Let
-$$
-Z\subsetneq C
-$$
-be Zariski closed. A variety is Noetherian, so $Z$ has only finitely many
-irreducible components:
-$$
-Z=Z_1\cup\cdots\cup Z_r.
-$$
+Let $Z\subsetneq C$ be Zariski closed. A variety is Noetherian, so $Z$ has only finitely many irreducible components, $Z=Z_1\cup\cdots\cup Z_r$.
 
-The curve $C$ is irreducible of dimension $1$. Each $Z_i$ is an irreducible
-proper closed subset of $C$, so
-$$
-\dim Z_i<\dim C=1.
-$$
-Hence
-$$
-\dim Z_i=0.
-$$
-Choose $p\in Z_i$. Since $k$ is algebraically closed, $\{p\}$ is a closed
-irreducible subset of $Z_i$. If
-$$
-\{p\}\subsetneq Z_i,
-$$
-this would be a strict chain of nonempty irreducible closed subsets of length
-$1$, contradicting $\dim Z_i=0$. Thus $Z_i=\{p\}$. Therefore every $Z_i$ is
-a point, and $Z$ is finite.
+The curve $C$ is irreducible of dimension $1$ ([[D-5LJUX]]). Each $Z_i$ is an irreducible proper closed subset of $C$, so $\dim Z_i<\dim C=1$: a chain of irreducible closed subsets of $Z_i$ is a chain in $C$, and appending $C$ extends it by one, so $\dim Z_i+1\le\dim C$. Hence $\dim Z_i=0$.
+
+Choose $p\in Z_i$. Since $k$ is algebraically closed, $\{p\}$ is a closed irreducible subset of $Z_i$. If $\{p\}\subsetneq Z_i$, this is a strict chain of nonempty irreducible closed subsets of length $1$, contradicting $\dim Z_i=0$. Thus $Z_i=\{p\}$, every $Z_i$ is a point, and $Z$ is finite.
 :::
 
 :::
@@ -88,42 +64,27 @@ a point, and $Z$ is finite.
 Every finite subset of $C$ is Zariski closed.
 
 ::: pf-proof
-Since $k$ is algebraically closed, every point of a $k$-variety is a closed
-point. Thus every singleton
-$$
-\{p\}\subseteq C
-$$
-is Zariski closed. A finite union of closed subsets is closed, so every finite
-subset of $C$ is Zariski closed.
+Since $k$ is algebraically closed, every point of a $k$-variety is a closed point, so every singleton $\{p\}\subseteq C$ is Zariski closed. A finite union of closed subsets is closed, so every finite subset of $C$ is Zariski closed.
 :::
 
 :::
 
 ::: {.pf-step #closed-subsets-characterization}
-The Zariski closed subsets of $C$ are exactly $C$ and its finite
-subsets.
+The Zariski closed subsets of $C$ are exactly $C$ and its finite subsets.
 
 ::: pf-proof
-Step [](#proper-closed-finite){.pf-ref} shows that every proper closed subset is finite. Step [](#finite-subsets-closed){.pf-ref} shows
-that every finite subset is closed. Together with $C$ itself, these are
-precisely the closed subsets.
+Step [](#proper-closed-finite){.pf-ref} shows that every proper closed subset is finite, and step [](#finite-subsets-closed){.pf-ref} that every finite subset is closed. Together with $C$ itself, these are precisely the closed subsets.
 :::
 
 :::
 
-::: {.pf-step #cofinite-topology-conclusion}
+::: {.pf-step}
 Therefore the Zariski topology on $C$ is the cofinite topology.
 
 ::: pf-proof
-By definition, the cofinite topology is the topology whose closed subsets are
-the whole space and the finite subsets. Step [](#closed-subsets-characterization){.pf-ref} gives exactly this
-description for the Zariski topology on $C$.
+By definition, the cofinite topology is the topology whose closed subsets are the whole space and the finite subsets, and step [](#closed-subsets-characterization){.pf-ref} gives exactly this description for the Zariski topology on $C$.
 :::
 
-:::
-
-::: pf-qed
-Step [](#cofinite-topology-conclusion){.pf-ref} is the required conclusion.
 :::
 
 :::
