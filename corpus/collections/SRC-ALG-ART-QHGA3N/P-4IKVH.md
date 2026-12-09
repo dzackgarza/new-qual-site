@@ -115,7 +115,7 @@ Let $P$ be any Sylow $p$-subgroup. Every nonidentity element of $P$ lies outside
 
 :::
 
-::: {.pf-step #s7}
+::: {.pf-step}
 
 In all cases,
 $$
@@ -127,12 +127,6 @@ $$
 If $p=q$, use step [](#s2){.pf-ref}. If $p>q$, use step [](#s3){.pf-ref}. If $p<q$, either $n_q=1$ or step [](#s6){.pf-ref} applies. Since $p$ and $q$ are prime, these Sylow subgroups are nontrivial.
 
 :::
-
-:::
-
-::: pf-qed
-
-Step [](#s7){.pf-ref} is the required conclusion.
 
 :::
 
