@@ -35,15 +35,7 @@ Suppose first that every element of $k$ is a $p$-th power. Then every irreducibl
 
 ::: pf-proof
 
-Let $f(x)\in k[x]$ be irreducible and nonconstant. If $f'(x)=0$, then every exponent occurring in $f$ is divisible by $p$, so
-$$
-f(x)=\sum_i a_i x^{pi}.
-$$
-By hypothesis, write $a_i=b_i^p$ with $b_i\in k$. In characteristic $p$, Frobenius is additive, hence
-$$
-f(x)=\left(\sum_i b_i x^i\right)^p,
-$$
-which is reducible unless $f$ has degree $0$, a contradiction. Therefore $f'\neq0$. Since $f$ is irreducible, $\gcd(f,f')=1$, so $f$ has no repeated root in an algebraic closure and is separable.
+Let $f(x)\in k[x]$ be irreducible and nonconstant. If $f'(x)=0$, then every exponent occurring in $f$ is divisible by $p$, so $f(x)=\sum_i a_i x^{pi}$. By hypothesis, write $a_i=b_i^p$ with $b_i\in k$. In characteristic $p$, Frobenius is additive, hence $f(x)=\left(\sum_i b_i x^i\right)^p$, which is reducible unless $f$ has degree $0$, a contradiction. Therefore $f'\neq0$. Since $f$ is irreducible, $\gcd(f,f')=1$, so $f$ has no repeated root in an algebraic closure and is separable.
 
 :::
 
@@ -63,18 +55,11 @@ A field is perfect exactly when every irreducible polynomial over it is separabl
 
 ::: {.pf-step #s3}
 
-Conversely, suppose some $a\in k$ is not a $p$-th power. Then
-$$
-f(x)=x^p-a
-$$
-is irreducible over $k$.
+Conversely, suppose some $a\in k$ is not a $p$-th power. Then $f(x)=x^p-a$ is irreducible over $k$.
 
 ::: pf-proof
 
-Let $\alpha$ be the unique root of $x^p-a$ in an algebraic closure, so
-$$
-x^p-a=(x-\alpha)^p.
-$$
+Let $\alpha$ be the unique root of $x^p-a$ in an algebraic closure, so $x^p-a=(x-\alpha)^p$.
 If $f$ were reducible over $k$, it would have a monic irreducible factor $g$ of degree $m$ with $1\le m<p$. All roots of $g$ must equal $\alpha$, so $g=(x-\alpha)^m$. The coefficient of $x^{m-1}$ is $-m\alpha$. Since $1\le m<p$, the scalar $m$ is nonzero in characteristic $p$; because $g\in k[x]$, this forces $\alpha\in k$. Then $a=\alpha^p$ is a $p$-th power in $k$, contradiction. Thus $f$ is irreducible.
 
 :::
@@ -87,11 +72,7 @@ The irreducible polynomial $x^p-a$ is inseparable.
 
 ::: pf-proof
 
-Its derivative is
-$$
-f'(x)=px^{p-1}=0,
-$$
-and over an algebraic closure it equals $(x-\alpha)^p$, so its unique root has multiplicity $p$.
+Its derivative is $f'(x)=px^{p-1}=0$, and over an algebraic closure it equals $(x-\alpha)^p$, so its unique root has multiplicity $p$.
 
 :::
 
@@ -109,26 +90,15 @@ If some $a\in k$ were not a $p$-th power, then by step [](#s3){.pf-ref} and step
 
 :::
 
-::: {.pf-step #s6}
+::: {.pf-step}
 
-Hence
-$$
-\boxed{k\text{ is perfect}
-\iff
-\forall x\in k\ \exists y\in k\text{ with }y^p=x}.
-$$
+Hence $\boxed{k\text{ is perfect}\iff \forall x\in k\ \exists y\in k\text{ with }y^p=x}$.
 
 ::: pf-proof
 
 Combine step [](#s2){.pf-ref} and step [](#s5){.pf-ref}.
 
 :::
-
-:::
-
-::: pf-qed
-
-Step [](#s6){.pf-ref} is the required equivalence.
 
 :::
 
