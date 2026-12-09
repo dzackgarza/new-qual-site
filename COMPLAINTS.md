@@ -39,6 +39,18 @@ Put durable mathematical errata on the owning card and durable policy in CONTRIB
 
 ## Mathematical issues and source questions
 
+## 2026-12-09: `P-AGXVARCURVEPROPERISO` asserted singleton fibres without the surjectivity the claim needs
+
+- **Object and need:** `P-AGXVARCURVEPROPERISO` asks to show that every birational morphism $f\colon X\to Y$ of smooth projective curves over $\CC$ is an isomorphism. Its second step claimed "Every fiber of $f$ consists of a single point." Zariski's main theorem gives connectedness of the fibres, and positive dimension for a fibre that is not a single point, only for nonempty fibres; an empty fibre is neither. The claim is true in the card's setting, but the published proof never established that $f$ is surjective, so the step did not reach its own claim.
+
+- **Observed evidence:** the card at `823c5b14fd` (143 lines), step `#fibers-are-singletons`, lines 65--84, concludes "Zariski's Main Theorem therefore forces every fiber to be a singleton" from connectedness and the absence of positive-dimensional fibres, with no argument that every fibre is nonempty. Found by reading the card in this repository's T002 editorial pass, not by a check.
+
+- **Impact and owner:** the affected card is `P-AGXVARCURVEPROPERISO`; the theorem and every later step are correct, so this is a proof gap rather than a false statement. A reader must supply dominance of a birational morphism and properness of a morphism of projective varieties to make the step valid. The owner of the repair is this card's solution.
+
+- **Uncertainty:** verified on this tree by reading the BASE and the corrected card. Nothing here questions the truth of the theorem, or of `T-MORZMT`, whose statement carries the same nonemptiness condition.
+
+- **Repair:** the step now states and proves surjectivity --- birational gives dominance, projective gives properness, so the image is closed and dense in the irreducible $Y$ and equals $Y$ --- before applying `T-MORZMT`. Published as a single-path commit in the T002 pass, whose receipt is in the task round's `commits.txt`. The terminal `pf-qed` removed in the same edit is the separate `STYLE-08` repair, not part of this record.
+
 ## 2026-12-08: `P-EGKRW` proved its statement only for a finite direct sum, and unbound its indices
 
 - **Object and need:** `P-EGKRW` states "Let `I = (2, x)` be an ideal in `R = ZZ[x]`, and show that `I` is not a direct sum of nontrivial cyclic `R`-modules." The statement places no finiteness on the direct sum. The card's third step, as first written, supposed `I ≅ C_1 ⊕ ⋯ ⊕ C_t` for a finite `t` and concluded `t = 1` from `rank_R I = t`; nothing excluded an infinite family, so the argument did not reach the statement as printed.
