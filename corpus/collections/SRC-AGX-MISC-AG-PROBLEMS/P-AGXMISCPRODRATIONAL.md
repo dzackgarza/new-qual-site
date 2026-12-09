@@ -24,9 +24,13 @@ Let $U \subseteq \PP^n \cross \PP^m$ be the dense open set $x_0 y_0 \neq 0$, and
 ::: pf
 
 ::: {.pf-step #phi}
-The map $\phi\colon U \to V$,
+The map
 $$
-[x_0: \ldots: x_n] \cross [y_0: \ldots: y_m] \mapsto \left[1: \frac{x_1}{x_0}: \ldots: \frac{x_n}{x_0}: \frac{y_1}{y_0}: \ldots: \frac{y_m}{y_0}\right],
+\begin{aligned}
+\phi\colon U &\longrightarrow V,\\
+[x_0: \ldots: x_n] \cross [y_0: \ldots: y_m]
+  &\longmapsto \left[1: \frac{x_1}{x_0}: \ldots: \frac{x_n}{x_0}: \frac{y_1}{y_0}: \ldots: \frac{y_m}{y_0}\right],
+\end{aligned}
 $$
 is a morphism.
 
@@ -37,9 +41,13 @@ Its coordinates are regular functions on $U$, and they do not depend on the choi
 :::
 
 ::: {.pf-step #psi}
-The map $\psi\colon V \to U$,
+The map
 $$
-[1: z_1: \ldots: z_{n+m}] \mapsto [1: z_1: \ldots: z_n] \cross [1: z_{n+1}: \ldots: z_{n+m}],
+\begin{aligned}
+\psi\colon V &\longrightarrow U,\\
+[1: z_1: \ldots: z_{n+m}]
+  &\longmapsto [1: z_1: \ldots: z_n] \cross [1: z_{n+1}: \ldots: z_{n+m}],
+\end{aligned}
 $$
 is a morphism, and $\phi$ and $\psi$ are inverse to each other.
 
