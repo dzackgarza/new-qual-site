@@ -86,17 +86,13 @@ By step [](#s1){.pf-ref}, $\cardinality{G/Z(G)}=p^2$, so $G/Z(G)$ is abelian. He
 
 :::
 
-::: {.pf-step #s3}
+::: {.pf-step}
 $\boxed{[G,G]=Z(G)}$.
 
 ::: pf-proof
 By steps [](#s1){.pf-ref} and [](#s2){.pf-ref} and Lagrange's theorem, $\cardinality{[G,G]}\in\{1,p\}$. Since $G$ is nonabelian, $[G,G]\ne1$, so $\cardinality{[G,G]}=p=\cardinality{Z(G)}$, and the inclusion of step [](#s2){.pf-ref} is an equality.
 :::
 
-:::
-
-::: pf-qed
-Step [](#s3){.pf-ref} is the required equality.
 :::
 
 :::
