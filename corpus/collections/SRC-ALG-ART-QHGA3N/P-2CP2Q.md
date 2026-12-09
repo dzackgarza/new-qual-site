@@ -66,27 +66,20 @@ Since $-135<0$, it is not a square in $\QQ$.
 
 :::
 
-::: {.pf-step #s3}
+::: {.pf-step}
 
-The Galois group of the splitting field of $f$ over $\QQ$ is $S_3$.
+The Galois group of the splitting field of $f$ over $\QQ$ is $\boxed{\operatorname{Gal}(f/\QQ)\cong S_3}$.
 
 ::: pf-proof
 
-For an irreducible separable cubic over a field of characteristic different from $2$,
-the Galois group acts transitively on the three roots, so it is either $A_3$ or $S_3$.
-It is contained in $A_3$ exactly when the discriminant is a square in the base field. By
-step [](#s1){.pf-ref} and step [](#s2){.pf-ref}, the polynomial is irreducible and its discriminant is not a square, hence
-$$
-\boxed{\operatorname{Gal}(f/\QQ)\cong S_3}.
-$$
+The cubic is separable over $\QQ$ because the characteristic is zero. For an irreducible
+separable cubic over a field of characteristic different from $2$ --- as $\QQ$ is --- the
+Galois group acts transitively on the three roots, so it is either $A_3$ or $S_3$, and it is
+contained in $A_3$ exactly when the discriminant is a square in the base field. By step [](#s1){.pf-ref} and step [](#s2){.pf-ref}, the polynomial is irreducible and its
+discriminant is not a square, so the group is not contained in $A_3$; being a transitive
+subgroup of $S_3$, it is therefore $S_3$.
 
 :::
-
-:::
-
-::: pf-qed
-
-Step [](#s3){.pf-ref} gives the requested Galois group.
 
 :::
 
