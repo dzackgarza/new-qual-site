@@ -17,16 +17,26 @@ source:
   source_kind: homework
   area: algebra
   problems:
-  - P-4IKVH
-  - P-KUA4E
-  - P-Z75FW
-  - P-QXISW
-  - P-6NTDS
-  - P-2CP2Q
-  - P-XQ3YN
-  - P-UMQHV
-  - P-JG7FM
-  - P-567ZZ
+  - id: P-4IKVH
+    comment: Problem 1
+  - id: P-KUA4E
+    comment: Problem 2
+  - id: P-Z75FW
+    comment: Problem 3
+  - id: P-QXISW
+    comment: Problem 4
+  - id: P-6NTDS
+    comment: Problem 5
+  - id: P-2CP2Q
+    comment: Problem 6
+  - id: P-XQ3YN
+    comment: Problem 7
+  - id: P-UMQHV
+    comment: Problem 8
+  - id: P-JG7FM
+    comment: Problem 9
+  - id: P-567ZZ
+    comment: Problem 10
   date:
     kind: academic-term
     term: fall
