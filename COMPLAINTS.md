@@ -52,6 +52,18 @@ Put durable mathematical errata on the owning card and durable policy in CONTRIB
 - **Repair:** the editorial pass links `D-5JYEI` part 5 at the claim; a later reader with the book adds the locator to `[@DF04]`. No bibliographic entry is hand-edited, since `references.yaml` is generated from a live Zotero.
 
 
+## 2026-12-10: `P-TBQBL` has four Dummit--Foote citations without locators
+
+- **Object and need:** `P-TBQBL` cites `[@DF04]` without a numbered locator for four distinct results: the quadratic-tower necessary condition for constructibility in the solution preamble, Gauss's lemma in part (a), separability of the compositum through its finitely generated subextensions in part (d), and uniqueness up to isomorphism of a finite field of fixed cardinality in part (e). Each citation needs a chapter, section, theorem, lemma, definition or exercise whose statement can be checked.
+
+- **Observed evidence:** at starting blob `6e55f19af94c`, the four occurrences are in the solution preamble and the steps then named `#s1-1`, `#s4` and `#s5-3`; the editorial removal of recap-only anchors does not remove any of the citations. The earlier `P-L1KAL` record establishes that `DF04` is a valid key in generated `vocabularies/references.yaml` but that the book is not retained on this machine. This card was read directly in the T006 editorial pass; the four missing locators were not detected by a check.
+
+- **Impact and owner:** the affected card is `P-TBQBL`. All four mathematical assertions were checked directly in the editorial pass, so this is a citation-location gap rather than a claim of mathematical error. The remaining repair belongs to a reader with the Dummit--Foote text, who can read and supply the appropriate numbered statements.
+
+- **Uncertainty:** the four occurrences and their absent locators are verified on this tree. Which numbered statements should carry them is unverified; this record relies on the earlier `P-L1KAL` record for the book's absence and does not claim a new source search. No locator may be invented from memory.
+
+- **Repair:** [P-TBQBL](corpus/collections/SRC-ART-ALG-2003-2009-PRELIMS/algebra-qualifying-exam-summer-2009-pp-1-2/P-TBQBL.md): a later reader with the book adds the four checked numbered locators. The T006 pass changes only presentation and records this dependency; it neither edits generated `references.yaml` nor treats the citations as resolved.
+
 ## 2026-12-09: `P-AGXVARCURVEPROPERISO` asserted singleton fibres without the surjectivity the claim needs
 
 - **Object and need:** `P-AGXVARCURVEPROPERISO` asks to show that every birational morphism $f\colon X\to Y$ of smooth projective curves over $\CC$ is an isomorphism. Its second step claimed "Every fiber of $f$ consists of a single point." Zariski's main theorem gives connectedness of the fibres, and positive dimension for a fibre that is not a single point, only for nonempty fibres; an empty fibre is neither. The claim is true in the card's setting, but the published proof never established that $f$ is surjective, so the step did not reach its own claim.
