@@ -52,6 +52,30 @@ Put durable mathematical errata on the owning card and durable policy in CONTRIB
 - **Repair:** the editorial pass links `D-5JYEI` part 5 at the claim; a later reader with the book adds the locator to `[@DF04]`. No bibliographic entry is hand-edited, since `references.yaml` is generated from a live Zotero.
 
 
+## 2026-12-10: `P-B6D45` omits hypotheses from its statement of Sylow's theorem
+
+- **Object and need:** the first solution step of `P-B6D45` states the theorem for a finite group $H$ with $|H|=p^a m$ and $p\nmid m$, but does not declare that $p$ is prime or that $a$ is a nonnegative integer. The intended complete statement needs those hypotheses.
+
+- **Observed evidence:** starting blob `718025280013` lines 38–44 contain that statement without the prime or exponent declaration. The omission is real, not merely stylistic: without primality, $S_4$ with $p=4$, $a=1$ and $m=6$ satisfies $|S_4|=24=4^1\cdot6$ and $4\nmid6$, yet its order-four subgroups $\langle(1\,2\,3\,4)\rangle$ and $\langle(1\,2),(3\,4)\rangle$ are not conjugate because one is cyclic and the other is not. Independent review `smxhtvooj/m1` F1 identified the same defect.
+
+- **Impact and owner:** the affected text is the theorem statement in the solution, not the unchanged exam problem or the proof for groups of order 6545. The mathematical repair would add $p$ prime and $a\geq0$ and record a `solution-corrected` event, but `tools/qualc/authoring.py::corrections_without_certificates` refuses that event because `proofs/README.md` has no whole-statement certificate for this card. The remaining owner is the card's mathematical correction route, not the editorial pass.
+
+- **Uncertainty:** the counterexample and the gate condition were read and checked directly. The printed exam request is not alleged to be defective. Whether an owner wants to authorize a certificate-backed correction later is unresolved; this record does not claim that the omission is repaired on the card.
+
+- **Repair:** [P-B6D45](corpus/collections/SRC-ART-ALG-2003-2009-PRELIMS/preliminary-exam-in-algebra-june-11-2008-9-a-m-noon-pp-3-6/P-B6D45.md): following the independent reviewer's alternative, the editorial candidate restores the starting theorem statement rather than bypassing the certificate gate. A later whole-statement certificate and dated `solution-corrected` event can supply the explicit hypotheses.
+
+## 2026-12-10: `P-B6D45` cites Dummit--Foote for Sylow's theorem without a locator
+
+- **Object and need:** `P-B6D45` cites `[@DF04]` for Sylow's theorem, including existence, containment and conjugacy of Sylow subgroups and the divisibility, congruence and normalizer-index conclusions. The citation carries no numbered statement whose prime and group-order hypotheses can be checked.
+
+- **Observed evidence:** at starting blob `718025280013`, the citation is the entire proof of the first step, directly after the three conclusions. The full card and the relevant June 2008 exam item and retained solution were read in the T006 editorial pass. Existing `DF04` QUAL-05 records establish that the generated bibliography has the key but the book is not retained here.
+
+- **Impact and owner:** the affected card is `P-B6D45`. The theorem statement and its application to order 6545 were checked directly. This is a citation-location gap, not a mathematical error. A reader with the Dummit--Foote text owns the remaining verification.
+
+- **Uncertainty:** the absent locator is verified. The appropriate numbered statement is unverified; this record relies on the established source-absence records and does not claim a new source search. No locator may be invented from memory.
+
+- **Repair:** [P-B6D45](corpus/collections/SRC-ART-ALG-2003-2009-PRELIMS/preliminary-exam-in-algebra-june-11-2008-9-a-m-noon-pp-3-6/P-B6D45.md): a later reader with the book supplies the checked chapter, section, theorem, lemma, definition or exercise. The editorial pass neither edits generated `references.yaml` nor treats the citation as resolved.
+
 ## 2026-12-10: `P-A8AAB` cites Dummit--Foote's structure theorem without a locator
 
 - **Object and need:** `P-A8AAB` cites `[@DF04]` for the elementary-divisor structure theorem for finitely generated modules over a principal ideal domain, including uniqueness of the free rank and prime-power multiplicities. The citation carries no numbered statement whose hypotheses and conclusion can be checked.
