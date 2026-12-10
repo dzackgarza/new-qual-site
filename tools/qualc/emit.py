@@ -26,7 +26,7 @@ from concurrent.futures import ProcessPoolExecutor
 from dataclasses import dataclass
 from pathlib import Path
 from typing import cast
-from urllib.parse import quote, unquote, urlencode, urlsplit
+from urllib.parse import unquote, urlencode, urlsplit
 
 import panflute as pf
 import yaml
@@ -909,53 +909,17 @@ def _appearance_items(appearances: list[Appearance]) -> str:
     return "<ul>" + "".join(f'<li><a href="{html.escape(appearance.target_key, quote=True)}">{html.escape(appearance.title)}</a></li>' for appearance in appearances) + "</ul>"
 
 
-def _solution_submission_json(
-    card: sqlite3.Row,
-    appearances: list[Appearance],
-) -> list[dict]:
-    """A prefilled GitHub issue link for one problem without a solution."""
-    source_appearance = "\n".join(appearance.title for appearance in appearances)
-    if not source_appearance:
-        source_appearance = "None"
-    card_id = str(card["id"])
-    card_url = f"{PUBLISHED_SITE_URL}/tag/{quote(card_id, safe='')}.html"
-    query = urlencode(
-        {
-            "template": "solution.yml",
-            "title": f"[solution] {card_id} — {card['title']}",
-            "card-id": card_id,
-            "card-title": str(card["title"]),
-            "source-appearance": source_appearance,
-            "card-url": card_url,
-        }
-    )
-    href = html.escape(f"{REPOSITORY_URL}/issues/new?{query}", quote=True)
-    block = f'<section class="solution-contribution"><h2>Solution submission</h2><p><a href="{href}">Submit a solution on GitHub</a></p></section>'
-    return [{"t": "RawBlock", "c": ["html", block]}]
-
-
 RESULT_KINDS = frozenset({"theorem", "proposition", "lemma", "corollary", "fact"})
 
 
 def _slogan_json(card: sqlite3.Row) -> list[dict]:
     if card["kind"] not in RESULT_KINDS:
         return []
-    card_id = str(card["id"])
-    card_url = f"{PUBLISHED_SITE_URL}/tag/{quote(card_id, safe='')}.html"
-    query = urlencode(
-        {
-            "template": "slogan.yml",
-            "title": f"[slogan] {card_id} — {card['title']}",
-            "card-id": card_id,
-            "card-title": str(card["title"]),
-            "card-url": card_url,
-        }
-    )
-    href = html.escape(f"{REPOSITORY_URL}/issues/new?{query}", quote=True)
     slogan = str(card["slogan"] or "")
     badge = f'<span class="result-slogan-badge">{html.escape(typeset_dashes(slogan))}</span>' if slogan else ""
-    block = f'<div class="result-slogan">{badge}<a class="result-slogan-suggest" href="{href}" data-pagefind-ignore>Suggest a slogan</a></div>'
-    return [{"t": "RawBlock", "c": ["html", block]}]
+    if not badge:
+        return []
+    return [{"t": "RawBlock", "c": ["html", f'<div class="result-slogan">{badge}</div>']}]
 
 
 def _relation_group(key: str, heading: str, items: str) -> str:
@@ -1162,13 +1126,6 @@ def asked_json(
     wiki_mentions: dict[str, list[WikiPage]],
 ) -> tuple[dict, list]:
     body.extend(_prompts_json(card))
-    if card["id"] not in data.solved:
-        body.extend(
-            _solution_submission_json(
-                card,
-                source_collections.get(card["id"], []),
-            )
-        )
     body.extend(
         _relation_groups_json(
             data,
