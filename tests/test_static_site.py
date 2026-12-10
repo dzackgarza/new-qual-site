@@ -580,17 +580,7 @@ def test_solution_navigation_and_prefilled_submission_without_status_labels(
         for href in unsolved.hrefs
         if href.startswith("https://github.com/dzackgarza/new-qual-site/issues/new?")
     ]
-    assert len(submission) == 1
-    query = parse_qs(urlsplit(submission[0]).query)
-    assert query["template"] == ["solution.yml"]
-    assert query["card-id"] == ["P-CENTER"]
-    assert query["card-title"] == ["The centre of a nontrivial $p\\dash$group"]
-    assert query["source-appearance"] == [
-        "UGA Algebra qualifying exam, Spring 2019, Problem 7"
-    ]
-    assert query["card-url"] == [
-        "https://dzackgarza.github.io/new-qual-site/tag/P-CENTER.html"
-    ]
+    assert submission == []
 
     solved = LinkCollector()
     solved.feed((site / "tag" / "PRB-INDEXP.html").read_text())
@@ -618,25 +608,15 @@ def test_solution_issue_form_exposes_every_prefilled_card_field() -> None:
     } <= fields
 
 
-def test_result_slogan_renders_with_prefilled_suggestion_link(
+def test_result_slogan_renders_on_the_card(
     built_fixture: Path,
 ) -> None:
-    work = built_fixture
-
-    site = work / "build" / "quarto" / "_site"
+    """The card prints its slogan and carries no contributor prompt beside it."""
+    site = built_fixture / "build" / "quarto" / "_site"
     page = (site / "tag" / "THM-SYLOW.html").read_text()
     assert "result-slogan-badge" in page
     assert "Sylow subgroups are as large as the $p$-part allows." in page
-
-    links = LinkCollector()
-    links.feed(page)
-    suggestion = next(href for href in links.hrefs if "template=slogan.yml" in href)
-    query = parse_qs(urlsplit(suggestion).query)
-    assert query["card-id"] == ["THM-SYLOW"]
-    assert query["card-title"] == ["Sylow's first theorem"]
-    assert query["card-url"] == [
-        "https://dzackgarza.github.io/new-qual-site/tag/THM-SYLOW.html"
-    ]
+    assert "Suggest a slogan" not in page
 
 
 def test_slogan_issue_form_exposes_every_prefilled_card_field() -> None:
@@ -825,12 +805,13 @@ def test_an_institution_is_named_by_the_vocabulary(static_site: Path) -> None:
 
 
 def test_site_apparatus_is_kept_out_of_the_search_index(built_fixture: Path) -> None:
-    """Search excerpts should quote mathematics, not the slogan prompt."""
+    """Search excerpts should quote mathematics, not the card's address line."""
     page = read_html(
         built_fixture / "build" / "quarto" / "_site" / "tag" / "THM-SYLOW.html"
     )
-    suggest = page.root.find_all("a", **{"class": "result-slogan-suggest"})[0]
-    assert "data-pagefind-ignore" in suggest.attrs
+    subtitle = page.root.find_all("p", **{"class": "page-subtitle"})
+    assert subtitle
+    assert "data-pagefind-ignore" in subtitle[0].attrs
 
 
 def test_default_problem_order_is_by_first_area_then_title(tmp_path: Path) -> None:
