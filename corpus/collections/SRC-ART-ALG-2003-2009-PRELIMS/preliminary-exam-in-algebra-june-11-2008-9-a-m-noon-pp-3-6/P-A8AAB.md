@@ -58,10 +58,10 @@ elements and the displayed torsion sum is empty.
 
 :::
 
-::: {.pf-step #s2}
+::: pf-step
 
 The assumed isomorphism implies equality of all invariants of
-$A$ and $B$, and hence $A\cong B$.
+$A$ and $B$, and hence $\boxed{A\cong B}$.
 
 ::: pf-proof
 
@@ -72,19 +72,13 @@ $$
 2r_A=2r_B,\qquad
 2m_A(p,e)=2m_B(p,e)\quad\text{for every }p,e.
 $$
-These are equalities of finite nonnegative integers, so division by
-$2$ gives $r_A=r_B$ and $m_A(p,e)=m_B(p,e)$ for every pair $p,e$.
-The decompositions of $A$ and $B$ in step [](#s1){.pf-ref} therefore have precisely
-the same summands with the same multiplicities. Matching those
+These are equalities of finite nonnegative integers, so division by $2$
+gives $r_A=r_B$ and $m_A(p,e)=m_B(p,e)$ for every pair $p,e$.
+The decompositions of $A$ and $B$ in step [](#s1){.pf-ref} therefore have
+precisely the same summands with the same multiplicities. Matching those
 summands gives an $R$-module isomorphism $A\cong B$.
 
 :::
-
-:::
-
-::: pf-qed
-
-Step [](#s2){.pf-ref} gives the required isomorphism $A\cong B$.
 
 :::
 
