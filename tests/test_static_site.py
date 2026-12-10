@@ -97,7 +97,7 @@ def test_nested_page_rewrites_card_and_asset_links(tmp_path: Path) -> None:
     assert (site_root / "assets" / "figures" / "diagram.png").samefile(image)
 
 
-def test_every_page_carries_generation_and_repository_footer(
+def test_every_page_carries_the_revision_and_repository_footer(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     revision = "0123456789abcdef0123456789abcdef01234567"
@@ -120,10 +120,8 @@ def test_every_page_carries_generation_and_repository_footer(
     built = read_html(site_root / "tag" / "P-FOOTER.html")
     footer = built.root.find_all("footer", **{"class": "site-footer"})
     assert len(footer) == 1
-    times = footer[0].find_all("time")
-    assert len(times) == 1
-    assert times[0].text.startswith("Generated ")
-    assert times[0].attrs["datetime"].endswith("Z")
+    assert footer[0].find_all("time") == []
+    assert "Generated " not in footer[0].text
     revision_links = [
         a for a in footer[0].find_all("a") if a.text == "Revision 012345678"
     ]
