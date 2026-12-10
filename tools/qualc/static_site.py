@@ -6,8 +6,6 @@ import os
 import posixpath
 import re
 from dataclasses import dataclass
-from datetime import UTC, datetime
-from functools import cache
 from html import escape, unescape
 from pathlib import Path
 from typing import Literal, assert_never
@@ -218,32 +216,20 @@ GITHUB_ICON = """<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
       </svg>"""
 
 
-@cache
-def _generated_at() -> datetime:
-    """One UTC timestamp for the whole build process.
-
-    `SOURCE_DATE_EPOCH` keeps reproducible builds reproducible when a caller
-    supplies it; otherwise the first emitted page fixes the timestamp shared
-    by every page generated in this process.
-    """
-    epoch = os.environ.get("SOURCE_DATE_EPOCH")
-    if epoch is not None:
-        return datetime.fromtimestamp(int(epoch), tz=UTC)
-    return datetime.now(UTC)
-
-
 def _site_footer() -> str:
-    generated = _generated_at()
-    machine_time = generated.isoformat(timespec="seconds").replace("+00:00", "Z")
-    human_time = generated.strftime("%Y-%m-%d %H:%M UTC")
+    """The footer names the revision the page was built from.
+
+    The revision is a reference: it takes the reader to the exact source the
+    page describes. The build time is not, so no clock reading is printed.
+    """
     revision = os.environ.get("GITHUB_SHA")
     revision_html = ""
     if revision:
         short = escape(revision[:9])
         href = escape(f"{REPOSITORY_URL}/commit/{revision}", quote=True)
-        revision_html = f' <span aria-hidden="true">·</span> <a href="{href}">Revision {short}</a>'
+        revision_html = f'<p><a href="{href}">Revision {short}</a></p>'
     return f"""<footer class="site-footer">
-    <p><time datetime="{machine_time}">Generated {human_time}</time>{revision_html}</p>
+    {revision_html}
     <a class="footer-repository" href="{REPOSITORY_URL}" aria-label="Source repository on GitHub">
       {GITHUB_ICON}
       <span>Source</span>
