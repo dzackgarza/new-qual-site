@@ -52,6 +52,18 @@ Put durable mathematical errata on the owning card and durable policy in CONTRIB
 - **Repair:** the editorial pass links `D-5JYEI` part 5 at the claim; a later reader with the book adds the locator to `[@DF04]`. No bibliographic entry is hand-edited, since `references.yaml` is generated from a live Zotero.
 
 
+## 2026-12-10: `P-A8AAB` cites Dummit--Foote's structure theorem without a locator
+
+- **Object and need:** `P-A8AAB` cites `[@DF04]` for the elementary-divisor structure theorem for finitely generated modules over a principal ideal domain, including uniqueness of the free rank and prime-power multiplicities. The citation carries no numbered statement whose hypotheses and conclusion can be checked.
+
+- **Observed evidence:** at starting blob `e9f2664ff568`, the citation occurs in the proof of step `#s1`, directly after the sentence naming the structure theorem. The card and the complete compiled exam source were read in the T006 editorial pass. Existing `DF04` QUAL-05 records establish that the key is present in generated `vocabularies/references.yaml` but the book is not retained on this machine.
+
+- **Impact and owner:** the affected card is `P-A8AAB`. The decomposition and the cancellation argument were checked directly, so this is a citation-location gap rather than a mathematical defect. A reader with the Dummit--Foote text owns the remaining verification.
+
+- **Uncertainty:** the locator's absence and the claim carrying it are verified on this tree. The appropriate numbered statement is unverified; this record relies on the established source-absence records and does not claim a new source search. No locator may be invented from memory.
+
+- **Repair:** [P-A8AAB](corpus/collections/SRC-ART-ALG-2003-2009-PRELIMS/preliminary-exam-in-algebra-june-11-2008-9-a-m-noon-pp-3-6/P-A8AAB.md): a later reader with the book supplies the checked chapter, section, theorem, lemma, definition or exercise. The T006 pass changes presentation only and neither edits generated `references.yaml` nor treats the citation as resolved.
+
 ## 2026-12-10: `P-TBQBL` has four Dummit--Foote citations without locators
 
 - **Object and need:** `P-TBQBL` cites `[@DF04]` without a numbered locator for four distinct results: the quadratic-tower necessary condition for constructibility in the solution preamble, Gauss's lemma in part (a), separability of the compositum through its finitely generated subextensions in part (d), and uniqueness up to isomorphism of a finite field of fixed cardinality in part (e). Each citation needs a chapter, section, theorem, lemma, definition or exercise whose statement can be checked.
