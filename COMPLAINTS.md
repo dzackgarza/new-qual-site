@@ -399,6 +399,31 @@ The count does not turn on it. With $+z$ the same two Rouché comparisons hold o
 One sentence of the removed `Repair` bullet — that both collections carry a `provenance:` href pinning the dataset — is no longer true of the tree, and is corrected here rather than edited into the dated line: both collections now carry `provenance: []`, and the complex-analysis collection's index carries a remark saying why the two dataset files were removed rather than repointed — a YAML of transcribed questions is not a source document.
 
 ## Workflow and rendering papercuts
+
+### 2026-12-10 (#200): `NOT-9` names square-bracket delimiters that nothing defines, which blocks every card carrying index notation
+
+**Object and need:** `NOT-9` fixes the house delimiter API as "`\qty{…}`, `\bqty{…}`, `\Bqty{…}`, `\abs{…}`" and gives `\bqty{0,1}` as a **Preferred** form, with "the house macro at every delimiter that carries mathematical structure". Two of those four names do not exist in the toolchain, so a card whose mathematics carries square brackets — subgroup index `[G:A]`, field degree `[L:K]`, a list `[0,1]`, the power series ring `k[[t]]` — has no house form to be written with, and `NOT-9` cannot be satisfied on it at all.
+
+**Observed evidence:**
+- `vocabularies/macros.json` holds 341 entries. It defines `\qty` as `\left( #1 \right)`, `\theset` as `\left\{#1\right\}`, and `\abs` and `\norm` as paired delimiters; a search of it for `bqty` returns nothing.
+- The author's preamble is `~/.pandoc/styles/dzg-macros.sty`, which `\input`s `styles/macros/{tier1-mathjax-simple,tier2-mathjax-args,tier3-tex-complex,tier4-preamble,categories,spectral,figure-include}`. A search for `bqty`/`Bqty` over `styles/macros/*.tex` and `styles/*.sty` returns no line, and there is no `\DeclarePairedDelimiter` in those files either.
+- `tools/sync_macros.py` reads that preamble at a hardcoded path and mirrors only the macros the authored text uses, plus what those expand into. The mirror therefore cannot acquire a name the preamble does not define, and hand-editing the mirror is forbidden.
+- `tools/qualc/emit.py:2333` (`mathjax_header`) builds the site's only MathJax macro table from that mirror — `tex: { macros: … }`, with no packages loaded — so an undefined `\bqty` reaches the reader as literal text rather than raising an error.
+- No authored text uses either name: a search of `corpus/` and `wiki/` for `\bqty` or `\Bqty` returns no line.
+- Four per-artifact runs are blocked on this and on nothing else: `369f4aca` (`P-ALGCOMP03-01`, 24 index pairs), `1d8b075e` (`P-ALGCOMP03-03`, four `k[[t]]` groups), `ea78114b` (`P-VFB5V`, `[\FF_p\qty{\alpha}:\FF_p]`), and T007's first three paths. In T007, 26 of the 64 artifacts carry at least one `[` inside a `$…$` or `$$…$$` span, counted over the BASE range with a script that extracts the math spans and counts unescaped `[`.
+
+**Impact and owner:** 26 of T007's 64 artifacts, and 2 of T003's remaining 18, cannot be marked aligned until either the macro exists or brackets are ruled out of `NOT-9`. The repair is a definition in the preamble — `\newcommand{\bqty}[1]{\left[ #1 \right]}` for single brackets, and a second name for whatever `\Bqty` should render — followed by a mirror regeneration in its own commit. The owner is the preamble's owner in the `pandoc-config` repository: this clone has no push access there, `macros.json` is generated and may not be hand-edited, and the owner's standing ruling forbids a new global template or formatter rewrite under #200.
+
+**Uncertainty:** the absence is checked; the scope is not.
+
+- Searched: `vocabularies/macros.json`; `~/.pandoc/styles/dzg-macros.sty` and every file under `~/.pandoc/styles/macros/` and `~/.pandoc/styles/`; `corpus/` and `wiki/` for uses; `tools/sync_macros.py` and `tools/qualc/emit.py` for any other source of macros.
+- Found: `\qty`, `\theset`, `\abs`, `\norm`, `\invert`, `\localize`, `\thevector`, `\kx`, `\kxnz` — the last five emit brackets or bars with unrelated meanings — but no `\bqty`, no `\Bqty`, no paired-delimiter declaration for square brackets, and no MathJax package configuration.
+- Conclusion: no consumer defines either name, so `\bqty` written today renders as literal text; the gap is in the vocabulary, not only in the mirror.
+- Confidence: high for absence on this machine at revision `07c5272e`; the mirror and the preamble were read, not merely searched.
+- Gaps: whether `NOT-9` reaches double brackets (`k[[t]]`) at all — its examples show single brackets only — and what `\Bqty` should produce, since `\{…\}` is already `\theset`. Both are the owner's call, not a reading of the policy.
+
+**Repair:** [#200](https://github.com/dzackgarza/new-qual-site/issues/200). Resolution is either a preamble definition plus a regenerated mirror, after which the four blocked candidates convert their bracket pairs and are re-reviewed, or a ruling that square-bracket index notation is outside `NOT-9`, after which they publish with the brackets as written. Nothing in this clone can produce the first outcome alone.
+
 ### 2026-11-19: four corpus-gate reds in one evening, only one of them real — and the raw `\mathcal{F}` that caused the last
 
 **Object and need:** the whole-corpus gate is now obtainable (the record above), so lanes will run it more often, and each red costs a session the same diagnosis unless the two ways a red can lie are named.
