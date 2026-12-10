@@ -50,58 +50,25 @@ subset $U\subseteq X$ is dense in $X$.
 Any two nonempty Zariski-open subsets of $X$ intersect.
 
 ::: pf-proof
-An affine variety is irreducible by definition. Let
-$$
-U,V\subseteq X
-$$
-be nonempty open subsets. If
-$$
-U\cap V=\emptyset,
-$$
-then
-$$
-X=(X\setminus U)\cup(X\setminus V).
-$$
-Both complements are proper closed subsets because $U$ and $V$ are nonempty.
-This expresses $X$ as the union of two proper closed subsets, contradicting
-irreducibility. Hence
-$$
-U\cap V\neq\emptyset.
-$$
+An affine variety is [[D-9DIKB|irreducible]] by definition. Let $U,V\subseteq X$
+be nonempty open subsets. If $U\cap V=\emptyset$, then
+$X=(X\setminus U)\cup(X\setminus V)$. Both complements are proper closed subsets
+because $U$ and $V$ are nonempty. This expresses $X$ as the union of two proper
+closed subsets, contradicting irreducibility. Hence $U\cap V\neq\emptyset$.
 :::
 
 :::
 
-::: {.pf-step #open-is-dense}
-Every nonempty open subset $U\subseteq X$ satisfies
-$$
-\boxed{\overline U=X.}
-$$
+::: pf-step
+Every nonempty open subset $U\subseteq X$ satisfies $\boxed{\overline U=X}$.
 
 ::: pf-proof
-Suppose
-$$
-\overline U\subsetneq X.
-$$
-Then
-$$
-V=X\setminus\overline U
-$$
-is a nonempty open subset of $X$. Since
-$$
-U\subseteq\overline U,
-$$
-one has
-$$
-U\cap V=\emptyset,
-$$
-contradicting step [](#opens-intersect){.pf-ref}. Therefore $\overline U=X$, so $U$ is dense.
+Suppose $\overline U\subsetneq X$. Then $V=X\setminus\overline U$ is a nonempty
+open subset of $X$. Since $U\subseteq\overline U$, one has $U\cap V=\emptyset$,
+contradicting step [](#opens-intersect){.pf-ref}. Therefore $\overline U=X$, so
+$U$ is dense.
 :::
 
-:::
-
-::: pf-qed
-Step [](#open-is-dense){.pf-ref} is exactly the assertion of the problem.
 :::
 
 :::
