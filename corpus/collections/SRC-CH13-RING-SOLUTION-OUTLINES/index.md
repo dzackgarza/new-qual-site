@@ -34,7 +34,7 @@ source:
     - id: P-CH13-35
       comment: Exercise 35
     - id: P-CH13-41
-      comment: Exercise 41
+      comment: Exercise 41 (printed as exercise 37 in Gallian 7e)
     - id: P-CH13-46
       comment: Exercise 46
     - id: P-CH13-47
