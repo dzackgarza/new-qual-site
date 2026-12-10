@@ -39,6 +39,19 @@ Put durable mathematical errata on the owning card and durable policy in CONTRIB
 
 ## Mathematical issues and source questions
 
+## 2026-12-12: `P-L1KAL` cites Dummit--Foote for the order of a Galois group with no locator
+
+- **Object and need:** `P-L1KAL` proves that a finite Galois extension $L/K$ with group $G$ of order $n$ satisfies $[L:K]=n$, and cites `[@DF04]` for it. Dummit and Foote is keyed in `vocabularies/references.yaml` but its text is not on this machine, so no numbered statement can be checked and no locator can be written.
+
+- **Observed evidence:** the card's solution preamble, line 41 at blob `e0eca30c090c`, reads `$[L:K]=\cardinality{ G}=n$` followed by `[@DF04]`; the citation carries a key and no locator, which `CITE-1` asks a citation to carry. Found by reading the card in the T006 editorial pass, not by a check.
+
+- **Impact and owner:** the affected card is `P-L1KAL`; the mathematics is true and the pass added the corpus's own statement of the fact, `[[D-5JYEI|Galois extension]]` part 5, at the same claim, so the reader can reach a verified numbered statement. The owner of the remaining repair is whoever holds a Dummit--Foote copy, who can supply the section or theorem number.
+
+- **Uncertainty:** verified on this tree by reading the card and `vocabularies/references.yaml`. Which numbered statement of the book states it is not established here, and the owner's rule forbids inventing one.
+
+- **Repair:** the editorial pass links `D-5JYEI` part 5 at the claim; a later reader with the book adds the locator to `[@DF04]`. No bibliographic entry is hand-edited, since `references.yaml` is generated from a live Zotero.
+
+
 ## 2026-12-09: `P-AGXVARCURVEPROPERISO` asserted singleton fibres without the surjectivity the claim needs
 
 - **Object and need:** `P-AGXVARCURVEPROPERISO` asks to show that every birational morphism $f\colon X\to Y$ of smooth projective curves over $\CC$ is an isomorphism. Its second step claimed "Every fiber of $f$ consists of a single point." Zariski's main theorem gives connectedness of the fibres, and positive dimension for a fibre that is not a single point, only for nonempty fibres; an empty fibre is neither. The claim is true in the card's setting, but the published proof never established that $f$ is surjective, so the step did not reach its own claim.
