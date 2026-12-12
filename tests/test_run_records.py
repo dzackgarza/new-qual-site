@@ -16,8 +16,10 @@ from __future__ import annotations
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
+from datetime import UTC, datetime
 from pathlib import Path
 
 import pytest
@@ -127,6 +129,74 @@ def test_pytest_run_writes_its_record(
     measured = re.search(r'name="test_recorded_slowly" time="([0-9.]+)"', body)
     assert measured is not None
     assert float(measured.group(1)) > 0
+
+
+
+def test_timing_history_survives_reused_paths_and_relocation(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    store = tmp_path / "records"
+    chosen_xml, chosen_json = tmp_path / "report.xml", tmp_path / "report.json"
+    monkeypatch.setenv(runrecord.DIRECTORY_ENV, str(store))
+    environment = {**os.environ, "PYTEST_ADDOPTS": ""}
+    args = [
+        sys.executable, "-m", "pytest", str(PROBE), "-q", "-o", "addopts=", "-p", "no:cacheprovider",
+        "--junitxml", str(chosen_xml), "--json-report", "--json-report-file", str(chosen_json),
+    ]
+    earlier = None
+    snapshots: dict[str, bytes] = {}
+    for fail in (False, True):
+        result = subprocess.run(
+            args, cwd=ROOT, env={**environment, "QUALC_RECORD_PROBE_FAIL": "1" if fail else "0"},
+            capture_output=True, text=True, check=False,
+        )
+        assert result.returncode == int(fail), result.stdout + result.stderr
+        found = runrecord.records()
+        assert len(found) == (2 if fail else 1), found
+        path, record = found[0]
+        assert record["exit_status"] == int(fail)
+        assert record["argv"] == args[3:]
+        assert "tests" not in record, "the run envelope must not duplicate a test report"
+        for key, chosen in (("junit_xml", chosen_xml), ("pytest_json", chosen_json)):
+            name = record["artifacts"][key]
+            assert Path(name).parent == Path(".")
+            assert (store / name).read_bytes() == chosen.read_bytes()
+            if not fail:
+                snapshots[name] = chosen.read_bytes()
+        if not fail:
+            earlier = path
+        else:
+            assert found[1][0] == earlier
+            assert all((store / name).read_bytes() == value for name, value in snapshots.items())
+            assert chosen_json.read_bytes() not in snapshots.values()
+            assert chosen_xml.read_bytes() not in snapshots.values()
+
+    legacy = runrecord.Run(
+        tool=runrecord.PYTEST, commit=git(ROOT, "rev-parse", "HEAD"),
+        started=datetime(2020, 1, 1, tzinfo=UTC), directory=store,
+    )
+    legacy.write(exit_status=0, entries={
+        "collected": 1, "tests": [
+            {"nodeid": "legacy::test_example", "phase": "call", "seconds": 0.125, "outcome": "passed"},
+        ],
+    })
+
+    def history(directory: Path) -> str:
+        result = subprocess.run(
+            [sys.executable, "-m", "qualc.runrecord"], cwd=ROOT,
+            env={**environment, runrecord.DIRECTORY_ENV: str(directory)},
+            capture_output=True, text=True, check=False,
+        )
+        assert result.returncode == 0, result.stdout + result.stderr
+        assert not result.stderr, result.stderr
+        assert result.stdout.startswith(f"3 record(s) in {directory.resolve()}\n")
+        assert len(re.findall(r"call\s+[^\n]*::test_recorded_slowly", result.stdout)) == 2
+        assert re.search(r"0\.125s\s+call\s+legacy::test_example", result.stdout)
+        return result.stdout.split("\n", 1)[1]
+
+    original_history = history(store)
+    relocated = tmp_path / "downloaded-records"
+    shutil.copytree(store, relocated)
+    shutil.rmtree(store)
+    assert history(relocated) == original_history
 
 
 def test_the_default_store_is_outside_the_checkout(monkeypatch: pytest.MonkeyPatch) -> None:
