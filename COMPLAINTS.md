@@ -39,6 +39,18 @@ Put durable mathematical errata on the owning card and durable policy in CONTRIB
 
 ## Mathematical issues and source questions
 
+## 2026-12-12: `P-BLAR-07` inferred the linearity of the rotation from the images of two basis vectors
+
+- **Object and need:** part (c) of `P-BLAR-07` defines $T$ as the map rotating an object by $\pi/3$ and asks whether it is linear. The published proof computed the images of $e_1$ and $e_2$ and concluded that $T$ is the linear map with that matrix. Images of a basis determine a unique linear map, but they do not show that an arbitrary map agreeing at those two vectors is that map, so linearity — the thing the part asks to decide — was assumed rather than proved.
+
+- **Observed evidence:** `corpus/collections/SRC-BASIC-LINEAR-ALGEBRA-REVIEW/P-BLAR-07.md` at commit `0d8c794c1dcdfe127e5e7dbb465e3f697c67fdc7`, lines 54–71; the source's Review Problem 7(c) in `assets/attachments/Basic_Linear_Algebra_Review_extracted.md` asks to decide linearity, not merely to compute a matrix.
+
+- **Impact and owner:** the affected card is `P-BLAR-07`. The statement, the matrix and every other part are correct; the owning object is the card's proof of (c).
+
+- **Uncertainty:** none; the repair is elementary and the source's own instruction for the part asks for the linearity decision.
+
+- **Repair:** [P-BLAR-07](corpus/collections/SRC-BASIC-LINEAR-ALGEBRA-REVIEW/P-BLAR-07.md): the proof now writes $z=x+iy=re^{i\varphi}$, sends $z$ to $re^{i(\varphi+\theta)}=e^{i\theta}z$ by the angle-addition law, and expands to $T(x,y)=(x\cos\theta-y\sin\theta,\ x\sin\theta+y\cos\theta)$ for every input, so $T$ is multiplication by $e^{i\theta}$ as a real matrix. The card carries a `solution-written` event dated 2026-12-12 recording the change (`solution-corrected` is refused on a card with no certificate row covering the statement).
+
 ## 2026-12-12: `P-BK185F09-7-04` fixes its radius by continuity alone, so the residue theorem is applied on a circle that need not lie in the domain
 
 - **Object and need:** `P-BK185F09-7-04` proves that $\int_\Gamma f'(z_0)/(f(z)-f(z_0))\,dz=2\pi i$ for a small circle about a point where $f'(z_0)\ne0$. Its step 1 chooses $r$ only from continuity of $g$ at $z_0$, and its step 4 applies the residue theorem to $\partial D(z_0,r)$ while asserting that the integrand has no singularity in the closed disc. Nothing places the closed disc in $\Omega$, where $f$ is given analytic, and nonvanishing of $g$ is known only on the open disc.
