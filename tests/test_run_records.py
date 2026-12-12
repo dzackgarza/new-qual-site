@@ -145,6 +145,7 @@ def test_timing_history_survives_reused_paths_and_relocation(tmp_path: Path, mon
     ]
     earlier = None
     snapshots: dict[str, bytes] = {}
+    expected_slow_times: list[str] = []
     for fail in (False, True):
         result = subprocess.run(
             args, cwd=ROOT, env={**environment, "QUALC_RECORD_PROBE_FAIL": "1" if fail else "0"},
@@ -163,6 +164,9 @@ def test_timing_history_survives_reused_paths_and_relocation(tmp_path: Path, mon
             assert (store / name).read_bytes() == chosen.read_bytes()
             if not fail:
                 snapshots[name] = chosen.read_bytes()
+        report = json.loads(chosen_json.read_text())
+        slow = next(case for case in report["tests"] if case["nodeid"].endswith("::test_recorded_slowly"))
+        expected_slow_times.append(f"{slow['call']['duration']:.3f}")
         if not fail:
             earlier = path
         else:
@@ -190,7 +194,8 @@ def test_timing_history_survives_reused_paths_and_relocation(tmp_path: Path, mon
         assert result.returncode == 0, result.stdout + result.stderr
         assert not result.stderr, result.stderr
         assert result.stdout.startswith(f"3 record(s) in {directory.resolve()}\n")
-        assert len(re.findall(r"call\s+[^\n]*::test_recorded_slowly", result.stdout)) == 2
+        shown_slow_times = re.findall(r"(\d+\.\d{3})s\s+call\s+[^\n]*::test_recorded_slowly", result.stdout)
+        assert sorted(shown_slow_times) == sorted(expected_slow_times)
         assert re.search(r"0\.125s\s+call\s+legacy::test_example", result.stdout)
         return result.stdout.split("\n", 1)[1]
 
