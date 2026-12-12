@@ -39,6 +39,18 @@ Put durable mathematical errata on the owning card and durable policy in CONTRIB
 
 ## Mathematical issues and source questions
 
+## 2026-12-12: `P-AZOFF-H08` reached its zero count only with multiplicity, while the problem asks for three zeros
+
+- **Object and need:** `P-AZOFF-H08` states Azoff's *Rouché's theorem*, Problem 8: for all sufficiently large `n` the partial sum `P_n` of `exp` has no zeros in `|z| < 10`, while `P_n - 1` has exactly 3 zeros there. The card's step 6 established the count "counting multiplicity", and the final step combined it with the unqualified "exactly 3 zeros" of the statement; nothing proved the zeros of `P_n - 1` simple. Simplicity of the three zeros of `exp(z) - 1` does not transfer to a nearby polynomial.
+
+- **Observed evidence:** `corpus/collections/SRC-AZOFF-PROBLEMS-BY-TOPIC/P-AZOFF-H08.md` at commit `d9ad7dd66791`, blob `c08e19cc72` (the publication of frozen entry 16): step 6 ends "counting multiplicity" and the final step at lines 145–156 only combines steps 3 and 6.
+
+- **Impact and owner:** the affected card is `P-AZOFF-H08`. The count is right and the statement needs no qualification, because the zeros are simple for `n >= N_1 + 1`: differentiating the finite sum gives `(P_n - 1)' = P_{n-1}`, and step 3 makes `P_{n-1}` zero-free in `|z| < 10` once `n - 1 >= N_1`. The corrected eventual bound is `n >= max{2, N_1 + 1, N_2}`.
+
+- **Uncertainty:** the problem's "exactly 3 zeros" may have been intended with multiplicity, which is what step 6 assumed. Either reading is now served, since the repaired final step establishes three distinct zeros.
+
+- **Repair:** [P-AZOFF-H08](corpus/collections/SRC-AZOFF-PROBLEMS-BY-TOPIC/P-AZOFF-H08.md): a new step `#s7` proves simplicity and the final step carries the shifted bound; the statement is unchanged and a `solution-written` event dated 2026-12-12 records the repair on the card. The `solution-corrected` event kind is refused by the commit gate on a card with no certificate row covering its whole statement (`docs/agents/proof-status.md`), so the repair is recorded here and in a `solution-written` event on the card.
+
 ## 2026-12-12: Azoff's Blaschke-product exercise is false as printed, and the card now counts multiplicity
 
 - **Object and need:** `P-AZOFF-H07` states Azoff's *Rouché's theorem*, Problem 7: with `|a_k| < 1` and `|b| < 1`, the finite Blaschke product `f` satisfies "`f(z) = b` has `n` solutions in `|z| < 1`". As printed the sentence carries no multiplicity qualifier, and it is false: take `a_1 = a_2 = 0`, so every factor is `phi_k(z) = z` and `f(z) = z^2`; with `b = 0` the equation has the single solution `0`, of multiplicity two.
