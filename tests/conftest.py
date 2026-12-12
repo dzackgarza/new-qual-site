@@ -22,6 +22,7 @@ import shutil
 import subprocess
 import sys
 from pathlib import Path
+from typing import Any
 
 import pytest
 from qualc import runrecord
@@ -31,18 +32,24 @@ ROOT = Path(__file__).resolve().parent.parent
 FIXTURE_CORPUS = Path(__file__).resolve().parent / "fixtures" / "kinds"
 
 
+@pytest.hookimpl(tryfirst=True)
 def pytest_configure(config: pytest.Config) -> None:
     """Keep this run's own duration report, where the next run cannot overwrite it.
 
     The work is in `qualc.runrecord`: the record directory, the file named by
-    commit and start time, and pytest's own `--junit-xml` beside it (issue #145).
+    commit and start time, and native JUnit and JSON artifacts (issue #145).
     """
     runrecord.pytest_configure(config)
 
 
+@pytest.hookimpl(optionalhook=True)
+def pytest_configure_node(node: Any) -> None:
+    runrecord.pytest_configure_node(node)
+
+
 @pytest.hookimpl(trylast=True)
 def pytest_sessionfinish(session: pytest.Session, exitstatus: int) -> None:
-    """Last, so pytest's JUnit report has been written before the record names it."""
+    """Last, so the native reporting plugins have written their artifacts."""
     runrecord.pytest_sessionfinish(session, exitstatus)
 
 

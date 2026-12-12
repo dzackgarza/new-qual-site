@@ -103,6 +103,8 @@ def test_pytest_run_writes_its_record(
     assert record["commit"] == git(ROOT, "rev-parse", "HEAD")
     assert record["exit_status"] == int(fail)
     assert record["collected"] == 2
+    assert record["argv"] == args[3:]
+    assert runrecord.records() == found
 
     assert "tests" not in record, "the run envelope must not duplicate a test report"
     native = store / record["artifacts"]["pytest_json"]
