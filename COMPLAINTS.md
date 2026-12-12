@@ -39,6 +39,34 @@ Put durable mathematical errata on the owning card and durable policy in CONTRIB
 
 ## Mathematical issues and source questions
 
+## 2026-12-12: `P-BKF77-13` classifies the general equation without excluding its degenerate cases
+
+- **Object and need:** the card opens by saying that a circle or straight line is the set $A\abs z^2+Bz+\overline B\bar z+C=0$ with $A,C$ real and not all coefficients zero, and that "when $A\ne0$ this is a circle; when $A=0$ it is a straight line". The second half is right — $A=0$ with not all coefficients zero forces $B\ne0$, and the set is a line. The first half is not: for $A\ne0$ the equation is $\abs{z+\overline B/A}^2=(\abs B^2-AC)/A^2$, which is a circle only when $\abs B^2>AC$, a single point when $\abs B^2=AC$, and empty when $\abs B^2<AC$.
+
+- **Observed evidence:** `corpus/collections/SRC-BERKELEY-PRELIM-FALL-1977/P-BKF77-13.md`, the solution's preamble, at blob `a8eb7774` and unchanged by the editorial pass.
+
+- **Impact and owner:** the affected card is `P-BKF77-13`. The theorem is not in doubt: the image of a nondegenerate circle or line under a Möbius map is nondegenerate, so the degenerate alternatives are never the image of the kind of set the problem asks about. What is wrong is the classification sentence in the preamble, which states the converse too broadly.
+
+- **Uncertainty:** none about the computation; whether the owner wants the preamble corrected or left as an inherited convention is theirs to decide, since the editorial pass may not change mathematics (`QUAL-01`).
+
+- **Repair:** add the non-degeneracy condition, e.g. "when $A\ne0$ and $\abs B^2>AC$ this is a circle; when $A\ne0$ and $\abs B^2\le AC$ the set is a point or empty, and neither occurs as the image of a circle or line under the maps below; when $A=0$ it is a straight line".
+
+## 2026-12-12: `P-BK185F09-7-04` now places its closed disc in the domain and its identity on the punctured disc
+
+- **Object and need:** the resolution of the two imprecisions recorded in this file earlier today. The proof's radius was fixed by continuity alone, so the closed disc of the final contour need not lie in the region $\Omega$ where $f$ is given analytic, and the divided identity was asserted at $z_0$, where its left side is undefined.
+
+- **Observed evidence:** the card's steps 1 and 4 at blob `a09df701`; the retained sheet `assets/attachments/math185f09-hw7sol.pdf`, Problem 4 (pp. 4-5), whose $r=\min\{R,\delta\}$ supplies the first half of the hypothesis but not the second, since its disc must still be shrunk to put the contour strictly inside.
+
+- **Impact and owner:** `P-BK185F09-7-04`, whose proof is repaired here. The statement, the value $2\pi i$ and the residue are unchanged.
+
+- **Uncertainty:** none; the repair is the standard one and the reviewer of this change checked the domain and contour implication directly.
+
+- **Repair:** [P-BK185F09-7-04](corpus/collections/SRC-BERKELEY-MATH185-FALL-2009-PSET7/P-BK185F09-7-04.md): step 1 defines $g$ on $\Omega$ by the removable quotient and chooses $
+ho>0$ with $D(z_0,
+ho)\subseteq\Omega$ and $bs{g-g(z_0)}<bs{g(z_0)}/2$ there; the contour radius is $r=
+ho/2$, so $g$ is analytic and nonzero on a neighbourhood of the closed disc; the divided identity is stated for $z
+e z_0$; and the final step applies Cauchy's formula to $F=f'(z_0)/g$, analytic there with $F(z_0)=1$. A `solution-written` event dated 2026-12-12 records the repair on the card.
+
 ## 2026-12-12: `P-BLAR-07` inferred the linearity of the rotation from the images of two basis vectors
 
 - **Object and need:** part (c) of `P-BLAR-07` defines $T$ as the map rotating an object by $\pi/3$ and asks whether it is linear. The published proof computed the images of $e_1$ and $e_2$ and concluded that $T$ is the linear map with that matrix. Images of a basis determine a unique linear map, but they do not show that an arbitrary map agreeing at those two vectors is that map, so linearity — the thing the part asks to decide — was assumed rather than proved.
