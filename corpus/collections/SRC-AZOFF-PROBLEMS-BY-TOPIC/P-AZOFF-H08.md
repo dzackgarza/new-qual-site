@@ -31,6 +31,20 @@ audit:
     Rouché against exp(z) gives no zeros of P_n for all sufficiently large
     n. Rouché against exp(z)-1 gives the same zero count as its three zeros
     0 and +/-2pi i inside |z|<10.
+- event: solution-written
+  by: OpenMath OS (deepseek-v4.1-flash)
+  date: 2026-12-12
+  note: >-
+    The problem asks for three zeros of P_n - 1 in |z| < 10 with no
+    multiplicity qualifier, and the proof reached only the count of step 6,
+    which is with multiplicity. The zeros are now shown simple for
+    n >= N_1 + 1: differentiating the finite sum gives
+    (P_n - 1)' = P_{n-1}, and step 3 makes P_{n-1} zero-free in |z| < 10 once
+    n - 1 >= N_1. The bound of the last step is now max{2, N_1 + 1, N_2},
+    under which the three zeros are distinct. The statement is unchanged; the
+    gap and its repair are recorded in COMPLAINTS.md under QUAL-05. No
+    certificate covers this card, so the correction is recorded as a rewrite of
+    the solution rather than as a `solution-corrected` event.
 ---
 
 ::: {.problem}
@@ -142,14 +156,32 @@ Rouché's theorem implies that $P_n-1$ and $e^z-1$ have the same number of zeros
 
 :::
 
-::: pf-step
+::: {.pf-step #s7}
 
-For every $n\geq\max\{N_1,N_2\}$, $P_n$ has no zeros in $\abs{z}<10$, while $P_n-1$ has exactly
-$\boxed{3}$ zeros there.
+For every $n\geq N_1+1$, every zero of $P_n-1$ in $\abs{z}<10$ is simple.
 
 ::: pf-proof
 
-This combines steps [](#s3){.pf-ref} and [](#s6){.pf-ref}.
+For $n\geq2$, differentiating the finite sum term by term gives
+$\frac{d}{dz}\bigl(P_n(z)-1\bigr)=P_{n-1}(z)$. If also $n-1\geq N_1$, step [](#s3){.pf-ref} gives
+that $P_{n-1}$ has no zeros in $\abs{z}<10$, so at every zero of $P_n-1$ in that disk the derivative
+$P_{n-1}$ is nonzero and the zero is simple.
+
+:::
+
+:::
+
+::: pf-step
+
+For every $n\geq\max\{2,N_1+1,N_2\}$, $P_n$ has no zeros in $\abs{z}<10$, while $P_n-1$ has exactly
+$\boxed{3}$ zeros there, and they are distinct.
+
+::: pf-proof
+
+Step [](#s3){.pf-ref} gives the absence of zeros of $P_n$ for $n\geq N_1$, and $N_1+1>N_1$. Step
+[](#s6){.pf-ref} gives exactly three zeros of $P_n-1$ in the disk, counted with multiplicity, for
+$n\geq N_2$; step [](#s7){.pf-ref} makes each of them simple once $n\geq N_1+1$, so the polynomial has
+three distinct zeros there.
 
 :::
 
