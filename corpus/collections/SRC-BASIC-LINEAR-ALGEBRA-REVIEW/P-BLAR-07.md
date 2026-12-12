@@ -28,27 +28,16 @@ Decide which of the following transformations are linear. For those that are, fi
 (d) $T\colon \RR^3 \to \RR^2$ is defined by $T(x,y) = (x+2y, x+3y)$
 :::
 
-::: {.remark}
-In part (d) the declared domain is $\RR^3$, but the formula has two input variables. As a map $\RR^2\to\RR^2$, $T(x,y)=(x+2y,x+3y)$ is linear with matrix $\begin{pmatrix}1&2\\1&3\end{pmatrix}$.
-:::
-
 ::: {.solution}
-Use the standard ordered bases in every matrix representation below, and use the standard convention that a positive planar rotation is counterclockwise.
+The standard ordered bases are used in every matrix representation, and a positive planar rotation is counterclockwise.
 
 ::: pf
 
 ::: pf-step
-In part (a), $T$ is linear, with matrix
-$$
-\boxed{\begin{bmatrix}2&0\\0&1\end{bmatrix}}.
-$$
+In part (a), $T$ is linear, with matrix $\boxed{\begin{bmatrix}2&0\\0&1\end{bmatrix}}$.
 
 ::: pf-proof
-For $(x,y)\in\RR^2$,
-$$
-T(x,y)=x(2,0)+y(0,1).
-$$
-Thus $T$ is given by multiplication by the displayed matrix, hence is linear.
+For $(x,y)\in\RR^2$, $T(x,y)=x(2,0)+y(0,1)$. Thus $T$ is given by multiplication by the matrix in the claim, hence is linear.
 :::
 
 :::
@@ -57,23 +46,13 @@ Thus $T$ is given by multiplication by the displayed matrix, hence is linear.
 In part (b), $T$ is $\boxed{\text{not linear}}$.
 
 ::: pf-proof
-A linear map must send the zero vector to the zero vector, but here
-$$
-T(0,0)=(1,2)\neq(0,0).
-$$
+A linear map must send the zero vector to the zero vector, but here $T(0,0)=(1,2)\neq(0,0)$.
 :::
 
 :::
 
 ::: pf-step
-In part (c), the rotation is linear, with matrix
-$$
-\boxed{
-\begin{bmatrix}
-\tfrac12&-\tfrac{\sqrt3}{2}\\
-\tfrac{\sqrt3}{2}&\tfrac12
-\end{bmatrix}}.
-$$
+In part (c), the rotation is linear, with matrix $\boxed{\begin{bmatrix}\tfrac12&-\tfrac{\sqrt3}{2}\\\tfrac{\sqrt3}{2}&\tfrac12\end{bmatrix}}$.
 
 ::: pf-proof
 Rotation through angle $\theta$ sends the standard basis vectors to
@@ -89,7 +68,8 @@ $$
 \sin\theta&\cos\theta
 \end{bmatrix}.
 $$
-Substituting $\theta=\pi/3$ gives the displayed matrix.
+Substituting $\theta=\pi/3$ gives the matrix in the claim.
+
 :::
 
 :::
@@ -98,17 +78,22 @@ Substituting $\theta=\pi/3$ gives the displayed matrix.
 In part (d), the source as written does $\boxed{\text{not define a map }\RR^3\to\RR^2}$, so its linearity and a $2\times3$ transformation matrix are not determined.
 
 ::: pf-proof
-An element of $\RR^3$ has three coordinates, whereas the displayed rule accepts only two inputs, $T(x,y)$. No dependence on a third coordinate is specified, so the rule does not assign an output to a general element $(x,y,z)\in\RR^3$.
+An element of $\RR^3$ has three coordinates, whereas the rule as printed accepts only two inputs, $T(x,y)$. No dependence on a third coordinate is specified, so the rule does not assign an output to a general element $(x,y,z)\in\RR^3$.
 
-If the displayed formula is instead read literally as a map $\RR^2\to\RR^2$, it is linear and has matrix
+If the formula is instead read literally as a map $\RR^2\to\RR^2$, it is linear and has matrix
 $$
 \begin{bmatrix}1&2\\1&3\end{bmatrix},
 $$
 because $(x+2y,x+3y)^T=\begin{bmatrix}1&2\\1&3\end{bmatrix}(x,y)^T$. This observation does not determine which $\RR^3\to\RR^2$ map the source intended.
-:::
 
 :::
 
 :::
 
+:::
+
+:::
+
+::: {.remark}
+In part (d) the declared domain is $\RR^3$, but the formula has two input variables. As a map $\RR^2\to\RR^2$, $T(x,y)=(x+2y,x+3y)$ is linear with matrix $\begin{pmatrix}1&2\\1&3\end{pmatrix}$.
 :::
