@@ -39,6 +39,18 @@ Put durable mathematical errata on the owning card and durable policy in CONTRIB
 
 ## Mathematical issues and source questions
 
+## 2026-12-12: `P-BK185F09-7-04` fixes its radius by continuity alone, so the residue theorem is applied on a circle that need not lie in the domain
+
+- **Object and need:** `P-BK185F09-7-04` proves that $\int_\Gamma f'(z_0)/(f(z)-f(z_0))\,dz=2\pi i$ for a small circle about a point where $f'(z_0)\ne0$. Its step 1 chooses $r$ only from continuity of $g$ at $z_0$, and its step 4 applies the residue theorem to $\partial D(z_0,r)$ while asserting that the integrand has no singularity in the closed disc. Nothing places the closed disc in $\Omega$, where $f$ is given analytic, and nonvanishing of $g$ is known only on the open disc.
+
+- **Observed evidence:** the card's steps 1 and 4; the retained solution sheet `assets/attachments/math185f09-hw7sol.pdf`, Problem 4 (pp. 4-5), takes $r=\min\{R,\delta\}$ precisely so that the disc lies where the series converges.
+
+- **Impact and owner:** the affected card is `P-BK185F09-7-04`. The statement is true and no step is false; one clause is missing. The owning object is the card's proof, not the source. A second, smaller imprecision is in the same proof: step 2's fraction identity is asserted "on $D(z_0,r)$", where it is undefined at $z_0$; the correct domain is $D(z_0,r)\setminus\{z_0\}$.
+
+- **Uncertainty:** none about the reading. Whether the owner wants the clause supplied in an editorial pass or held for a mathematical repair is open; the editorial pass records it rather than changing the mathematics.
+
+- **Repair:** add "with $r$ small enough that the closed disc lies in $\Omega$" to the choice of $r$ and read the residue theorem on that disc; restrict step 2's identity to the punctured disc.
+
 ## 2026-12-12: `P-AZOFF-H08` reached its zero count only with multiplicity, while the problem asks for three zeros
 
 - **Object and need:** `P-AZOFF-H08` states Azoff's *Rouché's theorem*, Problem 8: for all sufficiently large `n` the partial sum `P_n` of `exp` has no zeros in `|z| < 10`, while `P_n - 1` has exactly 3 zeros there. The card's step 6 established the count "counting multiplicity", and the final step combined it with the unqualified "exactly 3 zeros" of the statement; nothing proved the zeros of `P_n - 1` simple. Simplicity of the three zeros of `exp(z) - 1` does not transfer to a nearby polynomial.
