@@ -55,17 +55,13 @@ Put durable mathematical errata on the owning card and durable policy in CONTRIB
 
 - **Object and need:** the resolution of the two imprecisions recorded in this file earlier today. The proof's radius was fixed by continuity alone, so the closed disc of the final contour need not lie in the region $\Omega$ where $f$ is given analytic, and the divided identity was asserted at $z_0$, where its left side is undefined.
 
-- **Observed evidence:** the card's steps 1 and 4 at blob `a09df701`; the retained sheet `assets/attachments/math185f09-hw7sol.pdf`, Problem 4 (pp. 4-5), whose $r=\min\{R,\delta\}$ supplies the first half of the hypothesis but not the second, since its disc must still be shrunk to put the contour strictly inside.
+- **Observed evidence:** the card's steps 1, 2 and 4 at blob `a09df701`; the retained sheet `assets/attachments/math185f09-hw7sol.pdf`, Problem 4 (pp. 4-5), whose $r=\min\{R,\delta\}$ supplies the first half of the hypothesis but not the second, since its disc must still be shrunk to put the contour strictly inside.
 
 - **Impact and owner:** `P-BK185F09-7-04`, whose proof is repaired here. The statement, the value $2\pi i$ and the residue are unchanged.
 
-- **Uncertainty:** none; the repair is the standard one and the reviewer of this change checked the domain and contour implication directly.
+- **Uncertainty:** none about the implication itself, which the author re-checked step by step; the independent read of this change is the report recorded with the run.
 
-- **Repair:** [P-BK185F09-7-04](corpus/collections/SRC-BERKELEY-MATH185-FALL-2009-PSET7/P-BK185F09-7-04.md): step 1 defines $g$ on $\Omega$ by the removable quotient and chooses $
-ho>0$ with $D(z_0,
-ho)\subseteq\Omega$ and $bs{g-g(z_0)}<bs{g(z_0)}/2$ there; the contour radius is $r=
-ho/2$, so $g$ is analytic and nonzero on a neighbourhood of the closed disc; the divided identity is stated for $z
-e z_0$; and the final step applies Cauchy's formula to $F=f'(z_0)/g$, analytic there with $F(z_0)=1$. A `solution-written` event dated 2026-12-12 records the repair on the card.
+- **Repair:** [P-BK185F09-7-04](corpus/collections/SRC-BERKELEY-MATH185-FALL-2009-PSET7/P-BK185F09-7-04.md): step 1 defines $g$ on $\Omega$ by the removable quotient and chooses $\rho>0$ with $D(z_0,\rho)\subseteq\Omega$ and $\abs{g-g(z_0)}<\abs{g(z_0)}/2$ there; the contour radius is $r=\rho/2$, so $g$ is analytic and nonzero on a neighbourhood of the closed disc; the divided identity is stated for $z\ne z_0$; and the final step applies Cauchy's formula to $F=f'(z_0)/g$, analytic there with $F(z_0)=1$. A `solution-written` event dated 2026-12-12 records the repair on the card.
 
 ## 2026-12-12: `P-BLAR-07` inferred the linearity of the rotation from the images of two basis vectors
 
