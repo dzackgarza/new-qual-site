@@ -47,10 +47,6 @@ $$
 :::
 
 ::: {.solution}
-Let
-$$
-\DD=\{z\in\CC:\abs{z}<1\}.
-$$
 
 ::: pf
 
@@ -60,29 +56,16 @@ The function $f$ has only finitely many zeros in $\DD$.
 
 ::: pf-proof
 
-The continuous extension $\widetilde f$ satisfies
-$$
-\abs{\widetilde f(\zeta)}=1
-$$
-for every $\zeta$ on the unit circle. By continuity, for every such
-$\zeta$ there is a neighborhood $U_\zeta$ in $\overline\DD$ on which
-$$
-\abs{\widetilde f}>\frac12.
-$$
-The unit circle is compact, so finitely many of the $U_\zeta$ cover it.
-Consequently there is an $r<1$ such that
-$$
-\abs{f(z)}>\frac12
-$$
-whenever $r<\abs{z}<1$.
+The continuous extension $\widetilde f$ satisfies $\abs{\widetilde f(\zeta)}=1$ for every $\zeta$ on
+the unit circle.  By continuity, for every such $\zeta$ there is a neighborhood $U_\zeta$ in
+$\overline\DD$ on which $\abs{\widetilde f}>\frac12$.  The unit circle is compact, so finitely many of
+the $U_\zeta$ cover it.  Consequently there is an $r<1$ such that $\abs{f(z)}>\frac12$ whenever
+$r<\abs{z}<1$.
 
-Thus every zero of $f$ lies in the compact disk
-$$
-\{z:\abs{z}\leq r\}\subset\DD.
-$$
-Since $f$ is not identically zero, its zeros are isolated. An infinite set
-of zeros in this compact disk would have an accumulation point in $\DD$,
-contradicting the identity theorem. Hence the zero set is finite.
+Thus every zero of $f$ lies in the compact disk $\{z:\abs{z}\leq r\}\subset\DD$.  Since $\abs f=1$ on
+the unit circle, $f$ is not identically zero, so its zeros are isolated.  An infinite set of zeros in
+this compact disk would have an accumulation point in $\DD$, contradicting the identity theorem.  Hence
+the zero set is finite.
 
 :::
 
@@ -90,44 +73,22 @@ contradicting the identity theorem. Hence the zero set is finite.
 
 ::: {.pf-step #s2}
 
-List the zeros of $f$, with multiplicity, as
-$$
-a_1,\ldots,a_n
-$$
-and define
-$$
-B(z)=\prod_{j=1}^n
-\frac{z-a_j}{1-\overline{a_j}z}.
-$$
-Then $B$ is analytic on a neighborhood of $\overline\DD$, has exactly the
-same zeros in $\DD$ as $f$ with the same multiplicities, and
-$$
-\abs{B(\zeta)}=1
-$$
-for every $\abs{\zeta}=1$.
+List the zeros of $f$, with multiplicity, as $a_1,\ldots,a_n$ and define
+$B(z)=\prod_{j=1}^n\frac{z-a_j}{1-\overline{a_j}z}$.  Then $B$ is analytic on a neighborhood of
+$\overline\DD$, has exactly the same zeros in $\DD$ as $f$ with the same multiplicities, and
+$\abs{B(\zeta)}=1$ for every $\abs{\zeta}=1$.
 
 ::: pf-proof
 
-For each $j$, one has $\abs{a_j}<1$, so the denominator
-$$
-1-\overline{a_j}z
-$$
-does not vanish on $\overline\DD$. Hence every factor, and therefore $B$,
-is analytic on a neighborhood of $\overline\DD$.
+For each $j$, one has $\abs{a_j}<1$, so the denominator $1-\overline{a_j}z$ does not vanish on
+$\overline\DD$.  Hence every factor, and therefore $B$, is analytic on a neighborhood of
+$\overline\DD$.
 
-Its numerator shows that the factor indexed by $j$ has a simple zero at
-$a_j$; listing the $a_j$ with multiplicity therefore makes the zero
-multiplicities of $B$ agree with those of $f$.
+Its numerator shows that the factor indexed by $j$ has a simple zero at $a_j$; listing the $a_j$ with
+multiplicity therefore makes the zero multiplicities of $B$ agree with those of $f$.
 
 If $\abs{\zeta}=1$, then
-$$
-\abs{\zeta-a_j}
-=
-\abs{\zeta}\,
-\abs{1-\overline{\zeta}a_j}
-=
-\abs{1-\overline{a_j}\zeta}.
-$$
+$\abs{\zeta-a_j}=\abs{\zeta}\,\abs{1-\overline{\zeta}a_j}=\abs{1-\overline{a_j}\zeta}$.
 Thus every factor has modulus one on the unit circle, and so does $B$.
 
 :::
@@ -136,139 +97,68 @@ Thus every factor has modulus one on the unit circle, and so does $B$.
 
 ::: {.pf-step #s3}
 
-The quotient
-$$
-h(z)=\frac{f(z)}{B(z)}
-$$
-extends to a zero-free analytic function on $\DD$, continuous on
-$\overline\DD$, and satisfies
-$$
-\abs{h(\zeta)}=1
-$$
-for every $\abs{\zeta}=1$. Consequently
-$$
-h\equiv\lambda
-$$
-for some $\lambda\in\CC$ with $\abs{\lambda}=1$.
+The quotient $h(z)=\frac{f(z)}{B(z)}$ extends to a zero-free analytic function on $\DD$, continuous on
+$\overline\DD$, and satisfies $\abs{h(\zeta)}=1$ for every $\abs{\zeta}=1$.  Consequently
+$h\equiv\lambda$ for some $\lambda\in\CC$ with $\abs{\lambda}=1$.
 
 ::: pf-proof
 
-By step [](#s2){.pf-ref}, $f$ and $B$ have the same zeros with the same multiplicities,
-so every apparent singularity of $f/B$ at an $a_j$ is removable. After
-removing them, $h$ is analytic and zero-free on $\DD$. It is continuous on
-$\overline\DD$ because both $f$ and $B$ are continuous there and $B$ is
-nonzero on the unit circle.
+By step [](#s2){.pf-ref}, $f$ and $B$ have the same zeros with the same multiplicities, so every
+apparent singularity of $f/B$ at an $a_j$ is removable.  After removing them, $h$ is analytic and
+zero-free on $\DD$.  It is continuous on $\overline\DD$ because both $f$ and $B$ are continuous there
+and $B$ is nonzero on the unit circle.
 
 For $\abs{\zeta}=1$, the boundary hypotheses on $f$ and step [](#s2){.pf-ref} give
-$$
-\abs{h(\zeta)}
-=
-\frac{\abs{f(\zeta)}}{\abs{B(\zeta)}}
-=
-1.
-$$
-The maximum modulus principle applied on the disk gives
-$$
-\abs{h(z)}\leq1
-$$
-for $z\in\DD$. Since $h$ has no zeros, $1/h$ is analytic on $\DD$ and
-continuous on $\overline\DD$, with boundary modulus one as well. Applying
-the same argument to $1/h$ gives
-$$
-\abs{h(z)}\geq1.
-$$
-Therefore $\abs{h(z)}=1$ throughout $\DD$. By the open mapping theorem,
-$h$ is constant. Write $h\equiv\lambda$; its boundary modulus gives
-$\abs{\lambda}=1$.
+$\abs{h(\zeta)}=\frac{\abs{f(\zeta)}}{\abs{B(\zeta)}}=1$.  The maximum modulus principle applied on
+the disk gives $\abs{h(z)}\leq1$ for $z\in\DD$.  Since $h$ has no zeros, $1/h$ is analytic on $\DD$ and
+continuous on $\overline\DD$, with boundary modulus one as well.  Applying the same argument to $1/h$
+gives $\abs{h(z)}\geq1$.  Therefore $\abs{h(z)}=1$ throughout $\DD$.  By the open mapping theorem, $h$
+is constant.  Write $h\equiv\lambda$; its boundary modulus gives $\abs{\lambda}=1$.
 
 :::
 
 :::
 
-::: {.pf-step #s4}
+::: pf-step
 
 Part (a): $f$ is a rational function.
 
 ::: pf-proof
 
 By step [](#s3){.pf-ref},
-$$
-f(z)
-=
-\lambda B(z)
-=
-\lambda
-\prod_{j=1}^n
-\frac{z-a_j}{1-\overline{a_j}z}.
-$$
-The right-hand side is rational.
+$f(z)=\lambda B(z)=\lambda\prod_{j=1}^n\frac{z-a_j}{1-\overline{a_j}z}$.  The right-hand side is
+rational.
 
 :::
 
 :::
 
-::: {.pf-step #s5}
+::: pf-step
 
-Part (b): if $0$ is the unique zero of $f$, then
-$$
-\boxed{
-f(z)=\lambda z^n
-}
-$$
-for some $n\in\NN$ and some $\lambda\in\CC$ with
-$\abs{\lambda}=1$.
+Part (b): if $0$ is the unique zero of $f$, then $\boxed{f(z)=\lambda z^n}$ for some $n\in\NN$ and
+some $\lambda\in\CC$ with $\abs{\lambda}=1$.
 
 ::: pf-proof
 
-Let $n$ be the multiplicity of the zero at $0$. Then the zero list in step
-[](#s2){.pf-ref} is
-$$
-a_1=\cdots=a_n=0.
-$$
-Hence
-$$
-B(z)
-=
-\prod_{j=1}^n\frac{z}{1}
-=
-z^n.
-$$
-Step [](#s3){.pf-ref} therefore gives
-$$
-f(z)=\lambda z^n,
-\qquad
-\abs{\lambda}=1.
-$$
+Let $n$ be the multiplicity of the zero at $0$.  Then the zero list in step [](#s2){.pf-ref} is
+$a_1=\cdots=a_n=0$.  Hence $B(z)=\prod_{j=1}^n\frac{z}{1}=z^n$.  Step [](#s3){.pf-ref} therefore gives
+$f(z)=\lambda z^n$ with $\abs{\lambda}=1$.
 
 :::
 
 :::
 
-::: {.pf-step #s6}
+::: pf-step
 
 Part (c): in general,
-$$
-\boxed{
-f(z)=\lambda
-\prod_{j=1}^n
-\frac{z-a_j}{1-\overline{a_j}z},
-\qquad
-\abs{\lambda}=1.
-}
-$$
+$\boxed{f(z)=\lambda\prod_{j=1}^n\frac{z-a_j}{1-\overline{a_j}z},\qquad\abs{\lambda}=1}$.
 
 ::: pf-proof
 
-This is exactly the identity $f=\lambda B$ established in step [](#s3){.pf-ref},
-with $B$ defined in step [](#s2){.pf-ref}.
+This is exactly the identity $f=\lambda B$ established in step [](#s3){.pf-ref}, with $B$ defined in
+step [](#s2){.pf-ref}.
 
 :::
-
-:::
-
-::: pf-qed
-
-Steps [](#s4){.pf-ref}, [](#s5){.pf-ref} and [](#s6){.pf-ref} prove parts (a)--(c), respectively.
 
 :::
 
