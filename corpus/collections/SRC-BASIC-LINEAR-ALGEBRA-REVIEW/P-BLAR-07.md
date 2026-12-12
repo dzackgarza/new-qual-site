@@ -14,6 +14,20 @@ audit:
   by: gpt-5.6-sol
   date: 2026-09-14
   note: Checked against Review Problem 7 in the deterministic MinerU Flash extraction assets/attachments/Basic_Linear_Algebra_Review_extracted.md. In part (d), the deterministic source declares a map from R^3 to R^2 but writes the input as T(x,y); the card preserves this mismatch explicitly rather than silently inventing a third argument.
+- event: solution-written
+  by: OpenMath OS (deepseek-v4.1-flash)
+  date: 2026-12-12
+  note: >-
+    Part (c) inferred linearity and the matrix from the images of the two
+    standard basis vectors alone, which determines a linear map but does not
+    show that the rotation, given for every input, is that map. The proof now
+    writes z = x + iy = r e^{i phi} and uses r e^{i(phi + theta)} =
+    e^{i theta} z to obtain T(x,y) = (x cos theta - y sin theta,
+    x sin theta + y cos theta) for every input, which is multiplication by the
+    displayed matrix. The statement and the matrix are unchanged. Recorded in
+    COMPLAINTS.md under QUAL-05; no certificate covers this card, so the
+    correction is a rewrite of the solution rather than a solution-corrected
+    event.
 ---
 
 ::: {.problem}
@@ -29,7 +43,7 @@ Decide which of the following transformations are linear. For those that are, fi
 :::
 
 ::: {.solution}
-The standard ordered bases are used in every matrix representation, and a positive planar rotation is counterclockwise.
+The standard ordered bases are used in every matrix representation, and a positive planar rotation is counterclockwise about the origin.
 
 ::: pf
 
@@ -55,20 +69,14 @@ A linear map must send the zero vector to the zero vector, but here $T(0,0)=(1,2
 In part (c), the rotation is linear, with matrix $\boxed{\begin{bmatrix}\tfrac12&-\tfrac{\sqrt3}{2}\\\tfrac{\sqrt3}{2}&\tfrac12\end{bmatrix}}$.
 
 ::: pf-proof
-Rotation through angle $\theta$ sends the standard basis vectors to
-$$
-e_1\longmapsto(\cos\theta,\sin\theta),
-\qquad
-e_2\longmapsto(-\sin\theta,\cos\theta).
-$$
-These images determine a linear transformation whose standard matrix is
+Write a point of the plane as $z=x+iy=re^{i\varphi}$ with $r=\abs z\ge0$ and $\varphi$ an argument of $z$. A rotation through $\theta$ fixes $0$ and sends $z$ to $re^{i(\varphi+\theta)}=e^{i\theta}z$ by the angle-addition law, so for every input $T(x,y)=e^{i\theta}(x+iy)=(x\cos\theta-y\sin\theta,\ x\sin\theta+y\cos\theta)$. Thus $T$ is multiplication by the real matrix
 $$
 \begin{bmatrix}
 \cos\theta&-\sin\theta\\
 \sin\theta&\cos\theta
-\end{bmatrix}.
+\end{bmatrix},
 $$
-Substituting $\theta=\pi/3$ gives the matrix in the claim.
+which is linear, and substituting $\theta=\pi/3$ gives the matrix in the claim.
 
 :::
 
