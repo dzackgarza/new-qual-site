@@ -37,10 +37,7 @@ Assuming that $\abs{b} < 1$, show that $f(z) = z^{3} + 3z^{2} + bz + b^{2}$ has 
 
 ::: {.pf-step #s1}
 
-On the unit circle,
-$$
-\abs{z^3+bz+b^2}<3.
-$$
+On the unit circle, $\abs{z^3+bz+b^2}<3$.
 
 ::: pf-proof
 
@@ -56,10 +53,7 @@ $$
 1+\abs{b}+\abs{b}^2.
 \end{aligned}
 $$
-Since $\abs{b}<1$,
-$$
-1+\abs{b}+\abs{b}^2<3.
-$$
+Since $\abs{b}<1$, $1+\abs{b}+\abs{b}^2<3$.
 
 :::
 
@@ -67,50 +61,28 @@ $$
 
 ::: {.pf-step #s2}
 
-On the unit circle,
-$$
-\abs{z^3+bz+b^2}
-<
-\abs{3z^2}.
-$$
+On the unit circle, $\abs{z^3+bz+b^2}<\abs{3z^2}$.
 
 ::: pf-proof
 
-By step [](#s1){.pf-ref}, the left-hand side is less than $3$. If $\abs{z}=1$, then
-$$
-\abs{3z^2}=3.
-$$
+By step [](#s1){.pf-ref}, the left-hand side is less than $3$.  If $\abs{z}=1$, then $\abs{3z^2}=3$.
 
 :::
 
 :::
 
-::: {.pf-step #s3}
+::: pf-step
 
-The polynomial
-$$
-f(z)=z^3+3z^2+bz+b^2
-$$
-has exactly two zeros in $\abs{z}<1$, counting multiplicity.
+The polynomial $f(z)=z^3+3z^2+bz+b^2$ has exactly $\boxed{2}$ zeros in $\abs{z}<1$, counting
+multiplicity.
 
 ::: pf-proof
 
-Write
-$$
-f(z)=3z^2+(z^3+bz+b^2).
-$$
-Step [](#s2){.pf-ref} is the strict Rouché inequality on $\abs{z}=1$. Hence $f$ and
-$3z^2$ have the same number of zeros in the unit disk, counting
-multiplicity. The polynomial $3z^2$ has exactly two zeros there, both at
-$z=0$ counted with multiplicity.
+Write $f(z)=3z^2+(z^3+bz+b^2)$.  Step [](#s2){.pf-ref} is the strict Rouché inequality on $\abs{z}=1$.
+Hence $f$ and $3z^2$ have the same number of zeros in the unit disk, counting multiplicity.  The
+polynomial $3z^2$ has exactly two zeros there, both at $z=0$ counted with multiplicity.
 
 :::
-
-:::
-
-::: pf-qed
-
-Step [](#s3){.pf-ref} is the required conclusion.
 
 :::
 
