@@ -39,6 +39,19 @@ Put durable mathematical errata on the owning card and durable policy in CONTRIB
 
 ## Mathematical issues and source questions
 
+## 2026-12-12: Azoff's Blaschke-product exercise is false as printed, and the card now counts multiplicity
+
+- **Object and need:** `P-AZOFF-H07` states Azoff's *Rouché's theorem*, Problem 7: with `|a_k| < 1` and `|b| < 1`, the finite Blaschke product `f` satisfies "`f(z) = b` has `n` solutions in `|z| < 1`". As printed the sentence carries no multiplicity qualifier, and it is false: take `a_1 = a_2 = 0`, so every factor is `phi_k(z) = z` and `f(z) = z^2`; with `b = 0` the equation has the single solution `0`, of multiplicity two.
+
+- **Observed evidence:** `assets/attachments/Azoff Problems by Topic_extracted.md:292`, the printed sentence `Show that $f ( z ) = b$ has n solutions in $| z | < 1$`, and the card's own solution, which establishes the count "counting multiplicity" and therefore does not match the statement as inherited.
+
+- **Impact and owner:** the affected card is `P-AZOFF-H07`; the theorem is true with multiplicity counted, and every step of the proof is correct. The owning object is the card's statement, which now reads "counted with multiplicity" with a dated `source-corrected` event recording the printed text and the change (`QUAL-01`). No repair is owed by the source.
+
+- **Uncertainty:** the printed text was read in the deterministic MinerU extraction the card's own `audit` note cites, not in the PDF; the extraction's line is unambiguous and the counterexample is elementary, so the falsehood does not depend on the reading.
+
+- **Repair:** the statement carries the qualification; no other card in the collection states this exercise. Reading the printed page would only confirm the extraction.
+
+
 ## 2026-12-12: `P-L1KAL` cites Dummit--Foote for the order of a Galois group with no locator
 
 - **Object and need:** `P-L1KAL` proves that a finite Galois extension $L/K$ with group $G$ of order $n$ satisfies $[L:K]=n$, and cites `[@DF04]` for it. Dummit and Foote is keyed in `vocabularies/references.yaml` but its text is not on this machine, so no numbered statement can be checked and no locator can be written.
