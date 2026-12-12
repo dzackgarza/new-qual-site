@@ -2,7 +2,7 @@
 schema: qual/card@1
 id: SRC-AZOFF-PROBLEMS-BY-TOPIC
 kind: collection
-title: 'Azoff Problems by Topic'
+title: 'Azoff problems by topic'
 classification:
   areas: [real-analysis, complex-analysis]
   topics: []
@@ -213,7 +213,3 @@ source:
     - id: P-AZOFF-I10
       comment: Problem 10 (Fall 1998, Problem 5)
 ---
-
-::: {.remark}
-The source contains 89 numbered problems in nine topic blocks.
-:::
