@@ -21,7 +21,7 @@ from pydantic import TypeAdapter
 
 from . import certificates as certificate
 from .emit import _collection_source_links, compile_tikzcd_block
-from .model import FRONT_MATTER, MARKDOWN, Card, CollectionCard, CompilationSource, ExamSource, HomeworkSource, Strict, TextbookSource, discover, load_front_matter, parse_card, parse_cards, split_front_matter, unread_math, validate_fenced_divs
+from .model import FRONT_MATTER, MARKDOWN, Card, CollectionCard, Strict, collection_groups, discover, load_front_matter, parse_card, parse_cards, split_front_matter, unread_math, validate_fenced_divs
 from .pandoc_batch import PandocFailure, PandocServer
 from .publication import PublicationManifest
 from .tex import mark_definienda
@@ -936,12 +936,39 @@ def tree_sources(revision: str) -> dict[Path, str]:
     return sources
 
 
+def _is_collection_header(front: str) -> bool:
+    """Read the parsed discriminator, stopping at ordinary scalar headers.
+
+    Unusual mappings use the same YAML loader. The caller preserves the
+    existing selection of malformed referring headers.
+    """
+    events = yaml.parse(front, Loader=yaml.CSafeLoader)
+    try:
+        next(events)
+        next(events)
+        if isinstance(next(events), yaml.MappingStartEvent):
+            for key in events:
+                if not isinstance(key, yaml.ScalarEvent):
+                    break
+                value = next(events)
+                if not isinstance(value, yaml.ScalarEvent):
+                    break
+                if key.value == "kind":
+                    return value.value == "collection"
+        metadata = yaml.load(front, Loader=yaml.CSafeLoader)
+        return isinstance(metadata, dict) and metadata.get("kind") == "collection"
+    except (yaml.YAMLError, StopIteration):
+        return False
+    finally:
+        events.close()
+
+
 def dangling_references(revision: str) -> list[str]:
     """References at one commit to a card id that no card at that commit carries.
 
     The full build reports the same references (index.validate: relations and collection
     members; emit._manifest_card: guide items; wiki.resolve_links: page links) after Pandoc
-    has read every card. Only the id line is read from most headers; a header with
+    has read every card. Only the id and discriminator are read from ordinary headers; a header with
     references to other cards is validated whole. Link targets are bare card ids
     with an uppercase prefix (for example P-QJ7MD, E-SS1.EX-19, or SRC-UCLA-RA-FALL-2010).
     A card deleted by a merge is caught before the push instead of in the deploy.
@@ -954,7 +981,7 @@ def dangling_references(revision: str) -> list[str]:
             continue
         lines = match["front"].splitlines()
         ids.update(yaml.load(line, Loader=yaml.CSafeLoader)["id"] for line in lines if ID_FIELD.match(line))
-        if "kind: collection" in lines or any(line.startswith("relations:") and line != "relations: []" for line in lines):
+        if "kind: collection" in lines or _is_collection_header(match["front"]) or any(line.startswith("relations:") and line != "relations: []" for line in lines):
             referring.append(path)
     page_stems = {path.stem.lower() for path in sources if path.parts[0] == "wiki"}
     errors: list[str] = []
@@ -966,10 +993,7 @@ def dangling_references(revision: str) -> list[str]:
             continue
         errors.extend(f"{path}: relation target {relation.target!r} has no card" for relation in card.relations if relation.target not in ids)
         if isinstance(card, CollectionCard):
-            source = card.source
-            problems = source.problems if isinstance(source, (ExamSource, HomeworkSource, CompilationSource)) else []
-            sections = source.sections if isinstance(source, (TextbookSource, CompilationSource)) else []
-            errors.extend(f"{path}: lists {entry.id!r}, which has no card" for entry in [*problems, *(entry for section in sections for entry in section.problems)] if entry.id not in ids)
+            errors.extend(f"{path}: lists {entry.id!r}, which has no card" for _, _, entries in collection_groups(card.source) for entry in entries if entry.id not in ids)
     for path, text in sources.items():
         if path.parts[0] == "publications":
             manifest = PublicationManifest.model_validate(yaml.load(text, Loader=yaml.CSafeLoader))
@@ -1128,11 +1152,7 @@ class Corpus:
         collection = self.collection(reference)
         if collection.id in [location.collection.id for location in trail]:
             raise ValueError(f"Collection cycle: {' -> '.join([location.collection.id for location in trail] + [collection.id])}")
-        source = collection.source
-        if isinstance(source, TextbookSource) or isinstance(source, CompilationSource) and source.sections:
-            groups = [(group.name, group.problems) for group in source.sections]
-        else:
-            groups = [("", source.problems)]
+        groups = [(name if name is not None else "", entries) for _, name, entries in collection_groups(collection.source)]
         if section:
             selected = [(name, entries) for name, entries in groups if name == section]
             if len(selected) != 1:
