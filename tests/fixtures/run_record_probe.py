@@ -9,6 +9,7 @@ run of the suite.
 
 from __future__ import annotations
 
+import os
 import time
 
 
@@ -17,4 +18,4 @@ def test_recorded_slowly() -> None:
 
 
 def test_recorded_quickly() -> None:
-    assert True
+    assert os.environ.get("QUALC_RECORD_PROBE_FAIL") != "1"
