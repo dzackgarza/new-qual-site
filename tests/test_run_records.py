@@ -21,6 +21,7 @@ import subprocess
 import sys
 from datetime import UTC, datetime
 from pathlib import Path
+from xml.etree import ElementTree
 
 import pytest
 from conftest import ROOT, fixture_repo, run_qualc
@@ -132,6 +133,69 @@ def test_pytest_run_writes_its_record(
     assert measured is not None
     assert float(measured.group(1)) > 0
 
+
+
+@pytest.mark.parametrize("workers", [0, 2])
+def test_pytest_phase_history_including_failed_setup(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, workers: int,
+) -> None:
+    probe = PROBE.with_name("run_record_phase_probe.py")
+    store = tmp_path / "records"
+    chosen_xml, chosen_json = tmp_path / "report.xml", tmp_path / "report.json"
+    monkeypatch.setenv(runrecord.DIRECTORY_ENV, str(store))
+    environment = {**os.environ, "PYTEST_ADDOPTS": ""}
+    result = subprocess.run(
+        [sys.executable, "-m", "pytest", str(probe), "-q", "-o", "addopts=", "-p", "no:cacheprovider",
+         "-n", str(workers), "--junitxml", str(chosen_xml), "--json-report",
+         "--json-report-file", str(chosen_json)],
+        cwd=ROOT, env=environment, capture_output=True, text=True, check=False,
+    )
+    assert result.returncode == 1, result.stdout + result.stderr
+    found = runrecord.records(runrecord.PYTEST)
+    assert len(found) == 1, found
+    _, record = found[0]
+    assert record["exit_status"] == 1
+    assert record["collected"] == 2
+    assert "tests" not in record
+    for key, chosen in (("junit_xml", chosen_xml), ("pytest_json", chosen_json)):
+        snapshot = store / record["artifacts"][key]
+        assert snapshot != chosen
+        assert snapshot.read_bytes() == chosen.read_bytes()
+
+    junit = ElementTree.parse(chosen_xml)
+    assert len(junit.findall(".//error")) == 1
+    assert not junit.findall(".//failure")
+    report = json.loads(chosen_json.read_text())
+    assert report["exitcode"] == 1
+    assert report["summary"]["passed"] == report["summary"]["error"] == 1
+    cases = {case["nodeid"]: case for case in report["tests"]}
+    prefix = f"{probe.relative_to(ROOT)}::"
+    assert set(cases) == {prefix + "test_complete_phases", prefix + "test_failed_setup"}
+    complete = cases[prefix + "test_complete_phases"]
+    failed = cases[prefix + "test_failed_setup"]
+    assert all(complete[phase]["outcome"] == "passed" for phase in ("setup", "call", "teardown"))
+    assert complete["setup"]["duration"] >= 0.025
+    assert complete["call"]["duration"] >= 0.08
+    assert complete["teardown"]["duration"] >= 0.16
+    assert len({f"{complete[phase]['duration']:.3f}" for phase in ("setup", "call", "teardown")}) == 3
+    assert failed["setup"]["outcome"] == "failed"
+    assert failed["teardown"]["outcome"] == "passed"
+    assert "call" not in failed
+
+    history = subprocess.run(
+        [sys.executable, "-m", "qualc.runrecord", "--tool", "pytest", "--latest"],
+        cwd=ROOT, env=environment, capture_output=True, text=True, check=False,
+    )
+    assert history.returncode == 0, history.stdout + history.stderr
+    assert not history.stderr, history.stderr
+    expected = sorted(
+        (f"{case[phase]['duration']:.3f}", phase, nodeid)
+        for nodeid, case in cases.items()
+        for phase in ("setup", "call", "teardown") if phase in case
+    )
+    shown = sorted(re.findall(r"^\s+(\d+\.\d{3})s\s+(setup|call|teardown)\s+([^\n]+)$", history.stdout, re.MULTILINE))
+    assert len(expected) == 5
+    assert shown == expected, history.stdout
 
 
 def test_timing_history_survives_reused_paths_and_relocation(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
