@@ -258,6 +258,10 @@
     "\\widehat{#1}",
     1
   ],
+  "\\fps": [
+    "{\\unicode{x27E6} #1 \\unicode{x27E7}}",
+    1
+  ],
   "\\gal": "{ \\operatorname{Gal}}",
   "\\generators": [
     "\\left\\langle{#1}\\right\\rangle",
