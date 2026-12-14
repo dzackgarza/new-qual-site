@@ -2330,8 +2330,8 @@ def _set_tab_titles(pandoc: PandocServer, metas: list[dict], preamble: str) -> N
         meta["tab_title"] = tab_title
 
 
-def mathjax_header(macros: dict) -> str:
-    mathjax_macros: dict[str, object] = {}
+def mathjax_header(macros: dict, paired_delimiters: dict) -> str:
+    mathjax_macros: dict[str, str | list[str | int]] = {}
     for tex_name, definition in macros.items():
         if not isinstance(tex_name, str):
             raise TypeError(f"invalid TeX macro name type: {type(tex_name).__name__}")
@@ -2348,6 +2348,18 @@ def mathjax_header(macros: dict) -> str:
             mathjax_macros[name] = [body, argument_count]
         else:
             mathjax_macros[name] = [body, argument_count, default]
+    mathjax_pairs: dict[str, list[str]] = {}
+    for tex_name, endpoints in paired_delimiters.items():
+        if not isinstance(tex_name, str):
+            raise TypeError(f"invalid TeX macro name type: {type(tex_name).__name__}")
+        if not tex_name.startswith("\\") or tex_name == "\\":
+            raise ValueError(f"invalid TeX macro name: {tex_name!r}")
+        name = tex_name[1:]
+        if name in mathjax_macros or name in mathjax_pairs:
+            raise ValueError(f"duplicate MathJax macro name: {name}")
+        if not isinstance(endpoints, list) or len(endpoints) != 2 or not all(isinstance(endpoint, str) for endpoint in endpoints):
+            raise TypeError(f"invalid paired delimiters for {tex_name!r}")
+        mathjax_pairs[name] = endpoints
     return (
         "<script>\n(function () {\n"
         "  var ENV = /\\\\begin\\{(align|aligned|array|cases|matrix|gather|split|"
@@ -2360,7 +2372,8 @@ def mathjax_header(macros: dict) -> str:
         "  }\n"
         "  window.MathJax = {\n"
         "    tex: { macros: " + json.dumps(mathjax_macros) + ", "
-        "inlineMath: [['$','$'],['\\\\(','\\\\)']] },\n"
+        "inlineMath: [['$','$'],['\\\\(','\\\\)']], "
+        "mathtools: { pairedDelimiters: " + json.dumps(mathjax_pairs) + " } },\n"
         "    chtml: { scale: 0.95, matchFontHeight: true },\n"
         "    options: { renderActions: { wrapAligned: [15,\n"
         "      function (doc) { for (var m of doc.math) { wrap(m); } },\n"
@@ -2416,6 +2429,7 @@ def project(
     publications: Path,
     site: Path,
     macros: dict,
+    paired_delimiters: dict,
     wiki_pages: list[WikiPage] | None = None,
 ) -> None:
     if out.exists():
@@ -2429,7 +2443,7 @@ def project(
     site_root = out / "_site"
     site_root.mkdir()
     con = sqlite3.connect(db)
-    mathjax = mathjax_header(macros)
+    mathjax = mathjax_header(macros, paired_delimiters)
     preamble = tex_preamble(macros)
 
     (out / "_quarto.yml").write_text(yaml.safe_dump(QUARTO_YML, sort_keys=False))

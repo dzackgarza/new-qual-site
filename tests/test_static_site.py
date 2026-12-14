@@ -39,7 +39,7 @@ def _mathjax_macros(header: str) -> dict[str, str]:
 
 
 def test_mathjax_macro_names_omit_the_tex_escape() -> None:
-    header = mathjax_header({r"\DD": r"\mathbb{D}", r"\inner": r"\langle #1,#2\rangle"})
+    header = mathjax_header({r"\DD": r"\mathbb{D}", r"\inner": r"\langle #1,#2\rangle"}, {})
 
     macros = _mathjax_macros(header)
     assert macros["DD"] == r"\mathbb{D}"

@@ -37,21 +37,16 @@ import yaml
 from qualc.model import split_front_matter
 from qualc.tex import checkable_tex, mathjax_commands
 
-# Metadata the site renders on the page. `model.typeset_dashes` documents that
-# titles and prompts are written in Markdown and preserves their `$...$` spans,
-# and the slogan badge goes through the same function, so mathematics in these
-# three fields reaches the reader and an undefined macro there is red source.
-# Every other front-matter field -- audit notes, ids, classifications,
-# provenance -- never reaches a reader.
 RENDERED_FIELDS = ("title", "slogan", "prompts")
 
 CONTROL_WORD = re.compile(r"(?<!\\)\\([A-Za-z]+)")
 
 
 def known_words(root: Path) -> frozenset[str]:
-    preamble = root / "vocabularies" / "macros.json"
-    macros = json.loads(preamble.read_text(encoding="utf-8")) if preamble.exists() else {}
-    names = {name.removeprefix("\\") for name in macros}
+    vocabulary = root / "vocabularies"
+    macros = json.loads((vocabulary / "macros.json").read_text(encoding="utf-8"))
+    paired_delimiters = json.loads((vocabulary / "paired-delimiters.json").read_text(encoding="utf-8"))
+    names = {name.removeprefix("\\") for name in (*macros, *paired_delimiters)}
     names |= set(mathjax_commands())
     return frozenset(names)
 
