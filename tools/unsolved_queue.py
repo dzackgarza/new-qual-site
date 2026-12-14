@@ -11,13 +11,13 @@ hand-edited. Issue #2 is what empties it.
 from __future__ import annotations
 
 import argparse
-import io
 import re
 import subprocess
 from pathlib import Path
 
 from pydantic import TypeAdapter
 from qualc import index
+from qualc.git_objects import batch_blobs, tree_entries
 from qualc.model import Card, ParsedCard, discover, parse_cards_with, split_front_matter
 from qualc.pandoc_batch import PandocServer
 from qualc.unsolved import render, render_entries, unsolved
@@ -58,44 +58,16 @@ def incremental_from_range(root: Path, base: str) -> str:
         check=True,
         capture_output=True,
     )
-    tree = subprocess.run(
-        ["git", "ls-tree", "-rz", "HEAD", "--", "corpus"],
-        cwd=root,
-        check=True,
-        capture_output=True,
-    )
-    cards: list[tuple[bytes, Path]] = []
-    for record in tree.stdout.split(b"\0"):
-        if not record:
-            continue
-        metadata, name = record.split(b"\t", 1)
-        _mode, kind, object_id = metadata.split()
-        path = Path(name.decode("utf-8"))
-        if kind == b"blob" and path.suffix == ".md":
-            cards.append((object_id, path))
+    cards = [
+        entry for entry in tree_entries(root, "HEAD", ("corpus",))
+        if entry.kind == b"blob" and entry.path.suffix == ".md"
+    ]
     if not cards:
         raise FileNotFoundError("committed corpus has no card files")
-    snapshot = subprocess.run(
-        ["git", "cat-file", "--batch"],
-        input=b"".join(object_id + b"\n" for object_id, _path in cards),
-        cwd=root,
-        check=True,
-        capture_output=True,
-    )
     entries: dict[str, str] = {}
     card_paths: dict[str, Path] = {}
-    blobs = io.BytesIO(snapshot.stdout)
-    for object_id, path in cards:
-        actual_id, kind, size = blobs.readline().split()
-        assert (actual_id, kind) == (object_id, b"blob"), (
-            "Unexpected Git blob response",
-            path,
-            actual_id,
-            kind,
-        )
-        text = blobs.read(int(size)).decode("utf-8")
-        assert blobs.read(1) == b"\n", ("Missing Git blob separator", path)
-        entry = queue_entry_from_text(text, path, card_paths)
+    for path, data in batch_blobs(root, cards):
+        entry = queue_entry_from_text(data.decode("utf-8"), path, card_paths)
         if entry is not None:
             entries[entry[0]] = entry[1]
     return render_entries(entries.items())

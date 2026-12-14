@@ -31,16 +31,13 @@ from collections.abc import Iterable
 from dataclasses import dataclass
 from pathlib import Path
 
+from qualc.git_objects import read_text
+
 REPO = Path(__file__).resolve().parent.parent
 PROBLEM_BLOCK = re.compile(r"(?ms)^:::\s*(?:problem|exercise|\{\.(?:problem|exercise)\})\s*$\n(.*?)^:::\s*$")
 DOLLAR_MATH = re.compile(r"\$\$.*?\$\$|(?<!\\)\$(?:\\.|[^$])*?(?<!\\)\$", re.S)
 CARD_ID = re.compile(r"(?m)^id:\s*([^\s]+)\s*$")
 MINERU_SPACED = re.compile(r"(?:[\^_]|\\[A-Za-z]+\*?) \{ ")
-
-# The original extraction audit used Unicode's ``Sm`` (Symbol, Math) category,
-# restricted to non-ASCII glyphs.  That criterion is intentionally narrower than
-# "all non-ASCII": Greek letters, curly quotes, accented names, and ordinary prose
-# are not findings unless a mathematical-symbol glyph is also present.
 
 
 @dataclass(frozen=True)
@@ -129,8 +126,8 @@ def _changed_paths(root: Path, base: str) -> list[Path]:
     return [Path(line) for line in result.stdout.splitlines() if line.endswith(".md")]
 
 
-def _git_text(root: Path, spec: str) -> str | None:
-    result = subprocess.run(["git", "show", spec], cwd=root, text=True, capture_output=True)
+def _git_text(root: Path, revision: str, path: Path) -> str | None:
+    result = read_text(root, revision, path, stderr=subprocess.PIPE)
     return result.stdout if result.returncode == 0 else None
 
 
@@ -138,12 +135,12 @@ def range_gate(root: Path, base: str) -> int:
     """Reject pushed cards that introduce or increase extraction findings since ``base``."""
     failures: list[str] = []
     for path in _changed_paths(root, base):
-        pushed_text = _git_text(root, f"HEAD:{path.as_posix()}")
+        pushed_text = _git_text(root, "HEAD", path)
         if pushed_text is None:
             continue
         pushed = finding_for_text(path, pushed_text)
         pushed_count = pushed.occurrences if pushed else 0
-        base_text = _git_text(root, f"{base}:{path.as_posix()}")
+        base_text = _git_text(root, base, path)
         previous = finding_for_text(path, base_text) if base_text is not None else None
         previous_count = previous.occurrences if previous else 0
         if pushed_count > previous_count:
