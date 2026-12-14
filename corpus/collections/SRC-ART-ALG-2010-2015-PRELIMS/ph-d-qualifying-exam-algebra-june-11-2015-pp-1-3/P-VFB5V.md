@@ -37,8 +37,7 @@ Let $p$ be prime, $n$ be a positive integer, $f(X) = X^{p^n} - X + 1$, and $K$ b
 :::
 
 ::: {.solution}
-We will prove that the two cases in part (d) are exactly the
-irreducible cases.
+The polynomial is irreducible exactly when $n=1$ or $n=p=2$.
 
 ::: pf
 
@@ -52,7 +51,7 @@ $X^{p^m}-X$ form a field with $p^m$ elements.
 The polynomial splits in the algebraically closed field $K$,
 and its derivative is $-1$, so its $p^m$ roots are distinct.
 In characteristic $p$, the binomial theorem and iteration give
-$(u+v)^{p^m}=u^{p^m}+v^{p^m}$. The fixed elements of the map
+$\qty{u+v}^{p^m}=u^{p^m}+v^{p^m}$. The fixed elements of the map
 $u\mapsto u^{p^m}$ are therefore closed under addition and
 subtraction, and also under multiplication and nonzero inversion.
 They contain $0,1$, so they form a field with exactly $p^m$
@@ -64,24 +63,21 @@ a finite-dimensional vector space over $\FF_p$.
 
 :::
 
-::: {.pf-step #s2}
+::: {.pf-step}
 
 The two assertions in part (a) hold.
 
 ::: pf-proof
 
-Write $q=p^n$. Since $f(\alpha)=0$, we have
+Write $q=p^n$. Since $f\qty{\alpha}=0$, we have
 $\alpha^q=\alpha-1$. For $a\in\FF_q$, step [](#s1){.pf-ref} gives
-$a^q=a$. Therefore
-$$
-f(\alpha+a)=\alpha^q+a^q-\alpha-a+1=0.
-$$
+$a^q=a$. Therefore $f\qty{\alpha+a}=\alpha^q+a^q-\alpha-a+1=0$.
 Put $\beta=\alpha^p-\alpha+1$. Taking $q$th powers gives
 $$
 \begin{aligned}
 \beta^q
-&=(\alpha^q)^p-\alpha^q+1\\
-&=(\alpha-1)^p-(\alpha-1)+1\\
+&=\qty{\alpha^q}^p-\alpha^q+1\\
+&=\qty{\alpha-1}^p-\qty{\alpha-1}+1\\
 &=\alpha^p-\alpha+1=\beta.
 \end{aligned}
 $$
@@ -97,12 +93,7 @@ Every root of $f$ lies in $\FF_{p^{np}}$.
 
 ::: pf-proof
 
-Starting with $\alpha^{p^n}=\alpha-1$, induction on $j\geq1$
-gives
-$$
-\alpha^{p^{jn}}=\alpha-j,
-$$
-where the integer $j$ is viewed in the prime field. Indeed,
+Starting with $\alpha^{p^n}=\alpha-1$, induction on $j\geq1$ gives $\alpha^{p^{jn}}=\alpha-j$, where the integer $j$ is viewed in the prime field. Indeed,
 raising the equality to the $p^n$th power subtracts one more,
 because every element of the prime field is fixed by Frobenius.
 At $j=p$ we obtain $\alpha^{p^{np}}=\alpha$, proving the claim.
@@ -119,7 +110,7 @@ proving part (b).
 ::: pf-proof
 
 Let $\alpha$ be any root. With $n=1$, step [](#s3){.pf-ref} puts
-$\FF_p(\alpha)$ inside $\FF_{p^p}$.
+$\FF_p\qty{\alpha}$ inside $\FF_{p^p}$.
 Its degree $d$ over $\FF_p$ divides $p$ by the tower law,
 so $d=1$ or $p$. But $a^p-a+1=1$ for every $a\in\FF_p$,
 so $\alpha\notin\FF_p$ and $d\ne1$.
@@ -139,12 +130,12 @@ proving part (c).
 
 It takes value $1$ at both $0$ and $1$, so it has no linear factor.
 The only monic irreducible quadratic over $\FF_2$ is
-$q(X)=X^2+X+1$: a monic quadratic $X^2+aX+b$ without a root
+$q\qty{X}=X^2+X+1$: a monic quadratic $X^2+aX+b$ without a root
 at zero must have $b=1$, and absence of a root at one then
 forces $a=1$.
 
 Modulo $q$, the residue class $x$ satisfies $x^2=x+1$ and
-$x^4=(x+1)^2=x^2+1=x$. Consequently $x^4+x+1=1$, so
+$x^4=\qty{x+1}^2=x^2+1=x$. Consequently $x^4+x+1=1$, so
 $q$ does not divide the polynomial. Any reducible quartic
 without a linear factor is a product of two irreducible
 quadratics. The only possible quadratic factor has just been
@@ -154,18 +145,15 @@ excluded, so the quartic is irreducible.
 
 :::
 
-::: {.pf-step #s6}
+::: {.pf-step}
 
 No other cases are irreducible, proving part (d).
 
 ::: pf-proof
 
 If $f$ is irreducible and $\alpha$ is a root, then
-$[\FF_p(\alpha):\FF_p]=\deg f=p^n$.
-Step [](#s3){.pf-ref} and the tower law imply
-$$
-p^n\mid np,\qquad\text{hence }p^{n-1}\mid n.
-$$
+$\bqty{\FF_p\qty{\alpha}:\FF_p}=\deg f=p^n$.
+Step [](#s3){.pf-ref} and the tower law imply $p^n\mid np$, hence $p^{n-1}\mid n$.
 For $n\geq3$, the inequality $2^{n-1}>n$ holds: it is true
 at $n=3$, and doubling the left side preserves strict inequality
 at the next integer since $2n\geq n+1$.
@@ -176,13 +164,6 @@ Steps [](#s4){.pf-ref} and [](#s5){.pf-ref} establish irreducibility in both sur
 cases, completing every part.
 
 :::
-
-:::
-
-::: pf-qed
-
-Step [](#s2){.pf-ref} proves part (a), step [](#s4){.pf-ref} proves part (b), step [](#s5){.pf-ref} proves
-part (c), and step [](#s6){.pf-ref} proves part (d).
 
 :::
 

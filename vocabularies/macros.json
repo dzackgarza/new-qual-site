@@ -127,6 +127,10 @@
   "\\bigast": "\\mathop{\\Large\\ast}",
   "\\bigo": "{ \\mathsf{O}}",
   "\\blockseparator": "\\vert",
+  "\\bqty": [
+    "\\left[ #1 \\right]",
+    1
+  ],
   "\\cardinality": [
     "{\\left\\lvert {#1} \\right\\rvert}",
     1
