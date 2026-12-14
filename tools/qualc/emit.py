@@ -1874,7 +1874,8 @@ def index_page(
         select
           (select count(*) from cards where kind='problem') as asked,
           (select count(*) from exam_sources) as sittings,
-          (select count(distinct institution) from source_institutions) as institutions
+          (select count(distinct institution) from source_institutions
+             where id in (select id from exam_sources)) as institutions
         """,
     )[0]
     intro = (
