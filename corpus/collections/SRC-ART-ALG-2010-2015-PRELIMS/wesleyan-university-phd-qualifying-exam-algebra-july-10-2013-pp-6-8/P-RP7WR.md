@@ -41,31 +41,31 @@ the finite cyclic groups occur, including the trivial group.
 
 ::: pf
 
-::: {.pf-step #s1}
+::: {.pf-step}
 
-Every finite group embeds in the automorphism group of
+(a) Every finite group embeds in the automorphism group of
 a field.
 
 ::: pf-proof
 
 Given a finite group $G$, take algebraically independent
 indeterminates $X_h$ indexed by $h\in G$, and put
-$F=\QQ(X_h:h\in G)$. For $g\in G$, the permutation
+$F=\QQ\qty{X_h:h\in G}$. For $g\in G$, the permutation
 of the indeterminates given by
 $$
-\sigma_g(X_h)=X_{gh}
+\sigma_g\qty{X_h}=X_{gh}
 $$
 extends to a polynomial-ring automorphism fixing $\QQ$,
 with inverse $\sigma_{g^{-1}}$. It extends further to the
-fraction field by $\sigma_g(A/B)=\sigma_g(A)/\sigma_g(B)$:
+fraction field by $\sigma_g\qty{A/B}=\sigma_g\qty{A}/\sigma_g\qty{B}$:
 the denominator remains nonzero, and equal fractions remain
 equal after applying a ring automorphism.
 
 On every variable one has
-$\sigma_g\sigma_k(X_h)=X_{gkh}=\sigma_{gk}(X_h)$.
+$\sigma_g\sigma_k\qty{X_h}=X_{gkh}=\sigma_{gk}\qty{X_h}$.
 Thus $g\mapsto\sigma_g$ is a homomorphism to
-$\operatorname{Aut}(F)$. If $g\ne1$, then
-$\sigma_g(X_1)=X_g\ne X_1$, so it is not the identity.
+$\Aut\qty{F}$. If $g\ne1$, then
+$\sigma_g\qty{X_1}=X_g\ne X_1$, so it is not the identity.
 This proves injectivity and realizes $G$ as a subgroup.
 
 :::
@@ -74,7 +74,7 @@ This proves injectivity and realizes $G$ as a subgroup.
 
 ::: {.pf-step #s2}
 
-The full automorphism group of any finite field is cyclic.
+(b) The full automorphism group of any finite field is cyclic.
 
 ::: pf-proof
 
@@ -82,10 +82,10 @@ Let $F$ be finite. Its characteristic is a prime $p$: the
 additive order of $1$ is finite and exceeds one, and a
 composite order would give zero divisors by factoring it.
 The prime subfield is therefore $\FF_p$. If
-$[F:\FF_p]=n$, then counting coordinates in a basis
+$\bqty{F:\FF_p}=n$, then counting coordinates in a basis
 gives $\cardinality{F}=p^n$, with $n\geq1$.
 
-The Frobenius map $\varphi(a)=a^p$ is a field homomorphism:
+The Frobenius map $\varphi\qty{a}=a^p$ is a field homomorphism:
 the binomial theorem in characteristic $p$ gives additivity,
 and multiplication is preserved. It is injective and hence
 surjective on the finite field, so is an automorphism.
@@ -107,16 +107,16 @@ most $d$ choices. Multiplying these bounds along the tower
 gives at most the total degree $n$.
 
 The $n$ powers of $\varphi$ are already distinct automorphisms,
-so they exhaust $\operatorname{Aut}(F)$. It is therefore
+so they exhaust $\Aut\qty{F}$. It is therefore
 $\langle\varphi\rangle\cong C_n$.
 
 :::
 
 :::
 
-::: {.pf-step #s3}
+::: {.pf-step}
 
-Exactly the finite cyclic groups are realized in part (b).
+(b) Exactly the finite cyclic groups are realized.
 
 ::: pf-proof
 
@@ -128,22 +128,16 @@ derivative $-1$, so it has exactly $p^n$ distinct roots there.
 Their set $F_n$ is a field: it contains $0,1$, and for
 roots $a,b$,
 $$
-(a-b)^{p^n}=a-b,\qquad (ab)^{p^n}=ab,
-\qquad (a^{-1})^{p^n}=a^{-1}\quad(a\ne0).
+\qty{a-b}^{p^n}=a-b,\qquad \qty{ab}^{p^n}=ab,
+\qquad \qty{a^{-1}}^{p^n}=a^{-1}\quad\qty{a\ne0}.
 $$
 The first identity follows by iterating the characteristic-$p$
 binomial identity, and the other two by multiplicativity.
 Thus $F_n$ is a field of cardinality $p^n$. Step [](#s2){.pf-ref} gives
-$\operatorname{Aut}(F_n)\cong C_n$, realizing the prescribed
+$\Aut\qty{F_n}\cong C_n$, realizing the prescribed
 cyclic group. For $n=1$ the group is trivial.
 
 :::
-
-:::
-
-::: pf-qed
-
-Step [](#s1){.pf-ref} proves part (a), and steps [](#s2){.pf-ref} and [](#s3){.pf-ref} prove part (b).
 
 :::
 
