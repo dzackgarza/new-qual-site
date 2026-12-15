@@ -305,6 +305,10 @@
   ],
   "\\intersect": "\\cap",
   "\\into": "\\to",
+  "\\intvl": [
+    "\\left[ #1 \\right]",
+    1
+  ],
   "\\inverseof": [
     "{ {#1}^{-1} }",
     1
