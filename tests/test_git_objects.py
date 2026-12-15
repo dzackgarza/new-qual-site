@@ -103,3 +103,24 @@ def test_single_read_uses_git_selected_temporary_index(repo: Path) -> None:
     assert result.returncode == 0
     with chdir(repo):
         assert version_source(path, "index") == "ordinary index"
+
+
+def test_single_blob_preserves_committed_and_staged_raw_bytes(repo: Path) -> None:
+    from qualc.git_objects import read_blob
+
+    path = Path("card.md")
+    committed = b"first\r\nsecond\r\n"
+    staged = b"staged\r\nthird\r"
+    (repo / ".gitattributes").write_text("*.md -text\n")
+    (repo / path).write_bytes(committed)
+    git(repo, "add", ".")
+    git(repo, "-c", "core.hooksPath=/dev/null", "commit", "-qm", "CRLF blob")
+    (repo / path).write_bytes(staged)
+    git(repo, "add", path)
+    (repo / path).write_bytes(b"dirty")
+    assert read_blob(repo, "HEAD", path).stdout == git(repo, "cat-file", "blob", "HEAD:card.md") == committed
+    assert read_blob(repo, None, path).stdout == git(repo, "cat-file", "blob", ":card.md") == staged
+    assert dict(batch_blobs(repo, tree_entries(repo, "HEAD", [path])))[path] == committed
+    with chdir(repo):
+        assert version_source(path, "HEAD") == "first\nsecond\n"
+        assert version_source(path, "index") == "staged\nthird\n"

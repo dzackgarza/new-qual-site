@@ -147,3 +147,22 @@ def test_push_gate_allows_a_range_that_repairs_a_legacy_finding(tmp_path: Path) 
     git(repo, "commit", "-q", "--no-verify", "-am", "content")
 
     assert run_detector(repo, "--range-gate", base).returncode == 0
+
+
+def test_push_gate_checks_literal_unicode_path(tmp_path: Path) -> None:
+    repo, path = init_repo(tmp_path, r"Let $x\in A$.")
+    base = git(repo, "rev-parse", "HEAD").stdout.strip()
+    git(repo, "config", "core.quotePath", "true")
+    renamed = path.with_name("café.md")
+    path.rename(renamed)
+    renamed.write_text(card("Let x∈A."))
+    git(repo, "add", ".")
+    git(repo, "commit", "-q", "--no-verify", "-m", "Unicode path regression")
+
+    result = run_detector(repo, "--range-gate", base)
+
+    assert result.returncode == 1, result.stdout + result.stderr
+    assert "café.md: extraction findings 0 -> 1" in result.stderr
+    renamed.write_text(card(r"Let $x\in A$."))
+    git(repo, "commit", "-q", "--no-verify", "-am", "repair")
+    assert run_detector(repo, "--range-gate", base).returncode == 0
