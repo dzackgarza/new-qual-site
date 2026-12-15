@@ -35,23 +35,14 @@ Prove that the sequence $(f \circ g_n)$ of composite functions is also uniformly
 
 ::: {.solution}
 
-No retained solution set covers this problem: the collection's provenance is the problem compilation alone, so the argument is the card's own.
-Let
-$$
-g_n\longrightarrow g
-$$
-uniformly on $\RR$.
+Let $g_n\longrightarrow g$ uniformly on $\RR$.
 
 ::: pf
 
 ::: {.pf-step #s1}
 
 For every $\varepsilon>0$ there exists $\delta>0$ such that
-$$
-\abs{u-v}<\delta
-\quad\Longrightarrow\quad
-\abs{f(u)-f(v)}<\varepsilon
-$$
+$\abs{u-v}<\delta\Longrightarrow\abs{f\qty{u}-f\qty{v}}<\varepsilon$
 for all $u,v\in\RR$.
 
 ::: pf-proof
@@ -65,11 +56,7 @@ This is exactly the uniform continuity of $f$.
 ::: {.pf-step #s2}
 
 For the $\delta$ from step [](#s1){.pf-ref}, there exists $N$ such that
-$$
-n\geq N
-\quad\Longrightarrow\quad
-\abs{g_n(x)-g(x)}<\delta
-$$
+$n\geq N\Longrightarrow\abs{g_n\qty{x}-g\qty{x}}<\delta$
 for every $x\in\RR$.
 
 ::: pf-proof
@@ -84,55 +71,27 @@ the positive number $\delta$ gives such an $N$.
 ::: {.pf-step #s3}
 
 For every $n\geq N$ and every $x\in\RR$,
-$$
-\abs{f(g_n(x))-f(g(x))}<\varepsilon.
-$$
+$\abs{f\qty{g_n\qty{x}}-f\qty{g\qty{x}}}<\varepsilon$.
 
 ::: pf-proof
 
-Fix $n\geq N$ and $x\in\RR$. By step [](#s2){.pf-ref},
-$$
-\abs{g_n(x)-g(x)}<\delta.
-$$
-Applying step [](#s1){.pf-ref} with
-$$
-u=g_n(x),
-\qquad
-v=g(x)
-$$
-gives
-$$
-\abs{f(g_n(x))-f(g(x))}<\varepsilon.
-$$
-This is the claimed estimate.
+Fix $n\geq N$ and $x\in\RR$. By step [](#s2){.pf-ref}, $\abs{g_n\qty{x}-g\qty{x}}<\delta$. Applying step [](#s1){.pf-ref} with $u=g_n\qty{x}$ and $v=g\qty{x}$ gives $\abs{f\qty{g_n\qty{x}}-f\qty{g\qty{x}}}<\varepsilon$. This is the claimed estimate.
 
 :::
 
 :::
 
-::: {.pf-step #s4}
+::: {.pf-step}
 
-The sequence $(f\circ g_n)$ converges uniformly to $f\circ g$.
+The sequence $\qty{f\circ g_n}$ converges uniformly to $f\circ g$.
 
 ::: pf-proof
 
 Step [](#s3){.pf-ref} gives, for every $\varepsilon>0$, an $N$ such that
-$$
-n\geq N
-\quad\Longrightarrow\quad
-\abs{(f\circ g_n)(x)-(f\circ g)(x)}
-<
-\varepsilon
-$$
+$n\geq N\Longrightarrow\abs{\qty{f\circ g_n}\qty{x}-\qty{f\circ g}\qty{x}}<\varepsilon$
 for every $x\in\RR$. This is uniform convergence.
 
 :::
-
-:::
-
-::: pf-qed
-
-Step [](#s4){.pf-ref} proves the required uniform convergence.
 
 :::
 
