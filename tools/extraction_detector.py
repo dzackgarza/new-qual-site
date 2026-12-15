@@ -117,13 +117,12 @@ def render(findings: list[Finding]) -> str:
     return "\n".join(lines)
 
 
-def _git(root: Path, *args: str) -> subprocess.CompletedProcess[str]:
-    return subprocess.run(["git", *args], cwd=root, text=True, capture_output=True, check=True)
-
-
 def _changed_paths(root: Path, base: str) -> list[Path]:
-    result = _git(root, "diff", "--name-only", "--diff-filter=ACMR", base, "HEAD", "--", "corpus/collections")
-    return [Path(line) for line in result.stdout.splitlines() if line.endswith(".md")]
+    result = subprocess.run(
+        ["git", "diff", "--name-only", "-z", "--diff-filter=ACMR", base, "HEAD", "--", "corpus/collections"],
+        cwd=root, capture_output=True, check=True,
+    )
+    return [Path(name.decode("utf-8")) for name in result.stdout.split(b"\0") if name.endswith(b".md")]
 
 
 def _git_text(root: Path, revision: str, path: Path) -> str | None:

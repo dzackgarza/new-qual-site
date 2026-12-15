@@ -54,10 +54,24 @@ def batch_blobs(root: Path, entries: Sequence[TreeEntry]) -> Iterator[tuple[Path
         raise ValueError("Unexpected trailing Git blob response")
 
 
-def read_text(root: Path, revision: str | None, path: Path, *, stderr: int | None = None) -> subprocess.CompletedProcess[str]:
-    """Read a tree path, or the currently selected index when revision is None."""
+def read_blob(root: Path, revision: str | None, path: Path, *, stderr: int | None = None) -> subprocess.CompletedProcess[bytes]:
+    """Read exact tree or selected-index object bytes without newline translation."""
     spec = f"{'' if revision is None else revision}:{path.as_posix()}"
     return subprocess.run(
         ["git", "show", spec], cwd=root, stdout=subprocess.PIPE,
-        stderr=stderr, text=True, encoding="utf-8",
+        stderr=stderr,
+    )
+
+
+def _normalized_text(data: bytes) -> str:
+    with io.TextIOWrapper(io.BytesIO(data), encoding="utf-8") as stream:
+        return stream.read()
+
+
+def read_text(root: Path, revision: str | None, path: Path, *, stderr: int | None = None) -> subprocess.CompletedProcess[str]:
+    """Project the raw object into the existing callers' universal-newline text."""
+    result = read_blob(root, revision, path, stderr=stderr)
+    return subprocess.CompletedProcess(
+        result.args, result.returncode, _normalized_text(result.stdout),
+        _normalized_text(result.stderr) if result.stderr is not None else None,
     )

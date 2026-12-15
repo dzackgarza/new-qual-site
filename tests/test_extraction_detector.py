@@ -163,6 +163,15 @@ def test_push_gate_checks_literal_unicode_path(tmp_path: Path) -> None:
 
     assert result.returncode == 1, result.stdout + result.stderr
     assert "café.md: extraction findings 0 -> 1" in result.stderr
+
+    from extraction_detector import _changed_paths
+
+    native = subprocess.run(
+        ["git", "diff", "--name-only", "-z", "--diff-filter=ACMR", base, "HEAD", "--", "corpus/collections"],
+        cwd=repo, capture_output=True, check=True,
+    ).stdout
+    assert native == renamed.relative_to(repo).as_posix().encode("utf-8") + b"\0"
+    assert _changed_paths(repo, base) == [renamed.relative_to(repo)]
     renamed.write_text(card(r"Let $x\in A$."))
     git(repo, "commit", "-q", "--no-verify", "-am", "repair")
     assert run_detector(repo, "--range-gate", base).returncode == 0
