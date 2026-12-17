@@ -2,7 +2,7 @@
 schema: qual/card@1
 id: P-W13IN
 kind: problem
-title: A subgroup of index $n$ contains a normal subgroup $K$ with $[G:K]$ dividing
+title: A subgroup of index $n$ contains a normal subgroup $K$ with $\bqty{G:K}$ dividing
   $n!$
 classification:
   areas:
@@ -32,17 +32,14 @@ Show that $H$ has a subgroup $K$ such that $K$ is normal in $G$ and $[G : K]$ di
 :::
 
 ::: {.solution}
-Take the core of $H$ in $G$,
-$$
-K=\bigcap_{x\in G}xHx^{-1}.
-$$
+Take the core of $H$ in $G$, $K=\bigcap_{x\in G}xHx^{-1}$.
 
 ::: pf
 
-::: {.pf-step #s1}
+::: {.pf-step}
 
 Left multiplication defines an action of $G$ on the
-set $X=\{xH:x\in G\}$ of its $n$ left cosets.
+set $X=\theset{xH:x\in G}$ of its $n$ left cosets.
 
 ::: pf-proof
 
@@ -51,14 +48,14 @@ If $xH=yH$, then $x=yh$ for some $h\in H$, and
 $gxH=gyhH=gyH$. Thus the map is independent of the chosen
 representative. Its inverse is $\rho(g^{-1})$, and
 $\rho(gh)(xH)=ghxH=\rho(g)\rho(h)(xH)$.
-Consequently $\rho:G\to\operatorname{Sym}(X)$ is a group
+Consequently $\rho:G\to\Sym\qty{X}$ is a group
 homomorphism.
 
 :::
 
 :::
 
-::: {.pf-step #s2}
+::: {.pf-step}
 
 Its kernel is precisely $K$, which is normal in $G$
 and contained in $H$.
@@ -76,30 +73,25 @@ intersection shows $K\subseteq H$.
 
 :::
 
-::: {.pf-step #s3}
+::: {.pf-step}
 
-The index $[G:K]$ divides $n!$.
+The index $\bqty{G:K}$ divides $n!$.
 
 ::: pf-proof
 
 The first isomorphism theorem gives
-$G/K\cong\rho(G)\leq\operatorname{Sym}(X)$ [@DF04].
+$G/K\cong\rho\qty{G}\leq\Sym\qty{X}$ [@DF04, §3.3, Theorem 16], and its
+corollary gives the index $\bqty{G:K}=\cardinality{\rho\qty{G}}$
+[@DF04, §3.3, Corollary 17].
 There are $n!$ permutations of a set of $n$ elements.
-Lagrange's theorem therefore implies
+Lagrange's theorem [@DF04, §3.2, Theorem 8] therefore implies
 $$
-[G:K]=\cardinality{\rho(G)}\mid\cardinality{\operatorname{Sym}(X)}=n!.
+\bqty{G:K}=\cardinality{\rho\qty{G}}\mid\cardinality{\Sym\qty{X}}=n!.
 $$
 If $n=1$, the action is trivial and the construction gives
 $K=H=G$, with index $1=1!$.
 
 :::
-
-:::
-
-::: pf-qed
-
-Steps [](#s1){.pf-ref}, [](#s2){.pf-ref} and [](#s3){.pf-ref} construct the required subgroup $K$, prove that it is
-normal in $G$ and contained in $H$, and establish $[G:K]\mid n!$.
 
 :::
 

@@ -2,7 +2,7 @@
 schema: qual/card@1
 id: P-AZOFF-B06
 kind: problem
-title: A $C^1$ function with $\norm{\nabla F(0,0)}<1$ maps small disks into small intervals
+title: A $C^1$ function with $\norm{\nabla F\qty{0,0}}<1$ maps small disks into small intervals
 classification:
   areas: [real-analysis]
   topics:
@@ -39,52 +39,27 @@ Prove that there is $r>0$ such that $\abs{F(x,y)}<r$ whenever $\norm{(x,y)}<r$.
 :::
 
 ::: {.solution}
-Put
-$$
-\alpha=\norm{\nabla F(0,0)}<1
-$$
-and choose
-$$
-c=\frac{1+\alpha}{2}.
-$$
-Then
-$$
-\alpha<c<1.
-$$
+Put $\alpha=\norm{\nabla F\qty{0,0}}<1$ and choose $c=\frac{1+\alpha}{2}$.
+Then $\alpha<c<1$.
 
 ::: pf
 
 ::: {.pf-step #s1}
 
-There exists $r>0$ such that
-$$
-\norm{\nabla F(z)}<c
-$$
-whenever
-$$
-\norm z<r.
-$$
+There exists $r>0$ such that $\norm{\nabla F\qty{z}}<c$ whenever $\norm z<r$.
 
 ::: pf-proof
 
 Since $F$ is continuously differentiable, its gradient is continuous at the
-origin. Because
-$$
-c-\alpha>0,
-$$
-there is $r>0$ such that
-$$
-\norm{\nabla F(z)-\nabla F(0,0)}
-<
-c-\alpha
-$$
+origin. Because $c-\alpha>0$, there is $r>0$ such that
+$\norm{\nabla F\qty{z}-\nabla F\qty{0,0}}<c-\alpha$
 whenever $\norm z<r$. The triangle inequality then gives
 $$
-\norm{\nabla F(z)}
+\norm{\nabla F\qty{z}}
 \leq
-\norm{\nabla F(z)-\nabla F(0,0)}
+\norm{\nabla F\qty{z}-\nabla F\qty{0,0}}
 +
-\norm{\nabla F(0,0)}
+\norm{\nabla F\qty{0,0}}
 <
 c.
 $$
@@ -95,45 +70,37 @@ $$
 
 ::: {.pf-step #s2}
 
-For every $z=(x,y)\in\RR^2$ with $\norm z<r$,
-$$
-\abs{F(z)}\leq c\norm z.
-$$
+For every $z=\qty{x,y}\in\RR^2$ with $\norm z<r$,
+$\abs{F\qty{z}}\leq c\norm z$.
 
 ::: pf-proof
 
 Fix such a $z$ and define
 $$
-g(t)=F(tz),
+g\qty{t}=F\qty{tz},
 \qquad
 0\leq t\leq1.
 $$
-Then
-$$
-g'(t)=\nabla F(tz)\cdot z.
-$$
-Since
-$$
-\norm{tz}\leq\norm z<r,
-$$
+Then $g'\qty{t}=\nabla F\qty{tz}\cdot z$.
+Since $\norm{tz}\leq\norm z<r$,
 step [](#s1){.pf-ref} and Cauchy--Schwarz give
 $$
-\abs{g'(t)}
+\abs{g'\qty{t}}
 \leq
-\norm{\nabla F(tz)}\,\norm z
+\norm{\nabla F\qty{tz}}\,\norm z
 <
 c\norm z.
 $$
-Using $F(0,0)=0$ and the fundamental theorem of calculus,
+Using $F\qty{0,0}=0$ and the fundamental theorem of calculus,
 $$
 \begin{aligned}
-\abs{F(z)}
+\abs{F\qty{z}}
 &=
-\abs{g(1)-g(0)}\\
+\abs{g\qty{1}-g\qty{0}}\\
 &=
-\abs{\int_0^1 g'(t)\,dt}\\
+\abs{\int_0^1 g'\qty{t}\,dt}\\
 &\leq
-\int_0^1\abs{g'(t)}\,dt\\
+\int_0^1\abs{g'\qty{t}}\,dt\\
 &\leq
 c\norm z.
 \end{aligned}
@@ -143,36 +110,24 @@ $$
 
 :::
 
-::: {.pf-step #s3}
+::: {.pf-step}
 
-Whenever $\norm{(x,y)}<r$,
-$$
-\boxed{\abs{F(x,y)}<r}.
-$$
+Whenever $\norm{\qty{x,y}}<r$, $\boxed{\abs{F\qty{x,y}}<r}$.
 
 ::: pf-proof
 
 By step [](#s2){.pf-ref},
 $$
-\abs{F(x,y)}
+\abs{F\qty{x,y}}
 \leq
-c\norm{(x,y)}
+c\norm{\qty{x,y}}
 <
 cr.
 $$
-Since $c<1$,
-$$
-cr<r.
-$$
+Since $c<1$, $cr<r$.
 Combining these inequalities gives the claim.
 
 :::
-
-:::
-
-::: pf-qed
-
-Step [](#s3){.pf-ref} gives the required radius and estimate.
 
 :::
 

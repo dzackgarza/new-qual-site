@@ -43,34 +43,20 @@ Hint: The first part of the problem asks for a statement of Rouché’s Theorem.
 :::
 
 ::: {.solution}
-Set
-$$
-p(z)
-=
-a_0+a_1z+\cdots+a_{n-1}z^{n-1}+z^n.
-$$
+
+Set $p(z)=a_0+a_1z+\cdots+a_{n-1}z^{n-1}+z^n$.
 
 ::: pf
 
 ::: {.pf-step #s1}
 
-Suppose, for contradiction, that
-$$
-\max_{\abs{z}=1}\abs{p(z)}<1.
-$$
-Then on the unit circle,
-$$
-\abs{p(z)}<\abs{z^n}.
-$$
+Suppose, for contradiction, that $\max_{\abs{z}=1}\abs{p(z)}<1$.  Then on the unit circle,
+$\abs{p(z)}<\abs{z^n}$.
 
 ::: pf-proof
 
-If $\abs{z}=1$, then
-$$
-\abs{z^n}=1.
-$$
-The assumed strict upper bound on $\abs{p(z)}$ therefore gives the
-displayed inequality.
+If $\abs{z}=1$, then $\abs{z^n}=1$.  The assumed strict upper bound on $\abs{p(z)}$ therefore gives
+$\abs{p(z)}<\abs{z^n}$.
 
 :::
 
@@ -79,30 +65,14 @@ displayed inequality.
 ::: {.pf-step #s2}
 
 Under the assumption of step [](#s1){.pf-ref}, the polynomial
-$$
-q(z)
-=
-z^n-p(z)
-=
--a_0-a_1z-\cdots-a_{n-1}z^{n-1}
-$$
-has exactly $n$ zeros in the open unit disk, counting multiplicity.
+$q(z)=z^n-p(z)=-a_0-a_1z-\cdots-a_{n-1}z^{n-1}$ has exactly $n$ zeros in the open unit disk, counting
+multiplicity.
 
 ::: pf-proof
 
-On $\abs{z}=1$,
-$$
-\abs{q(z)-z^n}
-=
-\abs{-p(z)}
-=
-\abs{p(z)}
-<
-\abs{z^n}
-$$
-by step [](#s1){.pf-ref}. Rouché's theorem implies that $q$ and $z^n$ have the same
-number of zeros in the unit disk. The polynomial $z^n$ has exactly $n$,
-counting multiplicity.
+On $\abs{z}=1$, $\abs{q(z)-z^n}=\abs{-p(z)}=\abs{p(z)}<\abs{z^n}$ by step [](#s1){.pf-ref}.  Rouché's
+theorem implies that $q$ and $z^n$ have the same number of zeros in the unit disk.  The polynomial $z^n$
+has exactly $n$, counting multiplicity.
 
 :::
 
@@ -114,22 +84,17 @@ The conclusion of step [](#s2){.pf-ref} is impossible.
 
 ::: pf-proof
 
-The polynomial $q$ has degree at most $n-1$. It is not identically zero:
-if $q\equiv0$, then $p(z)=z^n$, which has
-$$
-\abs{p(z)}=1
-$$
-on the unit circle, contradicting step [](#s1){.pf-ref}.
+The polynomial $q$ has degree at most $n-1$.  It is not identically zero: if $q\equiv0$, then
+$p(z)=z^n$, which has $\abs{p(z)}=1$ on the unit circle, contradicting step [](#s1){.pf-ref}.
 
-A nonzero polynomial of degree at most $n-1$ has at most $n-1$ zeros in
-$\CC$, counting multiplicity. It therefore cannot have the $n$ zeros in
-the unit disk asserted by step [](#s2){.pf-ref}.
+A nonzero polynomial of degree at most $n-1$ has at most $n-1$ zeros in $\CC$, counting multiplicity.
+It therefore cannot have the $n$ zeros in the unit disk asserted by step [](#s2){.pf-ref}.
 
 :::
 
 :::
 
-::: {.pf-step #s4}
+::: pf-step
 
 Therefore
 $$
@@ -145,18 +110,9 @@ $$
 ::: pf-proof
 
 Steps [](#s1){.pf-ref}, [](#s2){.pf-ref} and [](#s3){.pf-ref} show that the strict inequality
-$$
-\max_{\abs{z}=1}\abs{p(z)}<1
-$$
-leads to a contradiction. Hence the maximum is at least $1$.
+$\max_{\abs{z}=1}\abs{p(z)}<1$ leads to a contradiction.  Hence the maximum is at least $1$.
 
 :::
-
-:::
-
-::: pf-qed
-
-Step [](#s4){.pf-ref} is the required inequality.
 
 :::
 

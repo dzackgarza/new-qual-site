@@ -38,27 +38,19 @@ Then explicitly describe the image of the first quadrant of the unit disk under 
 ::: {.solution}
 Let
 $$
-\mathcal H=\{z\in\CC:\operatorname{Im}z>0\},
+\mathcal H=\theset{z\in\CC:\operatorname{Im}z>0},
 \qquad
-\DD=\{w\in\CC:\abs w<1\},
+\DD=\theset{w\in\CC:\abs w<1},
 $$
-and define
-$$
-T(z)=\frac{z-i}{z+i}.
-$$
+and define $T\qty{z}=\frac{z-i}{z+i}$.
 
 ::: pf
 
 ::: {.pf-step #s1}
 
-The map
-$$
-T:\mathcal H\longrightarrow\DD
-$$
+The map $T:\mathcal H\longrightarrow\DD$
 is a conformal bijection, with inverse
-$$
-T^{-1}(w)=i\frac{1+w}{1-w}.
-$$
+$T^{-1}\qty{w}=i\frac{1+w}{1-w}$.
 
 ::: pf-proof
 
@@ -72,28 +64,18 @@ Then
 $$
 \abs{z+i}^2-\abs{z-i}^2
 =
-\bigl(x^2+(y+1)^2\bigr)
--
-\bigl(x^2+(y-1)^2\bigr)
+x^2+\qty{y+1}^2-x^2-\qty{y-1}^2
 =
 4y
 >
 0.
 $$
-Hence
-$$
-\abs{T(z)}<1.
-$$
+Hence $\abs{\frac{z-i}{z+i}}<1$.
 
-Solving
-$$
-w=\frac{z-i}{z+i}
-$$
-for $z$ gives the displayed inverse. The same calculation in reverse shows
+Solving $w=\frac{z-i}{z+i}$
+for $z$ gives the claimed inverse. The same calculation in reverse shows
 that this inverse maps $\DD$ into $\mathcal H$, so $T$ is bijective. Finally,
-$$
-T'(z)=\frac{2i}{(z+i)^2}\neq0
-$$
+$T'\qty{z}=\frac{2i}{\qty{z+i}^2}\neq0$
 on $\mathcal H$. Thus $T$ is conformal.
 
 :::
@@ -102,47 +84,20 @@ on $\mathcal H$. Thus $T$ is conformal.
 
 ::: {.pf-step #s2}
 
-Let
-$$
-Q=\{z\in\CC:\abs z<1,\ \operatorname{Re}z>0,\ \operatorname{Im}z>0\},
-$$
+Let $Q=\theset{z\in\CC:\abs z<1,\ \operatorname{Re}z>0,\ \operatorname{Im}z>0}$,
 the open first-quadrant sector of the unit disk. Then
-$$
-T(Q)\subseteq
-\{w\in\CC:\abs w<1,\ \operatorname{Re}w<0,\ \operatorname{Im}w<0\}.
-$$
+$T\qty{Q}\subseteq\theset{w\in\CC:\abs w<1,\ \operatorname{Re}w<0,\ \operatorname{Im}w<0}$.
 
 ::: pf-proof
 
-For
-$$
-z=x+iy\in Q,
-$$
-put
-$$
-\Delta=x^2+(y+1)^2>0.
-$$
-Multiplying numerator and denominator of $T(z)$ by
-$$
-x-i(y+1)
-$$
+For $z=x+iy\in Q$,
+put $\Delta=x^2+\qty{y+1}^2>0$.
+Multiplying numerator and denominator of $T\qty{z}$ by $x-i\qty{y+1}$
 gives
-$$
-\operatorname{Re}T(z)
-=
-\frac{x^2+y^2-1}{\Delta}
-<
-0
-$$
+$\operatorname{Re}T\qty{z}=\frac{x^2+y^2-1}{\Delta}<0$
 because $\abs z<1$, and
-$$
-\operatorname{Im}T(z)
-=
-\frac{-2x}{\Delta}
-<
-0
-$$
-because $x>0$. Since $y>0$, step [](#s1){.pf-ref} also gives $\abs{T(z)}<1$.
+$\operatorname{Im}T\qty{z}=\frac{-2x}{\Delta}<0$
+because $x>0$. Since $y>0$, step [](#s1){.pf-ref} also gives $\abs{\frac{z-i}{z+i}}<1$.
 
 :::
 
@@ -158,70 +113,31 @@ w\in\DD,
 \qquad
 \operatorname{Im}w<0,
 $$
-then
-$$
-T^{-1}(w)\in Q.
-$$
+then $T^{-1}\qty{w}\in Q$.
 
 ::: pf-proof
 
-Write
-$$
-w=u+iv
-$$
-and set
-$$
-z=T^{-1}(w)=i\frac{1+w}{1-w}.
-$$
-Put
-$$
-\Gamma=(1-u)^2+v^2>0.
-$$
+Write $w=u+iv$
+and set $z=T^{-1}\qty{w}=i\frac{1+w}{1-w}$.
+Put $\Gamma=\qty{1-u}^2+v^2>0$.
 Direct calculation gives
-$$
-\operatorname{Re}z
-=
-\frac{-2v}{\Gamma}
->
-0
-$$
+$\operatorname{Re}z=\frac{-2v}{\Gamma}>0$
 because $v<0$, and
-$$
-\operatorname{Im}z
-=
-\frac{1-\abs w^2}{\Gamma}
->
-0
-$$
+$\operatorname{Im}z=\frac{1-\abs w^2}{\Gamma}>0$
 because $\abs w<1$.
 
-Moreover,
-$$
-\abs z^2
-=
-\frac{\abs{1+w}^2}{\abs{1-w}^2}.
-$$
-Since
-$$
-\abs{1-w}^2-\abs{1+w}^2=-4u>0,
-$$
+Moreover, $\abs z^2=\frac{\abs{1+w}^2}{\abs{1-w}^2}$.
+Since $\abs{1-w}^2-\abs{1+w}^2=-4u>0$,
 we have $\abs z<1$. Hence $z\in Q$.
 
 :::
 
 :::
 
-::: {.pf-step #s4}
+::: {.pf-step}
 
 Therefore the image of the open first-quadrant sector of the unit disk
-is
-$$
-\boxed{
-T(Q)
-=
-\{w\in\CC:\abs w<1,\ \operatorname{Re}w<0,\ \operatorname{Im}w<0\},
-}
-$$
+is $\boxed{T\qty{Q}=\theset{w\in\CC:\abs w<1,\ \operatorname{Re}w<0,\ \operatorname{Im}w<0}}$,
 the open third-quadrant sector of the unit disk.
 
 ::: pf-proof
@@ -232,16 +148,16 @@ Step [](#s2){.pf-ref} gives one inclusion, and step [](#s3){.pf-ref} gives the r
 
 :::
 
-::: {.pf-step #s5}
+::: {.pf-step}
 
 The three boundary pieces are sent as follows:
 $$
 \begin{aligned}
-[0,1]&\longmapsto
+\intvl{0,1}&\longmapsto
 \text{the unit-circle arc from }-1\text{ to }-i,\\
-[0,i]&\longmapsto[-1,0],\\
-\{z:\abs z=1,\ \operatorname{Re}z,\operatorname{Im}z\geq0\}
-&\longmapsto[-i,0].
+\intvl{0,i}&\longmapsto\intvl{-1,0},\\
+\theset{z:\abs z=1,\ \operatorname{Re}z,\operatorname{Im}z\geq0}
+&\longmapsto\intvl{-i,0}.
 \end{aligned}
 $$
 
@@ -249,30 +165,20 @@ $$
 
 The endpoint values are
 $$
-T(0)=-1,
+T\qty{0}=-1,
 \qquad
-T(1)=-i,
+T\qty{1}=-i,
 \qquad
-T(i)=0.
+T\qty{i}=0.
 $$
 The real axis maps to the unit circle because it is the boundary of
 $\mathcal H$; for $z=iy$ with $0\leq y\leq1$,
-$$
-T(iy)=\frac{y-1}{y+1}\in[-1,0];
-$$
+$T\qty{iy}=\frac{y-1}{y+1}\in\intvl{-1,0}$;
 and the circle $\abs z=1$, which passes through the pole $-i$, maps under a
 Möbius transformation to a line. Since the relevant arc has endpoint images
-$-i$ and $0$, it maps to the segment $[-i,0]$.
+$-i$ and $0$, it maps to the segment $\intvl{-i,0}$.
 
 :::
-
-:::
-
-::: pf-qed
-
-Step [](#s1){.pf-ref} supplies the required linear fractional transformation, and step
-[](#s4){.pf-ref} explicitly describes the requested image; step [](#s5){.pf-ref} records its boundary
-correspondence.
 
 :::
 

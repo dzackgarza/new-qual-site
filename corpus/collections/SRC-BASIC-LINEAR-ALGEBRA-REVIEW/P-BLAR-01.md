@@ -31,10 +31,7 @@ Compute the dot product $u\cdot v$ and the length of each vector.
 ::: pf
 
 ::: pf-step
-The dot product is
-$$
-\boxed{u\cdot v=-5}.
-$$
+The dot product is $\boxed{u\cdot v=-5}$.
 
 ::: pf-proof
 By the definition of the Euclidean dot product,
@@ -49,10 +46,7 @@ $$
 :::
 
 ::: pf-step
-The length of $u$ is
-$$
-\boxed{\norm{u}=\sqrt{26}}.
-$$
+The length of $u$ is $\boxed{\norm{u}=\sqrt{26}}$.
 
 ::: pf-proof
 Using $\norm{u}=\sqrt{u\cdot u}$,
@@ -67,10 +61,7 @@ $$
 :::
 
 ::: pf-step
-The length of $v$ is
-$$
-\boxed{\norm{v}=\sqrt5}.
-$$
+The length of $v$ is $\boxed{\norm{v}=\sqrt5}$.
 
 ::: pf-proof
 Similarly,

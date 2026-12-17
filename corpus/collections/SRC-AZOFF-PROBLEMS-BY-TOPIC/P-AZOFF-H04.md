@@ -33,62 +33,32 @@ How many roots does the equation $z^7-4z^3-1=0$ have in the open disk $\abs{z}<1
 
 ::: {.solution}
 
-No retained solution set covers this problem: the collection's provenance is the problem compilation alone, so the argument is the card's own.
-Set
-$$
-p(z)=z^7-4z^3-1.
-$$
+Set $p(z)=z^7-4z^3-1$.
 
 ::: pf
 
 ::: {.pf-step #s1}
 
-On the unit circle,
-$$
-\abs{z^7-1}
-<
-\abs{-4z^3}.
-$$
+On the unit circle, $\abs{z^7-1}<\abs{-4z^3}$.
 
 ::: pf-proof
 
-If $\abs{z}=1$, then
-$$
-\abs{z^7-1}
-\leq
-\abs{z}^7+1
-=
-2,
-$$
-while
-$$
-\abs{-4z^3}
-=
-4\abs{z}^3
-=
-4.
-$$
-Hence the strict inequality holds.
+If $\abs{z}=1$, then $\abs{z^7-1}\leq\abs{z}^7+1=2$, while $\abs{-4z^3}=4\abs{z}^3=4$.  Hence the
+strict inequality holds.
 
 :::
 
 :::
 
-::: {.pf-step #s2}
+::: pf-step
 
-The polynomial $p$ has exactly three zeros in the open unit disk,
-counting multiplicity, so the requested number of zeros is $3$.
+The polynomial $p$ has exactly $\boxed{3}$ zeros in the open unit disk, counting multiplicity.
 
 ::: pf-proof
 
-Write
-$$
-p(z)=-4z^3+(z^7-1).
-$$
-By step [](#s1){.pf-ref}, Rouché's theorem implies that $p$ and $-4z^3$ have the same
-number of zeros in $\abs{z}<1$, counting multiplicity. The polynomial
-$-4z^3$ has exactly three zeros there, all at $z=0$ counted with
-multiplicity.
+Write $p(z)=-4z^3+(z^7-1)$.  By step [](#s1){.pf-ref}, Rouché's theorem implies that $p$ and $-4z^3$
+have the same number of zeros in $\abs{z}<1$, counting multiplicity.  The polynomial $-4z^3$ has
+exactly three zeros there, all at $z=0$ counted with multiplicity.
 
 :::
 

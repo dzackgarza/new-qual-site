@@ -42,88 +42,54 @@ Let $f \colon \RR^{2} \to \RR^{2}$.
 :::
 
 ::: {.solution}
-Put
-$$
-p=(a,b)\in\RR^2,
-\qquad
-z_0=a+ib\in\CC.
-$$
-When convenient, write
-$$
-f=(u,v)
-$$
-and identify $(x,y)\in\RR^2$ with $x+iy\in\CC$.
+Put $p=\qty{a,b}\in\RR^2$ and $z_0=a+ib\in\CC$.
+When convenient, write $f=\qty{u,v}$
+and identify $\qty{x,y}\in\RR^2$ with $x+iy\in\CC$.
 
 ::: pf
 
 ::: {.pf-step #s1}
 
 Part (a): $f$ is real differentiable at $p$ exactly when there is a
-real-linear map
-$$
-L:\RR^2\longrightarrow\RR^2
-$$
+real-linear map $L:\RR^2\longrightarrow\RR^2$
 such that
-$$
-\lim_{h\to0}
-\frac{\norm{f(p+h)-f(p)-Lh}}{\norm h}
-=
-0.
-$$
-In that case $L$ is unique and is denoted $Df(p)$.
+$\lim_{h\to0}\frac{\norm{f\qty{p+h}-f\qty{p}-Lh}}{\norm h}=0$.
+In that case $L$ is unique and is denoted $Df\qty{p}$.
 
 ::: pf-proof
 
-The displayed condition is the definition of Fréchet differentiability in
+The limit condition is the definition of Fréchet differentiability in
 finite-dimensional real vector spaces.
 
 For uniqueness, suppose both $L$ and $M$ satisfy the condition. For every
 fixed nonzero $w\in\RR^2$ and every nonzero real $t$,
-$$
-\frac{\norm{(L-M)(tw)}}{\abs t\,\norm w}
-=
-\frac{\norm{(L-M)w}}{\norm w}.
-$$
+$\frac{\norm{\qty{L-M}\qty{tw}}}{\abs t\,\norm w}=\frac{\norm{\qty{L-M}w}}{\norm w}$.
 On the other hand,
-$$
-(L-M)(tw)
-=
-\bigl(f(p+tw)-f(p)-M(tw)\bigr)
--
-\bigl(f(p+tw)-f(p)-L(tw)\bigr),
-$$
+$\qty{L-M}\qty{tw}=\qty{f\qty{p+tw}-f\qty{p}-M\qty{tw}}-\qty{f\qty{p+tw}-f\qty{p}-L\qty{tw}}$,
 so the defining limits for $L$ and $M$ force the left-hand side to tend to
-$0$ as $t\to0$. Thus $(L-M)w=0$ for every nonzero $w$, and the same is
+$0$ as $t\to0$. Thus $\qty{L-M}w=0$ for every nonzero $w$, and the same is
 trivial for $w=0$. Hence $L=M$.
 
 :::
 
 :::
 
-::: {.pf-step #s2}
+::: {.pf-step}
 
 Part (b): a version of the inverse function theorem is the following.
 If $f$ is $C^1$ on a neighborhood of $p$ and
-$$
-\det Df(p)\neq0,
-$$
+$\det Df\qty{p}\neq0$,
 then there are open neighborhoods
 $$
 p\in U\subseteq\RR^2,
 \qquad
-f(p)\in V\subseteq\RR^2
+f\qty{p}\in V\subseteq\RR^2
 $$
 such that
-$$
-f\restrict_U:U\longrightarrow V
-$$
+$f\restrict_U:U\longrightarrow V$
 is a $C^1$ diffeomorphism. Moreover,
-$$
-D(f\restrict_U^{-1})(f(x))
-=
-\bigl(Df(x)\bigr)^{-1}
-$$
-for $x\in U$ after $U$ is chosen small enough that $Df(x)$ remains
+$D\qty{f\restrict_U^{-1}}\qty{f\qty{x}}=\qty{Df\qty{x}}^{-1}$
+for $x\in U$ after $U$ is chosen small enough that $Df\qty{x}$ remains
 invertible.
 
 ::: pf-proof
@@ -138,30 +104,25 @@ $\RR^2\to\RR^2$.
 ::: {.pf-step #s3}
 
 If the real-differentiable map $f$ is complex differentiable at
-$z_0$, then $Df(p)$ is complex-linear.
+$z_0$, then $Df\qty{p}$ is complex-linear.
 
 ::: pf-proof
 
-Let
-$$
-\lambda=f_{\CC}'(z_0).
-$$
+Let $\lambda=f_{\CC}'\qty{z_0}$.
 Complex differentiability means
 $$
-f(z_0+h)-f(z_0)
+f\qty{z_0+h}-f\qty{z_0}
 =
-\lambda h+r(h),
+\lambda h+r\qty{h},
 \qquad
-\frac{\abs{r(h)}}{\abs h}\longrightarrow0.
+\frac{\abs{r\qty{h}}}{\abs h}\longrightarrow0.
 $$
 Under the identification $\CC\cong\RR^2$, multiplication by $\lambda$ is a
-real-linear map. The displayed estimate therefore also exhibits
+real-linear map. This estimate therefore also exhibits
 multiplication by $\lambda$ as the real derivative of $f$ at $p$. By the
 uniqueness in step [](#s1){.pf-ref},
-$$
-Df(p)(h)=\lambda h.
-$$
-Hence $Df(p)$ is complex-linear.
+$Df\qty{p}\qty{h}=\lambda h$.
+Hence $Df\qty{p}$ is complex-linear.
 
 :::
 
@@ -170,29 +131,25 @@ Hence $Df(p)$ is complex-linear.
 ::: {.pf-step #s4}
 
 A real-linear map $L:\CC\to\CC$ is complex-linear if and only if
-$$
-L(ih)=iL(h)
-$$
+$L\qty{ih}=iL\qty{h}$
 for every $h\in\CC$.
 
 ::: pf-proof
 
-Complex-linearity immediately implies the displayed identity.
+Complex-linearity immediately implies that identity.
 
 Conversely, suppose the identity holds. For
-$$
-\alpha+i\beta\in\CC
-$$
+$\alpha+i\beta\in\CC$
 and $h\in\CC$, real-linearity gives
 $$
 \begin{aligned}
-L((\alpha+i\beta)h)
+L\qty{\qty{\alpha+i\beta}h}
 &=
-\alpha L(h)+\beta L(ih)\\
+\alpha L\qty{h}+\beta L\qty{ih}\\
 &=
-\alpha L(h)+i\beta L(h)\\
+\alpha L\qty{h}+i\beta L\qty{h}\\
 &=
-(\alpha+i\beta)L(h).
+\qty{\alpha+i\beta}L\qty{h}.
 \end{aligned}
 $$
 Thus $L$ is complex-linear.
@@ -203,12 +160,12 @@ Thus $L$ is complex-linear.
 
 ::: {.pf-step #s5}
 
-If $f=(u,v)$ is real differentiable at $p$, then $Df(p)$ is
+If $f=\qty{u,v}$ is real differentiable at $p$, then $Df\qty{p}$ is
 complex-linear if and only if the Cauchy--Riemann equations
 $$
-u_x(p)=v_y(p),
+u_x\qty{p}=v_y\qty{p},
 \qquad
-u_y(p)=-v_x(p)
+u_y\qty{p}=-v_x\qty{p}
 $$
 hold.
 
@@ -216,11 +173,11 @@ hold.
 
 Real differentiability gives
 $$
-Df(p)
+Df\qty{p}
 =
 \begin{pmatrix}
-u_x(p)&u_y(p)\\
-v_x(p)&v_y(p)
+u_x\qty{p}&u_y\qty{p}\\
+v_x\qty{p}&v_y\qty{p}
 \end{pmatrix}.
 $$
 Let
@@ -231,16 +188,14 @@ J=
 1&0
 \end{pmatrix},
 $$
-the real matrix of multiplication by $i$. By step [](#s4){.pf-ref}, $Df(p)$ is
+the real matrix of multiplication by $i$. By step [](#s4){.pf-ref}, $Df\qty{p}$ is
 complex-linear exactly when
-$$
-Df(p)J=JDf(p).
-$$
+$Df\qty{p}J=JDf\qty{p}$.
 Writing out this matrix equation gives
 $$
-u_x(p)=v_y(p),
+u_x\qty{p}=v_y\qty{p},
 \qquad
-u_y(p)=-v_x(p).
+u_y\qty{p}=-v_x\qty{p}.
 $$
 
 :::
@@ -254,30 +209,24 @@ $f$ is complex differentiable at $z_0$.
 
 ::: pf-proof
 
-By step [](#s5){.pf-ref}, the real derivative $Df(p)$ is complex-linear. Hence there is
+By step [](#s5){.pf-ref}, the real derivative $Df\qty{p}$ is complex-linear. Hence there is
 some $\lambda\in\CC$ such that
-$$
-Df(p)(h)=\lambda h.
-$$
+$Df\qty{p}\qty{h}=\lambda h$.
 Real differentiability gives
 $$
-f(z_0+h)-f(z_0)
+f\qty{z_0+h}-f\qty{z_0}
 =
-\lambda h+r(h),
+\lambda h+r\qty{h},
 \qquad
-\frac{\abs{r(h)}}{\abs h}\longrightarrow0.
+\frac{\abs{r\qty{h}}}{\abs h}\longrightarrow0.
 $$
 For $h\neq0$,
-$$
-\frac{f(z_0+h)-f(z_0)}h
-=
-\lambda+\frac{r(h)}h.
-$$
+$\frac{f\qty{z_0+h}-f\qty{z_0}}h=\lambda+\frac{r\qty{h}}h$.
 Since
 $$
-\abs{\frac{r(h)}h}
+\abs{\frac{r\qty{h}}h}
 =
-\frac{\abs{r(h)}}{\abs h}
+\frac{\abs{r\qty{h}}}{\abs h}
 \longrightarrow0,
 $$
 the complex difference quotient tends to $\lambda$. Thus $f$ is complex
@@ -287,20 +236,20 @@ differentiable at $z_0$.
 
 :::
 
-::: {.pf-step #s7}
+::: {.pf-step}
 
-Part (c): for a real-differentiable $f=(u,v)$,
+Part (c): for a real-differentiable $f=\qty{u,v}$,
 $$
 \boxed{
 f\text{ is complex differentiable at }a+ib
 \iff
 \begin{cases}
-u_x(a,b)=v_y(a,b),\\
-u_y(a,b)=-v_x(a,b).
+u_x\qty{a,b}=v_y\qty{a,b},\\
+u_y\qty{a,b}=-v_x\qty{a,b}.
 \end{cases}
 }
 $$
-Equivalently, $Df(a,b)$ is complex-linear.
+Equivalently, $Df\qty{a,b}$ is complex-linear.
 
 ::: pf-proof
 
@@ -308,12 +257,6 @@ Necessity follows from steps [](#s3){.pf-ref} and [](#s5){.pf-ref}. Sufficiency 
 [](#s5){.pf-ref} and [](#s6){.pf-ref}.
 
 :::
-
-:::
-
-::: pf-qed
-
-Steps [](#s1){.pf-ref}, [](#s2){.pf-ref} and [](#s7){.pf-ref} answer parts (a), (b), and (c), respectively.
 
 :::
 

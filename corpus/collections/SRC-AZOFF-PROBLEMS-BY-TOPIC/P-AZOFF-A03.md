@@ -36,9 +36,9 @@ Give an example of a function $f:\RR\to\RR$ that is differentiable everywhere bu
 ::: {.solution}
 Define
 $$
-f(x)=
+f\qty{x}=
 \begin{cases}
-x^2\sin(1/x^2),&x\neq0,\\
+x^2\sin\qty{1/x^2},&x\neq0,\\
 0,&x=0.
 \end{cases}
 $$
@@ -48,29 +48,23 @@ $$
 ::: {.pf-step #s1}
 
 The function $f$ is differentiable at every $x\neq0$, with
-$$
-f'(x)
-=
-2x\sin(1/x^2)
--
-\frac{2}{x}\cos(1/x^2).
-$$
+$f'\qty{x}=2x\sin\qty{1/x^2}-\frac{2}{x}\cos\qty{1/x^2}$.
 
 ::: pf-proof
 
-On $\RR\sm\{0\}$, the function is a product and composition of differentiable
+On $\RR\sm\theset{0}$, the function is a product and composition of differentiable
 functions. The product and chain rules give
 $$
 \begin{aligned}
-f'(x)
+f'\qty{x}
 &=
-2x\sin(1/x^2)
+2x\sin\qty{1/x^2}
 +
-x^2\cos(1/x^2)\left(-\frac{2}{x^3}\right)\\
+x^2\cos\qty{1/x^2}\qty{-\frac{2}{x^3}}\\
 &=
-2x\sin(1/x^2)
+2x\sin\qty{1/x^2}
 -
-\frac{2}{x}\cos(1/x^2).
+\frac{2}{x}\cos\qty{1/x^2}.
 \end{aligned}
 $$
 
@@ -80,35 +74,14 @@ $$
 
 ::: {.pf-step #s2}
 
-The function $f$ is differentiable at $0$, and
-$$
-f'(0)=0.
-$$
+The function $f$ is differentiable at $0$, and $f'\qty{0}=0$.
 
 ::: pf-proof
 
 By the definition of the derivative,
-$$
-\frac{f(h)-f(0)}{h}
-=
-h\sin(1/h^2)
-$$
-for $h\neq0$. Since
-$$
-\abs{h\sin(1/h^2)}
-\leq
-\abs h
-\longrightarrow
-0,
-$$
-we obtain
-$$
-f'(0)
-=
-\lim_{h\to0}\frac{f(h)-f(0)}h
-=
-0.
-$$
+$\frac{f\qty{h}-f\qty{0}}{h}=h\sin\qty{1/h^2}$ for $h\neq0$. Since
+$\abs{h\sin\qty{1/h^2}}\leq\abs h\longrightarrow0$, we obtain
+$f'\qty{0}=\lim_{h\to0}\frac{f\qty{h}-f\qty{0}}h=0$.
 
 :::
 
@@ -120,41 +93,29 @@ The derivative $f'$ is not continuous at $0$.
 
 ::: pf-proof
 
-For $n\geq1$, put
-$$
-x_n=\frac{1}{\sqrt{2\pi n}}.
-$$
-Then $x_n\to0$ and
-$$
-\frac{1}{x_n^2}=2\pi n.
-$$
-By step [](#s1){.pf-ref},
+For $n\geq1$, put $x_n=\frac{1}{\sqrt{2\pi n}}$. Then $x_n\to0$ and
+$\frac{1}{x_n^2}=2\pi n$. By step [](#s1){.pf-ref},
 $$
 \begin{aligned}
-f'(x_n)
+f'\qty{x_n}
 &=
-2x_n\sin(2\pi n)
+2x_n\sin\qty{2\pi n}
 -
-\frac{2}{x_n}\cos(2\pi n)\\
+\frac{2}{x_n}\cos\qty{2\pi n}\\
 &=
 -\frac{2}{x_n}.
 \end{aligned}
 $$
-Thus
-$$
-f'(x_n)\longrightarrow-\infty,
-$$
-whereas step [](#s2){.pf-ref} gives $f'(0)=0$. Hence $f'(x_n)$ does not converge to
-$f'(0)$, so $f'$ is not continuous at $0$.
+Thus $f'\qty{x_n}\longrightarrow-\infty$, whereas step [](#s2){.pf-ref} gives $f'\qty{0}=0$. Hence $f'\qty{x_n}$ does not converge to
+$f'\qty{0}$, so $f'$ is not continuous at $0$.
 
 :::
 
 :::
 
-::: {.pf-step #s4}
+::: {.pf-step}
 
-The displayed $f$ is an everywhere differentiable function whose
-derivative is discontinuous at $0$.
+The function $f$ is everywhere differentiable, and its derivative is discontinuous at $0$.
 
 ::: pf-proof
 
@@ -162,12 +123,6 @@ Steps [](#s1){.pf-ref} and [](#s2){.pf-ref} prove differentiability on all of $\
 the required discontinuity.
 
 :::
-
-:::
-
-::: pf-qed
-
-Step [](#s4){.pf-ref} supplies the requested example.
 
 :::
 

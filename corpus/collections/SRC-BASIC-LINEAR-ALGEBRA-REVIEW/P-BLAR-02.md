@@ -51,11 +51,8 @@ A^{-1}=\frac17
 $$
 
 ::: pf-proof
-The determinant is
-$$
-\det A=3\cdot3-2\cdot1=7\neq0.
-$$
-The $2\times2$ inverse formula therefore gives the displayed matrix.
+The determinant is $\det A=3\cdot3-2\cdot1=7\neq0$. The $2\times2$ inverse formula therefore gives the
+matrix in the claim.
 :::
 
 :::
@@ -139,11 +136,8 @@ P^{-1}=
 $$
 
 ::: pf-proof
-The columns of $P$ are a permutation of the standard basis, so $P$ is a permutation matrix. Hence
-$$
-P^{-1}=P^T,
-$$
-which is exactly the displayed matrix. Equivalently, direct multiplication gives $PP^T=P^TP=I_3$.
+The columns of $P$ are a permutation of the standard basis, so $P$ is a permutation matrix and
+$P^{-1}=P^T$, which is the matrix in the claim. Equivalently, direct multiplication gives $PP^T=P^TP=I_3$.
 :::
 
 :::

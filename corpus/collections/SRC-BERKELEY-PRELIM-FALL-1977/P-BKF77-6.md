@@ -38,29 +38,21 @@ is analytic.
 
 ::: pf
 
-::: {.pf-step #s1}
+::: pf-step
 
-Verify that $u$ is harmonic.
+The function $u(x,y)=x^3-3xy^2$ is harmonic on $\RR^2$.
 
 ::: pf-proof
 
 We have
 $$
-u_x=3x^2-3y^2,
-\qquad
-u_y=-6xy.
+u_x=3x^2-3y^2,\qquad u_y=-6xy.
 $$
 Therefore
 $$
-u_{xx}=6x,
-\qquad
-u_{yy}=-6x.
+u_{xx}=6x,\qquad u_{yy}=-6x.
 $$
-Hence
-$$
-u_{xx}+u_{yy}=0
-$$
-everywhere on $\RR^2$, so $u$ is harmonic.
+Hence $u_{xx}+u_{yy}=0$ everywhere on $\RR^2$, so $u$ is harmonic.
 
 :::
 
@@ -68,67 +60,29 @@ everywhere on $\RR^2$, so $u$ is harmonic.
 
 ::: {.pf-step #s2}
 
-Solve the Cauchy--Riemann equations for $v$.
+Every harmonic conjugate of $u$ has the form $\boxed{v(x,y)=3x^2y-y^3+C}$ with $C\in\RR$.
 
 ::: pf-proof
 
-For
+For $f=u+iv$ to be analytic, the Cauchy--Riemann equations require
 $$
-f=u+iv
+v_y=u_x=3x^2-3y^2,\qquad v_x=-u_y=6xy.
 $$
-to be analytic, the Cauchy--Riemann equations require
-$$
-v_y=u_x=3x^2-3y^2,
-$$
-and
-$$
-v_x=-u_y=6xy.
-$$
-Integrating the first equation with respect to $y$ gives
-$$
-v(x,y)=3x^2y-y^3+\phi(x)
-$$
-for some differentiable function $\phi$. Differentiating with respect to $x$,
-$$
-v_x=6xy+\phi'(x).
-$$
-Comparing with the second Cauchy--Riemann equation yields
-$$
-\phi'(x)=0.
-$$
-Thus $\phi$ is constant, and all harmonic conjugates are
-$$
-\boxed{v(x,y)=3x^2y-y^3+C.}
-$$
+Integrating the first equation with respect to $y$ gives $v(x,y)=3x^2y-y^3+\phi(x)$ for some differentiable function $\phi$. Differentiating with respect to $x$, $v_x=6xy+\phi'(x)$. Comparing with the second Cauchy--Riemann equation yields $\phi'(x)=0$. Thus $\phi$ is constant, so every harmonic conjugate has the stated form.
 
 :::
 
 :::
 
-::: {.pf-step #s3}
+::: pf-step
 
-Identify the analytic function.
+The analytic functions with real part $u$ are $f(z)=z^3+iC$ for $C\in\RR$.
 
 ::: pf-proof
 
-Since
-$$
-(x+iy)^3
-=x^3-3xy^2+i(3x^2y-y^3),
-$$
-the resulting analytic function is
-$$
-\boxed{f(z)=z^3+iC,\qquad C\in\RR.}
-$$
+Every analytic $f$ with real part $u$ has imaginary part a harmonic conjugate of $u$, which step [](#s2){.pf-ref} puts in the form $v(x,y)=3x^2y-y^3+C$. Since $(x+iy)^3=x^3-3xy^2+i(3x^2y-y^3)$, this gives $f(z)=u(x,y)+iv(x,y)=z^3+iC$. Conversely $z^3+iC$ is a polynomial in $z$, hence analytic, with real part $u$.
 
 :::
-
-:::
-
-::: pf-qed
-
-Step [](#s1){.pf-ref} proves harmonicity, and steps [](#s2){.pf-ref} and [](#s3){.pf-ref} give all harmonic
-conjugates and the resulting analytic functions.
 
 :::
 

@@ -2,7 +2,7 @@
 schema: qual/card@1
 id: SRC-BERKELEY-MATH185-FALL-2009-PSET7
 kind: collection
-title: UC Berkeley Math 185 Problem Set 7, Fall 2009
+title: UC Berkeley Math 185 problem set 7, Fall 2009
 classification:
   areas: [complex-analysis]
   topics: []

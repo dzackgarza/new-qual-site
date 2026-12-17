@@ -3,18 +3,15 @@
 A timing question -- how long `qualc check` takes, which of its checks is the
 expensive one, which test is the slow one, whether the last run got slower --
 is answered from a record, never by running the work again to watch a total
-split. So each run writes one record, named by the commit it ran against and
+split. Each run writes a record, named by the commit it ran against and
 the instant it started, and no later run can overwrite it: the record
 directory is outside the checkout (`build/` is rewritten by every build,
 `tmp/` and `.scratch/` are scratch) and outside git, so a record can never be
 staged, committed, or swept up by a formatter.
 
-The numbers are the ones the tool already reports, not a second measurement
-laid over it. `pytest` reports a duration for every report it makes
-(`TestReport.duration`, on the controller too when xdist is running); the
-suite's plugin keeps those and keeps pytest's own `--junit-xml` file beside
-them. `qualc` has no such report of its own, so it times each check it runs,
-which is the one place a clock is the right source.
+Pytest and pytest-json-report own the JUnit and phase-level JSON reports.
+The run record associates these artifacts with the commit and invocation.
+`qualc` has no native report of its own, so it times each check it runs.
 
 A record is a measurement and nothing acts on it: it is not a gate, and
 `qualc check` never fails because a check was slow.
@@ -35,6 +32,7 @@ import argparse
 import json
 import os
 import platform
+import shutil
 import subprocess
 import sys
 import time
@@ -160,9 +158,6 @@ def new_run(tool: str, root: Path | None = None) -> Run | None:
     where = Path.cwd() if root is None else Path(root)
     commit = current_commit(where)
     if commit is None:
-        # Not a checkout at all is the ordinary fixture case and stays quiet.
-        # A checkout whose commit could not be read is the one way a run would
-        # silently leave no record, so say so instead of passing it over.
         if _within_work_tree(where):
             print(f"run record: no commit at {where}; this run writes no record", file=sys.stderr)
         return None
@@ -207,13 +202,14 @@ def records(tool: str | None = None) -> list[tuple[Path, dict[str, Any]]]:
         return []
     found: list[tuple[Path, dict[str, Any]]] = []
     for path in directory.glob("*.json"):
+        if path.name.endswith(".pytest-report.json"):
+            continue
         try:
             record = read_record(path)
         except (OSError, ValueError):
-            # A half-written or foreign file is not a record; `show` reports it
-            # rather than hiding it, since a record that cannot be read is the
-            # one thing this store exists to prevent.
             print(f"unreadable record: {path}", file=sys.stderr)
+            continue
+        if record.get("schema") != SCHEMA:
             continue
         if tool is not None and record.get("tool") != tool:
             continue
@@ -239,6 +235,18 @@ def summary(record: dict[str, Any]) -> list[str]:
         for entry in sorted(checks, key=lambda item: float(item.get("seconds", 0.0)), reverse=True):
             lines.append(f"    {entry.get('check', '?'):<24} {entry.get('seconds', 0.0):>8.3f}s  errors={entry.get('errors', 0)}")
     tests = record.get("tests")
+    native = (record.get("artifacts") or {}).get("pytest_json")
+    if native:
+        try:
+            report = read_record(records_dir() / native)
+            tests = [
+                {"nodeid": test["nodeid"], "phase": phase, "seconds": test[phase]["duration"]}
+                for test in report.get("tests", [])
+                for phase in ("setup", "call", "teardown")
+                if phase in test
+            ]
+        except (OSError, ValueError, KeyError, TypeError) as error:
+            print(f"unreadable pytest report: {native}: {error}", file=sys.stderr)
     if isinstance(tests, list) and tests:
         slowest = sorted(tests, key=lambda item: float(item.get("seconds", 0.0)), reverse=True)
         lines.append(f"    {len(tests)} test report(s)")
@@ -250,76 +258,71 @@ def summary(record: dict[str, Any]) -> list[str]:
 
 
 def pytest_configure(config: Any) -> None:
-    """Start this test run's record and point pytest's own JUnit report at it.
-
-    Called from `tests/conftest.py`; `pytest` is deliberately not imported here,
-    because `qualc` runs on machines with no test dependencies installed.
-
-    An xdist worker returns at once: the controller receives every worker's
-    report, so it is the controller that has the whole run and owns the record.
-    """
+    """Choose native report destinations before the reporting plugins configure."""
     if hasattr(config, "workerinput"):
+        options = config.workerinput.get("qualc_json_report")
+        if options is not None:
+            config.option.json_report = True
+            config.option.json_report_omit = options
         return
     run = new_run(PYTEST)
     if run is None:
         return
-    # `--junit-xml` is the report pytest already writes, with a `time` on every
-    # test case. Keeping that file beside the record means the record never has
-    # to be the only copy of a number. A caller who chose their own path keeps it.
-    if config.option.xmlpath is None:
+    if hasattr(config.option, "xmlpath") and config.option.xmlpath is None:
         config.option.xmlpath = str(run.path(".junit.xml"))
-        setattr(config, "_qualc_junit", run.path(".junit.xml").name)
-    # `sys.argv` here is the interpreter's, which says nothing a reader can use;
-    # the arguments pytest was given are what make one run comparable to another.
+    if hasattr(config.option, "json_report") and not config.option.json_report:
+        config.option.json_report = True
+        if config.option.json_report_file == ".report.json":
+            config.option.json_report_file = str(run.path(".pytest-report.json"))
+        config.option.json_report_omit = sorted(set(config.option.json_report_omit) | {
+            "collectors", "log", "traceback", "streams", "warnings", "keywords",
+        })
     run.extra = {"argv": list(config.invocation_params.args)}
     setattr(config, "_qualc_run", run)
 
 
-def pytest_sessionfinish(session: Any, exitstatus: Any) -> None:
-    """Write the record from the durations pytest itself reported.
+def pytest_configure_node(node: Any) -> None:
+    """Forward the controller's report options through xdist's worker input."""
+    config = node.config
+    if getattr(config, "_qualc_run", None) is not None and getattr(config.option, "json_report", False):
+        node.workerinput["qualc_json_report"] = config.option.json_report_omit
 
-    `TerminalReporter.stats` holds the `TestReport` objects `--durations` reads,
-    each carrying pytest's own `duration`; on an xdist controller they are the
-    relayed reports, so this is the run's whole measurement, not one worker's.
-    """
+
+def pytest_sessionfinish(session: Any, exitstatus: Any) -> None:
+    """Associate native reports with the run, without rebuilding case results."""
     config = session.config
-    if hasattr(config, "workerinput"):
-        return
     run: Run | None = getattr(config, "_qualc_run", None)
     if run is None:
         return
-    tests: list[dict[str, Any]] = []
-    reporter = config.pluginmanager.getplugin("terminalreporter")
-    for reports in getattr(reporter, "stats", {}).values():
-        for report in reports:
-            duration = getattr(report, "duration", None)
-            if duration is None:
-                continue
-            tests.append(
-                {
-                    "nodeid": report.nodeid,
-                    "phase": report.when,
-                    "seconds": round(duration, 6),
-                    "outcome": report.outcome,
-                }
-            )
-    tests.sort(key=lambda entry: entry["seconds"], reverse=True)
     artifacts = {}
-    junit = getattr(config, "_qualc_junit", None)
-    if junit is not None:
-        artifacts["junit_xml"] = junit
+    xmlpath = getattr(config.option, "xmlpath", None)
+    jsonpath = config.option.json_report_file if getattr(config.option, "json_report", False) else None
+    for name, source, suffix in (
+        ("junit_xml", os.path.expanduser(os.path.expandvars(xmlpath)) if xmlpath else None, ".junit.xml"),
+        ("pytest_json", jsonpath, ".pytest-report.json"),
+    ):
+        if not source:
+            continue
+        destination = run.path(suffix)
+        try:
+            if Path(source).resolve() != destination.resolve():
+                destination.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(source, destination)
+            if not destination.is_file():
+                raise FileNotFoundError(destination)
+            artifacts[name] = destination.name
+        except OSError as error:
+            print(f"could not retain {name}: {error}", file=sys.stderr)
     try:
         run.write(
             exit_status=int(exitstatus),
             entries={
                 "collected": getattr(session, "testscollected", None),
-                "durations_option": config.option.durations,
-                "tests": tests,
+                "durations_option": getattr(config.option, "durations", None),
             },
             artifacts=artifacts,
         )
     except OSError as error:
-        # A test run is not a place to fail over its own bookkeeping.
         print(f"could not write the run record: {error}", file=sys.stderr)
 
 

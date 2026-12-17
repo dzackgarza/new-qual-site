@@ -32,12 +32,7 @@ Suppose $A$, $B$ are disjoint non-empty compact subsets of $\RR^n$. Prove that t
 :::
 
 ::: {.solution}
-Define
-$$
-D:A\times B\longrightarrow\RR,
-\qquad
-D(x,y)=\norm{x-y}.
-$$
+Define $D:A\times B\longrightarrow\RR$, $D\qty{x,y}=\norm{x-y}$.
 
 ::: pf
 
@@ -50,52 +45,28 @@ The space $A\times B$ is nonempty and compact, and $D$ is continuous.
 The sets $A$ and $B$ are nonempty, so their product is nonempty. Since both
 are compact subsets of $\RR^n$, their finite product $A\times B$ is compact.
 
-The subtraction map
-$$
-(x,y)\longmapsto x-y
-$$
-is continuous, and the Euclidean norm is continuous. Hence their composition
+The subtraction map $\qty{x,y}\longmapsto x-y$ is continuous, and the Euclidean norm is continuous. Hence their composition
 $D$ is continuous.
 
 :::
 
 :::
 
-::: {.pf-step #s2}
+::: {.pf-step}
 
 There exist $a\in A$ and $b\in B$ such that
-$$
-\boxed{
-\norm{a-b}
-=
-\inf\{\norm{x-y}:x\in A,\ y\in B\}
-}.
-$$
+$\boxed{\norm{a-b}=\inf\theset{\norm{x-y}:x\in A,\ y\in B}}$.
 
 ::: pf-proof
 
 By step [](#s1){.pf-ref}, $D$ is a continuous real-valued function on the nonempty compact
 space $A\times B$. The extreme value theorem therefore gives
-$$
-(a,b)\in A\times B
-$$
+$\qty{a,b}\in A\times B$
 at which $D$ attains its minimum. Thus
-$$
-D(a,b)
-=
-\min_{(x,y)\in A\times B}D(x,y)
-=
-\inf_{(x,y)\in A\times B}D(x,y),
-$$
-which is the displayed equality.
+$D\qty{a,b}=\min_{\qty{x,y}\in A\times B}D\qty{x,y}=\inf_{\qty{x,y}\in A\times B}D\qty{x,y}$,
+which is the claimed equality.
 
 :::
-
-:::
-
-::: pf-qed
-
-Step [](#s2){.pf-ref} supplies the required points.
 
 :::
 

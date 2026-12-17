@@ -43,27 +43,13 @@ Prove that $f$ is uniformly continuous.
 ::: {.pf-step #s1}
 
 For every $\varepsilon>0$ there is $R>0$ such that
-$$
-\abs{f(x)}<\frac{\varepsilon}{2}
-$$
-whenever
-$$
-\abs{x}>R.
-$$
+$\abs{f\qty{x}}<\frac{\varepsilon}{2}$ whenever $\abs{x}>R$.
 
 ::: pf-proof
 
-The hypotheses
-$$
-\lim_{x\to+\infty}f(x)=0
-\qquad\text{and}\qquad
-\lim_{x\to-\infty}f(x)=0
-$$
-give numbers $R_+,R_->0$ such that the displayed bound holds for
-$x>R_+$ and for $x<-R_-$, respectively. Taking
-$$
-R=\max\{R_+,R_-\}
-$$
+The hypotheses $\lim_{x\to+\infty}f\qty{x}=0$ and $\lim_{x\to-\infty}f\qty{x}=0$
+give numbers $R_+,R_->0$ such that $\abs{f\qty{x}}<\frac{\varepsilon}{2}$ for
+$x>R_+$ and for $x<-R_-$, respectively. Taking $R=\max\theset{R_+,R_-}$
 gives the claim.
 
 :::
@@ -73,23 +59,12 @@ gives the claim.
 ::: {.pf-step #s2}
 
 For the $R$ from step [](#s1){.pf-ref}, there is $\delta_0>0$ such that
-$$
-\abs{x-y}<\delta_0,
-\qquad
-x,y\in[-R-1,R+1]
-$$
-implies
-$$
-\abs{f(x)-f(y)}<\varepsilon.
-$$
+$\abs{x-y}<\delta_0$ with $x,y\in\intvl{-R-1,R+1}$ implies
+$\abs{f\qty{x}-f\qty{y}}<\varepsilon$.
 
 ::: pf-proof
 
-The interval
-$$
-[-R-1,R+1]
-$$
-is compact, and $f$ is continuous on it. By the Heine--Cantor theorem, the
+The interval $\intvl{-R-1,R+1}$ is compact, and $f$ is continuous on it. By the Heine--Cantor theorem, the
 restriction of $f$ to this interval is uniformly continuous. Applying that
 uniform continuity with the given $\varepsilon$ gives $\delta_0$.
 
@@ -99,49 +74,24 @@ uniform continuity with the given $\varepsilon$ gives $\delta_0$.
 
 ::: {.pf-step #s3}
 
-With
-$$
-\delta=\min\{1,\delta_0\},
-$$
-every $x,y\in\RR$ satisfying $\abs{x-y}<\delta$ also satisfy
-$$
-\abs{f(x)-f(y)}<\varepsilon.
-$$
+With $\delta=\min\theset{1,\delta_0}$, every $x,y\in\RR$ satisfying
+$\abs{x-y}<\delta$ also satisfies $\abs{f\qty{x}-f\qty{y}}<\varepsilon$.
 
 ::: pf-proof
 
-Suppose first that
-$$
-\abs{x}\leq R
-\qquad\text{or}\qquad
-\abs{y}\leq R.
-$$
-Since $\abs{x-y}<1$, both points then belong to
-$$
-[-R-1,R+1].
-$$
+Suppose first that $\abs{x}\leq R$ or $\abs{y}\leq R$.
+Since $\abs{x-y}<1$, both points then belong to $\intvl{-R-1,R+1}$.
 The desired estimate follows from step [](#s2){.pf-ref} because
-$$
-\abs{x-y}<\delta\leq\delta_0.
-$$
+$\abs{x-y}<\delta\leq\delta_0$.
 
-Otherwise
-$$
-\abs{x}>R
-\qquad\text{and}\qquad
-\abs{y}>R.
-$$
-By step [](#s1){.pf-ref},
-$$
-\abs{f(x)}<\frac{\varepsilon}{2},
-\qquad
-\abs{f(y)}<\frac{\varepsilon}{2}.
-$$
+Otherwise $\abs{x}>R$ and $\abs{y}>R$.
+By step [](#s1){.pf-ref}, $\abs{f\qty{x}}<\frac{\varepsilon}{2}$ and
+$\abs{f\qty{y}}<\frac{\varepsilon}{2}$.
 Hence
 $$
-\abs{f(x)-f(y)}
+\abs{f\qty{x}-f\qty{y}}
 \leq
-\abs{f(x)}+\abs{f(y)}
+\abs{f\qty{x}}+\abs{f\qty{y}}
 <
 \varepsilon.
 $$
@@ -151,7 +101,7 @@ Thus the same $\delta$ works in every case.
 
 :::
 
-::: {.pf-step #s4}
+::: {.pf-step}
 
 The function $f$ is uniformly continuous on $\RR$.
 
@@ -159,20 +109,10 @@ The function $f$ is uniformly continuous on $\RR$.
 
 Step [](#s3){.pf-ref} shows that for every $\varepsilon>0$ there is a single
 $\delta>0$, independent of $x$ and $y$, such that
-$$
-\abs{x-y}<\delta
-\quad\Longrightarrow\quad
-\abs{f(x)-f(y)}<\varepsilon.
-$$
+$\abs{x-y}<\delta\Longrightarrow\abs{f\qty{x}-f\qty{y}}<\varepsilon$.
 This is the definition of uniform continuity.
 
 :::
-
-:::
-
-::: pf-qed
-
-Step [](#s4){.pf-ref} is the required conclusion.
 
 :::
 

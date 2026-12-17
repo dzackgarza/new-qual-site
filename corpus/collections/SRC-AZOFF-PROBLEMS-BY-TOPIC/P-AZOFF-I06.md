@@ -40,15 +40,7 @@ Suppose $f \colon \DD \to \DD$ is analytic, has a zero of order $k$ at the origi
 :::
 
 ::: {.solution}
-Define
-$$
-g(z)
-=
-\begin{cases}
-\dfrac{f(z)}{z^k},&z\neq0,\\
-\dfrac{f^{(k)}(0)}{k!},&z=0.
-\end{cases}
-$$
+For $z\neq0$ set $g(z)=f(z)/z^k$, and set $g(0)=f^{(k)}(0)/k!$.
 
 ::: pf
 
@@ -58,13 +50,7 @@ The function $g$ is analytic and zero-free on $\DD$.
 
 ::: pf-proof
 
-Because $f$ has a zero of order exactly $k$ at the origin, there is an
-analytic function $g$ near $0$ with
-$$
-f(z)=z^kg(z)
-$$
-and $g(0)\neq0$. This is exactly the extension displayed above. Since $f$
-has no zeros away from the origin, $g$ has no zeros anywhere in $\DD$.
+Because $f$ has a zero of order exactly $k$ at the origin, $f(z)/z^k$ extends analytically to $0$ with value $f^{(k)}(0)/k!\neq0$; that extension is $g$, so $g$ is analytic at $0$, and it is analytic elsewhere in $\DD$ because $z^{-k}$ is. Since $f$ has no zeros away from the origin, $g$ has no zeros anywhere in $\DD$.
 
 :::
 
@@ -72,21 +58,11 @@ has no zeros away from the origin, $g$ has no zeros anywhere in $\DD$.
 
 ::: {.pf-step #s2}
 
-One has
-$$
-\lim_{\abs{z}\to1}\abs{g(z)}=1.
-$$
+One has $\lim_{\abs{z}\to1}\abs{g(z)}=1$.
 
 ::: pf-proof
 
-For $z\neq0$,
-$$
-\abs{g(z)}
-=
-\frac{\abs{f(z)}}{\abs{z}^k}.
-$$
-As $\abs{z}\to1$, the numerator tends to $1$ by hypothesis and the
-denominator tends to $1$. Hence the quotient tends to $1$.
+For $z\neq0$, $\abs{g(z)}=\abs{f(z)}/\abs{z}^k$. As $\abs{z}\to1$, the numerator tends to $1$ by hypothesis and the denominator tends to $1$. Hence the quotient tends to $1$.
 
 :::
 
@@ -94,29 +70,11 @@ denominator tends to $1$. Hence the quotient tends to $1$.
 
 ::: {.pf-step #s3}
 
-For every $z_0\in\DD$,
-$$
-\abs{g(z_0)}\leq1.
-$$
+For every $z_0\in\DD$, $\abs{g(z_0)}\leq1$.
 
 ::: pf-proof
 
-Fix $z_0\in\DD$ and choose $r$ with
-$$
-\abs{z_0}<r<1.
-$$
-By the maximum modulus principle applied to the disk $\abs{z}\leq r$,
-$$
-\abs{g(z_0)}
-\leq
-\max_{\abs{z}=r}\abs{g(z)}.
-$$
-Step [](#s2){.pf-ref} implies
-$$
-\max_{\abs{z}=r}\abs{g(z)}
-\longrightarrow1
-$$
-as $r\uparrow1$. Letting $r\uparrow1$ gives the claimed inequality.
+Fix $z_0\in\DD$ and choose $r$ with $\abs{z_0}<r<1$. By the maximum modulus principle applied to the disk $\abs{z}\leq r$, $\abs{g(z_0)}\leq\max_{\abs{z}=r}\abs{g(z)}$. Step [](#s2){.pf-ref} implies $\max_{\abs{z}=r}\abs{g(z)}\longrightarrow1$ as $r\uparrow1$. Letting $r\uparrow1$ gives the claimed inequality.
 
 :::
 
@@ -124,22 +82,11 @@ as $r\uparrow1$. Letting $r\uparrow1$ gives the claimed inequality.
 
 ::: {.pf-step #s4}
 
-For every $z_0\in\DD$,
-$$
-\abs{g(z_0)}\geq1.
-$$
+For every $z_0\in\DD$, $\abs{g(z_0)}\geq1$.
 
 ::: pf-proof
 
-By step [](#s1){.pf-ref}, the function $1/g$ is analytic on $\DD$. Step [](#s2){.pf-ref} gives
-$$
-\lim_{\abs{z}\to1}\abs{1/g(z)}=1.
-$$
-Applying step [](#s3){.pf-ref} to $1/g$ yields
-$$
-\abs{1/g(z_0)}\leq1,
-$$
-equivalently $\abs{g(z_0)}\geq1$.
+By step [](#s1){.pf-ref}, the function $1/g$ is analytic on $\DD$. Step [](#s2){.pf-ref} gives $\lim_{\abs{z}\to1}\abs{1/g(z)}=1$. Step [](#s3){.pf-ref}, applied to the analytic zero-free function $1/g$, yields $\abs{1/g(z_0)}\leq1$, equivalently $\abs{g(z_0)}\geq1$.
 
 :::
 
@@ -151,49 +98,21 @@ The function $g$ is constant with unimodular value.
 
 ::: pf-proof
 
-Steps [](#s3){.pf-ref} and [](#s4){.pf-ref} give
-$$
-\abs{g(z)}=1
-$$
-for every $z\in\DD$. By the open mapping theorem, a nonconstant analytic
-function has open image, whereas the unit circle is not open. Hence $g$ is
-constant. Write
-$$
-g\equiv\lambda,
-\qquad
-\abs{\lambda}=1.
-$$
+Steps [](#s3){.pf-ref} and [](#s4){.pf-ref} give $\abs{g(z)}=1$ for every $z\in\DD$. By the open mapping theorem, a nonconstant analytic function has open image, whereas the unit circle is not open. Hence $g$ is constant; write $g\equiv\lambda$ with $\abs{\lambda}=1$.
 
 :::
 
 :::
 
-::: {.pf-step #s6}
+::: pf-step
 
-The required formula is
-$$
-\boxed{
-f(z)=\lambda z^k,
-\qquad
-\abs{\lambda}=1.
-}
-$$
+The required formula is $\boxed{f(z)=\lambda z^k}$, where $\abs{\lambda}=1$.
 
 ::: pf-proof
 
-By the definition of $g$,
-$$
-f(z)=z^kg(z).
-$$
-Substitute the constant value from step [](#s5){.pf-ref}.
+By the definition of $g$, $f(z)=z^kg(z)$. Substituting the constant value from step [](#s5){.pf-ref} gives $f(z)=\lambda z^k$.
 
 :::
-
-:::
-
-::: pf-qed
-
-Step [](#s6){.pf-ref} is the requested formula.
 
 :::
 

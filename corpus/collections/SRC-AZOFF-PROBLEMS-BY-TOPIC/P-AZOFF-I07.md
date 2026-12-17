@@ -62,28 +62,9 @@ Prove that $f$ must be constant.
 
 ::: pf
 
-::: {.pf-step #s1}
+::: pf-step
 
-Part (a), the Schwarz reflection principle across the real axis:
-let $U\subseteq\CC$ be a domain symmetric under conjugation, and write
-$$
-U_+=\{z\in U:\operatorname{Im}z>0\}.
-$$
-If $F$ is holomorphic on $U_+$, continuous on
-$$
-U_+\cup(U\cap\RR),
-$$
-and real-valued on $U\cap\RR$, then
-$$
-\widetilde F(z)
-=
-\begin{cases}
-F(z),&\operatorname{Im}z\geq0,\\
-\overline{F(\bar z)},&\operatorname{Im}z<0
-\end{cases}
-$$
-defines a holomorphic function on all of $U$.
-
+Part (a), the Schwarz reflection principle across the real axis: let $U\subseteq\CC$ be a domain symmetric under conjugation, and write $U_+=\{z\in U:\operatorname{Im}z>0\}$. If $F$ is holomorphic on $U_+$, continuous on $U_+\cup(U\cap\RR)$, and real-valued on $U\cap\RR$, then the function $\widetilde F$ given by $\widetilde F(z)=F(z)$ for $\operatorname{Im}z\geq0$ and $\widetilde F(z)=\overline{F(\bar z)}$ for $\operatorname{Im}z<0$ is holomorphic on all of $U$.
 
 ::: pf-proof
 The two pieces are holomorphic where they are defined: the first is $F$, and the second is $z \mapsto \overline{F(\bar z)}$, the conjugate of a holomorphic function composed with the anti-holomorphic reflection $z \mapsto \bar z$, which is holomorphic. On $U \cap \RR$ the second piece is $\overline{F(z)} = F(z)$ because $F$ is real there, so the two agree on the seam, and the hypothesis that $F$ is continuous up to that seam makes $\widetilde F$ continuous. Morera's theorem applied to triangles that cross the axis, split along it into a triangle in $U_+$ and one in the reflected half, then gives that $\widetilde F$ is holomorphic on all of $U$.
@@ -91,15 +72,9 @@ The two pieces are holomorphic where they are defined: the first is $F$, and the
 
 :::
 
-::: {.pf-step #s2}
+::: pf-step
 
-Part (b): the linear fractional transformation
-$$
-\boxed{
-T(z)=i\frac{1+z}{1-z}
-}
-$$
-maps $\DD$ biholomorphically onto the upper half-plane $H$.
+Part (b): the linear fractional transformation $\boxed{T(z)=i\frac{1+z}{1-z}}$ maps $\DD$ biholomorphically onto the upper half-plane $H$.
 
 ::: pf-proof
 
@@ -115,39 +90,19 @@ $$
 0.
 \end{aligned}
 $$
-Thus $T(\DD)\subseteq H$. Solving
-$$
-w=i\frac{1+z}{1-z}
-$$
-for $z$ gives
-$$
-T^{-1}(w)=\frac{w-i}{w+i},
-$$
-which maps $H$ back into $\DD$. Hence $T$ is a biholomorphism from $\DD$
-onto $H$.
+Thus $T(\DD)\subseteq H$. Solving $w=i\frac{1+z}{1-z}$ for $z$ gives $T^{-1}(w)=\frac{w-i}{w+i}$, which maps $H$ back into $\DD$. Hence $T$ is a biholomorphism from $\DD$ onto $H$.
 
 :::
 
 :::
 
-::: {.pf-step #s3}
+::: pf-step
 
-With $g(w)=\bar w$, one has on the Riemann sphere
-$$
-\boxed{
-T^{-1}\circ g\circ T(z)=\frac1{\bar z}.
-}
-$$
+With $g(w)=\bar w$, one has on the Riemann sphere $\boxed{T^{-1}\circ g\circ T(z)=\frac1{\bar z}}$.
 
 ::: pf-proof
 
-For finite $z\neq0,1$,
-$$
-\overline{T(z)}
-=
--i\frac{1+\bar z}{1-\bar z}.
-$$
-Therefore
+For finite $z\neq0,1$, $\overline{T(z)}=-i\frac{1+\bar z}{1-\bar z}$. Therefore
 $$
 \begin{aligned}
 T^{-1}(\overline{T(z)})
@@ -161,48 +116,21 @@ T^{-1}(\overline{T(z)})
 \frac1{\bar z}.
 \end{aligned}
 $$
-Both sides are the same anti-Möbius transformation of the Riemann sphere,
-so the identity extends to the exceptional points as well, with
-$0$ and $\infty$ interchanged.
+Both sides are the same anti-Möbius transformation of the Riemann sphere, so the identity extends to the exceptional points as well, with $0$ and $\infty$ interchanged.
 
 :::
 
 :::
 
-::: {.pf-step #s4}
+::: pf-step
 
 Part (c): the function $f$ is constant.
 
 ::: pf-proof
 
-Write
-$$
-f=u+iv
-$$
-with real-valued functions $u$ and $v$. Since $f$ is holomorphic on $\DD$,
-the function $v=\operatorname{Im}f$ is harmonic there. Since $f$ is
-continuous on $\overline{\DD}$ and real-valued on the unit circle, $v$ is
-continuous on $\overline{\DD}$ and
-$$
-v=0
-$$
-on $\partial\DD$.
+Write $f=u+iv$ with real-valued functions $u$ and $v$. Since $f$ is holomorphic on $\DD$, the function $v=\operatorname{Im}f$ is harmonic there. Since $f$ is continuous on $\overline{\DD}$ and real-valued on the unit circle, $v$ is continuous on $\overline{\DD}$ and $v=0$ on $\partial\DD$.
 
-The maximum principle for harmonic functions applied to $v$ gives
-$$
-v\leq0
-$$
-on $\DD$, while applying it to $-v$ gives
-$$
-v\geq0.
-$$
-Hence $v\equiv0$ on $\DD$, so
-$$
-f(\DD)\subseteq\RR.
-$$
-If $f$ were nonconstant, the open mapping theorem would make $f(\DD)$ open
-in $\CC$, which is impossible for a subset of $\RR$. Therefore $f$ is
-constant.
+The maximum principle for harmonic functions applied to $v$ gives $v\leq0$ on $\DD$, while applying it to $-v$ gives $v\geq0$. Hence $v\equiv0$ on $\DD$, so $f(\DD)\subseteq\RR$. If $f$ were nonconstant, the open mapping theorem would make $f(\DD)$ open in $\CC$, which is impossible for a subset of $\RR$. Therefore $f$ is constant.
 
 :::
 

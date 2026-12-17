@@ -271,6 +271,10 @@
     "{\\unicode{x27E6} #1 \\unicode{x27E7}}",
     1
   ],
+  "\\functionfield": [
+    "{ \\left( {#1} \\right) }",
+    1
+  ],
   "\\gal": "{ \\operatorname{Gal}}",
   "\\generators": [
     "\\left\\langle{#1}\\right\\rangle",
@@ -306,6 +310,10 @@
   ],
   "\\intersect": "\\cap",
   "\\into": "\\to",
+  "\\intvl": [
+    "\\left[ #1 \\right]",
+    1
+  ],
   "\\inverseof": [
     "{ {#1}^{-1} }",
     1
@@ -434,6 +442,10 @@
   "\\pnorm": [
     "{\\left\\lVert {#1} \\right\\rVert}_{#2}",
     2
+  ],
+  "\\polynomialring": [
+    "{ \\left[ {#1} \\right] }",
+    1
   ],
   "\\polys": "{\\mathbb{P}}",
   "\\presentationbar": "\\mathrel{\\vert}",

@@ -39,6 +39,79 @@ Put durable mathematical errata on the owning card and durable policy in CONTRIB
 
 ## Mathematical issues and source questions
 
+## 2026-12-12: `P-BKF77-13` classifies the general equation without excluding its degenerate cases
+
+- **Object and need:** the card opens by saying that a circle or straight line is the set $A\abs z^2+Bz+\overline B\bar z+C=0$ with $A,C$ real and not all coefficients zero, and that "when $A\ne0$ this is a circle; when $A=0$ it is a straight line". The second half is right — $A=0$ with not all coefficients zero forces $B\ne0$, and the set is a line. The first half is not: for $A\ne0$ the equation is $\abs{z+\overline B/A}^2=(\abs B^2-AC)/A^2$, which is a circle only when $\abs B^2>AC$, a single point when $\abs B^2=AC$, and empty when $\abs B^2<AC$.
+
+- **Observed evidence:** `corpus/collections/SRC-BERKELEY-PRELIM-FALL-1977/P-BKF77-13.md`, the solution's preamble, at blob `a8eb7774` and unchanged by the editorial pass.
+
+- **Impact and owner:** the affected card is `P-BKF77-13`. The theorem is not in doubt: the image of a nondegenerate circle or line under a Möbius map is nondegenerate, so the degenerate alternatives are never the image of the kind of set the problem asks about. What is wrong is the classification sentence in the preamble, which states the converse too broadly.
+
+- **Uncertainty:** none about the computation; whether the owner wants the preamble corrected or left as an inherited convention is theirs to decide, since the editorial pass may not change mathematics (`QUAL-01`).
+
+- **Repair:** add the non-degeneracy condition, e.g. "when $A\ne0$ and $\abs B^2>AC$ this is a circle; when $A\ne0$ and $\abs B^2\le AC$ the set is a point or empty, and neither occurs as the image of a circle or line under the maps below; when $A=0$ it is a straight line".
+
+## 2026-12-12: `P-BK185F09-7-04` now places its closed disc in the domain and its identity on the punctured disc
+
+- **Object and need:** the resolution of the two imprecisions recorded in this file earlier today. The proof's radius was fixed by continuity alone, so the closed disc of the final contour need not lie in the region $\Omega$ where $f$ is given analytic, and the divided identity was asserted at $z_0$, where its left side is undefined.
+
+- **Observed evidence:** the card's steps 1, 2 and 4 at blob `a09df701`; the retained sheet `assets/attachments/math185f09-hw7sol.pdf`, Problem 4 (pp. 4-5), whose $r=\min\{R,\delta\}$ supplies the first half of the hypothesis but not the second, since its disc must still be shrunk to put the contour strictly inside.
+
+- **Impact and owner:** `P-BK185F09-7-04`, whose proof is repaired here. The statement, the value $2\pi i$ and the residue are unchanged.
+
+- **Uncertainty:** none about the implication itself, which the author re-checked step by step; the independent read of this change is the report recorded with the run.
+
+- **Repair:** [P-BK185F09-7-04](corpus/collections/SRC-BERKELEY-MATH185-FALL-2009-PSET7/P-BK185F09-7-04.md): step 1 defines $g$ on $\Omega$ by the removable quotient and chooses $\rho>0$ with $D(z_0,\rho)\subseteq\Omega$ and $\abs{g-g(z_0)}<\abs{g(z_0)}/2$ there; the contour radius is $r=\rho/2$, so $g$ is analytic and nonzero on a neighbourhood of the closed disc; the divided identity is stated for $z\ne z_0$; and the final step applies Cauchy's formula to $F=f'(z_0)/g$, analytic there with $F(z_0)=1$. A `solution-written` event dated 2026-12-12 records the repair on the card.
+
+## 2026-12-12: `P-BLAR-07` inferred the linearity of the rotation from the images of two basis vectors
+
+- **Object and need:** part (c) of `P-BLAR-07` defines $T$ as the map rotating an object by $\pi/3$ and asks whether it is linear. The published proof computed the images of $e_1$ and $e_2$ and concluded that $T$ is the linear map with that matrix. Images of a basis determine a unique linear map, but they do not show that an arbitrary map agreeing at those two vectors is that map, so linearity — the thing the part asks to decide — was assumed rather than proved.
+
+- **Observed evidence:** `corpus/collections/SRC-BASIC-LINEAR-ALGEBRA-REVIEW/P-BLAR-07.md` at commit `0d8c794c1dcdfe127e5e7dbb465e3f697c67fdc7`, lines 54–71; the source's Review Problem 7(c) in `assets/attachments/Basic_Linear_Algebra_Review_extracted.md` asks to decide linearity, not merely to compute a matrix.
+
+- **Impact and owner:** the affected card is `P-BLAR-07`. The statement, the matrix and every other part are correct; the owning object is the card's proof of (c).
+
+- **Uncertainty:** none; the repair is elementary and the source's own instruction for the part asks for the linearity decision.
+
+- **Repair:** [P-BLAR-07](corpus/collections/SRC-BASIC-LINEAR-ALGEBRA-REVIEW/P-BLAR-07.md): the proof now writes $z=x+iy=re^{i\varphi}$, sends $z$ to $re^{i(\varphi+\theta)}=e^{i\theta}z$ by the angle-addition law, and expands to $T(x,y)=(x\cos\theta-y\sin\theta,\ x\sin\theta+y\cos\theta)$ for every input, so $T$ is multiplication by $e^{i\theta}$ as a real matrix. The card carries a `solution-written` event dated 2026-12-12 recording the change (`solution-corrected` is refused on a card with no certificate row covering the statement).
+
+## 2026-12-12: `P-BK185F09-7-04` fixes its radius by continuity alone, so the residue theorem is applied on a circle that need not lie in the domain
+
+- **Object and need:** `P-BK185F09-7-04` proves that $\int_\Gamma f'(z_0)/(f(z)-f(z_0))\,dz=2\pi i$ for a small circle about a point where $f'(z_0)\ne0$. Its step 1 chooses $r$ only from continuity of $g$ at $z_0$, and its step 4 applies the residue theorem to $\partial D(z_0,r)$ while asserting that the integrand has no singularity in the closed disc. Nothing places the closed disc in $\Omega$, where $f$ is given analytic, and nonvanishing of $g$ is known only on the open disc.
+
+- **Observed evidence:** the card's steps 1 and 4; the retained solution sheet `assets/attachments/math185f09-hw7sol.pdf`, Problem 4 (pp. 4-5), takes $r=\min\{R,\delta\}$ precisely so that the disc lies where the series converges.
+
+- **Impact and owner:** the affected card is `P-BK185F09-7-04`. The statement is true and no step is false; one clause is missing. The owning object is the card's proof, not the source. A second, smaller imprecision is in the same proof: step 2's fraction identity is asserted "on $D(z_0,r)$", where it is undefined at $z_0$; the correct domain is $D(z_0,r)\setminus\{z_0\}$.
+
+- **Uncertainty:** none about the reading. Whether the owner wants the clause supplied in an editorial pass or held for a mathematical repair is open; the editorial pass records it rather than changing the mathematics.
+
+- **Repair:** add "with $r$ small enough that the closed disc lies in $\Omega$" to the choice of $r$ and read the residue theorem on that disc; restrict step 2's identity to the punctured disc.
+
+## 2026-12-12: `P-AZOFF-H08` reached its zero count only with multiplicity, while the problem asks for three zeros
+
+- **Object and need:** `P-AZOFF-H08` states Azoff's *Rouché's theorem*, Problem 8: for all sufficiently large `n` the partial sum `P_n` of `exp` has no zeros in `|z| < 10`, while `P_n - 1` has exactly 3 zeros there. The card's step 6 established the count "counting multiplicity", and the final step combined it with the unqualified "exactly 3 zeros" of the statement; nothing proved the zeros of `P_n - 1` simple. Simplicity of the three zeros of `exp(z) - 1` does not transfer to a nearby polynomial.
+
+- **Observed evidence:** `corpus/collections/SRC-AZOFF-PROBLEMS-BY-TOPIC/P-AZOFF-H08.md` at commit `d9ad7dd66791`, blob `c08e19cc72` (the publication of frozen entry 16): step 6 ends "counting multiplicity" and the final step at lines 145–156 only combines steps 3 and 6.
+
+- **Impact and owner:** the affected card is `P-AZOFF-H08`. The count is right and the statement needs no qualification, because the zeros are simple for `n >= N_1 + 1`: differentiating the finite sum gives `(P_n - 1)' = P_{n-1}`, and step 3 makes `P_{n-1}` zero-free in `|z| < 10` once `n - 1 >= N_1`. The corrected eventual bound is `n >= max{2, N_1 + 1, N_2}`.
+
+- **Uncertainty:** the problem's "exactly 3 zeros" may have been intended with multiplicity, which is what step 6 assumed. Either reading is now served, since the repaired final step establishes three distinct zeros.
+
+- **Repair:** [P-AZOFF-H08](corpus/collections/SRC-AZOFF-PROBLEMS-BY-TOPIC/P-AZOFF-H08.md): a new step `#s7` proves simplicity and the final step carries the shifted bound; the statement is unchanged and a `solution-written` event dated 2026-12-12 records the repair on the card. The `solution-corrected` event kind is refused by the commit gate on a card with no certificate row covering its whole statement (`docs/agents/proof-status.md`), so the repair is recorded here and in a `solution-written` event on the card.
+
+## 2026-12-12: Azoff's Blaschke-product exercise is false as printed, and the card now counts multiplicity
+
+- **Object and need:** `P-AZOFF-H07` states Azoff's *Rouché's theorem*, Problem 7: with `|a_k| < 1` and `|b| < 1`, the finite Blaschke product `f` satisfies "`f(z) = b` has `n` solutions in `|z| < 1`". As printed the sentence carries no multiplicity qualifier, and it is false: take `a_1 = a_2 = 0`, so every factor is `phi_k(z) = z` and `f(z) = z^2`; with `b = 0` the equation has the single solution `0`, of multiplicity two.
+
+- **Observed evidence:** `assets/attachments/Azoff Problems by Topic_extracted.md:292`, the printed sentence `Show that $f ( z ) = b$ has n solutions in $| z | < 1$`, and the card's own solution, which establishes the count "counting multiplicity" and therefore does not match the statement as inherited.
+
+- **Impact and owner:** the affected card is `P-AZOFF-H07`; the theorem is true with multiplicity counted, and every step of the proof is correct. The owning object is the card's statement, which now reads "counted with multiplicity" with a dated `source-corrected` event recording the printed text and the change (`QUAL-01`). No repair is owed by the source.
+
+- **Uncertainty:** the printed text was read in the deterministic MinerU extraction the card's own `audit` note cites, not in the PDF; the extraction's line is unambiguous and the counterexample is elementary, so the falsehood does not depend on the reading.
+
+- **Repair:** the statement carries the qualification; no other card in the collection states this exercise. Reading the printed page would only confirm the extraction.
+
+
 ## 2026-12-12: `P-L1KAL` cites Dummit--Foote for the order of a Galois group with no locator
 
 - **Object and need:** `P-L1KAL` proves that a finite Galois extension $L/K$ with group $G$ of order $n$ satisfies $[L:K]=n$, and cites `[@DF04]` for it. Dummit and Foote is keyed in `vocabularies/references.yaml` but its text is not on this machine, so no numbered statement can be checked and no locator can be written.
