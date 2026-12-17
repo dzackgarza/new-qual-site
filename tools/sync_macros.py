@@ -33,7 +33,6 @@ def canonical_projection(export: Path) -> subprocess.CompletedProcess[str]:
         [
             "uv",
             "run",
-            "--frozen",
             "--project",
             str(PANDOC),
             str(PANDOC / "bin" / "generate-mathjax-config.py"),

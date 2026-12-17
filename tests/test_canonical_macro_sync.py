@@ -40,7 +40,6 @@ def prepare_sync(tmp_path: Path, declarations: str) -> tuple[Path, Path]:
     (pandoc / "bin").mkdir(parents=True)
     shutil.copy(PANDOC / "bin" / "generate-mathjax-config.py", pandoc / "bin")
     shutil.copy(PANDOC / "pyproject.toml", pandoc)
-    shutil.copy(PANDOC / "uv.lock", pandoc)
     shutil.copy(PANDOC / "justfile", pandoc)
     macros = pandoc / "styles" / "macros"
     macros.mkdir(parents=True)
@@ -70,7 +69,10 @@ def canonical_bytes(home: Path) -> dict[str, bytes]:
     return {
         str(path.relative_to(home)): path.read_bytes()
         for path in (home / ".pandoc").rglob("*")
-        if path.is_file() and ".venv" not in path.parts and ".git" not in path.parts
+        if path.is_file()
+        and ".venv" not in path.parts
+        and ".git" not in path.parts
+        and path != home / ".pandoc" / "uv.lock"
     }
 
 
