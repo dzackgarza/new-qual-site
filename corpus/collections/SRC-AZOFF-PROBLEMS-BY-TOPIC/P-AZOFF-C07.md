@@ -34,10 +34,7 @@ Let $\Omega \subset \CC$ be the region inside the unit circle $\abs{z} = 1$ and 
 :::
 
 ::: {.solution}
-Put
-$$
-\rho=2-\sqrt3.
-$$
+Put $\rho=2-\sqrt3$.
 Then
 $$
 0<\rho<1,
@@ -46,22 +43,14 @@ $$
 \qquad
 1+\rho^2=4\rho.
 $$
-Define
-$$
-T(z)=\frac{z-\rho}{z-\rho^{-1}}.
-$$
+Define $T\qty{z}=\frac{z-\rho}{z-\rho^{-1}}$.
 
 ::: pf
 
 ::: {.pf-step #s1}
 
 For every $z\neq\rho^{-1}$,
-$$
-\abs{T(z)}^2-\rho^2
-=
-\frac{(1-\rho^2)(\abs z^2-1)}
-{\abs{z-\rho^{-1}}^2}.
-$$
+$\abs{\frac{z-\rho}{z-\rho^{-1}}}^2-\rho^2=\frac{\qty{1-\rho^2}\qty{\abs z^2-1}}{\abs{z-\rho^{-1}}^2}$.
 
 ::: pf-proof
 
@@ -72,15 +61,12 @@ $$
 -
 \rho^2\abs{z-\rho^{-1}}^2\\
 &\qquad=
-(1-\rho^2)\abs z^2+\rho^2-1\\
+\qty{1-\rho^2}\abs z^2+\rho^2-1\\
 &\qquad=
-(1-\rho^2)(\abs z^2-1).
+\qty{1-\rho^2}\qty{\abs z^2-1}.
 \end{aligned}
 $$
-Dividing by
-$$
-\abs{z-\rho^{-1}}^2
-$$
+Dividing by $\abs{z-\rho^{-1}}^2$
 gives the identity.
 
 :::
@@ -90,13 +76,7 @@ gives the identity.
 ::: {.pf-step #s2}
 
 For every $z\neq\rho^{-1}$,
-$$
-\abs{T(z)}^2-\rho^4
-=
-\frac{(1-\rho^4)
-\left(\abs z^2-\frac12\operatorname{Re}z\right)}
-{\abs{z-\rho^{-1}}^2}.
-$$
+$\abs{\frac{z-\rho}{z-\rho^{-1}}}^2-\rho^4=\frac{\qty{1-\rho^4}\qty{\abs z^2-\frac12\operatorname{Re}z}}{\abs{z-\rho^{-1}}^2}$.
 
 ::: pf-proof
 
@@ -107,30 +87,15 @@ $$
 -
 \rho^4\abs{z-\rho^{-1}}^2\\
 &\qquad=
-(1-\rho^4)\abs z^2
+\qty{1-\rho^4}\abs z^2
 -
-2\rho(1-\rho^2)\operatorname{Re}z.
+2\rho\qty{1-\rho^2}\operatorname{Re}z.
 \end{aligned}
 $$
-The relation
-$$
-1+\rho^2=4\rho
-$$
-implies
-$$
-2\rho(1-\rho^2)
-=
-\frac12(1-\rho^4).
-$$
+The relation $1+\rho^2=4\rho$
+implies $2\rho\qty{1-\rho^2}=\frac12\qty{1-\rho^4}$.
 Substitution yields
-$$
-\abs{z-\rho}^2
--
-\rho^4\abs{z-\rho^{-1}}^2
-=
-(1-\rho^4)
-\left(\abs z^2-\frac12\operatorname{Re}z\right).
-$$
+$\abs{z-\rho}^2-\rho^4\abs{z-\rho^{-1}}^2=\qty{1-\rho^4}\qty{\abs z^2-\frac12\operatorname{Re}z}$.
 Dividing by the denominator proves the claim.
 
 :::
@@ -139,34 +104,18 @@ Dividing by the denominator proves the claim.
 
 ::: pf-step
 
-The map $T$ sends $\Omega$ into the annulus
-$$
-\rho^2<\abs w<\rho.
-$$
+The map $T$ sends $\Omega$ into the annulus $\rho^2<\abs w<\rho$.
 
 ::: pf-proof
 
-If $z\in\Omega$, then
-$$
-\abs z<1.
-$$
+If $z\in\Omega$, then $\abs z<1$.
 Since $1-\rho^2>0$, step [](#s1){.pf-ref} gives
-$$
-\abs{T(z)}<\rho.
-$$
+$\abs{\frac{z-\rho}{z-\rho^{-1}}}<\rho$.
 
-The other defining inequality is
-$$
-\abs{z-\frac14}>\frac14.
-$$
-Squaring and simplifying gives
-$$
-\abs z^2-\frac12\operatorname{Re}z>0.
-$$
+The other defining inequality is $\abs{z-\frac14}>\frac14$.
+Squaring and simplifying gives $\abs z^2-\frac12\operatorname{Re}z>0$.
 Since $1-\rho^4>0$, step [](#s2){.pf-ref} therefore gives
-$$
-\abs{T(z)}>\rho^2.
-$$
+$\abs{\frac{z-\rho}{z-\rho^{-1}}}>\rho^2$.
 
 :::
 
@@ -174,97 +123,46 @@ $$
 
 ::: {.pf-step #s4}
 
-The map
-$$
-T:\Omega\longrightarrow
-\{w\in\CC:\rho^2<\abs w<\rho\}
-$$
+The map $T:\Omega\longrightarrow\theset{w\in\CC:\rho^2<\abs w<\rho}$
 is a conformal bijection.
 
 ::: pf-proof
 
-The map $T$ is a Möbius transformation. Its pole
-$$
-\rho^{-1}=2+\sqrt3
-$$
+The map $T$ is a Möbius transformation. Its pole $\rho^{-1}=2+\sqrt3$
 lies outside the unit disk, hence outside $\Omega$, and
-$$
-T'(z)
-=
-\frac{\rho-\rho^{-1}}{(z-\rho^{-1})^2}
-\neq
-0
-$$
+$T'\qty{z}=\frac{\rho-\rho^{-1}}{\qty{z-\rho^{-1}}^2}\neq0$
 on $\Omega$.
 
-For surjectivity, let
-$$
-\rho^2<\abs w<\rho.
-$$
+For surjectivity, let $\rho^2<\abs w<\rho$.
 Since $\abs w<1$, one has $w\neq1$, and the Möbius inverse
-$$
-T^{-1}(w)
-=
-\frac{\rho^{-1}w-\rho}{w-1}
-$$
+$T^{-1}\qty{w}=\frac{\rho^{-1}w-\rho}{w-1}$
 is defined. Apply the identities in steps [](#s1){.pf-ref} and [](#s2){.pf-ref} to
-$$
-z=T^{-1}(w).
-$$
+$z=T^{-1}\qty{w}$.
 The inequality $\abs w<\rho$ forces $\abs z<1$, while
-$\abs w>\rho^2$ forces
-$$
-\abs z^2-\frac12\operatorname{Re}z>0,
-$$
-equivalently
-$$
-\abs{z-\frac14}>\frac14.
-$$
-Thus $z\in\Omega$. Hence $T$ is onto the displayed annulus; injectivity
+$\abs w>\rho^2$ forces $\abs z^2-\frac12\operatorname{Re}z>0$,
+equivalently $\abs{z-\frac14}>\frac14$.
+Thus $z\in\Omega$. Hence $T$ is onto the claimed annulus; injectivity
 follows from the Möbius inverse.
 
 :::
 
 :::
 
-::: {.pf-step #s5}
+::: {.pf-step}
 
-A one-to-one conformal map of $\Omega$ onto an annulus
-$$
-r<\abs w<1
-$$
-is
-$$
-\boxed{
-F(z)
-=
-\frac1{\rho}
-\frac{z-\rho}{z-\rho^{-1}},
-\qquad
-r=\rho=2-\sqrt3.
-}
-$$
+A one-to-one conformal map of $\Omega$ onto an annulus $r<\abs w<1$ is
+$\boxed{F\qty{z}=\frac1{\rho}\frac{z-\rho}{z-\rho^{-1}},\qquad r=\rho=2-\sqrt3}$.
 
 ::: pf-proof
 
 By step [](#s4){.pf-ref},
-$$
-\rho^2<\abs{T(z)}<\rho.
-$$
+$\rho^2<\abs{\frac{z-\rho}{z-\rho^{-1}}}<\rho$.
 Dividing by $\rho$ gives
-$$
-\rho<\abs{F(z)}<1.
-$$
+$\rho<\abs{\frac1\rho\frac{z-\rho}{z-\rho^{-1}}}<1$.
 Multiplication by the nonzero constant $\rho^{-1}$ preserves conformality
 and injectivity, so $F$ is the required conformal bijection.
 
 :::
-
-:::
-
-::: pf-qed
-
-Step [](#s5){.pf-ref} gives both the map and the required inner radius.
 
 :::
 
