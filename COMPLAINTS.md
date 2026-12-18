@@ -12035,3 +12035,15 @@ The same page's ST.1 opens "Use the SF package to compute the two scalar product
 - **Impact and owner:** the erroneous sign made the printed table look inconsistent, and an earlier draft of this very record wrongly reported it as a defect in the paper. The card is the affected artifact and the paper is correct; the defect is the transcription. The dependent column relation is `C_4·C_7 = 2γ` once the sign is right, and it still forces `γ = 0`.
 - **Uncertainty:** verified transcription error with a determined repair, not a source ambiguity. The scope inspected is the rendered page 7, every cell of the table through the uniqueness computation, and the two dependent relations. The rest of the table and the later arguments were read separately and are correct; the quotient table's column Gram matrix is `diag(60,3,4,5,5)`.
 - **Repair:** [P-B6E7Q](corpus/collections/SRC-ALG-ART-SEPT2019/P-B6E7Q.md) now carries the printed `−1`, the proof carries `2γ`, and the printed value and the change are recorded in that card's `audit:` entry as `QUAL-01` requires. Resolved by that transcription correction plus the dependent coefficient.
+
+## 2026-12-18: `P-G4Q25` cites Dummit--Foote without a locator for Eisenstein's criterion and for transitivity of the Galois action
+
+- **Object and need:** `P-G4Q25` cites `[@DF04]` twice without a numbered statement: for Eisenstein's criterion in the proof that $x^2-5$ is irreducible over $\QQ$ (step 1, part (a)), and for irreducibility making the Galois group act transitively on the three roots of $x^3-x+1$ (step 2, part (b)).
+
+- **Observed evidence:** at starting blob `18432b1772764f078141a4c0a108453c6415a873`, the two occurrences are at lines 54 and 88, each directly after the claim it supports; the editorial candidate leaves both in place. Existing `DF04` QUAL-05 records establish that the generated bibliography has the key but the book is not retained here.
+
+- **Impact and owner:** the affected card is `P-G4Q25`. Both statements applied (Eisenstein at 5; transitivity of the root action) were checked directly and are correct. This is a citation-location gap, not a mathematical error. A reader with the Dummit--Foote text owns the remaining verification.
+
+- **Uncertainty:** the absent locator is verified. The appropriate numbered statements are unverified; this record relies on the established source-absence records and does not claim a new source search. No locator may be invented from memory.
+
+- **Repair:** [P-G4Q25](corpus/collections/SRC-ART-ALG-2003-2009-PRELIMS/preliminary-exam-in-algebra-june-11-2008-9-a-m-noon-pp-3-6/P-G4Q25.md): a later reader with the book supplies the checked chapter, section, theorem, lemma, definition or exercise. The editorial pass neither edits generated `references.yaml` nor treats the citation as resolved.
