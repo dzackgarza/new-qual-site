@@ -12047,3 +12047,15 @@ The same page's ST.1 opens "Use the SF package to compute the two scalar product
 - **Uncertainty:** the absent locator is verified. The appropriate numbered statements are unverified; this record relies on the established source-absence records and does not claim a new source search. No locator may be invented from memory.
 
 - **Repair:** [P-G4Q25](corpus/collections/SRC-ART-ALG-2003-2009-PRELIMS/preliminary-exam-in-algebra-june-11-2008-9-a-m-noon-pp-3-6/P-G4Q25.md): a later reader with the book supplies the checked chapter, section, theorem, lemma, definition or exercise. The editorial pass neither edits generated `references.yaml` nor treats the citation as resolved.
+
+## 2026-12-18: no house macro emits a half-open interval delimiter, so edited cards keep raw half-open brackets
+
+- **Object and need:** the T007 editorial cards whose solutions or titles use a half-open interval — `P-AZOFF-C11` (run `9262b615`, 13 solution sites: `[0,i)` ×2, `[-1,0)` ×2, `(0,1]` ×2, `(-\infty,0]` ×6, `(-\infty,1]` ×1), and before it `P-AZOFF-C08` (`[0,1)`, `[0,\infty)`), `P-AZOFF-C09` (`(-\infty,0]`) and `P-AZOFF-C10` (`(-\infty,0]`, `(-\infty,-1]`, `(-1,0]`) — cannot express those delimiters with a house macro. `NOT-9` requires documented house-macro delimiters, and the starting-revision definitions provide `\qty` = `\left( #1 \right)`, `\bqty` = `\intvl` = `\left[ #1 \right]`, `\Bqty` = `\left\{ #1 \right\}`, `\theset` = `\left\{{#1}\right\}`, `\abs` = `{\left\lvert {#1} \right\rvert}`, none of which emits a mixed open/closed pair; manual `\left(…\right]` sizing is banned by `NOT-9` and a mismatched `\qty{…]}` would be mistyped output.
+
+- **Observed evidence:** at the starting revision `18857a5bd259f0870ea28fa2028f292cfc307881`, `vocabularies/macros.json` has no half-open delimiter macro; the published `P-AZOFF-C08` (`f6a217fb70d6a310e8bfc825958483e064aab9b6`), `P-AZOFF-C09` (`aef4c681e710570033f68581f77321cc38c8a64a`) and `P-AZOFF-C10` (`18857a5bd259f0870ea28fa2028f292cfc307881`) cards keep their half-open forms raw, as their records state; `P-AZOFF-C11` keeps its 13 solution sites raw with exact counts.
+
+- **Impact and owner:** every edited card whose solution or title uses a half-open interval; the fix belongs to the canonical `pandoc-config` preamble and its generated `vocabularies/macros.json` mirror, not to an individual card. Until such a macro exists, the raw forms are the only source-faithful option and the comparison records disclose them.
+
+- **Uncertainty:** the gap is verified in the starting-revision definitions; no half-open macro name or signature is proposed here, so whether the fix should be a two-argument form or a family (`\lcinterval`, `\rcinterval`) remains open.
+
+- **Repair:** issue `#200`: add the half-open delimiter macro(s) to the canonical `pandoc-config` preamble and regenerate `vocabularies/macros.json`, then convert the disclosed raw half-open forms on the affected cards.
