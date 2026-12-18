@@ -40,96 +40,41 @@ onto the open upper half plane.
 :::
 
 ::: {.solution}
-Let
-$$
-L=
-\{z\in\CC:\abs{z-1}<\sqrt2,\ \abs{z+1}<\sqrt2\}
-$$
-be the unslit lens and define
-$$
-M(z)=\frac{z-i}{z+i}.
-$$
-Also put
-$$
-W=
-\{w\in\CC:3\pi/4<\arg w<5\pi/4\},
-$$
-where the argument on $W$ is chosen in that interval.
+Let $L$ be the unslit lens, the set of $z\in\CC$ with $\abs{z-1}<\sqrt2$ and
+$\abs{z+1}<\sqrt2$, and define $M\qty{z}=\frac{z-i}{z+i}$.
+Also put $W=\theset{w\in\CC:3\pi/4<\arg w<5\pi/4}$, where the argument on $W$
+is chosen in that interval.
 
 ::: pf
 
 ::: {.pf-step #s1}
 
-The map
-$$
-M:L\longrightarrow W
-$$
-is a conformal bijection.
+The map $M:L\longrightarrow W$ is a conformal bijection.
 
 ::: pf-proof
 
-Write
+Write $z=x+iy$ and $M\qty{z}=u+iv$.
+Since $\abs{z+i}^2=x^2+\qty{y+1}^2$, direct calculation gives
 $$
-z=x+iy
-$$
-and
-$$
-M(z)=u+iv.
-$$
-Since
-$$
-\abs{z+i}^2=x^2+(y+1)^2,
-$$
-direct calculation gives
-$$
-u
-=
-\frac{\abs z^2-1}{\abs{z+i}^2},
+u=\frac{\abs z^2-1}{\abs{z+i}^2},
 \qquad
-v
-=
-\frac{-2x}{\abs{z+i}^2}.
+v=\frac{-2x}{\abs{z+i}^2}.
 $$
 Therefore
 $$
-u+v
-=
-\frac{\abs z^2-1-2x}{\abs{z+i}^2}
-=
-\frac{\abs{z-1}^2-2}{\abs{z+i}^2}
+\begin{aligned}
+u+v&=\frac{\abs z^2-1-2x}{\abs{z+i}^2}=\frac{\abs{z-1}^2-2}{\abs{z+i}^2},\\
+u-v&=\frac{\abs z^2-1+2x}{\abs{z+i}^2}=\frac{\abs{z+1}^2-2}{\abs{z+i}^2}.
+\end{aligned}
 $$
-and
-$$
-u-v
-=
-\frac{\abs z^2-1+2x}{\abs{z+i}^2}
-=
-\frac{\abs{z+1}^2-2}{\abs{z+i}^2}.
-$$
-Thus
-$$
-z\in L
-\quad\Longleftrightarrow\quad
-u+v<0
-\ \text{ and }\
-u-v<0.
-$$
-These two inequalities describe exactly the wedge
-$$
-3\pi/4<\arg w<5\pi/4.
-$$
+Thus $z\in L\Longleftrightarrow u+v<0$ and $u-v<0$.
+These two inequalities describe exactly the wedge $3\pi/4<\arg w<5\pi/4$.
 
-The inverse Möbius map is
-$$
-M^{-1}(w)=i\frac{1+w}{1-w}.
-$$
-Since $1\notin W$, it is defined on all of $W$, and the displayed
-equivalences show that $M^{-1}(W)\subseteq L$. Hence $M$ is bijective.
+The inverse Möbius map is $M^{-1}\qty{w}=i\frac{1+w}{1-w}$.
+Since $1\notin W$, it is defined on all of $W$, and the stated equivalences
+show that $M^{-1}\qty{W}\subseteq L$. Hence $M$ is bijective.
 
-Finally,
-$$
-M'(z)=\frac{2i}{(z+i)^2}\neq0
-$$
+Finally, $M'\qty{z}=\frac{2i}{\qty{z+i}^2}\neq0$
 on $L$, because $-i$ is a boundary point of the lens. Thus $M$ is conformal.
 
 :::
@@ -138,25 +83,12 @@ on $L$, because $-i$ is a boundary point of the lens. Thus $M$ is conformal.
 
 ::: {.pf-step #s2}
 
-The removed slit satisfies
-$$
-M([0,i))=[-1,0).
-$$
+The removed slit satisfies $M\qty{[0,i)}=[-1,0)$.
 
 ::: pf-proof
 
-For
-$$
-z=iy,
-\qquad
-0\leq y<1,
-$$
-one has
-$$
-M(iy)
-=
-\frac{y-1}{y+1}.
-$$
+For $z=iy$ with $0\leq y<1$, one has
+$M\qty{iy}=\frac{y-1}{y+1}$.
 As $y$ runs from $0$ to $1$, this runs monotonically from $-1$ toward $0$
 without attaining $0$. Hence the image is exactly $[-1,0)$.
 
@@ -168,47 +100,24 @@ without attaining $0$. Hence the image is exactly $[-1,0)$.
 
 The fourth-power map
 $$
-P:W\longrightarrow
-\CC\sm(-\infty,0],
-\qquad
-P(w)=w^4,
+\begin{aligned}
+P:W&\longrightarrow\CC\sm(-\infty,0],\\
+P\qty{w}&=w^4,
+\end{aligned}
 $$
 is a conformal bijection.
 
 ::: pf-proof
 
-If
-$$
-w=re^{i\theta},
-\qquad
-3\pi/4<\theta<5\pi/4,
-$$
-then
-$$
-3\pi<4\theta<5\pi.
-$$
-Subtracting $4\pi$ gives an argument in $(-\pi,\pi)$, so $w^4$ lies in the
+If $w=re^{i\theta}$ with $3\pi/4<\theta<5\pi/4$, then $3\pi<4\theta<5\pi$.
+Subtracting $4\pi$ gives an argument in $\qty{-\pi,\pi}$, so $w^4$ lies in the
 plane slit along the nonpositive real axis.
 
-Conversely, for
-$$
-\xi=Re^{i\phi},
-\qquad
-R>0,
-\quad
--\pi<\phi<\pi,
-$$
-there is a unique fourth root
-$$
-w=R^{1/4}e^{i(\phi+4\pi)/4}
-$$
-whose argument lies in $(3\pi/4,5\pi/4)$. Thus $P$ is bijective.
+Conversely, for $\xi=Re^{i\phi}$ with $R>0$ and $-\pi<\phi<\pi$, there is a
+unique fourth root $w=R^{1/4}e^{i\qty{\phi+4\pi}/4}$ whose argument lies in
+$\qty{3\pi/4,5\pi/4}$. Thus $P$ is bijective.
 
-Since
-$$
-P'(w)=4w^3\neq0
-$$
-on $W$, it is conformal.
+Since $P'\qty{w}=4w^3\neq0$ on $W$, it is conformal.
 
 :::
 
@@ -216,42 +125,17 @@ on $W$, it is conformal.
 
 ::: {.pf-step #s4}
 
-The composition
-$$
-Q(z)=M(z)^4-1
-$$
-is a conformal bijection from the slit lens $G$ onto
-$$
-\CC\sm(-\infty,0].
-$$
+The composition $Q\qty{z}=M\qty{z}^4-1$ is a conformal bijection from the slit
+lens $G$ onto $\CC\sm(-\infty,0]$.
 
 ::: pf-proof
 
 By steps [](#s1){.pf-ref}, [](#s2){.pf-ref} and [](#s3){.pf-ref},
-$$
-P\circ M
-$$
-maps the unslit lens $L$ bijectively onto
-$$
-\CC\sm(-\infty,0].
-$$
-Step [](#s2){.pf-ref} gives
-$$
-P(M([0,i)))
-=
-(0,1].
-$$
+$P\circ M$ maps the unslit lens $L$ bijectively onto $\CC\sm(-\infty,0]$.
+Step [](#s2){.pf-ref} gives $\qty{P\circ M}\qty{[0,i)}=(0,1]$.
 Therefore removing the slit from $L$ removes exactly $(0,1]$ from the
-slit-plane image:
-$$
-(P\circ M)(G)
-=
-\CC\sm(-\infty,1].
-$$
-Subtracting $1$ yields
-$$
-Q(G)=\CC\sm(-\infty,0].
-$$
+slit-plane image: $\qty{P\circ M}\qty{G}=\CC\sm(-\infty,1]$.
+Subtracting $1$ yields $Q\qty{G}=\CC\sm(-\infty,0]$.
 Translation preserves conformality and bijectivity.
 
 :::
@@ -260,92 +144,48 @@ Translation preserves conformality and bijectivity.
 
 ::: {.pf-step #s5}
 
-On
-$$
-\CC\sm(-\infty,0]
-$$
-take the principal logarithm and define
-$$
-s(\xi)
-=
-\exp\!\left(\frac12\Log\xi\right).
-$$
+On $\CC\sm(-\infty,0]$ take the principal logarithm and define
+$s\qty{\xi}=\exp\!\qty{\frac12\Log\xi}$.
 Then
 $$
 s:\CC\sm(-\infty,0]
 \longrightarrow
 R,
 \qquad
-R=\{\eta\in\CC:\operatorname{Re}\eta>0\},
+R=\theset{\eta\in\CC:\operatorname{Re}\eta>0},
 $$
 is a conformal bijection.
 
 ::: pf-proof
 
-For the principal argument
-$$
--\pi<\Arg\xi<\pi,
-$$
-the argument of $s(\xi)$ lies in
-$$
-\left(-\frac{\pi}{2},\frac{\pi}{2}\right),
-$$
-so $s(\xi)\in R$.
+For the principal argument $-\pi<\Arg\xi<\pi$, the argument of $s\qty{\xi}$
+lies in $\qty{-\frac{\pi}{2},\frac{\pi}{2}}$, so $s\qty{\xi}\in R$.
 
 Conversely, every $\eta\in R$ has argument in that interval, so
-$$
-\xi=\eta^2
-$$
-has principal argument in $(-\pi,\pi)$ and satisfies $s(\xi)=\eta$.
-Thus $s$ is bijective.
+$\xi=\eta^2$ has principal argument in $\qty{-\pi,\pi}$ and satisfies
+$s\qty{\xi}=\eta$. Thus $s$ is bijective.
 
-Also
-$$
-s'(\xi)=\frac{s(\xi)}{2\xi}\neq0,
-$$
-so it is conformal.
+Also $s'\qty{\xi}=\frac{s\qty{\xi}}{2\xi}\neq0$, so it is conformal.
 
 :::
 
 :::
 
-::: {.pf-step #s6}
+::: {.pf-step}
 
 A bijective conformal map from $G$ onto the upper half-plane is
-$$
-\boxed{
-F(z)
-=
-i\exp\!\left[
-\frac12
-\Log\!\left(
-\left(\frac{z-i}{z+i}\right)^4-1
-\right)
-\right],
-}
-$$
+$\boxed{F\qty{z}=i\,e^{\frac12\Log Q\qty{z}}}$,
 where $\Log$ is the principal logarithm.
 
 ::: pf-proof
 
-By steps [](#s4){.pf-ref} and [](#s5){.pf-ref},
-$$
-s\circ Q
-$$
-maps $G$ conformally and bijectively onto the right half-plane. Multiplication
-by $i$ sends the right half-plane onto
-$$
-\mathcal H=\{w\in\CC:\operatorname{Im}w>0\}.
-$$
-Hence the displayed $F$ is the required conformal bijection.
+By steps [](#s4){.pf-ref} and [](#s5){.pf-ref}, $s\circ Q$ maps $G$
+conformally and bijectively onto the right half-plane. Multiplication by $i$
+sends the right half-plane onto
+$\mathcal H=\theset{w\in\CC:\operatorname{Im}w>0}$.
+Hence the stated $F$ is the required conformal bijection.
 
 :::
-
-:::
-
-::: pf-qed
-
-Step [](#s6){.pf-ref} gives the requested map.
 
 :::
 
