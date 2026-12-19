@@ -61,17 +61,12 @@ conditions, and show that the converse need not hold.
 :::
 
 ::: {.solution}
-Let
+Let $\widehat{\RR}=\RR\cup\theset{\infty}$ and let
 $$
-\widehat{\RR}=\RR\cup\{\infty\}
-$$
-and let
-$$
-J:\widehat{\CC}\longrightarrow\widehat{\CC},
-\qquad
-J(z)=\bar z,
-\qquad
-J(\infty)=\infty.
+\begin{aligned}
+J:\widehat{\CC}&\longrightarrow\widehat{\CC},\\
+J\qty{z}&=\bar z,\qquad J\qty{\infty}=\infty.
+\end{aligned}
 $$
 The fixed-point set of $J$ is exactly $\widehat{\RR}$.
 
@@ -83,30 +78,19 @@ Condition (b) implies condition (c).
 
 ::: pf-proof
 
-Choose a representative
+Choose a representative $T\qty{z}=\frac{az+b}{cz+d}$ with
+$a,b,c,d\in\RR$ and $ad-bc\neq0$.
+For every finite $z$ at which the stated fractions are finite,
 $$
-T(z)=\frac{az+b}{cz+d}
-$$
-with
-$$
-a,b,c,d\in\RR,
-\qquad
-ad-bc\neq0.
-$$
-For every finite $z$ at which the displayed fractions are finite,
-$$
-\overline{T(z)}
+\overline{T\qty{z}}
 =
 \frac{a\bar z+b}{c\bar z+d}
 =
-T(\bar z).
+T\qty{\bar z}.
 $$
 The same identity holds at the pole and at $\infty$ in the Riemann sphere,
 because real coefficients make the pole and the corresponding extended
-values conjugation-invariant. Hence
-$$
-J\circ T=T\circ J
-$$
+values conjugation-invariant. Hence $J\circ T=T\circ J$
 on all of $\widehat{\CC}$, which is condition (c).
 
 :::
@@ -119,50 +103,16 @@ Condition (c) implies condition (a).
 
 ::: pf-proof
 
-Assume
-$$
-J\circ T=T\circ J.
-$$
-If
-$$
-x\in\widehat{\RR},
-$$
-then $J(x)=x$, so
-$$
-J(T(x))
-=
-T(J(x))
-=
-T(x).
-$$
-Thus $T(x)$ is fixed by $J$, and therefore
-$$
-T(\widehat{\RR})\subseteq\widehat{\RR}.
-$$
+Assume $J\circ T=T\circ J$. If $x\in\widehat{\RR}$, then $J\qty{x}=x$, so
+$\qty{J\circ T}\qty{x}=\qty{T\circ J}\qty{x}=T\qty{x}$.
+Thus $T\qty{x}$ is fixed by $J$, and therefore
+$T\qty{\widehat{\RR}}\subseteq\widehat{\RR}$.
 
-Taking inverses in
-$$
-J\circ T=T\circ J
-$$
-gives
-$$
-T^{-1}\circ J
-=
-J\circ T^{-1}.
-$$
+Taking inverses in $J\circ T=T\circ J$ gives $T^{-1}\circ J=J\circ T^{-1}$.
 The same argument applied to $T^{-1}$ gives
-$$
-T^{-1}(\widehat{\RR})\subseteq\widehat{\RR}.
-$$
-Equivalently,
-$$
-\widehat{\RR}\subseteq T(\widehat{\RR}).
-$$
-Hence
-$$
-T(\widehat{\RR})=\widehat{\RR},
-$$
-which is condition (a).
+$T^{-1}\qty{\widehat{\RR}}\subseteq\widehat{\RR}$. Equivalently,
+$\widehat{\RR}\subseteq T\qty{\widehat{\RR}}$. Hence
+$T\qty{\widehat{\RR}}=\widehat{\RR}$, which is condition (a).
 
 :::
 
@@ -174,58 +124,32 @@ Condition (a) implies condition (b).
 
 ::: pf-proof
 
-Assume
-$$
-T(\widehat{\RR})=\widehat{\RR}.
-$$
-Choose three distinct finite points
-$$
-x_1,x_2,x_3\in\RR
-$$
-none of which is the pole of $T$. Then
-$$
-y_j=T(x_j)\in\RR
-$$
+Assume $T\qty{\widehat{\RR}}=\widehat{\RR}$.
+Choose three distinct finite points $x_1,x_2,x_3\in\RR$
+none of which is the pole of $T$. Then $y_j=T\qty{x_j}\in\RR$
 for $j=1,2,3$, and the $y_j$ are distinct because $T$ is injective.
 
 Define
 $$
-A(z)
-=
-\frac{(z-x_2)(x_3-x_1)}
-{(z-x_1)(x_3-x_2)}
-$$
-and
-$$
-B(z)
-=
-\frac{(z-y_2)(y_3-y_1)}
-{(z-y_1)(y_3-y_2)}.
+\begin{aligned}
+A\qty{z}&=\frac{\qty{z-x_2}\qty{x_3-x_1}}{\qty{z-x_1}\qty{x_3-x_2}},\\
+B\qty{z}&=\frac{\qty{z-y_2}\qty{y_3-y_1}}{\qty{z-y_1}\qty{y_3-y_2}}.
+\end{aligned}
 $$
 Both are Möbius transformations with real coefficients, and
 $$
 \begin{aligned}
-A(x_1)&=\infty,&A(x_2)&=0,&A(x_3)&=1,\\
-B(y_1)&=\infty,&B(y_2)&=0,&B(y_3)&=1.
+A\qty{x_1}&=\infty,&A\qty{x_2}&=0,&A\qty{x_3}&=1,\\
+B\qty{y_1}&=\infty,&B\qty{y_2}&=0,&B\qty{y_3}&=1.
 \end{aligned}
 $$
-Therefore
-$$
-S=B\circ T\circ A^{-1}
-$$
-fixes the three points
-$$
-\infty,\quad0,\quad1.
-$$
+Therefore $S=B\circ T\circ A^{-1}$ fixes the three points $\infty,0,1$.
 A Möbius transformation fixing $\infty$ has zero lower-left coefficient;
 fixing $0$ then forces its upper-right coefficient to vanish; fixing $1$
 forces the two remaining diagonal coefficients to agree up to the common
 projective scalar. Hence $S$ is the identity.
 
-Thus
-$$
-T=B^{-1}\circ A.
-$$
+Thus $T=B^{-1}\circ A$.
 Both $A$ and $B^{-1}$ have real coefficients, so their composition admits
 real coefficients. This is condition (b).
 
@@ -240,15 +164,7 @@ Conditions (a), (b), and (c) are equivalent.
 ::: pf-proof
 
 Steps [](#s1){.pf-ref}, [](#s2){.pf-ref} and [](#s3){.pf-ref} give the cycle
-$$
-\text{(b)}
-\Longrightarrow
-\text{(c)}
-\Longrightarrow
-\text{(a)}
-\Longrightarrow
-\text{(b)}.
-$$
+$\text{(b)}\Longrightarrow\text{(c)}\Longrightarrow\text{(a)}\Longrightarrow\text{(b)}$.
 
 :::
 
@@ -260,74 +176,24 @@ Condition (d) implies condition (c).
 
 ::: pf-proof
 
-Assume condition (d). Thus there are
-$$
-\alpha\in\RR,
-\qquad
-\beta\in\CC\sm\RR
-$$
-such that
-$$
-T(\alpha)=\alpha
-$$
-and
-$$
-T(\bar\beta)=\overline{T(\beta)}.
-$$
-Define the Möbius transformation
-$$
-S=J\circ T\circ J.
-$$
+Assume condition (d). Thus there are $\alpha\in\RR$ and $\beta\in\CC\sm\RR$
+such that $T\qty{\alpha}=\alpha$ and
+$T\qty{\bar\beta}=\overline{T\qty{\beta}}$.
+Define the Möbius transformation $S=J\circ T\circ J$.
 
 Since $\alpha$ is real,
-$$
-S(\alpha)
-=
-J(T(\alpha))
-=
-\alpha
-=
-T(\alpha).
-$$
+$S\qty{\alpha}=\qty{J\circ T}\qty{\alpha}=\alpha=T\qty{\alpha}$.
 Using the second hypothesis in (d),
 $$
 \begin{aligned}
-S(\beta)
-&=
-J(T(\bar\beta))\\
-&=
-J(\overline{T(\beta)})\\
-&=
-T(\beta),
+S\qty{\beta}&=\qty{J\circ T}\qty{\bar\beta}=\overline{T\qty{\bar\beta}}=\overline{\overline{T\qty{\beta}}}=T\qty{\beta},\\
+S\qty{\bar\beta}&=\qty{J\circ T}\qty{\beta}=\overline{T\qty{\beta}}=T\qty{\bar\beta}.
 \end{aligned}
 $$
-and also
-$$
-S(\bar\beta)
-=
-J(T(\beta))
-=
-\overline{T(\beta)}
-=
-T(\bar\beta).
-$$
-The three points
-$$
-\alpha,\quad\beta,\quad\bar\beta
-$$
-are distinct. Two Möbius transformations agreeing at three distinct points
-are equal, so
-$$
-S=T.
-$$
-Thus
-$$
-J\circ T\circ J=T,
-$$
-and composing on the right with $J$ gives
-$$
-J\circ T=T\circ J.
-$$
+The three points $\alpha,\beta,\bar\beta$ are distinct. Two Möbius
+transformations agreeing at three distinct points are equal, so $S=T$.
+Thus $J\circ T\circ J=T$, and composing on the right with $J$ gives
+$J\circ T=T\circ J$.
 This is condition (c).
 
 :::
@@ -352,10 +218,7 @@ The converse implication from (a)--(c) to (d) is false.
 
 ::: pf-proof
 
-Consider
-$$
-T(z)=-\frac1z.
-$$
+Consider $T\qty{z}=-\frac1z$.
 It is represented by the real matrix
 $$
 \begin{pmatrix}
@@ -366,43 +229,20 @@ $$
 so it satisfies condition (b), and hence conditions (a) and (c) by step
 [](#s4){.pf-ref}.
 
-Its fixed points satisfy
-$$
-z=-\frac1z,
-$$
-equivalently
-$$
-z^2=-1.
-$$
-Thus its only fixed points are
-$$
-z=\pm i.
-$$
-Neither is real, and $\infty$ is not fixed because $T(\infty)=0$.
-Consequently there is no
-$$
-\alpha\in\RR
-$$
-with $T(\alpha)=\alpha$, so condition (d) fails.
+Its fixed points satisfy $z=-\frac1z$, equivalently $z^2=-1$.
+Thus its only fixed points are $z=\pm i$.
+Neither is real, and $\infty$ is not fixed because $T\qty{\infty}=0$.
+Consequently there is no $\alpha\in\RR$
+with $T\qty{\alpha}=\alpha$, so condition (d) fails.
 
 :::
 
 :::
 
-::: {.pf-step #s8}
+::: {.pf-step}
 
 The implication pattern for the four conditions is
-$$
-\boxed{
-\text{(d)}
-\Longrightarrow
-\text{(a)}
-\Longleftrightarrow
-\text{(b)}
-\Longleftrightarrow
-\text{(c)},
-}
-$$
+$\boxed{\text{(d)}\Longrightarrow\text{(a)}\Longleftrightarrow\text{(b)}\Longleftrightarrow\text{(c)}}$,
 and the implication from (a)--(c) back to (d) need not hold.
 
 ::: pf-proof
@@ -411,12 +251,6 @@ Step [](#s4){.pf-ref} proves the three-way equivalence, step [](#s6){.pf-ref} pr
 from (d), and step [](#s7){.pf-ref} disproves the converse.
 
 :::
-
-:::
-
-::: pf-qed
-
-Step [](#s8){.pf-ref} proves the equivalence of (a)--(c), the implication from (d), and the failure of the converse.
 
 :::
 
