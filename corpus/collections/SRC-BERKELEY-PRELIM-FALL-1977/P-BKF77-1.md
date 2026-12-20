@@ -38,7 +38,8 @@ Find a real matrix $B$ such that $B^{-1}AB$ is diagonal.
 :::
 
 ::: {.solution}
-This is Problem 1 of the Preliminary Exam, Fall 1977, retained in this repository as `assets/attachments/Fall77.pdf`; the statement below is its wording.
+This is Problem 1 of the Preliminary Exam, Fall 1977.
+
 The characteristic polynomial of $A$ is
 $$
 \begin{aligned}
@@ -55,26 +56,11 @@ Thus the eigenvalues are $1$ and $2$.
 
 ::: pf-step
 
-Find an eigenvector for $\lambda=1$.
+The vector $v_1=\binom{-5}{2}$ is an eigenvector of $A$ with eigenvalue $1$.
 
 ::: pf-proof
 
-We have
-$$
-A-I=\begin{pmatrix}6&15\\-2&-5\end{pmatrix}.
-$$
-The equation $(A-I)v=0$ is equivalent to
-$$
-2x+5y=0.
-$$
-Hence one eigenvector is
-$$
-v_1=\binom{-5}{2}.
-$$
-Indeed,
-$$
-Av_1=v_1.
-$$
+Here $A-I=\begin{pmatrix}6&15\\-2&-5\end{pmatrix}$, and $(A-I)v=0$ is equivalent to $2x+5y=0$, which $v_1$ satisfies; hence $Av_1=v_1$.
 
 :::
 
@@ -82,64 +68,25 @@ $$
 
 ::: pf-step
 
-Find an eigenvector for $\lambda=2$.
+The vector $v_2=\binom{-3}{1}$ is an eigenvector of $A$ with eigenvalue $2$.
 
 ::: pf-proof
 
-We have
-$$
-A-2I=\begin{pmatrix}5&15\\-2&-6\end{pmatrix}.
-$$
-The equation $(A-2I)v=0$ is equivalent to
-$$
-x+3y=0.
-$$
-Hence one eigenvector is
-$$
-v_2=\binom{-3}{1},
-$$
-and
-$$
-Av_2=2v_2.
-$$
+Here $A-2I=\begin{pmatrix}5&15\\-2&-6\end{pmatrix}$, and $(A-2I)v=0$ is equivalent to $x+3y=0$, which $v_2$ satisfies; hence $Av_2=2v_2$.
 
 :::
 
 :::
 
-::: {.pf-step #s3}
+::: pf-step
 
-Form the eigenvector matrix.
+The matrix $B=\begin{pmatrix}-5&-3\\2&1\end{pmatrix}$ is invertible, and $B^{-1}AB=\boxed{\begin{pmatrix}1&0\\0&2\end{pmatrix}}$.
 
 ::: pf-proof
 
-Let
-$$
-B=\begin{pmatrix}-5&-3\\2&1\end{pmatrix}.
-$$
-Its determinant is
-$$
-(-5)(1)-(-3)(2)=1,
-$$
-so $B$ is invertible. Since its columns are the eigenvectors $v_1,v_2$,
-$$
-AB
-=B\begin{pmatrix}1&0\\0&2\end{pmatrix}.
-$$
-Multiplying by $B^{-1}$ on the left gives
-$$
-\boxed{
-B^{-1}AB=\begin{pmatrix}1&0\\0&2\end{pmatrix}.}
-$$
+Its determinant is $(-5)(1)-(-3)(2)=1$, so $B$ is invertible. Since its columns are the eigenvectors $v_1,v_2$, $AB=B\begin{pmatrix}1&0\\0&2\end{pmatrix}$, and multiplying by $B^{-1}$ on the left gives $B^{-1}AB=\begin{pmatrix}1&0\\0&2\end{pmatrix}$.
 
 :::
-
-:::
-
-::: pf-qed
-
-Step [](#s3){.pf-ref} exhibits the required real matrix $B$ and computes the
-diagonal matrix $B^{-1}AB$.
 
 :::
 

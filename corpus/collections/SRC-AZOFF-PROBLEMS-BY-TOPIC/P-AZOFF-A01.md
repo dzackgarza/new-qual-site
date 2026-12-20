@@ -2,7 +2,7 @@
 schema: qual/card@1
 id: P-AZOFF-A01
 kind: problem
-title: Limit of the averaging recurrence $x_n=(x_{n-1}+x_{n-2})/2$
+title: Limit of the averaging recurrence $x_n=\qty{x_{n-1}+x_{n-2}}/2$
 classification:
   areas: [real-analysis]
   topics:
@@ -34,24 +34,14 @@ Take $x_0 = a$, $x_1 = b$, and set $x_n \coloneqq \frac{x_{n-1} + x_{n-2}}{2}$ f
 :::
 
 ::: {.solution}
-For $n\geq1$, put
-$$
-d_n=x_n-x_{n-1}.
-$$
+For $n\geq1$, put $d_n=x_n-x_{n-1}$.
 
 ::: pf
 
 ::: {.pf-step #s1}
 
-For every $n\geq2$,
-$$
-d_n=-\frac12d_{n-1},
-$$
-and hence
-$$
-d_n=
-\left(-\frac12\right)^{n-1}(b-a).
-$$
+For every $n\geq2$, $d_n=-\frac12d_{n-1}$, and hence
+$d_n=\qty{-\frac12}^{n-1}\qty{b-a}$.
 
 ::: pf-proof
 
@@ -61,15 +51,11 @@ $$
 d_n
 &=x_n-x_{n-1}\\
 &=\frac{x_{n-1}+x_{n-2}}2-x_{n-1}\\
-&=-\frac12(x_{n-1}-x_{n-2})\\
+&=-\frac12\qty{x_{n-1}-x_{n-2}}\\
 &=-\frac12d_{n-1}.
 \end{aligned}
 $$
-Since
-$$
-d_1=x_1-x_0=b-a,
-$$
-iteration gives the stated formula.
+Since $d_1=x_1-x_0=b-a$, iteration gives the stated formula.
 
 :::
 
@@ -78,14 +64,7 @@ iteration gives the stated formula.
 ::: {.pf-step #s2}
 
 For every $n\geq0$,
-$$
-x_n
-=
-\frac{a+2b}{3}
-+
-\frac{2(a-b)}3
-\left(-\frac12\right)^n.
-$$
+$x_n=\frac{a+2b}{3}+\frac{2\qty{a-b}}3\qty{-\frac12}^n$.
 
 ::: pf-proof
 
@@ -94,12 +73,12 @@ $$
 \begin{aligned}
 x_n
 &=a+\sum_{k=1}^n d_k\\
-&=a+(b-a)\sum_{k=1}^n\left(-\frac12\right)^{k-1}\\
-&=a+\frac23(b-a)
-\left(1-\left(-\frac12\right)^n\right)\\
+&=a+\qty{b-a}\sum_{k=1}^n\qty{-\frac12}^{k-1}\\
+&=a+\frac23\qty{b-a}
+\qty{1-\qty{-\frac12}^n}\\
 &=\frac{a+2b}{3}
-+\frac{2(a-b)}3
-\left(-\frac12\right)^n.
++\frac{2\qty{a-b}}3
+\qty{-\frac12}^n.
 \end{aligned}
 $$
 For $n=0$ the same expression equals $a$, so the formula holds for all
@@ -109,16 +88,13 @@ $n\geq0$.
 
 :::
 
-::: {.pf-step #s3}
+::: {.pf-step}
 
-The sequence $(x_n)$ is Cauchy.
+The sequence $\qty{x_n}$ is Cauchy.
 
 ::: pf-proof
 
-Put
-$$
-C=\frac{2(a-b)}3.
-$$
+Put $C=\frac{2\qty{a-b}}3$.
 By step [](#s2){.pf-ref}, for any $m,n\geq0$,
 $$
 \begin{aligned}
@@ -126,64 +102,35 @@ $$
 &=
 \abs{C}
 \abs{
-\left(-\frac12\right)^n
+\qty{-\frac12}^n
 -
-\left(-\frac12\right)^m
+\qty{-\frac12}^m
 }\\
 &\leq
 \abs{C}
-\left(2^{-n}+2^{-m}\right).
+\qty{2^{-n}+2^{-m}}.
 \end{aligned}
 $$
 Let $\varepsilon>0$. If $C=0$, then the sequence is constant. Otherwise
-choose $N$ so large that
-$$
-2\abs{C}\,2^{-N}<\varepsilon.
-$$
-For $m,n\geq N$, the displayed estimate gives
-$$
-\abs{x_n-x_m}<\varepsilon.
-$$
-Thus $(x_n)$ is Cauchy.
+choose $N$ so large that $2\abs{C}\,2^{-N}<\varepsilon$.
+For $m,n\geq N$ the bound $\abs{x_n-x_m}\le\abs{C}\qty{2^{-n}+2^{-m}}\le 2\abs{C}2^{-N}<\varepsilon$ holds.
+Thus $\qty{x_n}$ is Cauchy.
 
 :::
 
 :::
 
-::: {.pf-step #s4}
+::: {.pf-step}
 
-The limit is
-$$
-\boxed{
-\lim_{n\to\infty}x_n
-=
-\frac{a+2b}{3}
-}.
-$$
+The limit is $\boxed{\lim_{n\to\infty}x_n=\frac{a+2b}{3}}$.
 
 ::: pf-proof
 
 By step [](#s2){.pf-ref},
-$$
-x_n-\frac{a+2b}{3}
-=
-\frac{2(a-b)}3
-\left(-\frac12\right)^n.
-$$
-Since
-$$
-\left(-\frac12\right)^n\longrightarrow0,
-$$
-the displayed difference tends to zero.
+$x_n-\frac{a+2b}{3}=\frac{2\qty{a-b}}3\qty{-\frac12}^n$.
+Since $\qty{-\frac12}^n\longrightarrow0$, that difference tends to zero.
 
 :::
-
-:::
-
-::: pf-qed
-
-Step [](#s3){.pf-ref} proves the Cauchy property, and step [](#s4){.pf-ref} gives the requested
-limit.
 
 :::
 

@@ -37,42 +37,29 @@ Do isomorphic varieties have isomorphic affine cones?
 
 ::: {.solution}
 
-No retained solution set covers this problem: the collection's provenance is the problem list alone, so the argument is the card's own.
-
 ::: pf
 
-::: {.pf-step #standard-embedding-cone}
-For the standard embedding
-$$
-\PP^1\subseteq\PP^1,
-$$
-the affine cone is
-$$
-\widehat{\PP^1}=\AA^2.
-$$
+::: pf-step
+For the standard embedding $\PP^1\subseteq\PP^1$, the affine cone is
+$\widehat{\PP^1}=\AA^2$.
 
 ::: pf-proof
 The homogeneous ideal of $\PP^1$ in its own homogeneous coordinate ring
-$$
-\CC[s,t]
-$$
-is zero. By definition, the affine cone is the zero locus of the same
+$\CC[s,t]$ is zero. By definition, the affine cone is the zero locus of the same
 homogeneous ideal in $\AA^2$, hence all of $\AA^2$.
 :::
 
 :::
 
-::: {.pf-step #veronese-image-conic}
+::: pf-step
 Under the quadratic Veronese embedding
 $$
-\nu_2:\PP^1\longrightarrow\PP^2,
-\qquad
-[s:t]\longmapsto[s^2:st:t^2],
+\begin{aligned}
+\nu_2:\PP^1&\longrightarrow\PP^2,\\
+[s:t]&\longmapsto[s^2:st:t^2],
+\end{aligned}
 $$
-the image is the conic
-$$
-C=V(XZ-Y^2).
-$$
+the image is the conic $C=V(XZ-Y^2)$.
 
 ::: pf-proof
 Every image point satisfies
@@ -87,21 +74,12 @@ $V(XZ-Y^2)$, the two coincide.
 
 :::
 
-::: {.pf-step #veronese-cone}
+::: pf-step
 The affine cone over the Veronese image is
-$$
-\widehat C
-=
-V(XZ-Y^2)
-\subseteq
-\AA^3.
-$$
+$\widehat C=V(XZ-Y^2)\subseteq\AA^3$.
 
 ::: pf-proof
-The conic $C\subseteq\PP^2$ is defined by the homogeneous ideal
-$$
-(XZ-Y^2).
-$$
+The conic $C\subseteq\PP^2$ is defined by the homogeneous ideal $(XZ-Y^2)$.
 The affine cone is the zero locus of that same homogeneous ideal in
 $\AA^3$.
 :::
@@ -112,55 +90,30 @@ $\AA^3$.
 The cone $\widehat C$ is singular at the origin.
 
 ::: pf-proof
-Its coordinate ring is
-$$
-A=\CC[X,Y,Z]/(XZ-Y^2).
-$$
-At the origin let
-$$
-\mfm=(X,Y,Z)\normal A.
-$$
-The defining relation has degree $2$, so it gives no linear relation in
-$$
-\mfm/\mfm^2.
-$$
-Hence
-$$
-\dim_\CC\mfm/\mfm^2=3.
-$$
-On the other hand, $A$ is a hypersurface domain of dimension
-$$
-3-1=2.
-$$
+Its coordinate ring is $A=\CC[X,Y,Z]/(XZ-Y^2)$. At the origin let
+$\mfm=(X,Y,Z)\normal A$. The defining relation has degree $2$, so it gives no
+linear relation in $\mfm/\mfm^2$. Hence $\dim_\CC\mfm/\mfm^2=3$.
+On the other hand, $A$ is a hypersurface domain of dimension $3-1=2$.
 Thus the local ring $A_\mfm$ has embedding dimension $3$ and Krull
 dimension $2$, so it is not regular. Therefore the vertex is singular.
 :::
 
 :::
 
-::: {.pf-step #cones-not-isomorphic}
-The two affine cones are not isomorphic.
+::: pf-step
+The two affine cones are not isomorphic, and the answer is $\boxed{\text{no}}$.
 
 ::: pf-proof
 The affine plane $\AA^2$ is smooth, hence all of its local rings are
 regular. By step [](#cone-singular-at-origin){.pf-ref}, $\widehat C$ has a nonregular local ring at its
 vertex. An isomorphism of varieties induces isomorphisms of local rings
-and therefore preserves regularity. Consequently
-$$
-\AA^2\not\cong\widehat C.
-$$
+and therefore preserves regularity. Consequently $\AA^2\not\cong\widehat C$.
 
 But both projective varieties are abstractly $\PP^1$: one is the standard
 copy of $\PP^1$ and the other is its Veronese image. Hence isomorphic
 projective varieties can have non-isomorphic affine cones.
 :::
 
-:::
-
-::: pf-qed
-Steps [](#standard-embedding-cone){.pf-ref}, [](#veronese-image-conic){.pf-ref} and [](#veronese-cone){.pf-ref} construct the affine cones of two embeddings of $\PP^1$,
-and steps [](#cone-singular-at-origin){.pf-ref} and [](#cones-not-isomorphic){.pf-ref} show that they are not isomorphic. The answer is
-$\boxed{\text{no}}$: the affine cone depends on the projective embedding.
 :::
 
 :::

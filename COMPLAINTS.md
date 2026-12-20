@@ -39,6 +39,152 @@ Put durable mathematical errata on the owning card and durable policy in CONTRIB
 
 ## Mathematical issues and source questions
 
+## 2026-12-12: `P-BKF77-13` classifies the general equation without excluding its degenerate cases
+
+- **Object and need:** the card opens by saying that a circle or straight line is the set $A\abs z^2+Bz+\overline B\bar z+C=0$ with $A,C$ real and not all coefficients zero, and that "when $A\ne0$ this is a circle; when $A=0$ it is a straight line". The second half is right — $A=0$ with not all coefficients zero forces $B\ne0$, and the set is a line. The first half is not: for $A\ne0$ the equation is $\abs{z+\overline B/A}^2=(\abs B^2-AC)/A^2$, which is a circle only when $\abs B^2>AC$, a single point when $\abs B^2=AC$, and empty when $\abs B^2<AC$.
+
+- **Observed evidence:** `corpus/collections/SRC-BERKELEY-PRELIM-FALL-1977/P-BKF77-13.md`, the solution's preamble, at blob `a8eb7774` and unchanged by the editorial pass.
+
+- **Impact and owner:** the affected card is `P-BKF77-13`. The theorem is not in doubt: the image of a nondegenerate circle or line under a Möbius map is nondegenerate, so the degenerate alternatives are never the image of the kind of set the problem asks about. What is wrong is the classification sentence in the preamble, which states the converse too broadly.
+
+- **Uncertainty:** none about the computation; whether the owner wants the preamble corrected or left as an inherited convention is theirs to decide, since the editorial pass may not change mathematics (`QUAL-01`).
+
+- **Repair:** add the non-degeneracy condition, e.g. "when $A\ne0$ and $\abs B^2>AC$ this is a circle; when $A\ne0$ and $\abs B^2\le AC$ the set is a point or empty, and neither occurs as the image of a circle or line under the maps below; when $A=0$ it is a straight line".
+
+## 2026-12-12: `P-BK185F09-7-04` now places its closed disc in the domain and its identity on the punctured disc
+
+- **Object and need:** the resolution of the two imprecisions recorded in this file earlier today. The proof's radius was fixed by continuity alone, so the closed disc of the final contour need not lie in the region $\Omega$ where $f$ is given analytic, and the divided identity was asserted at $z_0$, where its left side is undefined.
+
+- **Observed evidence:** the card's steps 1, 2 and 4 at blob `a09df701`; the retained sheet `assets/attachments/math185f09-hw7sol.pdf`, Problem 4 (pp. 4-5), whose $r=\min\{R,\delta\}$ supplies the first half of the hypothesis but not the second, since its disc must still be shrunk to put the contour strictly inside.
+
+- **Impact and owner:** `P-BK185F09-7-04`, whose proof is repaired here. The statement, the value $2\pi i$ and the residue are unchanged.
+
+- **Uncertainty:** none about the implication itself, which the author re-checked step by step; the independent read of this change is the report recorded with the run.
+
+- **Repair:** [P-BK185F09-7-04](corpus/collections/SRC-BERKELEY-MATH185-FALL-2009-PSET7/P-BK185F09-7-04.md): step 1 defines $g$ on $\Omega$ by the removable quotient and chooses $\rho>0$ with $D(z_0,\rho)\subseteq\Omega$ and $\abs{g-g(z_0)}<\abs{g(z_0)}/2$ there; the contour radius is $r=\rho/2$, so $g$ is analytic and nonzero on a neighbourhood of the closed disc; the divided identity is stated for $z\ne z_0$; and the final step applies Cauchy's formula to $F=f'(z_0)/g$, analytic there with $F(z_0)=1$. A `solution-written` event dated 2026-12-12 records the repair on the card.
+
+## 2026-12-12: `P-BLAR-07` inferred the linearity of the rotation from the images of two basis vectors
+
+- **Object and need:** part (c) of `P-BLAR-07` defines $T$ as the map rotating an object by $\pi/3$ and asks whether it is linear. The published proof computed the images of $e_1$ and $e_2$ and concluded that $T$ is the linear map with that matrix. Images of a basis determine a unique linear map, but they do not show that an arbitrary map agreeing at those two vectors is that map, so linearity — the thing the part asks to decide — was assumed rather than proved.
+
+- **Observed evidence:** `corpus/collections/SRC-BASIC-LINEAR-ALGEBRA-REVIEW/P-BLAR-07.md` at commit `0d8c794c1dcdfe127e5e7dbb465e3f697c67fdc7`, lines 54–71; the source's Review Problem 7(c) in `assets/attachments/Basic_Linear_Algebra_Review_extracted.md` asks to decide linearity, not merely to compute a matrix.
+
+- **Impact and owner:** the affected card is `P-BLAR-07`. The statement, the matrix and every other part are correct; the owning object is the card's proof of (c).
+
+- **Uncertainty:** none; the repair is elementary and the source's own instruction for the part asks for the linearity decision.
+
+- **Repair:** [P-BLAR-07](corpus/collections/SRC-BASIC-LINEAR-ALGEBRA-REVIEW/P-BLAR-07.md): the proof now writes $z=x+iy=re^{i\varphi}$, sends $z$ to $re^{i(\varphi+\theta)}=e^{i\theta}z$ by the angle-addition law, and expands to $T(x,y)=(x\cos\theta-y\sin\theta,\ x\sin\theta+y\cos\theta)$ for every input, so $T$ is multiplication by $e^{i\theta}$ as a real matrix. The card carries a `solution-written` event dated 2026-12-12 recording the change (`solution-corrected` is refused on a card with no certificate row covering the statement).
+
+## 2026-12-12: `P-BK185F09-7-04` fixes its radius by continuity alone, so the residue theorem is applied on a circle that need not lie in the domain
+
+- **Object and need:** `P-BK185F09-7-04` proves that $\int_\Gamma f'(z_0)/(f(z)-f(z_0))\,dz=2\pi i$ for a small circle about a point where $f'(z_0)\ne0$. Its step 1 chooses $r$ only from continuity of $g$ at $z_0$, and its step 4 applies the residue theorem to $\partial D(z_0,r)$ while asserting that the integrand has no singularity in the closed disc. Nothing places the closed disc in $\Omega$, where $f$ is given analytic, and nonvanishing of $g$ is known only on the open disc.
+
+- **Observed evidence:** the card's steps 1 and 4; the retained solution sheet `assets/attachments/math185f09-hw7sol.pdf`, Problem 4 (pp. 4-5), takes $r=\min\{R,\delta\}$ precisely so that the disc lies where the series converges.
+
+- **Impact and owner:** the affected card is `P-BK185F09-7-04`. The statement is true and no step is false; one clause is missing. The owning object is the card's proof, not the source. A second, smaller imprecision is in the same proof: step 2's fraction identity is asserted "on $D(z_0,r)$", where it is undefined at $z_0$; the correct domain is $D(z_0,r)\setminus\{z_0\}$.
+
+- **Uncertainty:** none about the reading. Whether the owner wants the clause supplied in an editorial pass or held for a mathematical repair is open; the editorial pass records it rather than changing the mathematics.
+
+- **Repair:** add "with $r$ small enough that the closed disc lies in $\Omega$" to the choice of $r$ and read the residue theorem on that disc; restrict step 2's identity to the punctured disc.
+
+## 2026-12-12: `P-AZOFF-H08` reached its zero count only with multiplicity, while the problem asks for three zeros
+
+- **Object and need:** `P-AZOFF-H08` states Azoff's *Rouché's theorem*, Problem 8: for all sufficiently large `n` the partial sum `P_n` of `exp` has no zeros in `|z| < 10`, while `P_n - 1` has exactly 3 zeros there. The card's step 6 established the count "counting multiplicity", and the final step combined it with the unqualified "exactly 3 zeros" of the statement; nothing proved the zeros of `P_n - 1` simple. Simplicity of the three zeros of `exp(z) - 1` does not transfer to a nearby polynomial.
+
+- **Observed evidence:** `corpus/collections/SRC-AZOFF-PROBLEMS-BY-TOPIC/P-AZOFF-H08.md` at commit `d9ad7dd66791`, blob `c08e19cc72` (the publication of frozen entry 16): step 6 ends "counting multiplicity" and the final step at lines 145–156 only combines steps 3 and 6.
+
+- **Impact and owner:** the affected card is `P-AZOFF-H08`. The count is right and the statement needs no qualification, because the zeros are simple for `n >= N_1 + 1`: differentiating the finite sum gives `(P_n - 1)' = P_{n-1}`, and step 3 makes `P_{n-1}` zero-free in `|z| < 10` once `n - 1 >= N_1`. The corrected eventual bound is `n >= max{2, N_1 + 1, N_2}`.
+
+- **Uncertainty:** the problem's "exactly 3 zeros" may have been intended with multiplicity, which is what step 6 assumed. Either reading is now served, since the repaired final step establishes three distinct zeros.
+
+- **Repair:** [P-AZOFF-H08](corpus/collections/SRC-AZOFF-PROBLEMS-BY-TOPIC/P-AZOFF-H08.md): a new step `#s7` proves simplicity and the final step carries the shifted bound; the statement is unchanged and a `solution-written` event dated 2026-12-12 records the repair on the card. The `solution-corrected` event kind is refused by the commit gate on a card with no certificate row covering its whole statement (`docs/agents/proof-status.md`), so the repair is recorded here and in a `solution-written` event on the card.
+
+## 2026-12-12: Azoff's Blaschke-product exercise is false as printed, and the card now counts multiplicity
+
+- **Object and need:** `P-AZOFF-H07` states Azoff's *Rouché's theorem*, Problem 7: with `|a_k| < 1` and `|b| < 1`, the finite Blaschke product `f` satisfies "`f(z) = b` has `n` solutions in `|z| < 1`". As printed the sentence carries no multiplicity qualifier, and it is false: take `a_1 = a_2 = 0`, so every factor is `phi_k(z) = z` and `f(z) = z^2`; with `b = 0` the equation has the single solution `0`, of multiplicity two.
+
+- **Observed evidence:** `assets/attachments/Azoff Problems by Topic_extracted.md:292`, the printed sentence `Show that $f ( z ) = b$ has n solutions in $| z | < 1$`, and the card's own solution, which establishes the count "counting multiplicity" and therefore does not match the statement as inherited.
+
+- **Impact and owner:** the affected card is `P-AZOFF-H07`; the theorem is true with multiplicity counted, and every step of the proof is correct. The owning object is the card's statement, which now reads "counted with multiplicity" with a dated `source-corrected` event recording the printed text and the change (`QUAL-01`). No repair is owed by the source.
+
+- **Uncertainty:** the printed text was read in the deterministic MinerU extraction the card's own `audit` note cites, not in the PDF; the extraction's line is unambiguous and the counterexample is elementary, so the falsehood does not depend on the reading.
+
+- **Repair:** the statement carries the qualification; no other card in the collection states this exercise. Reading the printed page would only confirm the extraction.
+
+
+## 2026-12-12: `P-L1KAL` cites Dummit--Foote for the order of a Galois group with no locator
+
+- **Object and need:** `P-L1KAL` proves that a finite Galois extension $L/K$ with group $G$ of order $n$ satisfies $[L:K]=n$, and cites `[@DF04]` for it. Dummit and Foote is keyed in `vocabularies/references.yaml` but its text is not on this machine, so no numbered statement can be checked and no locator can be written.
+
+- **Observed evidence:** the card's solution preamble, line 41 at blob `e0eca30c090c`, reads `$[L:K]=\cardinality{ G}=n$` followed by `[@DF04]`; the citation carries a key and no locator, which `CITE-1` asks a citation to carry. Found by reading the card in the T006 editorial pass, not by a check.
+
+- **Impact and owner:** the affected card is `P-L1KAL`; the mathematics is true and the pass added the corpus's own statement of the fact, `[[D-5JYEI|Galois extension]]` part 5, at the same claim, so the reader can reach a verified numbered statement. The owner of the remaining repair is whoever holds a Dummit--Foote copy, who can supply the section or theorem number.
+
+- **Uncertainty:** verified on this tree by reading the card and `vocabularies/references.yaml`. Which numbered statement of the book states it is not established here, and the owner's rule forbids inventing one.
+
+- **Repair:** the editorial pass links `D-5JYEI` part 5 at the claim; a later reader with the book adds the locator to `[@DF04]`. No bibliographic entry is hand-edited, since `references.yaml` is generated from a live Zotero.
+
+
+## 2026-12-10: `P-B6D45` omits hypotheses from its statement of Sylow's theorem
+
+- **Object and need:** the first solution step of `P-B6D45` states the theorem for a finite group $H$ with $|H|=p^a m$ and $p\nmid m$, but does not declare that $p$ is prime or that $a$ is a nonnegative integer. The intended complete statement needs those hypotheses.
+
+- **Observed evidence:** starting blob `718025280013` lines 38–44 contain that statement without the prime or exponent declaration. The omission is real, not merely stylistic: without primality, $S_4$ with $p=4$, $a=1$ and $m=6$ satisfies $|S_4|=24=4^1\cdot6$ and $4\nmid6$, yet its order-four subgroups $\langle(1\,2\,3\,4)\rangle$ and $\langle(1\,2),(3\,4)\rangle$ are not conjugate because one is cyclic and the other is not. Independent review `smxhtvooj/m1` F1 identified the same defect.
+
+- **Impact and owner:** the affected text is the theorem statement in the solution, not the unchanged exam problem or the proof for groups of order 6545. The mathematical repair would add $p$ prime and $a\geq0$ and record a `solution-corrected` event, but `tools/qualc/authoring.py::corrections_without_certificates` refuses that event because `proofs/README.md` has no whole-statement certificate for this card. The remaining owner is the card's mathematical correction route, not the editorial pass.
+
+- **Uncertainty:** the counterexample and the gate condition were read and checked directly. The printed exam request is not alleged to be defective. Whether an owner wants to authorize a certificate-backed correction later is unresolved; this record does not claim that the omission is repaired on the card.
+
+- **Repair:** [P-B6D45](corpus/collections/SRC-ART-ALG-2003-2009-PRELIMS/preliminary-exam-in-algebra-june-11-2008-9-a-m-noon-pp-3-6/P-B6D45.md): following the independent reviewer's alternative, the editorial candidate restores the starting theorem statement rather than bypassing the certificate gate. A later whole-statement certificate and dated `solution-corrected` event can supply the explicit hypotheses.
+
+## 2026-12-10: `P-B6D45` cites Dummit--Foote for Sylow's theorem without a locator
+
+- **Object and need:** `P-B6D45` cites `[@DF04]` for Sylow's theorem, including existence, containment and conjugacy of Sylow subgroups and the divisibility, congruence and normalizer-index conclusions. The citation carries no numbered statement whose prime and group-order hypotheses can be checked.
+
+- **Observed evidence:** at starting blob `718025280013`, the citation is the entire proof of the first step, directly after the three conclusions. The full card and the relevant June 2008 exam item and retained solution were read in the T006 editorial pass. Existing `DF04` QUAL-05 records establish that the generated bibliography has the key but the book is not retained here.
+
+- **Impact and owner:** the affected card is `P-B6D45`. The theorem statement and its application to order 6545 were checked directly. This is a citation-location gap, not a mathematical error. A reader with the Dummit--Foote text owns the remaining verification.
+
+- **Uncertainty:** the absent locator is verified. The appropriate numbered statement is unverified; this record relies on the established source-absence records and does not claim a new source search. No locator may be invented from memory.
+
+- **Repair:** [P-B6D45](corpus/collections/SRC-ART-ALG-2003-2009-PRELIMS/preliminary-exam-in-algebra-june-11-2008-9-a-m-noon-pp-3-6/P-B6D45.md): a later reader with the book supplies the checked chapter, section, theorem, lemma, definition or exercise. The editorial pass neither edits generated `references.yaml` nor treats the citation as resolved.
+
+## 2026-12-10: `P-A8AAB` cites Dummit--Foote's structure theorem without a locator
+
+- **Object and need:** `P-A8AAB` cites `[@DF04]` for the elementary-divisor structure theorem for finitely generated modules over a principal ideal domain, including uniqueness of the free rank and prime-power multiplicities. The citation carries no numbered statement whose hypotheses and conclusion can be checked.
+
+- **Observed evidence:** at starting blob `e9f2664ff568`, the citation occurs in the proof of step `#s1`, directly after the sentence naming the structure theorem. The card and the complete compiled exam source were read in the T006 editorial pass. Existing `DF04` QUAL-05 records establish that the key is present in generated `vocabularies/references.yaml` but the book is not retained on this machine.
+
+- **Impact and owner:** the affected card is `P-A8AAB`. The decomposition and the cancellation argument were checked directly, so this is a citation-location gap rather than a mathematical defect. A reader with the Dummit--Foote text owns the remaining verification.
+
+- **Uncertainty:** the locator's absence and the claim carrying it are verified on this tree. The appropriate numbered statement is unverified; this record relies on the established source-absence records and does not claim a new source search. No locator may be invented from memory.
+
+- **Repair:** [P-A8AAB](corpus/collections/SRC-ART-ALG-2003-2009-PRELIMS/preliminary-exam-in-algebra-june-11-2008-9-a-m-noon-pp-3-6/P-A8AAB.md): a later reader with the book supplies the checked chapter, section, theorem, lemma, definition or exercise. The T006 pass changes presentation only and neither edits generated `references.yaml` nor treats the citation as resolved.
+
+## 2026-12-10: `P-TBQBL` has four Dummit--Foote citations without locators
+
+- **Object and need:** `P-TBQBL` cites `[@DF04]` without a numbered locator for four distinct results: the quadratic-tower necessary condition for constructibility in the solution preamble, Gauss's lemma in part (a), separability of the compositum through its finitely generated subextensions in part (d), and uniqueness up to isomorphism of a finite field of fixed cardinality in part (e). Each citation needs a chapter, section, theorem, lemma, definition or exercise whose statement can be checked.
+
+- **Observed evidence:** at starting blob `6e55f19af94c`, the four occurrences are in the solution preamble and the steps then named `#s1-1`, `#s4` and `#s5-3`; the editorial removal of recap-only anchors does not remove any of the citations. The earlier `P-L1KAL` record establishes that `DF04` is a valid key in generated `vocabularies/references.yaml` but that the book is not retained on this machine. This card was read directly in the T006 editorial pass; the four missing locators were not detected by a check.
+
+- **Impact and owner:** the affected card is `P-TBQBL`. All four mathematical assertions were checked directly in the editorial pass, so this is a citation-location gap rather than a claim of mathematical error. The remaining repair belongs to a reader with the Dummit--Foote text, who can read and supply the appropriate numbered statements.
+
+- **Uncertainty:** the four occurrences and their absent locators are verified on this tree. Which numbered statements should carry them is unverified; this record relies on the earlier `P-L1KAL` record for the book's absence and does not claim a new source search. No locator may be invented from memory.
+
+- **Repair:** [P-TBQBL](corpus/collections/SRC-ART-ALG-2003-2009-PRELIMS/algebra-qualifying-exam-summer-2009-pp-1-2/P-TBQBL.md): a later reader with the book adds the four checked numbered locators. The T006 pass changes only presentation and records this dependency; it neither edits generated `references.yaml` nor treats the citations as resolved.
+
+## 2026-12-09: `P-AGXVARCURVEPROPERISO` asserted singleton fibres without the surjectivity the claim needs
+
+- **Object and need:** `P-AGXVARCURVEPROPERISO` asks to show that every birational morphism $f\colon X\to Y$ of smooth projective curves over $\CC$ is an isomorphism. Its second step claimed "Every fiber of $f$ consists of a single point." Zariski's main theorem gives connectedness of the fibres, and positive dimension for a fibre that is not a single point, only for nonempty fibres; an empty fibre is neither. The claim is true in the card's setting, but the published proof never established that $f$ is surjective, so the step did not reach its own claim.
+
+- **Observed evidence:** the card at `823c5b14fd` (143 lines), step `#fibers-are-singletons`, lines 65--84, concludes "Zariski's Main Theorem therefore forces every fiber to be a singleton" from connectedness and the absence of positive-dimensional fibres, with no argument that every fibre is nonempty. Found by reading the card in this repository's T002 editorial pass, not by a check.
+
+- **Impact and owner:** the affected card is `P-AGXVARCURVEPROPERISO`; the theorem and every later step are correct, so this is a proof gap rather than a false statement. A reader must supply dominance of a birational morphism and properness of a morphism of projective varieties to make the step valid. The owner of the repair is this card's solution.
+
+- **Uncertainty:** verified on this tree by reading the BASE and the corrected card. Nothing here questions the truth of the theorem, or of `T-MORZMT`, whose statement carries the same nonemptiness condition.
+
+- **Repair:** the step now states and proves surjectivity --- birational gives dominance, projective gives properness, so the image is closed and dense in the irreducible $Y$ and equals $Y$ --- before applying `T-MORZMT`. Published as a single-path commit in the T002 pass, whose receipt is in the task round's `commits.txt`. The terminal `pf-qed` removed in the same edit is the separate `STYLE-08` repair, not part of this record.
+
 ## 2026-12-08: `P-EGKRW` proved its statement only for a finite direct sum, and unbound its indices
 
 - **Object and need:** `P-EGKRW` states "Let `I = (2, x)` be an ideal in `R = ZZ[x]`, and show that `I` is not a direct sum of nontrivial cyclic `R`-modules." The statement places no finiteness on the direct sum. The card's third step, as first written, supposed `I ≅ C_1 ⊕ ⋯ ⊕ C_t` for a finite `t` and concluded `t = 1` from `rank_R I = t`; nothing excluded an infinite family, so the argument did not reach the statement as printed.
@@ -374,6 +520,31 @@ The count does not turn on it. With $+z$ the same two Rouché comparisons hold o
 One sentence of the removed `Repair` bullet — that both collections carry a `provenance:` href pinning the dataset — is no longer true of the tree, and is corrected here rather than edited into the dated line: both collections now carry `provenance: []`, and the complex-analysis collection's index carries a remark saying why the two dataset files were removed rather than repointed — a YAML of transcribed questions is not a source document.
 
 ## Workflow and rendering papercuts
+
+### 2026-12-10 (#200): `NOT-9` names square-bracket delimiters that nothing defines, which blocks every card carrying index notation
+
+**Object and need:** `NOT-9` fixes the house delimiter API as "`\qty{…}`, `\bqty{…}`, `\Bqty{…}`, `\abs{…}`" and gives `\bqty{0,1}` as a **Preferred** form, with "the house macro at every delimiter that carries mathematical structure". Two of those four names do not exist in the toolchain, so a card whose mathematics carries square brackets — subgroup index `[G:A]`, field degree `[L:K]`, a list `[0,1]`, the power series ring `k[[t]]` — has no house form to be written with, and `NOT-9` cannot be satisfied on it at all.
+
+**Observed evidence:**
+- `vocabularies/macros.json` holds 341 entries. It defines `\qty` as `\left( #1 \right)`, `\theset` as `\left\{#1\right\}`, and `\abs` and `\norm` as paired delimiters; a search of it for `bqty` returns nothing.
+- The author's preamble is `~/.pandoc/styles/dzg-macros.sty`, which `\input`s `styles/macros/{tier1-mathjax-simple,tier2-mathjax-args,tier3-tex-complex,tier4-preamble,categories,spectral,figure-include}`. A search for `bqty`/`Bqty` over `styles/macros/*.tex` and `styles/*.sty` returns no line, and there is no `\DeclarePairedDelimiter` in those files either.
+- `tools/sync_macros.py` reads that preamble at a hardcoded path and mirrors only the macros the authored text uses, plus what those expand into. The mirror therefore cannot acquire a name the preamble does not define, and hand-editing the mirror is forbidden.
+- `tools/qualc/emit.py:2333` (`mathjax_header`) builds the site's only MathJax macro table from that mirror — `tex: { macros: … }`, with no packages loaded — so an undefined `\bqty` reaches the reader as literal text rather than raising an error.
+- No authored text uses either name: a search of `corpus/` and `wiki/` for `\bqty` or `\Bqty` returns no line.
+- Four per-artifact runs are blocked on this and on nothing else: `369f4aca` (`P-ALGCOMP03-01`, 24 index pairs), `1d8b075e` (`P-ALGCOMP03-03`, four `k[[t]]` groups), `ea78114b` (`P-VFB5V`, `[\FF_p\qty{\alpha}:\FF_p]`), and T007's first three paths. In T007, 25 of the 64 artifacts carry at least one unescaped `[` inside a `$…$` or `$$…$$` span, counted over the BASE range by extracting the math spans and excluding `\left[`, `\right]`, spacing forms and step-link syntax. A looser count that keeps step links returns 26; the one extra, `P-AZOFF-C10`, matches only through a `$` span that swallowed a step link.
+
+**Impact and owner:** 25 of T007's 64 artifacts, and 2 of T003's remaining 18, cannot be marked aligned until either the macro exists or brackets are ruled out of `NOT-9`. The repair is a definition in the preamble — at `~/.pandoc/styles/macros/tier2-mathjax-args.tex:326`, beside the existing `\newcommand{\intvl}[1]{\left[ #1 \right]}`, adding `\newcommand{\bqty}[1]{\left[ #1 \right]}`; `\Bqty` would only duplicate `\theset`, which is `\left\{{#1}\right\}` at line 201 — followed by a mirror regeneration in its own commit. The owner is the preamble's owner in the `pandoc-config` repository: this clone has no push access there, `macros.json` is generated and may not be hand-edited, and the owner's standing ruling forbids a new global template or formatter rewrite under #200.
+
+**Uncertainty:** the absence is checked; the scope is not.
+
+- Searched: `vocabularies/macros.json`; `~/.pandoc/styles/dzg-macros.sty` and every file under `~/.pandoc/styles/macros/` and `~/.pandoc/styles/`; `corpus/` and `wiki/` for uses; `tools/sync_macros.py` and `tools/qualc/emit.py` for any other source of macros.
+- Found: `\qty`, `\theset`, `\abs`, `\norm`, `\invert`, `\localize`, `\thevector`, `\kx`, `\kxnz`, and `\intvl` = `\left[ #1 \right]` at `tier2-mathjax-args.tex:326` — the one square-bracket delimiter the preamble does define, which means an interval and is absent from the mirror because no authored text uses it. No `\bqty`, no `\Bqty`, no paired-delimiter declaration for square brackets, and no MathJax package configuration.
+- Conclusion: no consumer defines either name, so `\bqty` written today renders as literal text; the gap is in the vocabulary, not only in the mirror.
+- Confidence: high for absence on this machine at revision `07c5272e`; the mirror and the preamble were read, not merely searched.
+- Gaps: whether `NOT-9` reaches double brackets (`k[[t]]`) at all — its examples show single brackets only — and what `\Bqty` should produce, since `\{…\}` is already `\theset`. Both are the owner's call, not a reading of the policy.
+
+**Repair:** [#200](https://github.com/dzackgarza/new-qual-site/issues/200). Resolution is either a preamble definition plus a regenerated mirror, after which the four blocked candidates convert their bracket pairs and are re-reviewed, or a ruling that square-bracket index notation is outside `NOT-9`, after which they publish with the brackets as written. Nothing in this clone can produce the first outcome alone.
+
 ### 2026-11-19: four corpus-gate reds in one evening, only one of them real — and the raw `\mathcal{F}` that caused the last
 
 **Object and need:** the whole-corpus gate is now obtainable (the record above), so lanes will run it more often, and each red costs a session the same diagnosis unless the two ways a red can lie are named.
@@ -11845,6 +12016,50 @@ The same page's ST.1 opens "Use the SF package to compute the two scalar product
 **What is not claimed.** The merge does not review the survivor's proof, does not restyle its notation (`\mathrm{red}` appears 130 times across the corpus and is a separate notation codemod, not this record), and does not close `#200` or either task range. Logging this defect is not the repair; the repair is the merge itself in the same change.
 
 **Repair link.** Issue `#207`. The merge removes `P-AGXHWREDUCED`, repoints the homework collection entry to `P-AGH223REDUCED`, and transplants the hint block; the independent reader's verdict and the publication commit are recorded in the native run for `#207`.
+
+## 2026-12-09 (#200, P-QXISW): the spanning-tree sentence conjugates by the wrong element
+
+- **Object and need:** `P-QXISW` step `#s4`, the claim "conjugating $(v_{m-1},v_m)$ by a product carrying $r$ to $v_{m-1}$ gives $(r,v)$", read under the card's own conjugation convention $\sigma^k\tau\sigma^{-k}$, that is $gXg^{-1}$, with $t_j=(v_{j-1},v_j)$ the edge transpositions along the path $r=v_0,\dots,v_m=v$.
+- **Observed evidence:** an explicit counterexample. On the path $0-1-2-3$ with $r=0$, $v=3$, the product $g=t_2t_1=(1,2)(0,1)$ carries $0$ to $v_2=2$, but $gt_3g^{-1}=(g(2),g(3))=(1,3)$, not $(0,3)$. Verified by direct computation in $S_4$ during the #200 T003 pass. The direction that holds is the inverse: $g^{-1}t_3g=(0,3)$, and in general $g^{-1}t_mg=(g^{-1}(v_{m-1}),g^{-1}(v_m))=(r,v)$ because $g$ fixes $v$.
+- **Impact and owner:** the connected-graph lemma in `#s4` is the step that converts connectedness of the graph into generation of $S_p$, so as written the card's central inference is unsupported; the theorem is true and the repair is one clause. Affected card `P-QXISW`; found by the independent reader of writing run `90343dfe`, not by a check.
+- **Uncertainty:** verified error, not a source ambiguity. The counterexample is explicit and the repaired direction is checked by computation. The defect is present at BASE `d6140f1632545d93cc064ae6100e118b2deb756b` and was not introduced by the editorial pass; the rest of the card was read separately and is correct, including that connectedness genuinely needs $p$ prime (modulo $4$, $d=2$ splits $\{0,2\},\{1,3\}$).
+- **Repair:** `#s4` now conjugates by the inverse of the product, stating that $g$ fixes $v$. Resolved by that sentence carrying the inverse direction.
+- **Certificate supplied (2026-12-09).** The correction is recorded with a `solution-corrected` event dated 2026-12-09, and `proofs/README.md` section 1 carries the whole-statement row for `P-QXISW` pointing at `LeanCategories.Algebra.PrimeCycleSwap.closure_prime_cycle_swap_of_card_eq_prime` in `LeanCategories/Algebra/PrimeCycleSwap.lean` at lean-categories commit `c65e6f48a65119440faa8d43e84365b878215ca3`, publicly imported at `LeanCategories/All.lean:111`. That declaration instantiates Mathlib's `Equiv.Perm.closure_prime_cycle_swap` at the card's prime cardinal, cycle, full support and transposition hypotheses, the only local transport being `hcard.symm ▸ hp`; it reproduces no group-theoretic argument. Axioms `propext`, `Classical.choice`, `Quot.sound`, with no `sorryAx` and no `native_decide`. The earlier block on the certificate repository is therefore discharged, and the theorem was never unresolved: it has been upstream at Mathlib pin `f32678fb6cd34a4a6cd8eb0f89cab6197b079716` throughout.
+- **Checked publication OPEN: the full QC run is red (2026-12-09).** The `lean-categories` CI run for `c65e6f48` (run `48231058539`, job `148054695543`, workflow `CI`, number 1156) concluded `failure`. The owner fetched the log: the failing test is `test_research_image_lock.py::test_shared_mathlib_closure` in the `Run repository QC` step. The selected OCI image's `dev.dzackgarza.mathlib.revision` resolves to `9f5e3ee2890d150b4b0cd169c90365256c03287b`, while the checkout's manifest pins `f32678fb6cd34a4a6cd8eb0f89cab6197b079716`. At `9f5` the upstream theorem's hypothesis is `σ.supportFinset = Finset.univ` rather than `σ.support = univ`, with the same conclusion; so this is a genuine dependency/type mismatch, not environmental flakiness and not a defect in the theorem. The `lean-categories` actor already holds the failed log and is assigned the correction: re-pin to the image's actual Mathlib revision, adjust the support hypothesis in the direct `Equiv.Perm.closure_prime_cycle_swap` delegation, report `#print axioms`, and obtain a fresh full-gate observation. **F3 is therefore open and `P-QXISW` is not to be represented as fully delivered** until a linked full QC run is actually green; focused `test-file` runs do not close it. My earlier note that the cause was unestablished is superseded by that log, and the card's mathematical text and blob `8c32ba109f65c40720b612abb2893f2b9081c7dd` stand unchanged — only the evidence list was appended.
+- **Repair landed; checked publication still OPEN (2026-12-09).** `lean-categories` `4a73ac9513471ce26db64899316f884a1a3f174c` (parent `c65e6f48…`) changes exactly two paths: `lake-manifest.json` now selects Mathlib `9f5e3ee2890d150b4b0cd169c90365256c03287b`, and `LeanCategories/Algebra/PrimeCycleSwap.lean` takes `h2 : σ.supportFinset = Finset.univ` while still delegating directly to `Equiv.Perm.closure_prime_cycle_swap`. I read the file at that commit; it is a source-compatibility correction, not a different theorem. CI run `48237423977` (number 1157) for that commit **completed as `failure`**, again at the `Run repository QC` step, this time taking 24 seconds rather than the earlier 9 — a different signature, so it is not simply a repeat of the lock mismatch. The job log is still not retrievable from this lane (the logs endpoint returns 403 "Must have admin rights to Repository"), so **the cause of this second failure is not established here**. F3 therefore remains OPEN, no checked-publication claim is made, and the two runs remain separate evidence: red `48231058539` (name-localized lock mismatch) and red `48237423977` (after the repair). The card's mathematical text and blob `8c32ba109f65c40720b612abb2893f2b9081c7dd` are unchanged throughout.
+
+## 2026-12-09 (#200, P-B6E7Q): a character-table entry was transcribed with the wrong sign
+
+- **Object and need:** `P-B6E7Q`, part (b). The card carried `1` in the `C_7` entry of `χ_6` in the given character table. The retained source prints `−1` there, so the card's table failed column orthogonality before any unknown was used: `C_1·C_7 = 1+2+2+4+4−5 = 8 ≠ 0`.
+- **Observed evidence:** `assets/attachments/AlgebraSept2019solutions.pdf`, physical page 7, rendered at 200–220 dpi, shows a minus bar before the `1` in that cell. The render is necessary: both the checked-in extraction and the PDF text layer garble this table, and reading either of them is what produced the original mistake. Restoring the printed `−1` gives `M diag(1,1,20,30,12,12,20,12,12) M^T = 120 I_9` and `M^T M = diag(120,120,6,4,10,10,6,10,10)`; an exhaustive check over all 81 cells, taking the polynomial gcd of the orthogonality residuals, shows `(6,7) ↦ −1` is the unique single-entry repair.
+- **Impact and owner:** the erroneous sign made the printed table look inconsistent, and an earlier draft of this very record wrongly reported it as a defect in the paper. The card is the affected artifact and the paper is correct; the defect is the transcription. The dependent column relation is `C_4·C_7 = 2γ` once the sign is right, and it still forces `γ = 0`.
+- **Uncertainty:** verified transcription error with a determined repair, not a source ambiguity. The scope inspected is the rendered page 7, every cell of the table through the uniqueness computation, and the two dependent relations. The rest of the table and the later arguments were read separately and are correct; the quotient table's column Gram matrix is `diag(60,3,4,5,5)`.
+- **Repair:** [P-B6E7Q](corpus/collections/SRC-ALG-ART-SEPT2019/P-B6E7Q.md) now carries the printed `−1`, the proof carries `2γ`, and the printed value and the change are recorded in that card's `audit:` entry as `QUAL-01` requires. Resolved by that transcription correction plus the dependent coefficient.
+
+## 2026-12-18: `P-G4Q25` cites Dummit--Foote without a locator for Eisenstein's criterion and for transitivity of the Galois action
+
+- **Object and need:** `P-G4Q25` cites `[@DF04]` twice without a numbered statement: for Eisenstein's criterion in the proof that $x^2-5$ is irreducible over $\QQ$ (step 1, part (a)), and for irreducibility making the Galois group act transitively on the three roots of $x^3-x+1$ (step 2, part (b)).
+
+- **Observed evidence:** at starting blob `18432b1772764f078141a4c0a108453c6415a873`, the two occurrences are at lines 54 and 88, each directly after the claim it supports; the editorial candidate leaves both in place. Existing `DF04` QUAL-05 records establish that the generated bibliography has the key but the book is not retained here.
+
+- **Impact and owner:** the affected card is `P-G4Q25`. Both statements applied (Eisenstein at 5; transitivity of the root action) were checked directly and are correct. This is a citation-location gap, not a mathematical error. A reader with the Dummit--Foote text owns the remaining verification.
+
+- **Uncertainty:** the absent locator is verified. The appropriate numbered statements are unverified; this record relies on the established source-absence records and does not claim a new source search. No locator may be invented from memory.
+
+- **Repair:** [P-G4Q25](corpus/collections/SRC-ART-ALG-2003-2009-PRELIMS/preliminary-exam-in-algebra-june-11-2008-9-a-m-noon-pp-3-6/P-G4Q25.md): a later reader with the book supplies the checked chapter, section, theorem, lemma, definition or exercise. The editorial pass neither edits generated `references.yaml` nor treats the citation as resolved.
+
+## 2026-12-18: no house macro emits a half-open interval delimiter, so edited cards keep raw half-open brackets
+
+- **Object and need:** the T007 editorial cards whose solutions or titles use a half-open interval — `P-AZOFF-C11` (run `9262b615`, 13 solution sites: `[0,i)` ×2, `[-1,0)` ×2, `(0,1]` ×2, `(-\infty,0]` ×6, `(-\infty,1]` ×1), and before it `P-AZOFF-C08` (`[0,1)`, `[0,\infty)`), `P-AZOFF-C09` (`(-\infty,0]`) and `P-AZOFF-C10` (`(-\infty,0]`, `(-\infty,-1]`, `(-1,0]`) — cannot express those delimiters with a house macro. `NOT-9` requires documented house-macro delimiters, and the starting-revision definitions provide `\qty` = `\left( #1 \right)`, `\bqty` = `\intvl` = `\left[ #1 \right]`, `\Bqty` = `\left\{ #1 \right\}`, `\theset` = `\left\{{#1}\right\}`, `\abs` = `{\left\lvert {#1} \right\rvert}`, none of which emits a mixed open/closed pair; manual `\left(…\right]` sizing is banned by `NOT-9` and a mismatched `\qty{…]}` would be mistyped output.
+
+- **Observed evidence:** at the starting revision `18857a5bd259f0870ea28fa2028f292cfc307881`, `vocabularies/macros.json` has no half-open delimiter macro; the published `P-AZOFF-C08` (`f6a217fb70d6a310e8bfc825958483e064aab9b6`), `P-AZOFF-C09` (`aef4c681e710570033f68581f77321cc38c8a64a`) and `P-AZOFF-C10` (`18857a5bd259f0870ea28fa2028f292cfc307881`) cards keep their half-open forms raw, as their records state; `P-AZOFF-C11` keeps its 13 solution sites raw with exact counts.
+
+- **Impact and owner:** every edited card whose solution or title uses a half-open interval; the fix belongs to the canonical `pandoc-config` preamble and its generated `vocabularies/macros.json` mirror, not to an individual card. Until such a macro exists, the raw forms are the only source-faithful option and the comparison records disclose them.
+
+- **Uncertainty:** the gap is verified in the starting-revision definitions; no half-open macro name or signature is proposed here, so whether the fix should be a two-argument form or a family (`\lcinterval`, `\rcinterval`) remains open.
+
+- **Repair:** issue `#200`: add the half-open delimiter macro(s) to the canonical `pandoc-config` preamble and regenerate `vocabularies/macros.json`, then convert the disclosed raw half-open forms on the affected cards.
+
 ## 2026-12-20: `P-BKF78-11` proves constancy only after choosing a point in the possibly empty domain
 
 - **Object and need:** `P-BKF78-11` assumes that $W\subset\RR^n$ is open and connected and that every partial derivative of $f:W\to\RR$ vanishes. Its proof fixes $p_0\in W$ and defines the fibre $U=\{p\in W:f(p)=f(p_0)\}$. The statement remains true when $W=\varnothing$ and $f$ is the empty function, but that case supplies no $p_0$, so the written argument does not cover every admissible domain.

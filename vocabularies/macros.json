@@ -7,6 +7,10 @@
   "\\Aut": "\\operatorname{Aut}",
   "\\B": "{\\mathbf{B}}",
   "\\Bl": "\\operatorname{Bl}",
+  "\\Bqty": [
+    "\\left\\{ #1 \\right\\}",
+    1
+  ],
   "\\Bs": "\\operatorname{Bs}",
   "\\CC": "{\\mathbf{C}}",
   "\\CCstar": "\\units{\\CC}",
@@ -127,6 +131,10 @@
   "\\bigast": "\\mathop{\\Large\\ast}",
   "\\bigo": "{ \\mathsf{O}}",
   "\\blockseparator": "\\vert",
+  "\\bqty": [
+    "\\left[ #1 \\right]",
+    1
+  ],
   "\\cardinality": [
     "{\\left\\lvert {#1} \\right\\rvert}",
     1
@@ -144,6 +152,7 @@
   "\\coim": "\\operatorname{coim}",
   "\\coker": "\\operatorname{coker}",
   "\\colim": "\\operatorname*{colim}",
+  "\\coloneqq": "\\vcentcolon\\mathrel{\\mkern-1.2mu}=",
   "\\conjugate": [
     "{\\overline{{#1}}}",
     1
@@ -258,6 +267,14 @@
     "\\widehat{#1}",
     1
   ],
+  "\\fps": [
+    "{\\unicode{x27E6} #1 \\unicode{x27E7}}",
+    1
+  ],
+  "\\functionfield": [
+    "{ \\left( {#1} \\right) }",
+    1
+  ],
   "\\gal": "{ \\operatorname{Gal}}",
   "\\generators": [
     "\\left\\langle{#1}\\right\\rangle",
@@ -293,6 +310,10 @@
   ],
   "\\intersect": "\\cap",
   "\\into": "\\to",
+  "\\intvl": [
+    "\\left[ #1 \\right]",
+    1
+  ],
   "\\inverseof": [
     "{ {#1}^{-1} }",
     1
@@ -422,6 +443,10 @@
     "{\\left\\lVert {#1} \\right\\rVert}_{#2}",
     2
   ],
+  "\\polynomialring": [
+    "{ \\left[ {#1} \\right] }",
+    1
+  ],
   "\\polys": "{\\mathbb{P}}",
   "\\presentationbar": "\\mathrel{\\vert}",
   "\\primes": "{\\mathbb{P}}",
@@ -534,6 +559,7 @@
     "{ {#1}^{\\times} }",
     1
   ],
+  "\\vcentcolon": "\\vcentercolon",
   "\\vector": [
     "\\mathbf{#1}",
     1

@@ -43,10 +43,7 @@ For the matrices in parts (a)--(d), write $A,B,C,D$, respectively.
 $\det A=\boxed{-1}$.
 
 ::: pf-proof
-By the $2\times2$ determinant formula,
-$$
-\det A=5\cdot1-2\cdot3=-1.
-$$
+By the $2\times2$ determinant formula, $\det A=5\cdot1-2\cdot3=-1$.
 :::
 
 :::
@@ -55,10 +52,8 @@ $$
 $\det B=\boxed{-54}$.
 
 ::: pf-proof
-The matrix $B$ is upper triangular, so its determinant is the product of its diagonal entries:
-$$
-\det B=6\cdot3\cdot(-3)=-54.
-$$
+The matrix $B$ is upper triangular, so its determinant is the product of its diagonal entries,
+$\det B=6\cdot3\cdot(-3)=-54$.
 :::
 
 :::

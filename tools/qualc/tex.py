@@ -161,6 +161,7 @@ def unrenderable_tex(
     pandoc: PandocServer,
     documents: list[tuple[str, str]],
     preamble: dict[str, str | list],
+    paired_delimiters: dict[str, list[str]],
 ) -> list[Diagnostic]:
     """Report raw TeX the HTML writer drops and macros nothing defines.
 
@@ -168,7 +169,8 @@ def unrenderable_tex(
     `preamble` is `vocabularies/macros.json`. A preamble macro that expands to
     nothing (`\\envlist`, vertical glue) loses nothing when the writer drops it.
     """
-    known = frozenset(name.removeprefix("\\") for name in preamble) | mathjax_commands()
+    declared = frozenset(name.removeprefix("\\") for name in (*preamble, *paired_delimiters))
+    known = declared | mathjax_commands()
     invisible = frozenset(name for name, definition in preamble.items() if not macro_body(definition).strip())
     found: list[tuple[str, list[tuple[str, str, str]]]] = []
     raw: set[tuple[str, str, str]] = set()

@@ -40,48 +40,24 @@ Show that $Y$ is integrally closed in $K(X)$ over $K(Y)$ if and only if $\OO_{Y}
 ::: {.solution}
 Say that $Y$ is integrally closed in $K(X)$ if
 $\OO_Y(V)$ is integrally closed in $K(X)$ for every affine open
-$V\subseteq Y$. Dominance gives an inclusion
-$$
-K(Y)\subseteq K(X).
-$$
+$V\subseteq Y$. Dominance gives an inclusion $K(Y)\subseteq K(X)$.
 
 ::: pf
 
 ::: {.pf-step #finite-algebra-b}
-Let
-$$
-V=\Spec A\subseteq Y
-$$
-be a nonempty affine open and put
-$$
-U=\pi^{-1}(V),
-\qquad
-B=\Gamma(U,\OO_X).
-$$
-Then $B$ is a finite $A$-algebra contained in $K(X)$.
+Let $V=\Spec A\subseteq Y$ be a nonempty affine open and put $U=\pi^{-1}(V)$ and
+$B=\Gamma(U,\OO_X)$. Then $B$ is a finite $A$-algebra contained in $K(X)$.
 
 ::: pf-proof
-The restricted morphism
-$$
-\pi_U:U\longrightarrow V
-$$
-is proper. By proper pushforward of coherent sheaves, or equivalently the
-finite part of [[T-MORSTEIN|Stein factorisation]],
-$$
-(\pi_U)_*\OO_U
-$$
-is a coherent $\OO_V$-algebra. Since $V$ is affine, this means
-$$
-B=\Gamma(U,\OO_U)
-$$
-is a finite $A$-module.
+The restricted morphism $\pi_U:U\to V$ is proper. By proper pushforward of
+coherent sheaves, or equivalently the finite part of
+[[T-MORSTEIN|Stein factorisation]], $(\pi_U)_*\OO_U$ is a coherent
+$\OO_V$-algebra. Since $V$ is affine, this means $B=\Gamma(U,\OO_U)$ is a finite
+$A$-module.
 
 Because $\pi$ is dominant and $V$ is nonempty, $U$ is a nonempty open
 subset of the integral scheme $X$. Every regular function on $U$
-determines a rational function on $X$, giving an injection
-$$
-B\injects K(X).
-$$
+determines a rational function on $X$, giving an injection $B\injects K(X)$.
 :::
 
 :::
@@ -92,13 +68,8 @@ Every element of $B$ is integral over $A$.
 ::: pf-proof
 By step [](#finite-algebra-b){.pf-ref}, $B$ is finite as an $A$-module. Every element of a finite
 $A$-algebra is integral over $A$. Therefore
-$$
-B
-\subseteq
-\overline A^{\,K(X)},
-$$
-where $\overline A^{\,K(X)}$ denotes the integral closure of $A$ in
-$K(X)$.
+$B\subseteq\overline A^{\,K(X)}$, where $\overline A^{\,K(X)}$ denotes the
+integral closure of $A$ in $K(X)$.
 :::
 
 :::
@@ -108,80 +79,41 @@ Since $X$ is normal, every element of $K(X)$ integral over $A$
 belongs to $B$.
 
 ::: pf-proof
-Let
-$$
-\alpha\in K(X)
-$$
-be integral over $A$. Thus $\alpha$ satisfies a monic equation
-$$
-\alpha^n+a_{n-1}\alpha^{n-1}+\cdots+a_0=0,
-\qquad
-a_i\in A.
-$$
+Let $\alpha\in K(X)$ be integral over $A$. Thus $\alpha$ satisfies a monic
+equation $\alpha^n+a_{n-1}\alpha^{n-1}+\cdots+a_0=0$ with $a_i\in A$.
 
-Fix $x\in U$. The map
-$$
-A\longrightarrow\OO_{X,x}
-$$
-induced by $\pi$ carries the same equation into $\OO_{X,x}$. Hence
-$\alpha$ is integral over $\OO_{X,x}$. Since $X$ is normal,
-$\OO_{X,x}$ is integrally closed in $K(X)$, so
-$$
-\alpha\in\OO_{X,x}.
-$$
+Fix $x\in U$. The map $A\to\OO_{X,x}$ induced by $\pi$ carries the same
+equation into $\OO_{X,x}$. Hence $\alpha$ is integral over $\OO_{X,x}$. Since
+$X$ is normal, $\OO_{X,x}$ is integrally closed in $K(X)$, so
+$\alpha\in\OO_{X,x}$.
 
 This holds for every $x\in U$. Thus $\alpha$ is regular in a neighborhood
 of every point of $U$. These local representatives are all the same
 rational function and therefore agree on overlaps, so they glue to a
-section of $\OO_X(U)$. Hence
-$$
-\alpha\in B.
-$$
-Therefore
-$$
-\overline A^{\,K(X)}
-\subseteq B.
-$$
+section of $\OO_X(U)$. Hence $\alpha\in B$. Therefore
+$\overline A^{\,K(X)}\subseteq B$.
 :::
 
 :::
 
 ::: {.pf-step #gamma-equals-integral-closure}
 Consequently,
-$$
-\boxed{
-\Gamma(\pi^{-1}V,\OO_X)
-=
-\overline{\Gamma(V,\OO_Y)}^{\,K(X)}
-}
-$$
+$\boxed{\Gamma(\pi^{-1}V,\OO_X)=\overline{\Gamma(V,\OO_Y)}^{\,K(X)}}$
 for every nonempty affine open $V\subseteq Y$.
 
 ::: pf-proof
-Step [](#b-integral-over-a){.pf-ref} gives
-$$
-B\subseteq\overline A^{\,K(X)},
-$$
+Step [](#b-integral-over-a){.pf-ref} gives $B\subseteq\overline A^{\,K(X)}$,
 and step [](#integral-elements-in-b){.pf-ref} gives the reverse inclusion.
 :::
 
 :::
 
 ::: {.pf-step #forward-implication-connected}
-If $Y$ is integrally closed in $K(X)$, then
-$$
-\OO_Y\xrightarrow{\sim}\pi_*\OO_X.
-$$
+If $Y$ is integrally closed in $K(X)$, then $\OO_Y\xrightarrow{\sim}\pi_*\OO_X$.
 
 ::: pf-proof
-By hypothesis, for every nonempty affine open
-$$
-V=\Spec A\subseteq Y,
-$$
-the ring $A$ is integrally closed in $K(X)$:
-$$
-A=\overline A^{\,K(X)}.
-$$
+By hypothesis, for every nonempty affine open $V=\Spec A\subseteq Y$, the ring
+$A$ is integrally closed in $K(X)$: $A=\overline A^{\,K(X)}$.
 Step [](#gamma-equals-integral-closure){.pf-ref} therefore gives
 $$
 \Gamma(V,\OO_Y)
@@ -199,18 +131,11 @@ compatible with restriction. Hence that map is an isomorphism.
 :::
 
 ::: {.pf-step #converse-implication-connected}
-Conversely, if
-$$
-\OO_Y\xrightarrow{\sim}\pi_*\OO_X,
-$$
-then $Y$ is integrally closed in $K(X)$.
+Conversely, if $\OO_Y\xrightarrow{\sim}\pi_*\OO_X$, then $Y$ is integrally closed
+in $K(X)$.
 
 ::: pf-proof
-Let
-$$
-V=\Spec A\subseteq Y
-$$
-be nonempty affine. The sheaf isomorphism gives
+Let $V=\Spec A\subseteq Y$ be nonempty affine. The sheaf isomorphism gives
 $$
 A
 =
@@ -219,39 +144,23 @@ A
 \Gamma(\pi^{-1}V,\OO_X)
 =B.
 $$
-By step [](#gamma-equals-integral-closure){.pf-ref},
-$$
-B=\overline A^{\,K(X)}.
-$$
-Therefore
-$$
-A=\overline A^{\,K(X)}.
-$$
+By step [](#gamma-equals-integral-closure){.pf-ref}, $B=\overline A^{\,K(X)}$.
+Therefore $A=\overline A^{\,K(X)}$.
 Since this holds on every affine open, $Y$ is integrally closed in
 $K(X)$.
 :::
 
 :::
 
-::: {.pf-step #equivalence-statement}
+::: pf-step
 Under these hypotheses,
-$$
-\boxed{
-Y\text{ is integrally closed in }K(X)
-\iff
-\OO_Y\xrightarrow{\sim}\pi_*\OO_X.
-}
-$$
+$\boxed{Y\text{ is integrally closed in }K(X)\iff\OO_Y\xrightarrow{\sim}\pi_*\OO_X}$.
 
 ::: pf-proof
 Step [](#forward-implication-connected){.pf-ref} proves the forward implication and step [](#converse-implication-connected){.pf-ref} proves the reverse
 implication.
 :::
 
-:::
-
-::: pf-qed
-Step [](#equivalence-statement){.pf-ref} is the asserted equivalence.
 :::
 
 :::

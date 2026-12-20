@@ -37,120 +37,77 @@ $$
 :::
 
 ::: {.solution}
-This is item 1(a) of the Fall 2003 sample comprehensive examination, retained in this repository as `assets/attachments/Sample_Comp_Fa03Alg.pdf`; the statement below is its wording.
 
 ::: pf
 
-::: {.pf-step #s1}
+::: {.pf-step}
 
-If $[G:A]$ and $[G:B]$ are coprime, then $G=AB$.
+(a) If $\bqty{G:A}$ and $\bqty{G:B}$ are coprime, then $\boxed{G=AB}$.
 
 ::: pf-proof
 
-Set
+Set $m=\bqty{G:A}$ and $n=\bqty{G:B}$. Both are finite and $\gcd\qty{m,n}=1$. By multiplicativity of finite index,
 $$
-m=[G:A],
-\qquad
-n=[G:B].
-$$
-Both are finite and $\gcd(m,n)=1$. By multiplicativity of finite index,
-$$
-[G:A\cap B]
-=[G:A][A:A\cap B]
-=m[A:A\cap B],
+\begin{aligned}
+\bqty{G:A\cap B}&=\bqty{G:A}\bqty{A:A\cap B}\\
+&=m\bqty{A:A\cap B},
+\end{aligned}
 $$
 and also
 $$
-[G:A\cap B]
-=[G:B][B:A\cap B]
-=n[B:A\cap B].
+\begin{aligned}
+\bqty{G:A\cap B}&=\bqty{G:B}\bqty{B:A\cap B}\\
+&=n\bqty{B:A\cap B}.
+\end{aligned}
 $$
-Hence
-$$
-m[A:A\cap B]=n[B:A\cap B].
-$$
-Since $\gcd(m,n)=1$, it follows that
-$$
-n\mid[A:A\cap B].
-$$
+Hence $m\bqty{A:A\cap B}=n\bqty{B:A\cap B}$. Since $\gcd\qty{m,n}=1$, it follows that $n\mid\bqty{A:A\cap B}$.
 
 On the other hand, the map
 $$
-A/(A\cap B)\longrightarrow G/B,
-\qquad
-a(A\cap B)\longmapsto aB
+\begin{aligned}
+A/\qty{A\cap B}&\longrightarrow G/B,\\
+a\qty{A\cap B}&\longmapsto aB
+\end{aligned}
 $$
 is injective. Therefore
 $$
-[A:A\cap B]\le [G:B]=n.
+\bqty{A:A\cap B}\le \bqty{G:B}=n.
 $$
-Combining the divisibility with this inequality gives
-$$
-[A:A\cap B]=n.
-$$
-Thus the $A$-orbit of the coset $B$ in $G/B$ has size $n$, which is the total number of cosets. Hence that orbit is all of $G/B$. Therefore every $g\in G$ satisfies
-$$
-gB=aB
-$$
-for some $a\in A$, so $g\in aB\subseteq AB$. Hence
-$$
-\boxed{G=AB}.
-$$
+Combining the divisibility with this inequality gives $\bqty{A:A\cap B}=n$. Thus the $A$-orbit of the coset $B$ in $G/B$ has size $n$, which is the total number of cosets. Hence that orbit is all of $G/B$. Therefore every $g\in G$ satisfies $gB=aB$ for some $a\in A$, so $g\in aB\subseteq AB$.
 
 :::
 
 :::
 
-::: {.pf-step #s2}
+::: {.pf-step}
 
-A finite group is not the union of the conjugates of a proper subgroup.
+(b) If $H$ is a proper subgroup of a finite group $G$, then $\boxed{\bigcup_{x\in G}x^{-1}Hx\ne G}$.
 
 ::: pf-proof
 
-Let
+Let $N=N_G\qty{H}=\theset{g\in G:g^{-1}Hg=H}$. The number of distinct conjugates of $H$ is $r=\bqty{G:N}$. Every conjugate has $\cardinality{H}$ elements, and all conjugates contain the identity. Therefore, even if we ignore every other possible overlap, $\cardinality{\bigcup_{x\in G}x^{-1}Hx}\le 1+r\qty{\cardinality{H}-1}$. Since $H\le N$, we have $\cardinality{N}\ge\cardinality{H}$, hence
 $$
-N=N_G(H)=\{g\in G:g^{-1}Hg=H\}.
-$$
-The number of distinct conjugates of $H$ is
-$$
-r=[G:N].
-$$
-Every conjugate has $\cardinality{H}$ elements, and all conjugates contain the identity. Therefore, even if we ignore every other possible overlap,
-$$
-\cardinality{\bigcup_{x\in G}x^{-1}Hx}
-\le 1+r(\cardinality{H}-1).
-$$
-Since $H\le N$, we have $\cardinality{N}\ge\cardinality{H}$, hence
-$$
-r=[G:N]\le [G:H]=\frac{\cardinality{G}}{\cardinality{H}}.
+r=\bqty{G:N}\le \bqty{G:H}=\frac{\cardinality{G}}{\cardinality{H}}.
 $$
 Thus
 $$
+\begin{aligned}
 \cardinality{\bigcup_{x\in G}x^{-1}Hx}
-\le
-1+\frac{\cardinality{G}}{\cardinality{H}}(\cardinality{H}-1)
-=1+\cardinality{G}-\frac{\cardinality{G}}{\cardinality{H}}.
+&\le
+1+\frac{\cardinality{G}}{\cardinality{H}}\qty{\cardinality{H}-1}\\
+&=1+\cardinality{G}-\frac{\cardinality{G}}{\cardinality{H}}.
+\end{aligned}
 $$
 Because $H$ is proper,
 $$
-[G:H]=\frac{\cardinality{G}}{\cardinality{H}}\ge2.
+\bqty{G:H}=\frac{\cardinality{G}}{\cardinality{H}}\ge2.
 $$
 Therefore
 $$
 1+\cardinality{G}-\frac{\cardinality{G}}{\cardinality{H}}\le \cardinality{G}-1<\cardinality{G}.
 $$
-Consequently
-$$
-\boxed{\bigcup_{x\in G}x^{-1}Hx\ne G}.
-$$
 
 :::
-
-:::
-
-::: pf-qed
-
-Step [](#s1){.pf-ref} proves part (a), and step [](#s2){.pf-ref} proves part (b).
 
 :::
 

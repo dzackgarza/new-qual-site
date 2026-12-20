@@ -39,36 +39,17 @@ Let $S := \{ z \in \DD : \Im(z) \geq 0 \}$. Suppose $f \colon S \to \CC$ is cont
 :::
 
 ::: {.solution}
-Define $F:\DD\to\CC$ by
-$$
-F(z)
-=
-\begin{cases}
-f(z),&\operatorname{Im}z\geq0,\\
-\overline{f(\bar z)},&\operatorname{Im}z<0.
-\end{cases}
-$$
+Define $F\colon\DD\to\CC$ by $F(z)=f(z)$ where $\operatorname{Im}z\geq0$ and $F(z)=\overline{f(\bar z)}$ where $\operatorname{Im}z<0$.
 
 ::: pf
 
 ::: {.pf-step #s1}
 
-The two formulas defining $F$ agree on the real diameter
-$(-1,1)$.
+The two formulas defining $F$ agree on the real diameter $(-1,1)$.
 
 ::: pf-proof
 
-If $x\in(-1,1)$ is real, then $\bar x=x$. Since $f$ is real-valued on
-$S\cap\RR$,
-$$
-\overline{f(\bar x)}
-=
-\overline{f(x)}
-=
-f(x).
-$$
-Thus the reflected lower-half-disk formula has the same boundary value as
-the upper-half-disk formula.
+If $x\in(-1,1)$ is real, then $\bar x=x$. Since $f$ is real-valued on $S\cap\RR$, $\overline{f(\bar x)}=\overline{f(x)}=f(x)$. Thus the reflected lower-half-disk formula has the same boundary value as the upper-half-disk formula.
 
 :::
 
@@ -92,24 +73,11 @@ continuous everywhere in $\DD$.
 
 ::: {.pf-step #s3}
 
-The function $F$ is holomorphic on the open upper and lower
-half-disks.
+The function $F$ is holomorphic on the open upper and lower half-disks.
 
 ::: pf-proof
 
-It equals $f$ on the open upper half-disk, where $f$ is holomorphic. If
-$z_0$ lies in the open lower half-disk, then $\bar z_0$ lies in the open
-upper half-disk. Writing the local power series
-$$
-f(w)=\sum_{n=0}^{\infty}a_n(w-\bar z_0)^n
-$$
-near $\bar z_0$ gives
-$$
-\overline{f(\bar z)}
-=
-\sum_{n=0}^{\infty}\bar a_n(z-z_0)^n
-$$
-near $z_0$. Hence the reflected formula is holomorphic there.
+It equals $f$ on the open upper half-disk, where $f$ is holomorphic. If $z_0$ lies in the open lower half-disk, then $\bar z_0$ lies in the open upper half-disk. Writing the local power series $f(w)=\sum_{n=0}^{\infty}a_n(w-\bar z_0)^n$ near $\bar z_0$ gives $\overline{f(\bar z)}=\sum_{n=0}^{\infty}\bar a_n(z-z_0)^n$ near $z_0$. Hence the reflected formula is holomorphic there.
 
 :::
 
@@ -131,10 +99,9 @@ $(-1,1)$.
 
 :::
 
-::: {.pf-step #s5}
+::: pf-step
 
-The function $F$ is holomorphic on the entire open unit disk and
-restricts to $f$ on $S$.
+The function $F$ is holomorphic on the entire open unit disk and restricts to $f$ on $S$.
 
 ::: pf-proof
 
@@ -144,12 +111,6 @@ definition, $F=f$ wherever $\operatorname{Im}z\geq0$, which is precisely
 $S$.
 
 :::
-
-:::
-
-::: pf-qed
-
-Step [](#s5){.pf-ref} is the required holomorphic extension.
 
 :::
 

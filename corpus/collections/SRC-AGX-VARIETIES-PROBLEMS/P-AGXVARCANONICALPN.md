@@ -38,128 +38,55 @@ audit:
 ---
 
 ::: {.problem}
-Show that the canonical divisor of $\PP^n$ satisfies
-$$
-K_{\PP^n}\sim -(n+1)H,
-$$
-where $H\subseteq\PP^n$ is a hyperplane.
+Show that the canonical divisor of $\PP^n$ satisfies $K_{\PP^n}\sim-(n+1)H$, where $H\subseteq\PP^n$ is a hyperplane.
 :::
 
 ::: {.solution}
+Let $k$ be a field; every projective space below is over $k$.
 
 ::: pf
 
 ::: {.pf-step #euler-sequence}
-The Euler sequence on $\PP^n$ is
+The Euler sequence on $\PP^n$ is the short exact sequence
 $$
-0
-\longrightarrow
-\OO_{\PP^n}
-\longrightarrow
-\OO_{\PP^n}(1)^{\oplus(n+1)}
-\longrightarrow
-T_{\PP^n}
-\longrightarrow
-0.
+0\longrightarrow\OO_{\PP^n}\longrightarrow\OO_{\PP^n}(1)^{\oplus(n+1)}\longrightarrow T_{\PP^n}\longrightarrow0.
 $$
 
 ::: pf-proof
-This is the Euler sequence for projective space [[T-MODEULER]].
+This is [[T-MODEULER]] for $\PP^n$ over $k$, dualized: that card states the Euler sequence for the cotangent sheaf $\Omega^1_{\PP^n/k}$ and records the dual sequence, with $T_{\PP^n}$ in place of $\Omega^1_{\PP^n/k}$, in its remark. All three terms are locally free, so dualizing preserves short exactness.
 :::
 
 :::
 
 ::: {.pf-step #determinant-tangent-bundle}
-Taking determinants in step [](#euler-sequence){.pf-ref} gives
-$$
-\boxed{\det T_{\PP^n}\cong\OO_{\PP^n}(n+1)}.
-$$
+$\det T_{\PP^n}\cong\OO_{\PP^n}(n+1)$.
 
 ::: pf-proof
-For a short exact sequence of locally free sheaves
+For a short exact sequence of locally free sheaves on $\PP^n$,
 $$
-0\to\mce'\to\mce\to\mce''\to0,
+0\longrightarrow\mce'\longrightarrow\mce\longrightarrow\mce''\longrightarrow0,
 $$
-one has
-$$
-\det\mce\cong\det\mce'\tensor\det\mce''.
-$$
-Applying this to the Euler sequence yields
-$$
-\det\bigl(\OO(1)^{\oplus(n+1)}\bigr)
-\cong
-\det(\OO)\tensor\det(T_{\PP^n}).
-$$
-The left side is
-$$
-\OO(1)^{\tensor(n+1)}
-\cong
-\OO(n+1),
-$$
-and $\det(\OO)\cong\OO$.
-Hence
-$$
-\det T_{\PP^n}\cong\OO(n+1).
-$$
+a local basis of $\mce'$ followed by lifts of a local basis of $\mce''$ is a local basis of $\mce$, so the top exterior power is the product: $\det\mce\cong\det\mce'\tensor_{\OO_{\PP^n}}\det\mce''$. For the Euler sequence of step [](#euler-sequence){.pf-ref} this gives $\det(\OO_{\PP^n}(1)^{\oplus(n+1)})\cong\det\OO_{\PP^n}\tensor_{\OO_{\PP^n}}\det T_{\PP^n}$. The left side is $\OO_{\PP^n}(n+1)$, the determinant of a direct sum of $n+1$ copies of a line bundle being its $(n+1)$-fold tensor power, and $\det\OO_{\PP^n}\cong\OO_{\PP^n}$, so $\det T_{\PP^n}\cong\OO_{\PP^n}(n+1)$.
 :::
 
 :::
 
 ::: {.pf-step #canonical-bundle-op-n-1}
-The canonical line bundle is
-$$
-\boxed{\omega_{\PP^n}\cong\OO_{\PP^n}(-n-1)}.
-$$
+$\boxed{\omega_{\PP^n}\cong\OO_{\PP^n}(-n-1)}$.
 
 ::: pf-proof
-Because $\PP^n$ is smooth of dimension $n$,
-$$
-\omega_{\PP^n}
-=
-\det\Omega^1_{\PP^n}
-=
-\dualof{(\det T_{\PP^n})}.
-$$
-Step [](#determinant-tangent-bundle){.pf-ref} therefore gives
-$$
-\omega_{\PP^n}
-\cong
-\dualof{\OO(n+1)}
-\cong
-\OO(-n-1).
-$$
+The variety $\PP^n$ is smooth of dimension $n$ over $k$, and $\Omega^1_{\PP^n}\cong\dualof{T_{\PP^n}}$. Since $\omega_{\PP^n}\coloneqq\det\Omega^1_{\PP^n}$, this gives $\omega_{\PP^n}\cong\dualof{\det T_{\PP^n}}$, which by step [](#determinant-tangent-bundle){.pf-ref} is $\dualof{\OO_{\PP^n}(n+1)}\cong\OO_{\PP^n}(-n-1)$.
 :::
 
 :::
 
-::: {.pf-step #canonical-divisor-formula}
-If $H$ is a hyperplane, then
-$$
-\boxed{K_{\PP^n}\sim -(n+1)H}.
-$$
+::: {.pf-step}
+$\boxed{K_{\PP^n}\sim-(n+1)H}$.
 
 ::: pf-proof
-The hyperplane divisor $H$ corresponds to the line bundle
-$$
-\OO_{\PP^n}(H)\cong\OO_{\PP^n}(1).
-$$
-Thus
-$$
-\OO_{\PP^n}\bigl(-(n+1)H\bigr)
-\cong
-\OO_{\PP^n}(-n-1).
-$$
-By step [](#canonical-bundle-op-n-1){.pf-ref} this is the canonical line bundle.
-Therefore the canonical divisor class is
-$$
-K_{\PP^n}\sim -(n+1)H.
-$$
+A hyperplane $H$ is the zero divisor of a nonzero linear form, a section of $\OO_{\PP^n}(1)$, so $\OO_{\PP^n}(H)\cong\OO_{\PP^n}(1)$ ([[PR-DIVLB]]). Hence $\OO_{\PP^n}(-(n+1)H)\cong\OO_{\PP^n}(-n-1)$, which is $\omega_{\PP^n}$ by step [](#canonical-bundle-op-n-1){.pf-ref}. A divisor class on $\PP^n$ is determined by its invertible sheaf ([[PR-DIVLB]]), so the canonical divisor class is $K_{\PP^n}\sim-(n+1)H$.
 :::
 
-:::
-
-::: pf-qed
-Step [](#canonical-divisor-formula){.pf-ref} is the asserted linear equivalence, and step [](#canonical-bundle-op-n-1){.pf-ref} is its equivalent canonical-bundle form.
 :::
 
 :::

@@ -42,58 +42,19 @@ audit:
 
 ::: {.problem}
 Let $k$ be an algebraically closed field of characteristic zero.
-Show that if $X$ is a connected complete $k$-variety, then
-$$
-\OO_X(X)=k,
-$$
-i.e. every global regular function is constant.
+Show that if $X$ is a connected complete $k$-variety, then $\OO_X(X)=k$, i.e. every global regular function is constant.
 :::
 
 ::: {.solution}
-Let
-$$
-f\in\OO_X(X).
-$$
-Regard $f$ as a morphism
-$$
-f:X\longrightarrow\AA^1_k,
-$$
-and let
-$$
-j:\AA^1_k\hookrightarrow\PP^1_k
-$$
-be the standard open immersion.
+Let $f\in\OO_X(X)$, regarded as a morphism $f\colon X\to\AA^1_k$, and let $j\colon\AA^1_k\hookrightarrow\PP^1_k$ be the open immersion.
 
 ::: pf
 
 ::: {.pf-step #image-is-closed}
-The image
-$$
-(j\circ f)(X)
-$$
-is closed in $\PP^1_k$.
+The image $(j\circ f)(X)$ is closed in $\PP^1_k$.
 
 ::: pf-proof
-Because $X$ is complete, for every $k$-variety $Y$ the projection
-$$
-\operatorname{pr}_2:X\times_k Y\longrightarrow Y
-$$
-is a closed map.
-
-Take $Y=\PP^1_k$.
-Since $\PP^1_k$ is separated, the graph
-$$
-\Gamma_{j\circ f}
-\subseteq
-X\times_k\PP^1_k
-$$
-is closed.
-Its image under $\operatorname{pr}_2$ is exactly
-$$
-\operatorname{pr}_2(\Gamma_{j\circ f})
-=(j\circ f)(X).
-$$
-The projection is closed by completeness of $X$, so this image is closed in $\PP^1_k$.
+Because $X$ is complete, the projection $\operatorname{pr}_2\colon X\times_k Y\to Y$ is a closed map for every $k$-variety $Y$; take $Y=\PP^1_k$. Since $\PP^1_k$ is separated, the graph $\Gamma_{j\circ f}\subseteq X\times_k\PP^1_k$ is closed, and $\operatorname{pr}_2(\Gamma_{j\circ f})=(j\circ f)(X)$. That image is therefore closed in $\PP^1_k$.
 :::
 
 :::
@@ -102,82 +63,38 @@ The projection is closed by completeness of $X$, so this image is closed in $\PP
 The image $(j\circ f)(X)$ is finite.
 
 ::: pf-proof
-By construction,
-$$
-(j\circ f)(X)\subseteq j(\AA^1_k)
-=
-\PP^1_k\setminus\{\infty\}.
-$$
-Hence the closed subset $(j\circ f)(X)$ from step [](#image-is-closed){.pf-ref} is a proper closed subset of $\PP^1_k$.
-
-Every proper closed subset of $\PP^1_k$ is finite: it is contained in the zero locus of a nonzero homogeneous polynomial in two variables, and such a zero locus has only finitely many points on $\PP^1_k$.
-Therefore $(j\circ f)(X)$ is finite.
+By construction $(j\circ f)(X)\subseteq j(\AA^1_k)=\PP^1_k\sm\{\infty\}$, so the closed subset of step [](#image-is-closed){.pf-ref} is a proper closed subset of $\PP^1_k$. A proper closed subset of $\PP^1_k$ is finite: it lies in the zero locus of a nonzero homogeneous polynomial in two variables, and that zero locus has only finitely many points on $\PP^1_k$.
 :::
 
 :::
 
 ::: {.pf-step #image-is-single-point}
-The image $(j\circ f)(X)$ consists of one point.
+The image $(j\circ f)(X)$ is a single point.
 
 ::: pf-proof
-A morphism is continuous in the Zariski topology, so the image of the connected space $X$ is connected.
-
-By step [](#image-is-finite){.pf-ref}, $(j\circ f)(X)$ is a proper closed subset of $\PP^1_k$, hence a finite union of closed points.
-Since $k$ is algebraically closed, those closed points are $k$-rational.
-A finite union of closed points has the discrete induced topology, and a finite discrete space is connected only when it has one point.
-Hence
-$$
-(j\circ f)(X)=\{a\}
-$$
-for some
-$$
-a\in\AA^1(k)=k.
-$$
+A connected space is nonempty, so $X$ and hence its image $(j\circ f)(X)$ are nonempty. The image of a connected space under a continuous map is connected. By step [](#image-is-finite){.pf-ref} it is a finite union of closed points of $\PP^1_k$, and those are $k$-rational because $k$ is algebraically closed. A finite union of closed points carries the discrete topology, and a nonempty connected finite discrete space has exactly one point. Hence $(j\circ f)(X)=\{a\}$ for some $a\in\AA^1(k)=k$.
 :::
 
 :::
 
 ::: {.pf-step #f-is-constant}
-Every $f\in\OO_X(X)$ is the constant function $a$ from step [](#image-is-single-point){.pf-ref}.
+Every $f\in\OO_X(X)$ is the constant function $a$ of step [](#image-is-single-point){.pf-ref}.
 
 ::: pf-proof
-The open immersion $j$ is injective on points.
-Since
-$$
-(j\circ f)(X)=\{a\},
-$$
-one has
-$$
-f(X)=\{a\}\subseteq\AA^1_k.
-$$
-Therefore
-$$
-f=a
-$$
-as a global regular function.
+The open immersion $j$ is injective on points, so $(j\circ f)(X)=\{a\}$ gives $f(X)=\{a\}\subseteq\AA^1_k$: the image of every point of $X$ under $f$ is the point $a$.
+
+That is a statement about points, not yet the equality $f=a$ of sections of $\OO_X$. The passage from one to the other uses that $X$ is reduced. On an affine chart $\Spec A$ the algebra $A$ is a reduced $k$-algebra of finite type, so its nilradical is zero and equals the intersection of its maximal ideals, and the closed points of the chart are those maximal ideals. The section $(f-a)|_{\Spec A}$ lies in every maximal ideal, hence is zero. The affine charts cover $X$, so $f-a=0$ and $f=a$.
 :::
 
 :::
 
-::: {.pf-step #global-sections-equal-k}
-Consequently,
-$$
-\boxed{\OO_X(X)=k.}
-$$
+::: {.pf-step}
+Consequently $\boxed{\OO_X(X)=k}$.
 
 ::: pf-proof
-Constant functions give the canonical inclusion
-$$
-k\hookrightarrow\OO_X(X).
-$$
-Step [](#f-is-constant){.pf-ref} shows that every global regular function lies in its image.
-Therefore the inclusion is an equality.
+Constant functions give the inclusion $k\hookrightarrow\OO_X(X)$, and step [](#f-is-constant){.pf-ref} shows that every global regular function lies in its image. Hence the inclusion is an equality.
 :::
 
-:::
-
-::: pf-qed
-Step [](#global-sections-equal-k){.pf-ref} is the desired conclusion.
 :::
 
 :::

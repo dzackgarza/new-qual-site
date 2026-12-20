@@ -18,6 +18,20 @@ audit:
 - event: solution-reviewed
   by: OpenAI
   date: 2026-09-09
+- event: solution-corrected
+  by: kimi
+  date: 2026-12-09
+  note: >-
+    Step #s4 said that conjugating the last edge transposition along the path by
+    a product carrying r to v_{m-1} gives (r,v). Under the card's own convention
+    gXg^{-1} that is false: on the path 0-1-2-3 with r=0, v=3 and g=(1,2)(0,1),
+    one has g(0)=v_2=2 but g t_3 g^{-1}=(1,3), not (0,3). The sentence now
+    conjugates by the inverse, g^{-1}(v_{m-1},v_m)g=(r,v), noting that g fixes v.
+    Found by the independent reader of writing run 90343dfe; the defect is
+    present at BASE d6140f16 and was not introduced by the editorial pass.
+    Certified by LeanCategories.Algebra.PrimeCycleSwap.closure_prime_cycle_swap_of_card_eq_prime
+    at lean-categories commit c65e6f48a65119440faa8d43e84365b878215ca3, registered
+    in proofs/README.md.
 ---
 ::: {.problem}
 Let $p$ be a prime.
@@ -30,15 +44,7 @@ Show that $S_p = \generators{\tau, \sigma}$ where $\tau$ is a transposition and 
 
 ::: pf-step
 
-Label the letters moved by $\sigma$ as the elements of $\ZZ/p\ZZ$ so that
-$$
-\sigma(i)=i+1.
-$$
-Write the transposition as
-$$
-\tau=(a,\,a+d)
-$$
-for some nonzero $d\in\ZZ/p\ZZ$.
+Label the letters moved by $\sigma$ as the elements of $\ZZ/p\ZZ$ so that $\sigma(i)=i+1$. Write the transposition as $\tau=(a,\,a+d)$ for some nonzero $d\in\ZZ/p\ZZ$.
 
 ::: pf-proof
 
@@ -50,18 +56,11 @@ A $p$-cycle acts transitively on the $p$ letters, so after relabeling we may ide
 
 ::: {.pf-step #s2}
 
-For every $k\in\ZZ/p\ZZ$, the subgroup $\langle\tau,\sigma\rangle$ contains the transposition
-$$
-(a+k,\,a+d+k).
-$$
+For every $k\in\ZZ/p\ZZ$, the subgroup $\langle\tau,\sigma\rangle$ contains the transposition $(a+k,\,a+d+k)$.
 
 ::: pf-proof
 
-Conjugating $\tau$ by $\sigma^k$ gives
-$$
-\sigma^k\tau\sigma^{-k}=(a+k,\,a+d+k).
-$$
-Since $\tau,\sigma\in\langle\tau,\sigma\rangle$, every such conjugate lies in the subgroup.
+Conjugating $\tau$ by $\sigma^k$ gives $\sigma^k\tau\sigma^{-k}=(a+k,\,a+d+k)$. Since $\tau,\sigma\in\langle\tau,\sigma\rangle$, every such conjugate lies in the subgroup.
 
 :::
 
@@ -69,11 +68,7 @@ Since $\tau,\sigma\in\langle\tau,\sigma\rangle$, every such conjugate lies in th
 
 ::: {.pf-step #s3}
 
-The graph on $\ZZ/p\ZZ$ with edges
-$$
-\{i,i+d\}
-$$
-is connected.
+The graph on $\ZZ/p\ZZ$ with edges $\{i,i+d\}$ is connected.
 
 ::: pf-proof
 
@@ -89,37 +84,21 @@ The transpositions corresponding to the edges of a connected graph on $p$ vertic
 
 ::: pf-proof
 
-Fix a spanning tree and a root vertex $r$. Along the unique path
-$$
-r=v_0,v_1,\dots,v_m=v
-$$
-the edge transpositions generate the transposition $(r,v)$; explicitly, conjugating $(v_{m-1},v_m)$ by a product carrying $r$ to $v_{m-1}$ gives $(r,v)$. Hence all transpositions $(r,v)$ lie in the generated subgroup. These star transpositions generate $S_p$, since
-$$
-(u,v)=(r,u)(r,v)(r,u).
-$$
+Fix a spanning tree and a root vertex $r$. Along the unique path $r=v_0,v_1,\dots,v_m=v$ the edge transpositions generate the transposition $(r,v)$; explicitly, if $g$ is a product of the earlier edge transpositions carrying $r$ to $v_{m-1}$, then $g^{-1}(v_{m-1},v_m)g=(r,v)$, since $g$ fixes $v$. Hence all transpositions $(r,v)$ lie in the generated subgroup. These star transpositions generate $S_p$, since $(u,v)=(r,u)(r,v)(r,u)$.
 
 :::
 
 :::
 
-::: {.pf-step #s5}
+::: {.pf-step}
 
-Therefore
-$$
-\boxed{S_p=\langle\tau,\sigma\rangle}.
-$$
+Therefore $\boxed{S_p=\langle\tau,\sigma\rangle}$.
 
 ::: pf-proof
 
 By step [](#s2){.pf-ref}, $\langle\tau,\sigma\rangle$ contains every edge transposition of the connected graph in step [](#s3){.pf-ref}. By step [](#s4){.pf-ref} these transpositions generate $S_p$. The reverse inclusion is automatic because $\tau,\sigma\in S_p$.
 
 :::
-
-:::
-
-::: pf-qed
-
-Step [](#s5){.pf-ref} is the required equality.
 
 :::
 

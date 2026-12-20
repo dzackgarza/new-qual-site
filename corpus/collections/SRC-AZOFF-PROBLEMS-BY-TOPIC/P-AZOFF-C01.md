@@ -35,23 +35,17 @@ Find a conformal map of the unit disk onto the upper half plane.
 ::: {.solution}
 Let
 $$
-\DD=\{z\in\CC:\abs z<1\},
+\DD=\theset{z\in\CC:\abs z<1},
 \qquad
-\mathcal H=\{w\in\CC:\operatorname{Im}w>0\},
+\mathcal H=\theset{w\in\CC:\operatorname{Im}w>0},
 $$
-and define
-$$
-T(z)=i\frac{1+z}{1-z}.
-$$
+and define $T\qty{z}=i\frac{1+z}{1-z}$.
 
 ::: pf
 
 ::: {.pf-step #s1}
 
-The map $T$ is holomorphic on $\DD$ and
-$$
-T(\DD)\subseteq\mathcal H.
-$$
+The map $T$ is holomorphic on $\DD$ and $T\qty{\DD}\subseteq\mathcal H$.
 
 ::: pf-proof
 
@@ -61,19 +55,19 @@ holomorphic on $\DD$.
 For $z\in\DD$,
 $$
 \begin{aligned}
-\operatorname{Im}T(z)
+\operatorname{Im}T\qty{z}
 &=
 \operatorname{Re}\frac{1+z}{1-z}\\
 &=
 \operatorname{Re}
-\frac{(1+z)(1-\bar z)}{\abs{1-z}^2}\\
+\frac{\qty{1+z}\qty{1-\bar z}}{\abs{1-z}^2}\\
 &=
 \frac{1-\abs z^2}{\abs{1-z}^2}\\
 &>
 0.
 \end{aligned}
 $$
-Thus $T(z)\in\mathcal H$.
+Thus $T\qty{z}\in\mathcal H$.
 
 :::
 
@@ -81,21 +75,13 @@ Thus $T(z)\in\mathcal H$.
 
 ::: {.pf-step #s2}
 
-For every $w\in\mathcal H$, the equation $w=T(z)$ has the unique
-solution
-$$
-z=\frac{w-i}{w+i},
-$$
-and this solution belongs to $\DD$.
+For every $w\in\mathcal H$, the equation $w=T\qty{z}$ has the unique
+solution $z=\frac{w-i}{w+i}$, and this solution belongs to $\DD$.
 
 ::: pf-proof
 
-Solving
-$$
-w=i\frac{1+z}{1-z}
-$$
-for $z$ gives the displayed formula. Since $w\in\mathcal H$, one has
-$w\neq-i$, so the denominator is nonzero.
+Solving $w=i\frac{1+z}{1-z}$ for $z$ gives the claimed formula. Since
+$w\in\mathcal H$, one has $w\neq-i$, so the denominator is nonzero.
 
 Write
 $$
@@ -108,20 +94,17 @@ $$
 \begin{aligned}
 \abs{w+i}^2-\abs{w-i}^2
 &=
-\bigl(u^2+(v+1)^2\bigr)
+u^2+\qty{v+1}^2
 -
-\bigl(u^2+(v-1)^2\bigr)\\
+u^2-\qty{v-1}^2\\
 &=
 4v\\
 &>
 0.
 \end{aligned}
 $$
-Hence
-$$
-\abs{\frac{w-i}{w+i}}<1,
-$$
-so $z\in\DD$. The algebraic solution is unique.
+Hence $\abs{\frac{w-i}{w+i}}<1$, so $z\in\DD$. The algebraic solution is
+unique.
 
 :::
 
@@ -133,24 +116,17 @@ The derivative of $T$ is nowhere zero on $\DD$.
 
 ::: pf-proof
 
-Direct differentiation gives
-$$
-T'(z)=\frac{2i}{(1-z)^2}.
-$$
+Direct differentiation gives $T'\qty{z}=\frac{2i}{\qty{1-z}^2}$.
 Since $1\notin\DD$, this derivative is nonzero at every point of $\DD$.
 
 :::
 
 :::
 
-::: {.pf-step #s4}
+::: {.pf-step}
 
 A conformal bijection of the unit disk onto the upper half-plane is
-$$
-\boxed{
-T(z)=i\frac{1+z}{1-z}
-}.
-$$
+$\boxed{T\qty{z}=i\frac{1+z}{1-z}}$.
 
 ::: pf-proof
 
@@ -160,12 +136,6 @@ $\mathcal H$. Step [](#s3){.pf-ref} shows that its derivative never vanishes. He
 is conformal.
 
 :::
-
-:::
-
-::: pf-qed
-
-Step [](#s4){.pf-ref} gives the requested map.
 
 :::
 

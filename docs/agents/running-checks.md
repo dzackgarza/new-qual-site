@@ -65,9 +65,14 @@ uploads that run's records as an artifact with `if: always()` and 90-day retenti
 root is not a git work tree has no commit to be named by and writes none.
 
 The durations are the ones the tool already reports, not a second measurement over it.
-`pytest` keeps every report's duration (`TestReport.duration`, the controller's when xdist is
-running) and keeps pytest's own `--junit-xml` report beside them; the hooks are in
-`tests/conftest.py`, the writer is `tools/qualc/runrecord.py`. `qualc` reports no duration of its
+Pytest owns the case results in its native JUnit report, and
+[pytest-json-report](https://github.com/numirias/pytest-json-report) owns the
+setup, call, and teardown durations, including runs distributed with xdist.
+The hooks in `tests/conftest.py` and `tools/qualc/runrecord.py` only associate
+the native artifacts with the commit, invocation, and exit status. A caller's
+explicit report destination is preserved; its artifact is copied unchanged into
+the uniquely named run record store so later runs cannot overwrite the retained
+evidence. `just timings` reads the phase durations from the native JSON artifact. `qualc` reports no duration of its
 own, so it times each check as it runs — `parse-cards`, `validate-index`, the wiki link passes,
 `lamport-proofs`, and a build's catalog, site and search-index steps — and records that check's
 wall time with the number of diagnostics it raised.

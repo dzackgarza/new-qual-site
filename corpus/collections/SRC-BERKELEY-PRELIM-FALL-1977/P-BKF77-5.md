@@ -31,44 +31,31 @@ audit:
 :::
 
 ::: {.remark}
-The printed source says only that $p$ and $q$ are primes. Distinctness is
-necessary: if $p=q=2$, then $n=4$ and $\ZZ_4$ has the two units
-$[1]$ and $[3]$, whereas $(p-1)(q-1)=1$.
+
+Distinctness is necessary: if $p=q=2$, then $n=4$ and $\ZZ_4$ has the two units $[1]$ and $[3]$, whereas $(p-1)(q-1)=1$.
+
 :::
 
 ::: {.solution}
 
 ::: pf
 
-::: {.pf-step #s1}
+::: pf-step
 
-The units of a ring with unity form a group under multiplication.
+(a) The units of a ring with unity form a group under multiplication.
 
 ::: pf-proof
 
-Let $R$ be a ring with identity $1$, and let
-$$
-R^\times=\{u\in R:\text{$u$ has a two-sided multiplicative inverse}\}.
-$$
-Associativity is inherited from multiplication in $R$, and $1$ belongs to
-$R^\times$.
+Let $R$ be a ring with identity $1$ and let $R^\times=\{u\in R:u\text{ has a two-sided multiplicative inverse}\}$. Associativity is inherited from multiplication in $R$, and $1$ belongs to $R^\times$.
 
 If $u,v\in R^\times$, then
 $$
-(uv)(v^{-1}u^{-1})
-=u(vv^{-1})u^{-1}
-=1,
+\begin{aligned}
+(uv)(v^{-1}u^{-1})&=u(vv^{-1})u^{-1}=1,\\
+(v^{-1}u^{-1})(uv)&=1.
+\end{aligned}
 $$
-and similarly
-$$
-(v^{-1}u^{-1})(uv)=1.
-$$
-Thus $uv$ is a unit, with
-$$
-(uv)^{-1}=v^{-1}u^{-1}.
-$$
-Finally, if $u$ is a unit, then its inverse $u^{-1}$ is again a unit, with
-inverse $u$. Hence $R^\times$ satisfies all the group axioms.
+Thus $uv$ is a unit, with $(uv)^{-1}=v^{-1}u^{-1}$. Finally, if $u$ is a unit, then its inverse $u^{-1}$ is again a unit, with inverse $u$. Hence $R^\times$ satisfies all the group axioms.
 
 :::
 
@@ -76,69 +63,30 @@ inverse $u$. Hence $R^\times$ satisfies all the group axioms.
 
 ::: {.pf-step #s2}
 
-Characterize the units of $\ZZ_n$.
+(b) In $\ZZ_n$, $\boxed{[k]\in\ZZ_n^\times\iff\gcd(k,n)=1}$.
 
 ::: pf-proof
 
-The residue class $[k]\in\ZZ_n$ is a unit exactly when there exists
-$[\ell]\in\ZZ_n$ such that
-$$
-[k][\ell]=[1].
-$$
-This is equivalent to
-$$
-k\ell\equiv1\pmod n,
-$$
-or equivalently to the existence of integers $\ell,m$ satisfying
-$$
-k\ell+nm=1.
-$$
-By Bézout's identity, such integers exist if and only if
-$$
-\gcd(k,n)=1.
-$$
-Therefore
-$$
-\boxed{[k]\in\ZZ_n^\times\iff \gcd(k,n)=1.}
-$$
+The residue class $[k]\in\ZZ_n$ is a unit exactly when there exists $[\ell]\in\ZZ_n$ with $[k][\ell]=[1]$. This is equivalent to $k\ell\equiv1\pmod n$, or equivalently to the existence of integers $\ell,m$ satisfying $k\ell+nm=1$. By Bézout's identity, such integers exist if and only if $\gcd(k,n)=1$.
 
 :::
 
 :::
 
-::: {.pf-step #s3}
+::: pf-step
 
-Count the units when $n=pq$ with $p\ne q$ prime.
+(c) If $n=pq$ with $p\ne q$ prime, then $\boxed{\cardinality{\ZZ_{pq}^\times}=(p-1)(q-1)}$.
 
 ::: pf-proof
 
-By step [](#s2){.pf-ref}, a residue class modulo $pq$ fails to be a unit exactly when
-its representative is divisible by $p$ or by $q$.
+By step [](#s2){.pf-ref}, a residue class modulo $pq$ fails to be a unit exactly when its representative is divisible by $p$ or by $q$.
 
-Among the $pq$ residue classes, exactly $q$ are multiples of $p$, and exactly
-$p$ are multiples of $q$. Since $p$ and $q$ are distinct primes, the only
-class divisible by both is $[0]$. Inclusion-exclusion therefore gives
+Among the $pq$ residue classes, exactly $q$ are multiples of $p$, and exactly $p$ are multiples of $q$. Since $p$ and $q$ are distinct primes, the only class divisible by both is $[0]$. Inclusion-exclusion therefore gives $q+p-1$ nonunits, so the number of units is
 $$
-q+p-1
-$$
-nonunits. Hence the number of units is
-$$
-pq-(p+q-1)
-=pq-p-q+1
-=(p-1)(q-1).
-$$
-Thus
-$$
-\boxed{\cardinality{\ZZ_{pq}^\times}=(p-1)(q-1).}
+pq-(p+q-1)=pq-p-q+1=(p-1)(q-1).
 $$
 
 :::
-
-:::
-
-::: pf-qed
-
-Steps [](#s1){.pf-ref}, [](#s2){.pf-ref} and [](#s3){.pf-ref} prove parts (a)--(c), respectively.
 
 :::
 

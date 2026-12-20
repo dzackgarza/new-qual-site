@@ -30,7 +30,7 @@ K=\QQ(\zeta_n),
 $$
 Then
 $$
-\operatorname{Gal}(K/\QQ)\cong (\ZZ/n\ZZ)^\times,
+\Gal(K/\QQ)\cong (\ZZ/n\ZZ)^\times,
 $$
 where $a\in(\ZZ/n\ZZ)^\times$ acts by $\sigma_a(\zeta_n)=\zeta_n^a$.
 
@@ -53,7 +53,7 @@ This follows directly from the definition of $\sigma_a$.
 
 ::: {.pf-step #s2}
 
-The stabilizer of $\alpha$ in $\operatorname{Gal}(K/\QQ)$ is exactly
+The stabilizer of $\alpha$ in $\Gal(K/\QQ)$ is exactly
 $$
 \{\sigma_1,\sigma_{-1}\}.
 $$
@@ -86,45 +86,39 @@ which means $a\equiv\pm1\pmod n$. Since $n\ge3$, the residues $1$ and $-1$ are d
 
 The Galois orbit of $\alpha$ has size
 $$
-\frac{\varphi(n)}2.
+\frac{\phi(n)}2.
 $$
 
 ::: pf-proof
 
-The Galois group has order $\varphi(n)$. By orbit-stabilizer and step [](#s2){.pf-ref},
+The Galois group has order $\phi(n)$. By orbit-stabilizer and step [](#s2){.pf-ref},
 $$
-\cardinality{\operatorname{Orb}(\alpha)}
-=\frac{\cardinality{\operatorname{Gal}(K/\QQ)}}{\cardinality{\operatorname{Stab}(\alpha)}}
-=\frac{\varphi(n)}2.
+\cardinality{\Orb(\alpha)}
+=\frac{\cardinality{\Gal(K/\QQ)}}{\cardinality{\Stab(\alpha)}}
+=\frac{\phi(n)}2.
 $$
 
 :::
 
 :::
 
-::: {.pf-step #s4}
+::: {.pf-step}
 
 Therefore
 $$
 \boxed{[\QQ(\zeta_n+\zeta_n^{-1}):\QQ]
-=\frac{\varphi(n)}2}.
+=\frac{\phi(n)}2}.
 $$
 
 ::: pf-proof
 
-Because $K/\QQ$ is Galois, the distinct $\QQ$-conjugates of $\alpha$ inside $K$ are exactly its Galois orbit. The degree of the minimal polynomial of $\alpha$ over $\QQ$ is therefore the orbit size from step [](#s3){.pf-ref}. Since
+Because $K/\QQ$ is Galois, the distinct $\QQ$-conjugates of $\alpha$ inside $K$ are exactly its Galois orbit. The minimal polynomial $m_\alpha\in\QQ[t]$ of $\alpha$ over $\QQ$ therefore has degree equal to the orbit size from step [](#s3){.pf-ref}. Since
 $$
 [\QQ(\alpha):\QQ]=\deg m_\alpha,
 $$
 the claimed formula follows.
 
 :::
-
-:::
-
-::: pf-qed
-
-Step [](#s4){.pf-ref} is the required degree formula.
 
 :::
 

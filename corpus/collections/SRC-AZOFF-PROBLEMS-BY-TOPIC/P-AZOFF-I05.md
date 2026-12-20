@@ -39,21 +39,18 @@ Let $H := \{ z \in \CC : \Re(z) > 0 \}$. Suppose $f$ is an analytic function whi
 :::
 
 ::: {.solution}
-Define
-$$
-\Phi(w)=\frac{w-2}{w+2}.
-$$
+
+Define $\Phi(w)=\frac{w-2}{w+2}$.
 
 ::: pf
 
 ::: {.pf-step #s1}
 
-The map $\Phi$ sends the right half-plane $H$ into the open unit
-disk.
+The map $\Phi$ sends the right half-plane $H$ into the open unit disk.
 
 ::: pf-proof
 
-If $w\in H$, then $\operatorname{Re}w>0$. Hence
+If $w\in H$, then $\operatorname{Re}w>0$.  Hence
 $$
 \begin{aligned}
 \abs{w+2}^2-\abs{w-2}^2
@@ -65,11 +62,7 @@ $$
 0.
 \end{aligned}
 $$
-Therefore
-$$
-\abs{w-2}<\abs{w+2},
-$$
-so $\abs{\Phi(w)}<1$.
+Therefore $\abs{w-2}<\abs{w+2}$, so $\abs{\Phi(w)}<1$.
 
 :::
 
@@ -77,24 +70,13 @@ so $\abs{\Phi(w)}<1$.
 
 ::: {.pf-step #s2}
 
-The function
-$$
-g=\Phi\circ f
-$$
-is an analytic self-map of the unit disk satisfying $g(0)=0$.
+The function $g=\Phi\circ f$ is an analytic self-map of the unit disk satisfying $g(0)=0$.
 
 ::: pf-proof
 
-The denominator $w+2$ does not vanish on $H$, so $\Phi$ is analytic there.
-Since $f$ is analytic and maps the unit disk into $H$, step [](#s1){.pf-ref} shows that
-$g$ is an analytic self-map of the unit disk. Moreover,
-$$
-g(0)
-=
-\frac{f(0)-2}{f(0)+2}
-=
-0.
-$$
+The denominator $w+2$ does not vanish on $H$, so $\Phi$ is analytic there.  Since $f$ is analytic and
+maps the unit disk into $H$, step [](#s1){.pf-ref} shows that $g$ is an analytic self-map of the unit
+disk.  Moreover $g(0)=\frac{f(0)-2}{f(0)+2}=0$.
 
 :::
 
@@ -102,10 +84,7 @@ $$
 
 ::: {.pf-step #s3}
 
-One has
-$$
-\abs{g'(0)}\leq1.
-$$
+One has $\abs{g'(0)}\leq1$.
 
 ::: pf-proof
 
@@ -117,31 +96,13 @@ This is Schwarz's lemma applied to the function in step [](#s2){.pf-ref}.
 
 ::: {.pf-step #s4}
 
-The derivatives satisfy
-$$
-g'(0)=\frac{f'(0)}4.
-$$
+The derivatives satisfy $g'(0)=\frac{f'(0)}4$.
 
 ::: pf-proof
 
-Differentiating
-$$
-\Phi(w)=\frac{w-2}{w+2}
-$$
-gives
-$$
-\Phi'(w)=\frac4{(w+2)^2}.
-$$
-By the chain rule and $f(0)=2$,
-$$
-g'(0)
-=
-\Phi'(f(0))f'(0)
-=
-\frac4{(2+2)^2}f'(0)
-=
-\frac{f'(0)}4.
-$$
+Differentiating $\Phi(w)=\frac{w-2}{w+2}$ gives $\Phi'(w)=\frac4{(w+2)^2}$.  By the chain rule and
+$f(0)=2$,
+$g'(0)=\Phi'(f(0))f'(0)=\frac4{(2+2)^2}f'(0)=\frac{f'(0)}4$.
 
 :::
 
@@ -149,62 +110,28 @@ $$
 
 ::: {.pf-step #s5}
 
-The sharp upper bound is
-$$
-\boxed{
-\abs{f'(0)}\leq4.
-}
-$$
+The sharp upper bound is $\boxed{\abs{f'(0)}\leq4}$.
 
 ::: pf-proof
 
 Combining steps [](#s3){.pf-ref} and [](#s4){.pf-ref} gives
-$$
-\frac{\abs{f'(0)}}4
-=
-\abs{g'(0)}
-\leq1.
-$$
+$\frac{\abs{f'(0)}}4=\abs{g'(0)}\leq1$.
 
 :::
 
 :::
 
-::: {.pf-step #s6}
+::: pf-step
 
-The bound in step [](#s5){.pf-ref} is attained by
-$$
-f_0(z)=2\frac{1+z}{1-z}.
-$$
+The bound in step [](#s5){.pf-ref} is attained by $f_0(z)=2\frac{1+z}{1-z}$.
 
 ::: pf-proof
 
-The Cayley transform
-$$
-\frac{1+z}{1-z}
-$$
-maps the open unit disk into the right half-plane, so $f_0$ maps the disk
-into $H$. Also
-$$
-f_0(0)=2.
-$$
-Differentiating gives
-$$
-f_0'(z)=\frac4{(1-z)^2},
-$$
-and hence
-$$
-\abs{f_0'(0)}=4.
-$$
-Thus equality occurs in step [](#s5){.pf-ref}.
+The Cayley transform $\frac{1+z}{1-z}$ maps the open unit disk into the right half-plane, so $f_0$ maps
+the disk into $H$.  Also $f_0(0)=2$.  Differentiating gives $f_0'(z)=\frac4{(1-z)^2}$, and hence
+$\abs{f_0'(0)}=4$.  Thus equality occurs in step [](#s5){.pf-ref}.
 
 :::
-
-:::
-
-::: pf-qed
-
-Step [](#s5){.pf-ref} proves the upper bound, and step [](#s6){.pf-ref} proves its sharpness.
 
 :::
 

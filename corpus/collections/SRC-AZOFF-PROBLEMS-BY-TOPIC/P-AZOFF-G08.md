@@ -37,57 +37,22 @@ $$
 :::
 
 ::: {.solution}
-On
-$$
-\CC\sm[0,\infty),
-$$
-choose the branch
-$$
-z^{1/2}=r^{1/2}e^{i\theta/2},
-\qquad
-z=re^{i\theta},
-\qquad
-0<\theta<2\pi.
-$$
-Set
-$$
-F(z)=\frac{z^{1/2}}{1+z^2}.
-$$
-For $0<\varepsilon<1<R$, integrate $F$ around the positively oriented
-keyhole contour with cut along the positive real axis.
+On $\CC\sm[0,\infty)$, choose the branch $z^{1/2}=r^{1/2}e^{i\theta/2}$ with $z=re^{i\theta}$ and
+$0<\theta<2\pi$, and set $F(z)=\frac{z^{1/2}}{1+z^2}$.  For $0<\varepsilon<1<R$, integrate $F$ around
+the positively oriented keyhole contour with cut along the positive real axis.
 
 ::: pf
 
 ::: {.pf-step #s1}
 
 The poles inside the contour are $i$ and $-i$, with
-$$
-\Res(F;i)
-=
-\frac{1-i}{2\sqrt2},
-\qquad
-\Res(F;-i)
-=
--\frac{1+i}{2\sqrt2}.
-$$
+$\Res(F;i)=\frac{1-i}{2\sqrt2}$ and $\Res(F;-i)=-\frac{1+i}{2\sqrt2}$.
 
 ::: pf-proof
 
-The poles are the simple zeros of $1+z^2$. On the chosen branch,
-$$
-i^{1/2}=e^{i\pi/4}
-=
-\frac{1+i}{\sqrt2},
-$$
-while $-i$ has argument $3\pi/2$, so
-$$
-(-i)^{1/2}
-=
-e^{3\pi i/4}
-=
-\frac{-1+i}{\sqrt2}.
-$$
-Therefore
+The poles are the simple zeros of $1+z^2$.  On the chosen branch,
+$i^{1/2}=e^{i\pi/4}=\frac{1+i}{\sqrt2}$, while $-i$ has argument $3\pi/2$, so
+$(-i)^{1/2}=e^{3\pi i/4}=\frac{-1+i}{\sqrt2}$.  Therefore
 $$
 \begin{aligned}
 \Res(F;i)
@@ -110,20 +75,12 @@ $$
 
 ::: {.pf-step #s2}
 
-The sum of the enclosed residues is
-$$
--\frac{i}{\sqrt2}.
-$$
+The sum of the enclosed residues is $-\frac{i}{\sqrt2}$.
 
 ::: pf-proof
 
 By step [](#s1){.pf-ref},
-$$
-\frac{1-i}{2\sqrt2}
--\frac{1+i}{2\sqrt2}
-=
--\frac{i}{\sqrt2}.
-$$
+$\frac{1-i}{2\sqrt2}-\frac{1+i}{2\sqrt2}=-\frac{i}{\sqrt2}$.
 
 :::
 
@@ -132,33 +89,13 @@ $$
 ::: {.pf-step #s3}
 
 The two straight portions of the keyhole contour contribute
-$$
-2\int_{\varepsilon}^{R}
-\frac{\sqrt{x}}{1+x^2}\,dx.
-$$
+$2\int_{\varepsilon}^{R}\frac{\sqrt{x}}{1+x^2}\,dx$.
 
 ::: pf-proof
 
-On the upper bank,
-$$
-z^{1/2}=\sqrt{x},
-$$
-so the contribution is the truncated target integral.
-
-On the lower bank,
-$$
-z^{1/2}
-=
-\sqrt{x}e^{i\pi}
-=
--\sqrt{x},
-$$
-and the orientation is from $R$ to $\varepsilon$. Thus the lower-bank
-contribution is again
-$$
-\int_{\varepsilon}^{R}
-\frac{\sqrt{x}}{1+x^2}\,dx.
-$$
+On the upper bank $z^{1/2}=\sqrt{x}$, so the contribution is the truncated target integral.  On the
+lower bank $z^{1/2}=\sqrt{x}e^{i\pi}=-\sqrt{x}$, and the orientation is from $R$ to $\varepsilon$;
+thus the lower-bank contribution is again $\int_{\varepsilon}^{R}\frac{\sqrt{x}}{1+x^2}\,dx$.
 
 :::
 
@@ -170,20 +107,10 @@ The outer circular contribution tends to zero as $R\to\infty$.
 
 ::: pf-proof
 
-On $\abs{z}=R$,
+On $\abs{z}=R$, $\abs{z^{1/2}}=R^{1/2}$ and $\abs{1+z^2}\geq R^2-1$.  The outer arc has length at
+most $2\pi R$, so
 $$
-\abs{z^{1/2}}=R^{1/2},
-\qquad
-\abs{1+z^2}\geq R^2-1.
-$$
-The outer arc has length at most $2\pi R$, so
-$$
-\abs{
-\int_{\text{outer arc}}F(z)\,dz
-}
-\leq
-\frac{2\pi R^{3/2}}{R^2-1}
-\longrightarrow0.
+\abs{\int_{\text{outer arc}}F(z)\,dz}\leq\frac{2\pi R^{3/2}}{R^2-1}\longrightarrow0.
 $$
 
 :::
@@ -192,70 +119,33 @@ $$
 
 ::: {.pf-step #s5}
 
-The inner circular contribution tends to zero as
-$\varepsilon\to0$.
+The inner circular contribution tends to zero as $\varepsilon\to0$.
 
 ::: pf-proof
 
-On $\abs{z}=\varepsilon$,
+On $\abs{z}=\varepsilon$, $\abs{z^{1/2}}=\varepsilon^{1/2}$ and $\abs{1+z^2}\geq1-\varepsilon^2$.  The
+inner arc has length at most $2\pi\varepsilon$, so
 $$
-\abs{z^{1/2}}=\varepsilon^{1/2},
-\qquad
-\abs{1+z^2}\geq1-\varepsilon^2.
-$$
-The inner arc has length at most $2\pi\varepsilon$, so
-$$
-\abs{
-\int_{\text{inner arc}}F(z)\,dz
-}
-\leq
-\frac{2\pi\varepsilon^{3/2}}{1-\varepsilon^2}
-\longrightarrow0.
+\abs{\int_{\text{inner arc}}F(z)\,dz}\leq\frac{2\pi\varepsilon^{3/2}}{1-\varepsilon^2}\longrightarrow0.
 $$
 
 :::
 
 :::
 
-::: {.pf-step #s6}
+::: pf-step
 
-The requested value is
-$$
-\boxed{
-\int_0^{\infty}
-\frac{\sqrt{x}}{1+x^2}\,dx
-=
-\frac{\pi}{\sqrt2}.
-}
-$$
+The requested value is $\boxed{\int_0^{\infty}\frac{\sqrt{x}}{1+x^2}\,dx=\frac{\pi}{\sqrt2}}$.
 
 ::: pf-proof
 
 By the residue theorem and step [](#s2){.pf-ref}, the keyhole contour integral is
-$$
-2\pi i
-\left(-\frac{i}{\sqrt2}\right)
-=
-\sqrt2\,\pi.
-$$
-By step [](#s3){.pf-ref}, the two straight portions contribute twice the truncated
-target integral. Steps [](#s4){.pf-ref} and [](#s5){.pf-ref} show that both circular contributions
-vanish. Hence
-$$
-2\int_0^{\infty}
-\frac{\sqrt{x}}{1+x^2}\,dx
-=
-\sqrt2\,\pi,
-$$
-which yields the displayed value.
+$2\pi i\left(-\frac{i}{\sqrt2}\right)=\sqrt2\,\pi$.  By step [](#s3){.pf-ref}, the two straight
+portions contribute twice the truncated target integral, and steps [](#s4){.pf-ref} and
+[](#s5){.pf-ref} show that both circular contributions vanish.  Hence
+$2\int_0^{\infty}\frac{\sqrt{x}}{1+x^2}\,dx=\sqrt2\,\pi$, which yields the requested value.
 
 :::
-
-:::
-
-::: pf-qed
-
-Step [](#s6){.pf-ref} is the requested evaluation.
 
 :::
 

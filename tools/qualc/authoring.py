@@ -21,6 +21,7 @@ from pydantic import TypeAdapter
 
 from . import certificates as certificate
 from .emit import _collection_source_links, compile_tikzcd_block
+from .git_objects import batch_blobs, read_text, tree_entries
 from .model import FRONT_MATTER, MARKDOWN, Card, CollectionCard, CompilationSource, ExamSource, HomeworkSource, Strict, TextbookSource, discover, load_front_matter, parse_card, parse_cards, split_front_matter, unread_math, validate_fenced_divs
 from .pandoc_batch import PandocFailure, PandocServer
 from .publication import PublicationManifest
@@ -613,8 +614,7 @@ def merge_authored_paths(commit: str, parents: list[str]) -> list[str]:
 
 def tree_blobs(revision: str, paths: list[str]) -> dict[str, str]:
     """The blob id at each of `paths` that `revision`'s tree holds."""
-    listing = subprocess.run(["git", "ls-tree", "-r", "-z", revision, "--", *paths], check=True, stdout=subprocess.PIPE, text=True).stdout
-    return {name: fields.split()[2] for fields, name in (record.split("\t", 1) for record in listing.split("\0") if record)}
+    return {entry.path.as_posix(): entry.oid.decode("ascii") for entry in tree_entries(Path.cwd(), revision, paths)}
 
 
 def upstream_commit() -> str:
@@ -638,16 +638,23 @@ def previous_source(path: Path, revision: str) -> str:
     other Git failure, raises: only a readable tree with no such path is an empty
     source.
     """
-    listed = subprocess.run(["git", "ls-tree", "-z", revision, "--", path.as_posix()], check=True, stdout=subprocess.PIPE, text=True).stdout
-    if not listed:
+    if not tree_entries(Path.cwd(), revision, [path]):
         return ""
-    return subprocess.run(["git", "show", f"{revision}:{path.as_posix()}"], check=True, stdout=subprocess.PIPE, text=True).stdout
+    result = read_text(Path.cwd(), revision, path)
+    result.check_returncode()
+    return result.stdout
+
+
+def _version_result(path: Path, version: str, *, stderr: int | None = None) -> subprocess.CompletedProcess[str]:
+    """Read the authoring version, translating the staged-index sentinel once."""
+    return read_text(Path.cwd(), None if version == "index" else version, path, stderr=stderr)
 
 
 def version_source(path: Path, version: str) -> str:
     """The text at `path` in this version's tree, read from the index for a staged commit."""
-    revision = "" if version == "index" else version
-    return subprocess.run(["git", "show", f"{revision}:{path.as_posix()}"], check=True, stdout=subprocess.PIPE, text=True).stdout
+    result = _version_result(path, version)
+    result.check_returncode()
+    return result.stdout
 
 
 def changed_card_sources(version: str, base: str, scope: tuple[str, ...] = ("corpus/", "wiki/"), *, previous: bool = False) -> dict[Path, str]:
@@ -825,12 +832,8 @@ def audit_event_kinds(source: str, path: Path) -> tuple[str, ...]:
 
 def registry_at(revision: str) -> list[str]:
     """`proofs/README.md` in one revision's tree; a tree without one certifies nothing."""
-    read = subprocess.run(
-        ["git", "show", f"{revision}:{REGISTRY.as_posix()}"],
-        capture_output=True,
-        text=True,
-    )
-    return read.stdout.splitlines() if read.returncode == 0 else []
+    result = _version_result(REGISTRY, revision, stderr=subprocess.PIPE)
+    return result.stdout.splitlines() if result.returncode == 0 else []
 
 
 def corrections_without_certificates(selected: list[tuple[GitChange, str]], base: str) -> list[str]:
@@ -846,8 +849,7 @@ def corrections_without_certificates(selected: list[tuple[GitChange, str]], base
     certified: dict[str, set[str]] = {}
     for change, source in selected:
         if change.version not in certified:
-            revision = "" if change.version == "index" else change.version
-            certified[change.version] = certificate.certified_statements(registry_at(revision))
+            certified[change.version] = certificate.certified_statements(registry_at(change.version))
         before = audit_event_kinds(previous_source(change.path, base), change.path)
         after = audit_event_kinds(source, change.path)
         if after.count(SOLUTION_CORRECTED) <= before.count(SOLUTION_CORRECTED):
@@ -887,8 +889,7 @@ def check_git_changes(changes: list[GitChange], base: str, versions: tuple[str, 
     bodies: list[tuple[Path, str]] = []
     selected: list[tuple[GitChange, str]] = []
     for change in cards:
-        revision = "" if change.version == "index" else change.version
-        source = subprocess.run(["git", "show", f"{revision}:{change.path.as_posix()}"], check=True, stdout=subprocess.PIPE, text=True).stdout
+        source = version_source(change.path, change.version)
         try:
             if change.path.parts[0] == "corpus":
                 card_header(source, change.path)
@@ -910,8 +911,7 @@ def check_git_changes(changes: list[GitChange], base: str, versions: tuple[str, 
     errors.extend(changed_audit_events(selected, base))
     errors.extend(corrections_without_certificates(selected, base))
     for change in complaints:
-        revision = "" if change.version == "index" else change.version
-        source = subprocess.run(["git", "show", f"{revision}:{COMPLAINTS.as_posix()}"], check=True, stdout=subprocess.PIPE, text=True).stdout
+        source = version_source(COMPLAINTS, change.version)
         errors.extend(rewritten_complaint_records(COMPLAINTS, previous_source(COMPLAINTS, base), source, commit_day(change.version), lambda record_day: introduced_complaint_records(COMPLAINTS, base, record_day)))
     errors.extend(unread_math_errors(bodies))
     if errors:
@@ -923,17 +923,12 @@ def check_git_changes(changes: list[GitChange], base: str, versions: tuple[str, 
 
 def tree_sources(revision: str) -> dict[Path, str]:
     """Every corpus, wiki and publication blob at one commit, read through one `git cat-file --batch`."""
-    listing = subprocess.run(["git", "ls-tree", "-r", "-z", revision, "--", "corpus/", "wiki/", "publications/"], check=True, stdout=subprocess.PIPE, text=True).stdout
-    entries = [(fields.split()[2], Path(name)) for fields, name in (record.split("\t", 1) for record in listing.split("\0") if record) if name.endswith((".md", ".yaml"))]
-    batch = subprocess.run(["git", "cat-file", "--batch"], input="".join(f"{oid}\n" for oid, _ in entries).encode(), check=True, stdout=subprocess.PIPE).stdout
-    sources: dict[Path, str] = {}
-    offset = 0
-    for _, path in entries:
-        header_end = batch.index(b"\n", offset)
-        size = int(batch[offset:header_end].split()[2])
-        sources[path] = batch[header_end + 1 : header_end + 1 + size].decode()
-        offset = header_end + 2 + size
-    return sources
+    root = Path.cwd()
+    entries = [
+        entry for entry in tree_entries(root, revision, ("corpus/", "wiki/", "publications/"))
+        if entry.kind == b"blob" and entry.path.name.endswith((".md", ".yaml"))
+    ]
+    return {path: data.decode("utf-8") for path, data in batch_blobs(root, entries)}
 
 
 def dangling_references(revision: str) -> list[str]:
@@ -1036,8 +1031,8 @@ def check_pushed_commits(tip: str) -> int:
         authored = merge_authored_paths(commit, parents)
         if not authored:
             continue
-        present = subprocess.run(["git", "ls-tree", "-r", "-z", "--name-only", commit, "--", *authored], check=True, stdout=subprocess.PIPE, text=True).stdout
-        changes = [GitChange(path=Path(name), version=commit) for name in present.split("\0") if name]
+        present = tree_entries(Path.cwd(), commit, authored)
+        changes = [GitChange(path=entry.path, version=commit) for entry in present]
         for parent in parents:
             failed |= check_git_changes(changes, parent, (commit,), tuple(authored))
     return failed

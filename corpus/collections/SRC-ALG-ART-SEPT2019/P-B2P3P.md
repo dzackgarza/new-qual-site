@@ -47,7 +47,7 @@ The exponent of $x-1$ in the minimal polynomial is the size of the largest Jorda
 
 :::
 
-::: {.pf-step #a2}
+::: {.pf-step}
 (a)(ii) The rational normal form of $T$ is
 $$
 \begin{pmatrix} 0&-2&0&0&0\\ 1&3&0&0&0\\ 0&0&0&0&2\\ 0&0&1&0&-5\\ 0&0&0&1&4 \end{pmatrix}.
@@ -56,8 +56,7 @@ $$
 ::: pf-proof
 By step [](#a1){.pf-ref}, the $F[x]$-module $V$ is
 $$
-\frac{F[x]}{(x-1)} \oplus \frac{F[x]}{(x-1)^2} \oplus \frac{F[x]}{(x-2)} \oplus \frac{F[x]}{(x-2)}
-\cong \frac{F[x]}{(x-1)(x-2)} \oplus \frac{F[x]}{(x-1)^2(x-2)}
+\frac{F[x]}{(x-1)} \oplus \frac{F[x]}{(x-1)^2} \oplus \frac{F[x]}{(x-2)} \oplus \frac{F[x]}{(x-2)} \cong \frac{F[x]}{(x-1)(x-2)} \oplus \frac{F[x]}{(x-1)^2(x-2)}
 $$
 by the Chinese remainder theorem. The invariant factors are $x^2-3x+2$ and $x^3-4x^2+5x-2$, and the displayed matrix is the block sum of their companion matrices.
 :::
@@ -81,11 +80,8 @@ Every other partition has at least two blocks, and gives at least two $2$-dimens
 
 :::
 
-::: {.pf-step #b2}
-(b)(ii) Over $\FF_q$ the number of such maps $T$ is
-$$
-\boxed{q^6(q^5-1)(q^4-1)(q^3-1)(q^2-1)}.
-$$
+::: {.pf-step}
+(b)(ii) Over $\FF_q$ the number of such maps $T$ is $\boxed{q^6(q^5-1)(q^4-1)(q^3-1)(q^2-1)}$.
 
 ::: pf-proof
 By step [](#b1){.pf-ref}, these maps form one conjugacy class under $GL_5(\FF_q)$, the class of the single Jordan block $N$. Its size is the index of the centralizer of $N$. The centralizer of $N$ consists of the invertible matrices of the form
@@ -95,10 +91,6 @@ $$
 which has order $(q-1)q^4$. Since $\cardinality{GL_5(\FF_q)} = q^{10}(q^5-1)(q^4-1)(q^3-1)(q^2-1)(q-1)$, the index is the displayed number.
 :::
 
-:::
-
-::: pf-qed
-Steps [](#a1){.pf-ref} and [](#a2){.pf-ref} answer (a), and steps [](#b1){.pf-ref} and [](#b2){.pf-ref} answer (b).
 :::
 
 :::

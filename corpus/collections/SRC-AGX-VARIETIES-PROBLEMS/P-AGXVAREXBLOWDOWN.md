@@ -63,33 +63,14 @@ f^{-1}(a,b)
 \emptyset,&a=0,\ b\neq0.
 \end{cases}}
 $$
-Consequently,
-$$
-f(\AA^2_k)
-=
-D(u)\cup\{(0,0)\}.
-$$
+Consequently, $f(\AA^2_k)=D(u)\cup\{(0,0)\}$.
 
 ::: pf-proof
-A point $(x,y)$ belongs to the fiber over $(a,b)$ exactly when
-$$
-x=a,
-\qquad
-xy=b.
-$$
-If $a\neq0$, these equations force
-$$
-x=a,
-\qquad
-y=b/a,
-$$
-so the fiber is a singleton. If $a=0$, the second equation becomes
-$$
-0=b.
-$$
-Thus for $(a,b)=(0,0)$ every point $(0,y)$ lies in the fiber, while for
-$a=0$ and $b\neq0$ the fiber is empty. The displayed description of the
-image follows immediately.
+A point $(x,y)$ belongs to the fiber over $(a,b)$ exactly when $x=a$ and
+$xy=b$. If $a\neq0$, these equations force $x=a$ and $y=b/a$, so the fiber
+is a singleton. If $a=0$, the second equation becomes $0=b$. Thus for
+$(a,b)=(0,0)$ every point $(0,y)$ lies in the fiber, while for $a=0$ and
+$b\neq0$ the fiber is empty. The case analysis gives the stated image.
 :::
 
 :::
@@ -98,20 +79,11 @@ image follows immediately.
 The morphism $f$ is dominant.
 
 ::: pf-proof
-By step [](#fibers-computation){.pf-ref},
-$$
-D(u)\subseteq f(\AA^2_k).
-$$
-The affine plane is irreducible, so its nonempty open subset $D(u)$ is dense
+By step [](#fibers-computation){.pf-ref}, $D(u)\subseteq f(\AA^2_k)$. The
+affine plane is irreducible, so its nonempty open subset $D(u)$ is dense
 ([[P-AGXVARDENSEOPEN|density of nonempty Zariski-open subsets]]). Therefore
-$$
-\overline{f(\AA^2_k)}
-\supseteq
-\overline{D(u)}
-=
-\AA^2_k.
-$$
-Hence the image of $f$ is dense, which is exactly dominance.
+$\overline{f(\AA^2_k)}\supseteq\overline{D(u)}=\AA^2_k$. Hence the image of
+$f$ is dense, which is exactly dominance.
 :::
 
 :::
@@ -121,11 +93,9 @@ The morphism $f$ is not finite.
 
 ::: pf-proof
 By step [](#fibers-computation){.pf-ref},
-$$
-f^{-1}(0,0)=\{0\}\times\AA^1_k,
-$$
-which is a positive-dimensional, hence infinite, fiber. A finite morphism has
-finite fibers. Therefore $f$ is not finite.
+$f^{-1}(0,0)=\{0\}\times\AA^1_k$, which is a positive-dimensional, hence
+infinite, fiber. A [[D-MORFIN|finite morphism]] has [[PR-MORFINCHAR|finite fibers]].
+Therefore $f$ is not finite.
 :::
 
 :::
@@ -135,21 +105,12 @@ The morphism $f$ is not open.
 
 ::: pf-proof
 The whole source $\AA^2_k$ is open. If $f$ were an open map, its image
-$$
-f(\AA^2_k)=D(u)\cup\{(0,0)\}
-$$
-would be open in the target.
+$f(\AA^2_k)=D(u)\cup\{(0,0)\}$ would be open in the target.
 
-Let
-$$
-L=V(u)\cong\AA^1_k
-$$
-be the vertical coordinate line. Step [](#fibers-computation){.pf-ref} gives
-$$
-f(\AA^2_k)\cap L=\{(0,0)\}.
-$$
-If $f(\AA^2_k)$ were open, this singleton would be open in $L$. But $L$ is
-an infinite curve whose Zariski topology is cofinite
+Let $L=V(u)\cong\AA^1_k$ be the vertical coordinate line. Step
+[](#fibers-computation){.pf-ref} gives $f(\AA^2_k)\cap L=\{(0,0)\}$. If
+$f(\AA^2_k)$ were open, this singleton would be open in $L$. But $L$ is an
+infinite curve whose Zariski topology is cofinite
 ([[P-AGXVARCURVECOFIN|cofinite topology on curves]]), so a singleton is not
 open. This contradiction proves that $f$ is not open.
 :::
@@ -160,26 +121,11 @@ open. This contradiction proves that $f$ is not open.
 The morphism $f$ is not closed.
 
 ::: pf-proof
-Consider the closed hyperbola
-$$
-H=V(xy-1)\subseteq\AA^2_k.
-$$
-For $(x,y)\in H$ one has $xy=1$, so
-$$
-f(x,y)=(x,1).
-$$
-Conversely, for every $a\in k^\times$,
-$$
-f(a,a^{-1})=(a,1).
-$$
-Hence
-$$
-f(H)
-=
-\{(a,1):a\in k^\times\}
-=
-V(v-1)\setminus\{(0,1)\}.
-$$
+Consider the closed hyperbola $H=V(xy-1)\subseteq\AA^2_k$. For
+$(x,y)\in H$ one has $xy=1$, so $f(x,y)=(x,1)$. Conversely, for every
+$a\in k^\times$, $f(a,a^{-1})=(a,1)$. Hence
+$f(H)=\{(a,1):a\in k^\times\}=V(v-1)\setminus\{(0,1)\}$.
+
 The line $V(v-1)\cong\AA^1_k$ has the cofinite Zariski topology, so deleting
 one point gives a dense proper subset. Thus $f(H)$ is not closed in the line,
 and therefore is not closed in $\AA^2_k$. Since $H$ is closed, $f$ is not a
@@ -188,24 +134,18 @@ closed map.
 
 :::
 
-::: {.pf-step #summary-of-properties}
+::: pf-step
 The four requested properties are
-$$
-\boxed{
-\text{$f$ is dominant, but it is neither finite, open, nor closed.}
-}
-$$
+$\boxed{\text{$f$ is dominant, but it is neither finite, open, nor closed.}}$
 
 ::: pf-proof
-Dominance is step [](#f-is-dominant){.pf-ref}, non-finiteness is step [](#f-not-finite){.pf-ref}, failure of openness is
-step [](#f-not-open){.pf-ref}, and failure of closedness is step [](#f-not-closed){.pf-ref}. The fibers were computed
-in step [](#fibers-computation){.pf-ref}.
+Dominance is step [](#f-is-dominant){.pf-ref}, non-finiteness is step
+[](#f-not-finite){.pf-ref}, failure of openness is step
+[](#f-not-open){.pf-ref}, and failure of closedness is step
+[](#f-not-closed){.pf-ref}. The fibers were computed in step
+[](#fibers-computation){.pf-ref}.
 :::
 
-:::
-
-::: pf-qed
-Steps [](#fibers-computation){.pf-ref}, [](#f-is-dominant){.pf-ref}, [](#f-not-finite){.pf-ref}, [](#f-not-open){.pf-ref}, [](#f-not-closed){.pf-ref} and [](#summary-of-properties){.pf-ref} answer every part of the problem.
 :::
 
 :::

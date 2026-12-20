@@ -2,7 +2,7 @@
 schema: qual/card@1
 id: P-W5LVB
 kind: problem
-title: Abelian groups of order $60$, and $\QQ[x]$-modules of dimension $4$
+title: Abelian groups of order $60$, and $\QQ\polynomialring{x}$-modules of dimension $4$
   annihilated by $x^8-1$
 classification:
   areas:
@@ -33,23 +33,23 @@ audit:
 :::
 
 ::: {.solution}
-All classifications below are up to isomorphism.
+The classifications in (a) and (b) are up to isomorphism.
 
 ::: pf
 
-::: {.pf-step #s1}
+::: {.pf-step}
 
-The abelian groups of order $60$ are
-$C_{60}$ and $C_{30}\times C_2$, where $C_n=\ZZ/n\ZZ$.
+(a) The abelian groups of order $60$ are
+$\boxed{C_{60}\text{ and }C_{30}\times C_2}$, where $C_n=\ZZ/n\ZZ$.
 
 ::: pf-proof
 
 In an abelian group $A$ of order $60=4\cdot3\cdot5$, each
 Sylow subgroup is normal and hence unique by Sylow conjugacy
-[@DF04]. Multiplication from the product of these subgroups
+[@DF04, §4.5, Theorem 18]. Multiplication from the product of these subgroups
 to $A$ is a homomorphism because the factors commute. Its
 kernel is trivial: if $uvw=1$ with $u,v,w$ in the order-$4$,
-order-$3$, and order-$5$ factors, then $u=(vw)^{-1}$ has
+order-$3$, and order-$5$ factors, then $u=\qty{vw}^{-1}$ has
 order dividing both $4$ and $15$, so $u=1$. Now $v=w^{-1}$
 has order dividing both $3$ and $5$, so $v=w=1$.
 The domain and codomain both have order $60$, proving
@@ -64,7 +64,7 @@ Thus the possibilities are
 $C_4\times C_3\times C_5\cong C_{60}$ and
 $C_2\times C_2\times C_3\times C_5
 \cong C_2\times C_{30}$.
-The displayed identifications combine cyclic factors of
+Both identifications combine cyclic factors of
 coprime orders; a tuple of generators has order equal to
 the product of those orders. The two groups are not
 isomorphic, since only the first contains an element of
@@ -76,7 +76,7 @@ order $4$.
 
 ::: {.pf-step #s2}
 
-Every module in part (b) has a unique multiplicity
+(b) Every module in part (b) has a unique multiplicity
 description
 $$
 M\cong E_1^{\oplus a}\oplus E_2^{\oplus b}
@@ -85,32 +85,30 @@ M\cong E_1^{\oplus a}\oplus E_2^{\oplus b}
 $$
 where the multiplicities are nonnegative integers and
 $$
-E_1=\QQ[x]/(x-1),\quad
-E_2=\QQ[x]/(x+1),\quad
-E_4=\QQ[x]/(x^2+1),\quad
-E_8=\QQ[x]/(x^4+1).
+E_1=\QQ\polynomialring{x}/\qty{x-1},\quad
+E_2=\QQ\polynomialring{x}/\qty{x+1},\quad
+E_4=\QQ\polynomialring{x}/\qty{x^2+1},\quad
+E_8=\QQ\polynomialring{x}/\qty{x^4+1}.
 $$
-Each quotient has its natural $\QQ[x]$-module structure.
+Each quotient has its natural $\QQ\polynomialring{x}$-module structure.
 
 ::: pf-proof
 
 Factor
 $$
-f=x^8-1=(x-1)(x+1)(x^2+1)(x^4+1).
+f=x^8-1=\qty{x-1}\qty{x+1}\qty{x^2+1}\qty{x^4+1}.
 $$
 The quadratic has no rational root and is irreducible.
 The substitution $x=y+1$ changes $x^4+1$ to
 $y^4+4y^3+6y^2+4y+2$, which is Eisenstein at $2$
-[@DF04]. Since substitution by $y+1$ is an invertible change
+[@DF04, §9.4, Corollary 14]. Since substitution by $y+1$ is an invertible change
 of polynomial variable, $x^4+1$ is also irreducible.
 Together with the two linear factors, these are distinct
 monic irreducibles and are therefore pairwise coprime.
 
 The Chinese remainder theorem gives
-$$
-R=\QQ[x]/(f)\cong E_1\times E_2\times E_4\times E_8
-$$
-[@DF04]. In particular, each $E_j$ is a field. Their
+$R=\QQ\polynomialring{x}/\qty{f}\cong E_1\times E_2\times E_4\times E_8$
+[@DF04, §7.6, Theorem 17]. In particular, each $E_j$ is a field. Their
 dimensions over $\QQ$ are respectively $1,1,2,4$:
 for a monic polynomial of degree $r$, polynomial division
 gives the basis $1,x,\ldots,x^{r-1}$ in its quotient.
@@ -132,7 +130,7 @@ This proves the claimed decomposition and dimension equation.
 Conversely, every direct sum satisfying that equation has
 dimension $4$ and is annihilated by $f$.
 
-A $\QQ[x]$-module isomorphism commutes with the action
+A $\QQ\polynomialring{x}$-module isomorphism commutes with the action
 of each $e_j$ and hence restricts to an $E_j$-linear
 isomorphism on the corresponding summand. It therefore
 preserves all four multiplicities. Equal multiplicities
@@ -142,22 +140,22 @@ give isomorphic direct sums, proving uniqueness.
 
 :::
 
-::: {.pf-step #s3}
+::: {.pf-step}
 
-There are exactly ten modules in part (b), namely
+(b) There are exactly $\boxed{10}$ modules, namely
 
-| $(a,b,c,d)$ | Module |
+| $\qty{a,b,c,d}$ | Module |
 | --- | --- |
-| $(4,0,0,0)$ | $E_1^{\oplus4}$ |
-| $(3,1,0,0)$ | $E_1^{\oplus3}\oplus E_2$ |
-| $(2,2,0,0)$ | $E_1^{\oplus2}\oplus E_2^{\oplus2}$ |
-| $(1,3,0,0)$ | $E_1\oplus E_2^{\oplus3}$ |
-| $(0,4,0,0)$ | $E_2^{\oplus4}$ |
-| $(2,0,1,0)$ | $E_1^{\oplus2}\oplus E_4$ |
-| $(1,1,1,0)$ | $E_1\oplus E_2\oplus E_4$ |
-| $(0,2,1,0)$ | $E_2^{\oplus2}\oplus E_4$ |
-| $(0,0,2,0)$ | $E_4^{\oplus2}$ |
-| $(0,0,0,1)$ | $E_8$ |
+| $\qty{4,0,0,0}$ | $E_1^{\oplus4}$ |
+| $\qty{3,1,0,0}$ | $E_1^{\oplus3}\oplus E_2$ |
+| $\qty{2,2,0,0}$ | $E_1^{\oplus2}\oplus E_2^{\oplus2}$ |
+| $\qty{1,3,0,0}$ | $E_1\oplus E_2^{\oplus3}$ |
+| $\qty{0,4,0,0}$ | $E_2^{\oplus4}$ |
+| $\qty{2,0,1,0}$ | $E_1^{\oplus2}\oplus E_4$ |
+| $\qty{1,1,1,0}$ | $E_1\oplus E_2\oplus E_4$ |
+| $\qty{0,2,1,0}$ | $E_2^{\oplus2}\oplus E_4$ |
+| $\qty{0,0,2,0}$ | $E_4^{\oplus2}$ |
+| $\qty{0,0,0,1}$ | $E_8$ |
 
 ::: pf-proof
 
@@ -165,19 +163,12 @@ The equation in step [](#s2){.pf-ref} implies $d\leq1$. For $d=1$,
 the other multiplicities vanish, giving the last row.
 For $d=0$, one has $c\leq2$. If $c=2$, then $a=b=0$.
 If $c=1$, then $a+b=2$, giving the three pairs
-$(2,0),(1,1),(0,2)$. If $c=0$, then $a+b=4$, giving
+$\qty{2,0},\qty{1,1},\qty{0,2}$. If $c=0$, then $a+b=4$, giving
 the five pairs displayed in the first five rows.
 These cases are exhaustive and disjoint, and uniqueness
 in step [](#s2){.pf-ref} shows that no two rows are isomorphic.
 
 :::
-
-:::
-
-::: pf-qed
-
-Step [](#s1){.pf-ref} answers part (a), and steps [](#s2){.pf-ref} and [](#s3){.pf-ref} classify all modules
-required in part (b).
 
 :::
 

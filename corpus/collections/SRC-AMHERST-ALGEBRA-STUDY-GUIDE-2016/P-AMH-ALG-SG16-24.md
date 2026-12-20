@@ -42,10 +42,7 @@ Suppose $J\neq\{0\}$.  Then $1\in J$.
 ::: pf-proof
 Since $J$ is nonzero, choose $a\in J$ with $a\neq0$.  Because $F$ is a
 field, $a$ has a multiplicative inverse $a^{-1}\in F$.  Since $J$ is an ideal,
-multiplication by the ring element $a^{-1}$ preserves membership in $J$, so
-$$
-1=a^{-1}a\in J.
-$$
+multiplication by the ring element $a^{-1}$ preserves membership in $J$, so $1=a^{-1}a\in J$.
 :::
 
 :::
@@ -54,10 +51,7 @@ $$
 If $1\in J$, then $J=F$.
 
 ::: pf-proof
-Let $x\in F$.  Since $1\in J$ and $J$ is an ideal,
-$$
-x=x\cdot1\in J.
-$$
+Let $x\in F$.  Since $1\in J$ and $J$ is an ideal, $x=x\cdot1\in J$.
 Thus $F\subseteq J$.  The reverse inclusion is part of the hypothesis
 $J\subseteq F$, so $J=F$.
 :::
@@ -65,10 +59,7 @@ $J\subseteq F$, so $J=F$.
 :::
 
 ::: pf-step
-Therefore
-$$
-\boxed{J=\{0\}\quad\text{or}\quad J=F}.
-$$
+Therefore $\boxed{J=\{0\}\quad\text{or}\quad J=F}$.
 
 ::: pf-proof
 If $J=\{0\}$, step [](#s1-1){.pf-ref} applies.  Otherwise step [](#s1-2){.pf-ref} gives $1\in J$, and

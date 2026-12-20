@@ -53,26 +53,17 @@ $$
 ::: pf
 
 ::: pf-step
-In part (a), the unique solution is
-$$
-\boxed{(x_1,x_2,x_3)=(1,-2,1)}.
-$$
+
+In part (a), the unique solution is $\boxed{(x_1,x_2,x_3)=(1,-2,1)}$.
 
 ::: pf-proof
-Subtracting the first equation from the second gives
-$$
-2x_2+5x_3=1.
-$$
-Multiplying the third equation by $3$ and the first by $5$, then subtracting, gives
-$$
-12x_2+31x_3=7.
-$$
-Subtracting six times the first of these two equations from the second gives $x_3=1$. Hence $x_2=-2$, and the original first equation then gives $x_1=1$. Each elimination step is reversible, so this is the unique solution.
+Subtracting the first equation from the second gives $2x_2+5x_3=1$. Multiplying the third equation by $3$ and the first by $5$, then subtracting, gives $12x_2+31x_3=7$. Subtracting six times the first of these two equations from the second gives $x_3=1$. Hence $x_2=-2$, and the original first equation then gives $x_1=1$. Each elimination step is reversible, so this is the unique solution.
 :::
 
 :::
 
 ::: pf-step
+
 In part (b), the solution set is $\boxed{\varnothing}$.
 
 ::: pf-proof
@@ -82,17 +73,11 @@ The left side of the second equation is twice the left side of the first, wherea
 :::
 
 ::: pf-step
-In part (c), the solution set is
-$$
-\boxed{\left\{s(1,-3,0)+t(0,-2,1):s,t\in\RR\right\}}.
-$$
+
+In part (c), the solution set is $\boxed{\left\{s(1,-3,0)+t(0,-2,1):s,t\in\RR\right\}}$.
 
 ::: pf-proof
-The second equation is twice the first, so the system is equivalent to
-$$
-3x_1+x_2+2x_3=0.
-$$
-Taking $x_1=s$ and $x_3=t$ gives $x_2=-3s-2t$, and every pair $(s,t)\in\RR^2$ produces a solution. This is exactly the displayed set.
+The second equation is twice the first, so the system is equivalent to $3x_1+x_2+2x_3=0$. Taking $x_1=s$ and $x_3=t$ gives $x_2=-3s-2t$, so every pair $(s,t)\in\RR^2$ produces a solution, and conversely every solution arises from its own $s=x_1$ and $t=x_3$.
 :::
 
 :::

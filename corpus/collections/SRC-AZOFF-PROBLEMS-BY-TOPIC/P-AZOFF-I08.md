@@ -49,21 +49,13 @@ Suppose $f$ and $g$ are holomorphic mappings of the unit disc $D$ into an open d
 :::
 
 ::: {.solution}
-Write
-$$
-D_r=\{z\in\CC:\abs{z}<r\}.
-$$
+Write $D_r=\{z\in\CC:\abs{z}<r\}$.
 
 ::: pf
 
 ::: {.pf-step #s1}
 
-Schwarz's lemma states: if $\varphi:\DD\to\DD$ is holomorphic and
-$\varphi(0)=0$, then
-$$
-\abs{\varphi(z)}\leq\abs{z}
-$$
-for every $z\in\DD$.
+Schwarz's lemma states: if $\varphi\colon\DD\to\DD$ is holomorphic and $\varphi(0)=0$, then $\abs{\varphi(z)}\leq\abs{z}$ for every $z\in\DD$.
 
 ::: pf-proof
 
@@ -75,11 +67,7 @@ This is Schwarz's lemma, whose statement the first part of the problem asks for.
 
 ::: {.pf-step #s2}
 
-The inverse map
-$$
-f^{-1}:f(D)\longrightarrow D
-$$
-is holomorphic.
+The inverse map $f^{-1}\colon f(D)\to D$ is holomorphic.
 
 ::: pf-proof
 
@@ -95,25 +83,13 @@ globally one-to-one, and therefore form the holomorphic inverse $f^{-1}$.
 
 ::: {.pf-step #s3}
 
-Define
-$$
-\varphi=f^{-1}\circ g.
-$$
-Then $\varphi:\DD\to\DD$ is holomorphic and satisfies $\varphi(0)=0$.
+Define $\varphi=f^{-1}\circ g$. Then $\varphi\colon\DD\to\DD$ is holomorphic and satisfies $\varphi(0)=0$.
 
 ::: pf-proof
 
 The hypothesis $g(D)\subseteq f(D)$ makes the composition
 well-defined. Step [](#s2){.pf-ref} shows that it is holomorphic. Moreover,
-$$
-\varphi(0)
-=
-f^{-1}(g(0))
-=
-f^{-1}(f(0))
-=
-0.
-$$
+$\varphi(0)=f^{-1}(g(0))=f^{-1}(f(0))=0$.
 
 :::
 
@@ -121,51 +97,25 @@ $$
 
 ::: {.pf-step #s4}
 
-For every $0<r<1$,
-$$
-\varphi(D_r)\subseteq D_r.
-$$
+For every $0<r<1$, $\varphi(D_r)\subseteq D_r$.
 
 ::: pf-proof
 
-If $z\in D_r$, then $\abs{z}<r$. By step [](#s1){.pf-ref} applied to the function in
-step [](#s3){.pf-ref},
-$$
-\abs{\varphi(z)}
-\leq
-\abs{z}
-<
-r.
-$$
-Thus $\varphi(z)\in D_r$.
+If $z\in D_r$, then $\abs{z}<r$. Step [](#s1){.pf-ref}, applied to $\varphi$ (step [](#s3){.pf-ref}),
+gives $\abs{\varphi(z)}\leq\abs{z}<r$. Thus $\varphi(z)\in D_r$.
 
 :::
 
 :::
 
-::: {.pf-step #s5}
+::: pf-step
 
-For every $0<r<1$,
-$$
-\boxed{
-g(D_r)\subseteq f(D_r).
-}
-$$
+For every $0<r<1$, $\boxed{g(D_r)\subseteq f(D_r)}$.
 
 ::: pf-proof
 
-By the definition of $\varphi$,
-$$
-g=f\circ\varphi.
-$$
-Therefore step [](#s4){.pf-ref} gives
-$$
-g(D_r)
-=
-f(\varphi(D_r))
-\subseteq
-f(D_r).
-$$
+By the definition of $\varphi$, $g=f\circ\varphi$. Therefore step [](#s4){.pf-ref} gives
+$g(D_r)=f(\varphi(D_r))\subseteq f(D_r)$.
 
 :::
 

@@ -9,17 +9,22 @@ classification:
   topics: []
 relations: []
 review: draft
-provenance:
-- assets/attachments/AlgebraSept2019solutions.pdf
+provenance: []
 source:
   source_kind: compilation
   problems:
-  - P-B2P3P
-  - P-PBVSZ
-  - P-EHBDD
-  - P-B6E7Q
-  - P-J2D5B
-  - P-DLFQC
+  - id: P-B2P3P
+    comment: Problem 1
+  - id: P-PBVSZ
+    comment: Problem 2
+  - id: P-EHBDD
+    comment: Problem 3
+  - id: P-B6E7Q
+    comment: Problem 4
+  - id: P-J2D5B
+    comment: Problem 5
+  - id: P-DLFQC
+    comment: Problem 6
   date:
     kind: academic-term
     term: fall

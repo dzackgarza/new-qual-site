@@ -31,50 +31,35 @@ where $n$ is a positive integer.
 :::
 
 ::: {.solution}
-Set
-$$
-I_n=\int_0^\infty\frac{dx}{1+x^{2n}}.
-$$
-Since the integrand is even, the required integral is $2I_n$.
+
+Set $I_n(R)=\int_0^R\frac{dx}{1+x^{2n}}$ for $R>0$ and $I_n=\int_0^\infty\frac{dx}{1+x^{2n}}$. Since the integrand is even, the required integral is $2I_n$.
 
 ::: pf
 
-::: pf-step
+::: {.pf-step #s1}
 
-Integrate over a sector of angle $\pi/n$.
+The sector $0\le\arg z\le\pi/n$, $\abs{z}\le R$ with $R>1$ encloses exactly one pole of $F(z)=1/(1+z^{2n})$, the simple pole $\zeta=e^{i\pi/(2n)}$ with $\abs{\zeta}=1<R$; its residue is $\operatorname{Res}(F;\zeta)=-\zeta/(2n)$.
 
 ::: pf-proof
 
-Let
+The poles of $F$ are the $2n$ roots of $-1$, namely the points $e^{i\pi(2k+1)/(2n)}$ for $k=0,\ldots,2n-1$. Exactly one of them, $\zeta=e^{i\pi/(2n)}$, has argument in the interval $[0,\pi/n]$ and modulus $\abs{\zeta}=1<R$, and none lies on either bounding ray. The pole is simple because $2n\zeta^{2n-1}\ne0$, and $\zeta^{2n}=-1$ gives $\zeta^{2n-1}=-\zeta^{-1}$; hence
 $$
-F(z)=\frac1{1+z^{2n}},
+\operatorname{Res}(F;\zeta)=\frac{1}{2n\zeta^{2n-1}}=-\frac{\zeta}{2n}.
 $$
-and consider the positively oriented boundary of the sector
-$$
-0\le \arg z\le \frac\pi n,
-\qquad \abs{z}\le R,
-$$
-with $R>1$.
 
-The poles of $F$ are the $2n$ roots of $-1$. Exactly one lies in the interior
-of this sector, namely
-$$
-\zeta=e^{i\pi/(2n)}.
-$$
-It is simple, and
-$$
-\operatorname{Res}(F;\zeta)
-=\frac1{2n\zeta^{2n-1}}.
-$$
-Since $\zeta^{2n}=-1$,
-$$
-\zeta^{2n-1}=-\zeta^{-1},
-$$
-so
-$$
-\operatorname{Res}(F;\zeta)
-=-\frac{\zeta}{2n}.
-$$
+:::
+
+:::
+
+::: {.pf-step #s2}
+
+The two radial pieces contribute $(1-e^{i\pi/n})I_n(R)$ in total, and the arc's contribution tends to $0$ as $R\to\infty$.
+
+::: pf-proof
+
+The integral along the positive real radius is $I_n(R)$. On the upper radius $z=re^{i\pi/n}$ we have $z^{2n}=r^{2n}e^{2\pi i}=r^{2n}$, and since this radius is traversed from $R$ back to $0$, its contribution is $-e^{i\pi/n}I_n(R)$.
+
+On the circular arc $\abs{z}=R$ we have $\abs{1+z^{2n}}\ge R^{2n}-1$. The arc has length $\pi R/n$, so its integral has absolute value at most $\frac{\pi R/n}{R^{2n}-1}$, which tends to $0$ as $R\to\infty$.
 
 :::
 
@@ -82,86 +67,29 @@ $$
 
 ::: pf-step
 
-Compute the two radial contributions and show the arc vanishes.
+The value of $\int_{-\infty}^{\infty}\frac{dx}{1+x^{2n}}$ is $\boxed{\frac{\pi}{n}\csc\left(\frac{\pi}{2n}\right)}$.
 
 ::: pf-proof
 
-The integral along the positive real radius is
+Letting $R\to\infty$ in the integral over the positively oriented boundary of the sector, with the residue of step [](#s1){.pf-ref} and the contributions of step [](#s2){.pf-ref}, gives
 $$
-I_n(R)=\int_0^R\frac{dx}{1+x^{2n}}.
+\left(1-e^{i\pi/n}\right)I_n=2\pi i\left(-\frac{\zeta}{2n}\right)=-\frac{\pi i\zeta}{n}.
 $$
-
-On the upper radius write
+Put $\theta=\frac{\pi}{2n}$ and $\zeta=e^{i\theta}$. Then
 $$
-z=re^{i\pi/n}.
-$$
-Because
-$$
-z^{2n}=r^{2n}e^{2\pi i}=r^{2n},
-$$
-and this radius is traversed from $R$ back to $0$, its contribution is
-$$
--e^{i\pi/n}I_n(R).
-$$
-
-On the circular arc $\abs{z}=R$,
-$$
-\abs{1+z^{2n}}\ge R^{2n}-1.
-$$
-The arc has length $\pi R/n$, hence its integral has absolute value at most
-$$
-\frac{\pi R/n}{R^{2n}-1},
-$$
-which tends to $0$ as $R\to\infty$.
-
-:::
-
-:::
-
-::: {.pf-step #s3}
-
-Apply the residue theorem.
-
-::: pf-proof
-
-Letting $R\to\infty$ in the sector integral gives
-$$
-\left(1-e^{i\pi/n}\right)I_n
-=2\pi i\left(-\frac{\zeta}{2n}\right)
-=-\frac{\pi i\zeta}{n}.
-$$
-Put
-$$
-\theta=\frac\pi{2n},
-\qquad \zeta=e^{i\theta}.
-$$
-Then
-$$
-1-e^{i\pi/n}
-=1-e^{2i\theta}
-=-2i e^{i\theta}\sin\theta
-=-2i\zeta\sin\theta.
+\begin{aligned}
+1-e^{i\pi/n}&=1-e^{2i\theta}\\
+&=-2ie^{i\theta}\sin\theta\\
+&=-2i\zeta\sin\theta.
+\end{aligned}
 $$
 Therefore
 $$
-I_n
-=\frac{-\pi i\zeta/n}{-2i\zeta\sin\theta}
-=\frac{\pi}{2n}\csc\left(\frac\pi{2n}\right).
+I_n=\frac{-\pi i\zeta/n}{-2i\zeta\sin\theta}=\frac{\pi}{2n}\csc\left(\frac{\pi}{2n}\right),
 $$
-Doubling gives
-$$
-\boxed{
-\int_{-\infty}^{\infty}\frac{dx}{1+x^{2n}}
-=\frac\pi n\csc\left(\frac\pi{2n}\right).}
-$$
+and doubling gives the stated value.
 
 :::
-
-:::
-
-::: pf-qed
-
-Step [](#s3){.pf-ref} gives the value of the required integral.
 
 :::
 

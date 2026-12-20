@@ -43,9 +43,9 @@ audit:
 
 ::: pf
 
-::: {.pf-step #s1}
+::: {.pf-step}
 
-Sylow's theorems have the following form.
+(a) Sylow's theorems have the following form.
 
 Let $H$ be a finite group and let $\ell$ be prime. Write
 $\cardinality{H}=\ell^am$ with $\ell\nmid m$. A Sylow $\ell$-subgroup
@@ -54,21 +54,22 @@ Every $\ell$-subgroup is contained in a Sylow $\ell$-subgroup,
 and any two Sylow $\ell$-subgroups are conjugate in $H$.
 For a Sylow subgroup $S$, their number satisfies
 $$
-n_\ell=[H:N_H(S)],\qquad n_\ell\mid m,
+n_\ell=\bqty{H:N_H\qty{S}},\qquad n_\ell\mid m,
 \qquad n_\ell\equiv1\pmod\ell.
 $$
-In particular, $S$ is normal exactly when $n_\ell=1$ [@DF04].
-
+In particular, $S$ is normal exactly when $n_\ell=1$ [@DF04, §4.5, Corollary 20].
 
 ::: pf-proof
-The three Sylow theorems, as stated in Dummit and Foote's *Abstract Algebra* and cited here rather than proved: existence of a subgroup of order $\ell^a$ with $\abs{H} = \ell^am$ and $\ell \nmid m$; containment of every $\ell$-subgroup in one of them and conjugacy of any two; and the count $n_\ell = [H:N_H(S)]$ dividing $m$ and congruent to $1$ modulo $\ell$. Normality of $S$ is equivalent to $n_\ell = 1$ because a subgroup is normal exactly when it has a single conjugate, and the conjugates of a Sylow $\ell$-subgroup are all the Sylow $\ell$-subgroups.
-:::
+
+The three Sylow theorems, as stated in Dummit and Foote's *Abstract Algebra* at §4.5, Theorem 18, and cited here rather than proved: existence of a subgroup of order $\ell^a$ with $\cardinality{H} = \ell^am$ and $\ell \nmid m$; containment of every $\ell$-subgroup in one of them and conjugacy of any two; and the count $n_\ell = \bqty{H:N_H\qty{S}}$ dividing $m$ and congruent to $1$ modulo $\ell$. Normality of $S$ is equivalent to $n_\ell = 1$ because a subgroup is normal exactly when it has a single conjugate, and the conjugates of a Sylow $\ell$-subgroup are all the Sylow $\ell$-subgroups.
 
 :::
 
-::: {.pf-step #s2}
+:::
 
-Under the hypotheses of part (b), both Sylow subgroups
+::: {.pf-step}
+
+(b) Under the stated hypotheses, both Sylow subgroups
 of $G$ are normal.
 
 ::: pf-proof
@@ -85,33 +86,27 @@ normality because conjugation preserves subgroup orders.
 
 :::
 
-::: {.pf-step #s3}
+::: {.pf-step}
 
-The group $G$ is cyclic of order $pq$.
+(b) The group $G$ is cyclic of order $pq$.
 
 ::: pf-proof
 
-Lagrange's theorem gives $P\cap Q=\{1\}$, since its order
+Lagrange's theorem gives $P\cap Q=\theset{1}$, since its order
 divides both distinct primes. For $x\in P$ and $y\in Q$,
 normality of both subgroups puts the commutator
 $xyx^{-1}y^{-1}$ in $P\cap Q$. Thus $x$ and $y$ commute.
-The multiplication map $P\times Q\to G$, $(x,y)\mapsto xy$,
+The multiplication map $P\times Q\to G$, $\qty{x,y}\mapsto xy$,
 is therefore a homomorphism. Its kernel is trivial, since
 $xy=1$ forces $x=y^{-1}\in P\cap Q$. Both its domain and
 codomain have order $pq$, so it is an isomorphism.
 
 Each of $P,Q$ has prime order and is cyclic. If $x,y$ are
-generators, then $(x,y)^d=1$ exactly when both $p$ and $q$
-divide $d$, that is, exactly when $pq\mid d$. Hence $(x,y)$
+generators, then $\qty{x,y}^d=1$ exactly when both $p$ and $q$
+divide $d$, that is, exactly when $pq\mid d$. Hence $\qty{x,y}$
 has order $pq$, and its image generates $G$.
 
 :::
-
-:::
-
-::: pf-qed
-
-Step [](#s1){.pf-ref} answers part (a), and steps [](#s2){.pf-ref} and [](#s3){.pf-ref} prove part (b).
 
 :::
 

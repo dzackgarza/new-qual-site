@@ -26,7 +26,7 @@ from concurrent.futures import ProcessPoolExecutor
 from dataclasses import dataclass
 from pathlib import Path
 from typing import cast
-from urllib.parse import quote, unquote, urlencode, urlsplit
+from urllib.parse import unquote, urlencode, urlsplit
 
 import panflute as pf
 import yaml
@@ -909,53 +909,17 @@ def _appearance_items(appearances: list[Appearance]) -> str:
     return "<ul>" + "".join(f'<li><a href="{html.escape(appearance.target_key, quote=True)}">{html.escape(appearance.title)}</a></li>' for appearance in appearances) + "</ul>"
 
 
-def _solution_submission_json(
-    card: sqlite3.Row,
-    appearances: list[Appearance],
-) -> list[dict]:
-    """A prefilled GitHub issue link for one problem without a solution."""
-    source_appearance = "\n".join(appearance.title for appearance in appearances)
-    if not source_appearance:
-        source_appearance = "None"
-    card_id = str(card["id"])
-    card_url = f"{PUBLISHED_SITE_URL}/tag/{quote(card_id, safe='')}.html"
-    query = urlencode(
-        {
-            "template": "solution.yml",
-            "title": f"[solution] {card_id} — {card['title']}",
-            "card-id": card_id,
-            "card-title": str(card["title"]),
-            "source-appearance": source_appearance,
-            "card-url": card_url,
-        }
-    )
-    href = html.escape(f"{REPOSITORY_URL}/issues/new?{query}", quote=True)
-    block = f'<section class="solution-contribution"><h2>Solution submission</h2><p><a href="{href}">Submit a solution on GitHub</a></p></section>'
-    return [{"t": "RawBlock", "c": ["html", block]}]
-
-
 RESULT_KINDS = frozenset({"theorem", "proposition", "lemma", "corollary", "fact"})
 
 
 def _slogan_json(card: sqlite3.Row) -> list[dict]:
     if card["kind"] not in RESULT_KINDS:
         return []
-    card_id = str(card["id"])
-    card_url = f"{PUBLISHED_SITE_URL}/tag/{quote(card_id, safe='')}.html"
-    query = urlencode(
-        {
-            "template": "slogan.yml",
-            "title": f"[slogan] {card_id} — {card['title']}",
-            "card-id": card_id,
-            "card-title": str(card["title"]),
-            "card-url": card_url,
-        }
-    )
-    href = html.escape(f"{REPOSITORY_URL}/issues/new?{query}", quote=True)
     slogan = str(card["slogan"] or "")
     badge = f'<span class="result-slogan-badge">{html.escape(typeset_dashes(slogan))}</span>' if slogan else ""
-    block = f'<div class="result-slogan">{badge}<a class="result-slogan-suggest" href="{href}" data-pagefind-ignore>Suggest a slogan</a></div>'
-    return [{"t": "RawBlock", "c": ["html", block]}]
+    if not badge:
+        return []
+    return [{"t": "RawBlock", "c": ["html", f'<div class="result-slogan">{badge}</div>']}]
 
 
 def _relation_group(key: str, heading: str, items: str) -> str:
@@ -1162,13 +1126,6 @@ def asked_json(
     wiki_mentions: dict[str, list[WikiPage]],
 ) -> tuple[dict, list]:
     body.extend(_prompts_json(card))
-    if card["id"] not in data.solved:
-        body.extend(
-            _solution_submission_json(
-                card,
-                source_collections.get(card["id"], []),
-            )
-        )
     body.extend(
         _relation_groups_json(
             data,
@@ -1917,7 +1874,8 @@ def index_page(
         select
           (select count(*) from cards where kind='problem') as asked,
           (select count(*) from exam_sources) as sittings,
-          (select count(distinct institution) from source_institutions) as institutions
+          (select count(distinct institution) from source_institutions
+             where id in (select id from exam_sources)) as institutions
         """,
     )[0]
     intro = (
@@ -2373,8 +2331,8 @@ def _set_tab_titles(pandoc: PandocServer, metas: list[dict], preamble: str) -> N
         meta["tab_title"] = tab_title
 
 
-def mathjax_header(macros: dict) -> str:
-    mathjax_macros: dict[str, object] = {}
+def mathjax_header(macros: dict, paired_delimiters: dict) -> str:
+    mathjax_macros: dict[str, str | list[str | int]] = {}
     for tex_name, definition in macros.items():
         if not isinstance(tex_name, str):
             raise TypeError(f"invalid TeX macro name type: {type(tex_name).__name__}")
@@ -2391,6 +2349,18 @@ def mathjax_header(macros: dict) -> str:
             mathjax_macros[name] = [body, argument_count]
         else:
             mathjax_macros[name] = [body, argument_count, default]
+    mathjax_pairs: dict[str, list[str]] = {}
+    for tex_name, endpoints in paired_delimiters.items():
+        if not isinstance(tex_name, str):
+            raise TypeError(f"invalid TeX macro name type: {type(tex_name).__name__}")
+        if not tex_name.startswith("\\") or tex_name == "\\":
+            raise ValueError(f"invalid TeX macro name: {tex_name!r}")
+        name = tex_name[1:]
+        if name in mathjax_macros or name in mathjax_pairs:
+            raise ValueError(f"duplicate MathJax macro name: {name}")
+        if not isinstance(endpoints, list) or len(endpoints) != 2 or not all(isinstance(endpoint, str) for endpoint in endpoints):
+            raise TypeError(f"invalid paired delimiters for {tex_name!r}")
+        mathjax_pairs[name] = endpoints
     return (
         "<script>\n(function () {\n"
         "  var ENV = /\\\\begin\\{(align|aligned|array|cases|matrix|gather|split|"
@@ -2403,7 +2373,8 @@ def mathjax_header(macros: dict) -> str:
         "  }\n"
         "  window.MathJax = {\n"
         "    tex: { macros: " + json.dumps(mathjax_macros) + ", "
-        "inlineMath: [['$','$'],['\\\\(','\\\\)']] },\n"
+        "inlineMath: [['$','$'],['\\\\(','\\\\)']], "
+        "mathtools: { pairedDelimiters: " + json.dumps(mathjax_pairs) + " } },\n"
         "    chtml: { scale: 0.95, matchFontHeight: true },\n"
         "    options: { renderActions: { wrapAligned: [15,\n"
         "      function (doc) { for (var m of doc.math) { wrap(m); } },\n"
@@ -2459,6 +2430,7 @@ def project(
     publications: Path,
     site: Path,
     macros: dict,
+    paired_delimiters: dict,
     wiki_pages: list[WikiPage] | None = None,
 ) -> None:
     if out.exists():
@@ -2472,7 +2444,7 @@ def project(
     site_root = out / "_site"
     site_root.mkdir()
     con = sqlite3.connect(db)
-    mathjax = mathjax_header(macros)
+    mathjax = mathjax_header(macros, paired_delimiters)
     preamble = tex_preamble(macros)
 
     (out / "_quarto.yml").write_text(yaml.safe_dump(QUARTO_YML, sort_keys=False))

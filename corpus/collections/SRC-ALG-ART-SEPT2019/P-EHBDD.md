@@ -34,12 +34,11 @@ Deduce for a semisimple ring $R$ that $eRe$ is semisimple too.
 :::
 
 ::: {.solution}
-This is Problem 3 of the September 2019 algebra qualifying examination, retained in this repository as `assets/attachments/AlgebraSept2019solutions.pdf`; the statement below is its wording.
 
 ::: pf
 
 ::: {.pf-step #s1}
-(a) $R$ is semisimple if ${}_RR$ is a completely reducible module. The Artin–Wedderburn theorem: $R$ is semisimple if and only if $R \cong M_{n_1}(D_1) \times \cdots \times M_{n_r}(D_r)$ for some $r\ge 0$, $n_1,\dots,n_r \ge 1$ and division algebras $D_1,\dots,D_r$.
+(a) $R$ is semisimple if ${}_RR$ is a completely reducible module. The Artin–Wedderburn theorem: $R$ is semisimple if and only if $R \cong M_{n_1}(D_1) \times \cdots \times M_{n_r}(D_r)$ for some $r\ge 0$, $n_1,\ldots,n_r \ge 1$ and division algebras $D_1,\ldots,D_r$.
 
 ::: pf-proof
 These are the definition and the theorem.
@@ -48,12 +47,12 @@ These are the definition and the theorem.
 :::
 
 ::: {.pf-step #s2}
-(b) If $V$ is completely reducible of finite length, then $\operatorname{End}_R(V)$ is semisimple.
+(b) If $V$ is completely reducible of finite length, then $\Endo_R(V)$ is semisimple.
 
 ::: pf-proof
-Write $V \cong L_1^{n_1} \oplus \cdots \oplus L_r^{n_r}$ with $L_1,\dots,L_r$ pairwise non-isomorphic irreducibles. Let $D_i = \operatorname{End}_R(L_i)$, a division algebra by Schur's lemma. As $\operatorname{Hom}_R(L_i,L_j)=0$ for $i\ne j$,
+Write $V \cong L_1^{n_1} \oplus \cdots \oplus L_r^{n_r}$ with $L_1,\ldots,L_r$ pairwise non-isomorphic irreducibles. Let $D_i = \Endo_R(L_i)$, a division algebra by Schur's lemma. As $\Hom_R(L_i,L_j)=0$ for $i\ne j$,
 $$
-\operatorname{End}_R(V) \cong \operatorname{End}_R(L_1^{n_1}) \times \cdots \times \operatorname{End}_R(L_r^{n_r}) \cong M_{n_1}(D_1)\times\cdots\times M_{n_r}(D_r),
+\Endo_R(V) \cong \Endo_R(L_1^{n_1}) \times \cdots \times \Endo_R(L_r^{n_r}) \cong M_{n_1}(D_1)\times\cdots\times M_{n_r}(D_r),
 $$
 which is semisimple by step [](#s1){.pf-ref}.
 :::
@@ -64,7 +63,7 @@ which is semisimple by step [](#s1){.pf-ref}.
 (b) If $R$ is semisimple, then $eRe$ is semisimple.
 
 ::: pf-proof
-One has $eRe \cong \operatorname{End}_R(Re)^{op}$. As $R$ is semisimple, $Re \le {}_RR$ is completely reducible of finite length, so $\operatorname{End}_R(Re)$ is semisimple by step [](#s2){.pf-ref}. A ring $S$ is semisimple if and only if $S^{op}$ is, by step [](#s1){.pf-ref}, since $M_n(D)^{op}\cong M_n(D^{op})$.
+One has $eRe \cong \Endo_R(Re)^{op}$. As $R$ is semisimple, $Re \le {}_RR$ is completely reducible of finite length, so $\Endo_R(Re)$ is semisimple by step [](#s2){.pf-ref}. A ring $S$ is semisimple if and only if $S^{op}$ is, by step [](#s1){.pf-ref}, since $M_n(D)^{op}\cong M_n(D^{op})$.
 :::
 
 :::
@@ -73,12 +72,12 @@ One has $eRe \cong \operatorname{End}_R(Re)^{op}$. As $R$ is semisimple, $Re \le
 (c) If $R$ is left Artinian, then so is $eRe$.
 
 ::: pf-proof
-Let $J_1 \supseteq J_2 \supseteq \cdots$ be a chain of left ideals of $eRe$. Then $RJ_1 \supseteq RJ_2 \supseteq \cdots$ is a chain of left ideals of $R$, so $RJ_n = RJ_{n+1} = \cdots$ for some $n$. Every $j\in J_m$ satisfies $j=ej$, so $eRJ_m = eReJ_m = J_m$. Multiplying by $e$ gives $J_n = J_{n+1} = \cdots$.
+Let $J_1 \supseteq J_2 \supseteq \ldots$ be a chain of left ideals of $eRe$. Then $RJ_1 \supseteq RJ_2 \supseteq \ldots$ is a chain of left ideals of $R$, so $RJ_n = RJ_{n+1} = \ldots$ for some $n$. Every $j\in J_m$ satisfies $j=ej$, so $eRJ_m = eReJ_m = J_m$. Multiplying by $e$ gives $J_n = J_{n+1} = \ldots$.
 :::
 
 :::
 
-::: {.pf-step #s5}
+::: {.pf-step}
 (c) $J(eRe)=eJ(R)e$.
 
 ::: pf-proof
@@ -87,10 +86,6 @@ In a left Artinian ring $S$, $J(S)$ is the unique nilpotent two-sided ideal $I$ 
 As $J(R)$ is a nilpotent two-sided ideal of $R$, $eJ(R)e$ is a nilpotent two-sided ideal of $eRe$. The kernel of $eRe\to R/J(R)$ is $eRe\cap J(R)=eJ(R)e$, so $eRe / eJ(R)e \cong \bar e (R/J(R)) \bar e$, where $\bar e = e + J(R)$. This ring is semisimple by step [](#s3){.pf-ref} because $R/J(R)$ is semisimple. Hence $J(eRe)=eJ(R)e$.
 :::
 
-:::
-
-::: pf-qed
-Step [](#s1){.pf-ref} answers (a), steps [](#s2){.pf-ref} and [](#s3){.pf-ref} prove (b), and step [](#s5){.pf-ref} proves (c).
 :::
 
 :::

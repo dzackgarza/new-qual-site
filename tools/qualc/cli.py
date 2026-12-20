@@ -29,14 +29,6 @@ def load(
     pandoc: PandocServer,
     checks: list[dict[str, Any]] | None = None,
 ) -> tuple[list[ParsedCard], list[WikiPage], list[Diagnostic]]:
-    # Every stage runs whatever the stages before it found. Stopping at the first
-    # failing stage hid every independent error behind whichever sorted first, so a
-    # run with k errors cost k full passes (issue #89).
-    #
-    # Each check is timed as it runs, into `checks`, which is what the run's
-    # record keeps (issue #145). `qualc` reports no duration of its own, so this
-    # is the one place a clock is the right source rather than a second
-    # measurement beside the tool's own.
     timed = [] if checks is None else checks
     errors: list[Diagnostic] = []
     with runrecord.check(timed, "parse-cards", errors):
@@ -72,9 +64,10 @@ def load(
         errors.extend(_publication_references(root, {item.card.id for item in parsed}))
     with runrecord.check(timed, "unrenderable-tex"):
         preamble = json.loads((root / "vocabularies" / "macros.json").read_text())
+        paired_delimiters = json.loads((root / "vocabularies" / "paired-delimiters.json").read_text())
         documents = [(item.source_path, item.ast) for item in parsed]
         documents.extend((str(page.source_path), to_json(pf.Doc(*page.blocks))) for page in wiki_pages)
-        errors.extend(unrenderable_tex(pandoc, documents, preamble))
+        errors.extend(unrenderable_tex(pandoc, documents, preamble, paired_delimiters))
     with runrecord.check(timed, "lamport-proofs", errors):
         for (where, _), result in zip(documents, apply_lamport([ast for _, ast in documents], "html"), strict=True):
             if isinstance(result, LamportError):
@@ -132,14 +125,9 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="qualc")
     ap.add_argument("command", choices=["check", "build"])
     ap.add_argument("--root", type=Path, default=Path.cwd())
-    # Diagnostics carry a stable `code`; `--json` exposes it so a caller can
-    # assert which check failed instead of grepping the human wording.
     ap.add_argument("--json", action="store_true", help="emit diagnostics as JSON on stderr")
     args = ap.parse_args(argv)
 
-    # The run's record (issue #145): every check is timed into `checks` as it
-    # runs, and the record is written on both exits, so a failed run's timings
-    # are kept too. A checkout with no commit to name the run by writes none.
     checks: list[dict[str, Any]] = []
     run = runrecord.new_run(runrecord.QUALC_CHECK if args.command == "check" else runrecord.QUALC_BUILD, args.root)
     clock = time.perf_counter()
@@ -160,8 +148,6 @@ def main(argv: list[str] | None = None) -> int:
                 },
             )
         except OSError as error:
-            # The record is bookkeeping; a check that ran is not a failure
-            # because its record could not be written.
             print(f"could not write the run record: {error}", file=sys.stderr)
             return
         print(f"record: {printed}")
@@ -193,6 +179,7 @@ def main(argv: list[str] | None = None) -> int:
                 args.root / "publications",
                 args.root / "site",
                 json.loads((args.root / "vocabularies" / "macros.json").read_text()),
+                json.loads((args.root / "vocabularies" / "paired-delimiters.json").read_text()),
                 wiki_pages,
             )
         with runrecord.check(checks, "search-index"):

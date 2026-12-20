@@ -2,7 +2,7 @@
 schema: qual/card@1
 id: SRC-BASIC-LINEAR-ALGEBRA-REVIEW
 kind: collection
-title: Math 150-01 Linear Algebra Final Exam Review Sheet
+title: Math 150-01 linear algebra final exam review sheet
 classification:
   areas: [prelim]
   topics: []
@@ -26,7 +26,3 @@ source:
     - P-BLAR-06
     - P-BLAR-07
 ---
-
-::: {.remark}
-The review sheet consists of expository notes on linear algebra followed by a final section of seven numbered review problems.
-:::

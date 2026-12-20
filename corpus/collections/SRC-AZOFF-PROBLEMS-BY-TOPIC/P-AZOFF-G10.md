@@ -37,56 +37,23 @@ $$
 
 ::: {.solution}
 
-No retained solution set covers this problem: the collection's provenance is the problem compilation alone, so the argument is the card's own.
-Set
-$$
-F(z)=\frac{e^{iz}}{(z^2+a^2)^2}.
-$$
-For $R>a$, integrate $F$ over the positively oriented upper semicircle with
-diameter $[-R,R]$.
+Set $F(z)=\frac{e^{iz}}{(z^2+a^2)^2}$.  For $R>a$, let $C_R$ be the positively oriented contour
+consisting of $[-R,R]$ and the upper semicircular arc of radius $R$, and integrate $F$ over $C_R$.
 
 ::: pf
 
 ::: {.pf-step #s1}
 
-The only pole of $F$ inside the contour is the double pole at
-$z=ia$, and
-$$
-\Res(F;ia)
-=
--\frac{i e^{-a}(a+1)}{4a^3}.
-$$
+The only pole of $F$ inside the contour is the double pole at $z=ia$, and
+$\Res(F;ia)=-\frac{i e^{-a}(a+1)}{4a^3}$.
 
 ::: pf-proof
 
-Factor
-$$
-(z^2+a^2)^2
-=
-(z-ia)^2(z+ia)^2.
-$$
-For the double pole at $ia$,
-$$
-\Res(F;ia)
-=
-\evaluated{
-\frac{d}{dz}
-\left(
-\frac{e^{iz}}{(z+ia)^2}
-\right)
-}_{z=ia}.
-$$
+Factor $(z^2+a^2)^2=(z-ia)^2(z+ia)^2$.  For the double pole at $ia$,
+$\Res(F;ia)=\evaluated{\frac{d}{dz}\left(\frac{e^{iz}}{(z+ia)^2}\right)}_{z=ia}$.
 Differentiating gives
-$$
-\frac{d}{dz}
-\left(
-\frac{e^{iz}}{(z+ia)^2}
-\right)
-=
-\frac{i e^{iz}}{(z+ia)^2}
--\frac{2e^{iz}}{(z+ia)^3}.
-$$
-At $z=ia$,
+$\frac{d}{dz}\left(\frac{e^{iz}}{(z+ia)^2}\right)=\frac{i e^{iz}}{(z+ia)^2}-\frac{2e^{iz}}{(z+ia)^3}$,
+and at $z=ia$,
 $$
 \begin{aligned}
 \Res(F;ia)
@@ -107,35 +74,15 @@ $$
 
 ::: {.pf-step #s2}
 
-The integral over the upper semicircular arc tends to zero as
-$R\to\infty$.
+The integral over the upper semicircular arc tends to zero as $R\to\infty$.
 
 ::: pf-proof
 
-For $z$ in the upper half-plane,
+For $z$ in the upper half-plane, $\abs{e^{iz}}\leq1$.  On $\abs{z}=R$,
+$\abs{z^2+a^2}\geq R^2-a^2$, so $\abs{F(z)}\leq\frac1{(R^2-a^2)^2}$.  The arc has length $\pi R$, so
+the ML estimate gives
 $$
-\abs{e^{iz}}\leq1.
-$$
-On $\abs{z}=R$,
-$$
-\abs{z^2+a^2}
-\geq
-R^2-a^2.
-$$
-Therefore
-$$
-\abs{F(z)}
-\leq
-\frac1{(R^2-a^2)^2}.
-$$
-The arc has length $\pi R$, so the ML estimate gives
-$$
-\abs{
-\int_{\text{arc}}F(z)\,dz
-}
-\leq
-\frac{\pi R}{(R^2-a^2)^2}
-\longrightarrow0.
+\abs{\int_{\text{arc}}F(z)\,dz}\leq\frac{\pi R}{(R^2-a^2)^2}\longrightarrow0.
 $$
 
 :::
@@ -145,12 +92,7 @@ $$
 ::: {.pf-step #s3}
 
 One has
-$$
-\int_{-\infty}^{\infty}
-\frac{e^{ix}}{(x^2+a^2)^2}\,dx
-=
-\frac{\pi e^{-a}(a+1)}{2a^3}.
-$$
+$\int_{-\infty}^{\infty}\frac{e^{ix}}{(x^2+a^2)^2}\,dx=\frac{\pi e^{-a}(a+1)}{2a^3}$.
 
 ::: pf-proof
 
@@ -161,17 +103,13 @@ $$
 &=
 2\pi i\Res(F;ia)\\
 &=
-2\pi i
-\left(
--\frac{i e^{-a}(a+1)}{4a^3}
-\right)\\
+2\pi i\left(-\frac{i e^{-a}(a+1)}{4a^3}\right)\\
 &=
 \frac{\pi e^{-a}(a+1)}{2a^3}.
 \end{aligned}
 $$
-The real-axis integrand is absolutely integrable because its modulus is
-$(x^2+a^2)^{-2}$. Split the contour into the real segment and the arc, let
-$R\to\infty$, and use step [](#s2){.pf-ref}.
+The real-axis integrand is absolutely integrable because its modulus is $(x^2+a^2)^{-2}$.  Split the
+contour into the real segment and the arc, let $R\to\infty$, and use step [](#s2){.pf-ref}.
 
 :::
 
@@ -180,12 +118,7 @@ $R\to\infty$, and use step [](#s2){.pf-ref}.
 ::: {.pf-step #s4}
 
 The whole-line cosine integral is
-$$
-\int_{-\infty}^{\infty}
-\frac{\cos x}{(x^2+a^2)^2}\,dx
-=
-\frac{\pi e^{-a}(a+1)}{2a^3}.
-$$
+$\int_{-\infty}^{\infty}\frac{\cos x}{(x^2+a^2)^2}\,dx=\frac{\pi e^{-a}(a+1)}{2a^3}$.
 
 ::: pf-proof
 
@@ -195,30 +128,17 @@ Take real parts in step [](#s3){.pf-ref}.
 
 :::
 
-::: {.pf-step #s5}
+::: pf-step
 
 The requested value is
-$$
-\boxed{
-\int_0^{\infty}
-\frac{\cos x}{(x^2+a^2)^2}\,dx
-=
-\frac{\pi e^{-a}(a+1)}{4a^3}.
-}
-$$
+$\boxed{\int_0^{\infty}\frac{\cos x}{(x^2+a^2)^2}\,dx=\frac{\pi e^{-a}(a+1)}{4a^3}}$.
 
 ::: pf-proof
 
-The integrand in step [](#s4){.pf-ref} is even, so its whole-line integral is twice the
-half-line integral.
+The integrand in step [](#s4){.pf-ref} is even, so its whole-line integral is twice the half-line
+integral.
 
 :::
-
-:::
-
-::: pf-qed
-
-Step [](#s5){.pf-ref} is the requested evaluation.
 
 :::
 
