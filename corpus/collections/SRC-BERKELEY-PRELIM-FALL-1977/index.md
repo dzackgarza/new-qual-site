@@ -2,7 +2,7 @@
 schema: qual/card@1
 id: SRC-BERKELEY-PRELIM-FALL-1977
 kind: collection
-title: UC Berkeley Preliminary Exam Fall 1977
+title: UC Berkeley preliminary exam Fall 1977
 classification:
   areas:
   - prelim
