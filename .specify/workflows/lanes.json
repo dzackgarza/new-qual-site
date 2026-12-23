@@ -1,0 +1,70 @@
+{
+ ".": [
+  {
+   "feature": "",
+   "run_id": "0e751960",
+   "state": "paused",
+   "status": "paused",
+   "step": "intake",
+   "tasks": "",
+   "updated": "2026-12-03T13:37:20+00:00",
+   "work_unit": "new-qual-site-199",
+   "workflow": "owner-sdd"
+  },
+  {
+   "feature": "",
+   "run_id": "10f9794d",
+   "state": "paused",
+   "status": "paused",
+   "step": "intake",
+   "tasks": "",
+   "updated": "2026-12-13T03:28:29+00:00",
+   "work_unit": "architecture-audit-next",
+   "workflow": "owner-sdd"
+  },
+  {
+   "feature": "",
+   "run_id": "44ac6003",
+   "state": "retired_workflow",
+   "status": "paused",
+   "step": "ground",
+   "tasks": "",
+   "updated": "2026-12-05T06:34:18+00:00",
+   "work_unit": "openmath-cycle:20261205T063415360851669Z-writing-recovery-fd4b9bb3",
+   "workflow": "openmath-orchestrator"
+  },
+  {
+   "feature": "",
+   "run_id": "777862f1",
+   "state": "paused",
+   "status": "paused",
+   "step": "intake",
+   "tasks": "",
+   "updated": "2026-12-13T01:29:59+00:00",
+   "work_unit": "architecture-audit-new-qual-site-64b6a390",
+   "workflow": "owner-sdd"
+  },
+  {
+   "feature": "",
+   "run_id": "b68516f5",
+   "state": "paused",
+   "status": "paused",
+   "step": "intake",
+   "tasks": "",
+   "updated": "2026-12-13T04:30:40+00:00",
+   "work_unit": "architecture-audit-20261213",
+   "workflow": "owner-sdd"
+  },
+  {
+   "feature": "",
+   "run_id": "f72eff68",
+   "state": "paused",
+   "status": "paused",
+   "step": "intake",
+   "tasks": "",
+   "updated": "2026-12-13T02:31:45+00:00",
+   "work_unit": "architecture-audit-qual-site",
+   "workflow": "owner-sdd"
+  }
+ ]
+}
