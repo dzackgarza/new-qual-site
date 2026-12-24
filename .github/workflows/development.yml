@@ -34,10 +34,17 @@ jobs:
       - uses: astral-sh/setup-uv@ae62891fec2bb8e7d6c99fc78c9fec3a63790f8d
         with:
           enable-cache: true
+      # The package mirror took from 7 to 102 seconds to serve this one tool. The
+      # action keeps the package's files only, not what the image already has, so
+      # the image is part of the key.
+      - name: Identify the runner image
+        id: image
+        run: echo "name=$ImageOS-$ImageVersion" >> "$GITHUB_OUTPUT"
       - name: Install pdf2svg
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y pdf2svg
+        uses: awalsh128/cache-apt-pkgs-action@e2386ded6683564b40299d8b8e2ecd74275cd899
+        with:
+          packages: pdf2svg
+          version: ${{ steps.image.outputs.name }}
       - name: Checkout pandoc-config (tikzcd filter, templates, styles)
         run: 'git clone https://github.com/dzackgarza/pandoc-config.git ~/.pandoc
 

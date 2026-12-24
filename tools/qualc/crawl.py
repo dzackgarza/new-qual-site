@@ -22,10 +22,12 @@ Run it after `just build`:
 from __future__ import annotations
 
 import argparse
+import functools
 import pathlib
 import re
 import sys
 import urllib.parse
+from collections.abc import Callable
 from dataclasses import dataclass
 from typing import TypedDict
 
@@ -34,6 +36,7 @@ from pydantic import TypeAdapter
 SITE = pathlib.Path(__file__).resolve().parents[2] / "build" / "quarto" / "_site"
 LINK = re.compile(r'(?:href|src)="([^"]+)"')
 OFF_SITE = ("http:", "https:", "mailto:", "data:", "#", "//", "${")
+Resolve = Callable[[str, pathlib.Path, pathlib.Path], pathlib.Path | None]
 DATA_URLS = ("problems.json", "sources.json", "collection-problems.json")
 
 
@@ -72,11 +75,13 @@ def _target(raw: str, base: pathlib.Path, site: pathlib.Path) -> pathlib.Path | 
     return (target / "index.html").resolve() if target.is_dir() else target
 
 
-def targets(page: pathlib.Path, site: pathlib.Path = SITE) -> list[pathlib.Path]:
+def targets(
+    page: pathlib.Path, site: pathlib.Path = SITE, resolve: Resolve = _target
+) -> list[pathlib.Path]:
     """What one page points at, as paths on disk."""
     out: list[pathlib.Path] = []
     for raw in LINK.findall(page.read_text()):
-        target = _target(raw, page.parent, site)
+        target = resolve(raw, page.parent, site)
         if target is not None:
             out.append(target)
     return out
@@ -130,9 +135,15 @@ def crawl(site: pathlib.Path = SITE) -> CrawlResult:
     roots = {(site / "404.html").resolve(), (site / "generate.html").resolve()}
     broken: list[tuple[str, str]] = []
 
-    for page in sorted(pages):
-        for target in targets(page, site):
-            if not target.exists():
+    # Pages of one directory write the same links to the same few files, so each
+    # is looked up on disk once in this crawl.
+    resolve = functools.cache(_target)
+    exists = functools.cache(pathlib.Path.exists)
+    links = {page: targets(page, site, resolve) for page in sorted(pages)}
+
+    for page, page_targets in links.items():
+        for target in page_targets:
+            if not exists(target):
                 broken.append(
                     (
                         str(page.relative_to(site)),
@@ -168,14 +179,15 @@ def crawl(site: pathlib.Path = SITE) -> CrawlResult:
         if not page.exists() or page.suffix != ".html":
             continue
         text = page.read_text()
-        outgoing = targets(page, site)
+        # A link can leave the site directory, to a page not listed above.
+        outgoing = list(links[page]) if page in links else targets(page, site)
         if page in dynamic:
             outgoing.extend(dynamic[page])
         if not search_opened and 'id="site-search"' in text:
             outgoing.extend(indexed)
             search_opened = True
         for target in outgoing:
-            if target.exists() and target.suffix == ".html" and target not in seen:
+            if exists(target) and target.suffix == ".html" and target not in seen:
                 queue.append(target)
 
     orphans = tuple(sorted(str(p.relative_to(site)) for p in pages - seen - roots))
