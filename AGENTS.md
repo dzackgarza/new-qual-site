@@ -17,10 +17,11 @@ Use the domain qual-corpus for mathematical content and editorial tasks; softwar
 
 # Repository work documents
 
-Use the [shared math container](https://github.com/dzackgarza/ai-review-ci/blob/main/SAGE-CONTAINER.md#use-the-image)
-(`ghcr.io/dzackgarza/sage:develop`) for Lean/elan, Sage with mypy, GAP,
-Julia/Oscar, Macaulay2, and Singular. The guide covers image pull/run commands,
-CI use, and the host launchers.
+Use the [documents image](https://github.com/dzackgarza/ai-review-ci/blob/main/SAGE-CONTAINER.md#use-the-image)
+(`ghcr.io/dzackgarza/sage:develop-documents`) for TeX, pandoc and pandoc-config.
+This repository runs no computer algebra system, and the Sage image would delay the
+first check of each run by the minutes its download takes. The guide lists the image
+for each kind of job, CI use, and the host launchers.
 
 Read the [issue tree](https://github.com/dzackgarza/new-qual-site/issues/83) for the open work (`itree next dzackgarza/new-qual-site` selects the next work unit),
 [CONTRIBUTING.md](CONTRIBUTING.md#named-policies) for named contribution policies,
