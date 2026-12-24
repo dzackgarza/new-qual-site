@@ -21,9 +21,9 @@ def test_pages_workflow_uses_the_direct_build_and_immutable_actions() -> None:
         "infra_ref": "main",
         "setup_recipe": "_ci-setup",
         "setup_cache_paths": "~/texlive",
-        "setup_cache_key_files": "ci/texlive.profile",
+        "setup_cache_key_files": "ci/texlive-image",
     }
-    assert jobs["build"]["needs"] == "qc-ci"
+    assert set(jobs["deploy"]["needs"]) == {"build", "qc-ci"}, "nothing is published before the site is built and the test tier passes"
     steps = [*jobs["build"]["steps"], *jobs["deploy"]["steps"]]
     external_actions = [step["uses"] for step in steps if "uses" in step]
     commands = [step["run"] for step in steps if "run" in step]

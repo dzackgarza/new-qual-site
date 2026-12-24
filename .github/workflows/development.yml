@@ -3,12 +3,9 @@ permissions:
   contents: read
   pages: write
   id-token: write
-concurrency:
-  group: pages
-  cancel-in-progress: false
 jobs:
+  # Built beside the test tier rather than after it; `deploy` needs both.
   build:
-    needs: qc-ci
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
@@ -16,10 +13,24 @@ jobs:
           # The certificate links name files at a named commit of this
           # repository, and the check that follows them reads this history.
           fetch-depth: 0
-      - name: Install TeX Live
-        uses: TeX-Live/setup-texlive-action@eb78d21f41941476d9121e3a0abcab73265c876f
+      # An unused cache is dropped after seven days; the tree then comes out of
+      # its image again.
+      - name: Restore TeX Live
+        id: texlive
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
         with:
-          packages: scheme-full
+          path: ~/texlive
+          key: texlive-build-${{ runner.os }}-${{ hashFiles('ci/texlive-image') }}
+      - name: Copy TeX Live out of its image
+        if: steps.texlive.outputs.cache-hit != 'true'
+        run: ci/copy-texlive.sh
+      - name: Save TeX Live
+        if: steps.texlive.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: ~/texlive
+          key: texlive-build-${{ runner.os }}-${{ hashFiles('ci/texlive-image') }}
+      - run: echo "$HOME/texlive/bin/x86_64-linux" >> "$GITHUB_PATH"
       - uses: astral-sh/setup-uv@ae62891fec2bb8e7d6c99fc78c9fec3a63790f8d
         with:
           enable-cache: true
@@ -36,7 +47,10 @@ jobs:
       - name: Build catalog and static site
         # This run's duration record lands outside the checkout, so no build
         # output can overwrite one and git never sees one (issue #145).
+        # The runner has four cores and nothing else to do with them. Left to
+        # itself `qualc` subtracts the machine's load, which here is its own.
         env:
+          QUALC_PARALLEL_WORKERS: 4
           QUALC_RUN_RECORD_DIR: ${{ runner.temp }}/run-records
         run: uv run qualc build
       - name: Crawl every reachable internal link
@@ -58,13 +72,41 @@ jobs:
           if-no-files-found: error
           retention-days: 90
   deploy:
-    needs: build
+    needs: [build, qc-ci]
     runs-on: ubuntu-latest
+    # Only publishing is one at a time: a push does not wait for the whole run of
+    # the push before it.
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    permissions:
+      contents: read
+      deployments: read
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      # Runs overlap, so a newer revision may already be published. Publishing
+      # this one over it would take the site back.
+      - name: Look for a newer published revision
+        id: published
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          newer=false
+          while read -r deployment sha; do
+            [[ "$sha" != "$GITHUB_SHA" ]] || continue
+            state="$(gh api "repos/$GITHUB_REPOSITORY/deployments/$deployment/statuses?per_page=1" --jq '.[0].state')"
+            # GitHub marks a published revision inactive once another replaces it.
+            [[ "$state" == success || "$state" == inactive ]] || continue
+            relation="$(gh api "repos/$GITHUB_REPOSITORY/compare/$GITHUB_SHA...$sha?per_page=1" --jq .status)"
+            [[ "$relation" != ahead ]] || newer=true
+          done < <(gh api "repos/$GITHUB_REPOSITORY/deployments?environment=github-pages&per_page=10" --jq '.[] | "\(.id) \(.sha)"')
+          echo "newer=$newer" >> "$GITHUB_OUTPUT"
       - id: deployment
+        if: steps.published.outputs.newer == 'false'
         uses: actions/deploy-pages@cd2ce8fcbc39b97be8ca5fce6e763baed58fa128
   reports:
     runs-on: ubuntu-latest
@@ -74,19 +116,11 @@ jobs:
           # Full history: the certificate links name files at a commit of this
           # repository, and the checks that follow them read it.
           fetch-depth: 0
-      - name: Install TeX Live
-        uses: TeX-Live/setup-texlive-action@eb78d21f41941476d9121e3a0abcab73265c876f
-        with:
-          packages: scheme-full
       - uses: astral-sh/setup-uv@ae62891fec2bb8e7d6c99fc78c9fec3a63790f8d
         with:
           enable-cache: true
       - name: Install just
         uses: extractions/setup-just@53165ef7e734c5c07cb06b3c8e7b647c5aa16db3
-      - name: Install pdf2svg
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y pdf2svg
       - name: Checkout pandoc-config (tikzcd filter, templates, styles)
         run: 'git clone https://github.com/dzackgarza/pandoc-config.git ~/.pandoc
 
@@ -95,7 +129,10 @@ jobs:
         run: uv sync --frozen
       - name: Record report revision
         run: git rev-parse HEAD > corpus-reports-revision.txt
+      # Reading the corpus compiles no figure, so this job installs no TeX.
       - name: Generate corpus reports
+        env:
+          QUALC_PARALLEL_WORKERS: 4
         run: just _reports-ci
       - name: Upload corpus reports
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
@@ -144,7 +181,7 @@ jobs:
       infra_ref: main
       setup_recipe: _ci-setup
       setup_cache_paths: ~/texlive
-      setup_cache_key_files: ci/texlive.profile
+      setup_cache_key_files: ci/texlive-image
 'on':
   push:
     branches:

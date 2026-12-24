@@ -12,7 +12,6 @@ from __future__ import annotations
 import io
 import re
 from collections.abc import Callable, Iterator
-from concurrent.futures import ProcessPoolExecutor
 from dataclasses import dataclass
 from datetime import date
 from pathlib import Path, PurePosixPath
@@ -36,7 +35,7 @@ from .pandoc_batch import (
     PandocBatchError,
     PandocFailure,
     PandocServer,
-    parallel_workers,
+    parallel_map,
     read_markdown_parallel,
 )
 from .tex import mark_definienda
@@ -1186,8 +1185,13 @@ def typeset_block_titles(
     It is moved out of the attribute into a leading qualifier block, so the
     renderer shows what Pandoc and citeproc made of it rather than its source.
     """
-    documents = [from_ast(output) for output in outputs]
-    blocks = [_titled_blocks(document) for document in documents]
+    # A title is an attribute, so a document without the word has none to read.
+    documents = {
+        index: from_ast(output)
+        for index, output in enumerate(outputs)
+        if '"title"' in output
+    }
+    blocks = [_titled_blocks(document) for document in documents.values()]
     titles = list(
         dict.fromkeys(
             div.attributes["title"].strip() for found in blocks for div in found
@@ -1225,7 +1229,10 @@ def typeset_block_titles(
                     classes=[QUALIFIER_CLASS],
                 ),
             )
-    return [to_json(document) for document in documents]
+    return [
+        to_json(documents[index]) if index in documents else output
+        for index, output in enumerate(outputs)
+    ]
 
 
 def _normalize_ast(source: str) -> NormalizedAst | AstDiagnostic:
@@ -1254,14 +1261,7 @@ def parse_cards_with(
     adapter: TypeAdapter[Card] = TypeAdapter(Card)
     prepared: list[tuple[Path, Card, str]] = []
     errors: list[Diagnostic] = []
-    if len(paths) >= 1_000:
-        with ProcessPoolExecutor(max_workers=parallel_workers()) as executor:
-            source_results = list(
-                executor.map(_prepare_card_source, paths, chunksize=64)
-            )
-    else:
-        source_results = [_prepare_card_source(path) for path in paths]
-    for source in source_results:
+    for source in parallel_map(_prepare_card_source, paths):
         if isinstance(source, CardSourceDiagnostic):
             errors.append(
                 Diagnostic(
@@ -1311,11 +1311,7 @@ def parse_cards_with(
     sources = typeset_block_titles(
         pandoc, [source for _, _, source in processable], citations
     )
-    if len(sources) >= 1_000:
-        with ProcessPoolExecutor(max_workers=parallel_workers()) as executor:
-            normalized = list(executor.map(_normalize_ast, sources, chunksize=64))
-    else:
-        normalized = [_normalize_ast(source) for source in sources]
+    normalized = parallel_map(_normalize_ast, sources)
 
     parsed: list[ParsedCard] = []
     for (path, card, _), normalized_result in zip(processable, normalized, strict=True):

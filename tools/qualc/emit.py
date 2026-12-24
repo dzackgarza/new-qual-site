@@ -22,7 +22,7 @@ import sqlite3
 import subprocess
 from collections import Counter
 from collections.abc import Iterator
-from concurrent.futures import ProcessPoolExecutor
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 from pathlib import Path
 from typing import cast
@@ -50,6 +50,7 @@ from .pandoc_batch import (
     PandocResult,
     PandocServer,
     pandoc_executable,
+    parallel_map,
     parallel_workers,
     read_markdown_parallel,
     write_html_parallel,
@@ -91,7 +92,6 @@ from .tex import macro_body, mark_definienda
 from .wiki import (
     BIBLIOGRAPHY_PAGE,
     SITE_PAGES,
-    WIKI_BATCH_SIZE,
     WikiPage,
     incoming_wiki_links,
     slug,
@@ -319,6 +319,33 @@ def _compile_tikzcd(
         return None
     svg_html = compile_tikzcd_block(text)
     return pf.RawBlock(svg_html, format="html")
+
+
+def _tikzcd_sources(value: object) -> Iterator[str]:
+    """The TeX of every raw tikzcd block in a pandoc JSON tree."""
+    match value:
+        case {"t": "RawBlock", "c": ["tex" | "latex", str(text)]}:
+            if _TIKZCD_START in text:
+                yield text
+        case dict():
+            for child in value.values():
+                yield from _tikzcd_sources(child)
+        case list():
+            for child in value:
+                yield from _tikzcd_sources(child)
+
+
+def _compile_figures(documents: list[str]) -> None:
+    """Compile every diagram of the documents, several at a time.
+
+    LaTeX takes seconds per diagram, and the diagrams sit close together in a
+    few documents. The filter caches each one, so `_compile_tikzcd` then reads
+    it back during the walk.
+    """
+    sources = dict.fromkeys(text for document in documents if "{tikzcd}" in document for text in _tikzcd_sources(json.loads(document)))
+    if sources:
+        with ThreadPoolExecutor(parallel_workers()) as executor:
+            list(executor.map(compile_tikzcd_block, sources))
 
 
 def _figure(
@@ -1212,6 +1239,60 @@ def _listing_sort(data: CardPageData, card: sqlite3.Row) -> str:
     return "\t".join(fields)
 
 
+@dataclass(frozen=True)
+class PageShell:
+    """What every page of the site is written with."""
+
+    site_root: Path
+    mathjax: str
+    link_targets: dict[str, Path]
+    assets: AssetCatalog
+    random_problem_subjects: dict[str, str]
+
+
+@dataclass(frozen=True)
+class TagPage:
+    path: Path
+    meta: dict
+    role: SearchDocument
+    body: str
+    html_body: str
+
+
+_page_shell: list[PageShell] = []
+
+
+def _set_page_shell(shell: PageShell) -> None:
+    """Hand one writing process the shell once, instead of with every page."""
+    _page_shell[:] = [shell]
+
+
+def _write_tag_page(page: TagPage) -> None:
+    [shell] = _page_shell
+    page.path.write_text(
+        "---\n"
+        + yaml.safe_dump(
+            page.meta,
+            sort_keys=False,
+            allow_unicode=True,
+        ).strip()
+        + "\n---\n\n"
+        + page.body.strip()
+        + "\n"
+    )
+    write_page(
+        shell.site_root,
+        page.path.relative_to(shell.site_root.parent).with_suffix(".html"),
+        page.meta,
+        page.html_body,
+        shell.mathjax,
+        shell.link_targets,
+        shell.assets,
+        StandardPage(page.role),
+        shell.random_problem_subjects,
+    )
+
+
 def write_json_pages(
     pandoc: PandocServer,
     items: list[tuple[Path, dict, list, SearchDocument]],
@@ -1243,34 +1324,15 @@ def write_json_pages(
         "tag-page HTML write",
     )
     _set_tab_titles(pandoc, [meta for _, meta, _, _ in items], preamble)
-    for (path, meta, _, role), body, html_body in zip(
-        items,
-        bodies,
-        html_bodies,
-        strict=True,
-    ):
-        path.write_text(
-            "---\n"
-            + yaml.safe_dump(
-                meta,
-                sort_keys=False,
-                allow_unicode=True,
-            ).strip()
-            + "\n---\n\n"
-            + body.strip()
-            + "\n"
-        )
-        write_page(
-            site_root,
-            path.relative_to(site_root.parent).with_suffix(".html"),
-            meta,
-            html_body,
-            mathjax,
-            link_targets,
-            assets,
-            StandardPage(role),
-            random_problem_subjects,
-        )
+    parallel_map(
+        _write_tag_page,
+        [
+            TagPage(path, meta, role, body, html_body)
+            for (path, meta, _, role), body, html_body in zip(items, bodies, html_bodies, strict=True)
+        ],
+        _set_page_shell,
+        (PageShell(site_root, mathjax, link_targets, assets, random_problem_subjects),),
+    )
 
 
 INLINE_SENTINEL = "QUALINLINEBOUNDARY"
@@ -1343,11 +1405,9 @@ def _html_ast(ast: str) -> str:
 
 
 def _html_asts(documents: list[str]) -> list[str]:
-    documents = _lamport_proofs(documents)
-    if len(documents) < 1_000:
-        return [_html_ast(document) for document in documents]
-    with ProcessPoolExecutor(max_workers=parallel_workers()) as executor:
-        return list(executor.map(_html_ast, documents, chunksize=64))
+    proofs = _lamport_proofs(documents)
+    _compile_figures(proofs)
+    return parallel_map(_html_ast, proofs)
 
 
 def _statement_ast(ast: str) -> str:
@@ -1372,11 +1432,11 @@ def write_pages(
     """
     documents = [_page_ast(page) for page, _, _ in items]
     bodies = _successful_outputs(
-        pandoc.write_markdown(documents, MARKDOWN),
+        write_markdown_parallel(documents, MARKDOWN),
         "page write",
     )
     html_bodies = _successful_html_outputs(
-        pandoc.write_html(_html_asts(documents)),
+        write_html_parallel(_html_asts(documents)),
         "page HTML write",
     )
     _set_tab_titles(pandoc, [meta for (meta, _), _, _ in items], preamble)
@@ -2531,11 +2591,7 @@ def project(
     plain_cards = _rows(con, "select * from cards where kind not in ('problem','collection')")
     body_jobs = [(True, jcache[card["id"]]) for card in problem_cards]
     body_jobs.extend((False, jcache[card["id"]]) for card in plain_cards)
-    if len(body_jobs) >= 1_000:
-        with ProcessPoolExecutor(max_workers=parallel_workers()) as executor:
-            prepared_bodies = list(executor.map(_prepare_json_body, body_jobs, chunksize=64))
-    else:
-        prepared_bodies = [_prepare_json_body(job) for job in body_jobs]
+    prepared_bodies = parallel_map(_prepare_json_body, body_jobs)
     problem_bodies = prepared_bodies[: len(problem_cards)]
     plain_bodies = prepared_bodies[len(problem_cards) :]
     for card, body in zip(problem_cards, problem_bodies, strict=True):
@@ -2754,15 +2810,14 @@ Random practice sets are drawn in the [problem browser](problems.html).
             )
             for page in wiki_pages
         ]
-        for offset in range(0, len(wiki_items), WIKI_BATCH_SIZE):
-            write_pages(
-                pandoc,
-                wiki_items[offset : offset + WIKI_BATCH_SIZE],
-                site_root,
-                mathjax,
-                link_targets,
-                assets,
-                area_names,
-                preamble,
-            )
+        write_pages(
+            pandoc,
+            wiki_items,
+            site_root,
+            mathjax,
+            link_targets,
+            assets,
+            area_names,
+            preamble,
+        )
     con.close()

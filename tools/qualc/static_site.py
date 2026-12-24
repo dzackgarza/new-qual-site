@@ -5,6 +5,7 @@ from __future__ import annotations
 import os
 import posixpath
 import re
+from contextlib import suppress
 from dataclasses import dataclass
 from html import escape, unescape
 from pathlib import Path
@@ -633,13 +634,18 @@ def _asset_source(raw_url: str, catalog: AssetCatalog) -> Path:
     raise ValueError(f"referenced asset is ambiguous: {raw_url} matches " + ", ".join(str(path) for path in matches))
 
 
+def _link_once(source: Path, destination: Path) -> None:
+    """Publish `source` unless a page, here or in another process, already has."""
+    with suppress(FileExistsError):
+        os.link(source, destination)
+
+
 def _publish_asset(site_root: Path, source: Path, catalog: AssetCatalog) -> Path:
     """Materialize one referenced asset under the built site's `assets/` tree."""
     target = Path("assets") / source.relative_to(catalog.root)
     destination = site_root / target
     destination.parent.mkdir(parents=True, exist_ok=True)
-    if not destination.exists():
-        os.link(source, destination)
+    _link_once(source, destination)
     return target
 
 
@@ -678,8 +684,7 @@ def _publish_metadata_assets(
                 raise ValueError(f"referenced certificate does not exist: {href}")
             destination = site_root / path
             destination.parent.mkdir(parents=True, exist_ok=True)
-            if not destination.exists():
-                os.link(source, destination)
+            _link_once(source, destination)
             continue
         _publish_asset(site_root, _asset_source(href, catalog), catalog)
 

@@ -3,10 +3,12 @@
 from __future__ import annotations
 
 import argparse
+import gc
 import json
 import subprocess
 import sys
 import time
+from functools import partial
 from pathlib import Path
 from typing import Any
 
@@ -17,11 +19,11 @@ from . import emit, index, runrecord
 from .diagnostics import Diagnostic, DiagnosticCode
 from .lamport import LamportError, apply_lamport
 from .model import ParsedCard, discover, load_citations, parse_cards_with, to_json, typeset_dashes
-from .pandoc_batch import PandocServer
+from .pandoc_batch import PandocServer, parallel_map
 from .publication import ReferenceItem, load_publications
 from .static_site import build_asset_catalog
 from .tex import unrenderable_tex
-from .wiki import WikiPage, link_card_citations, link_citations, parse_pages, resolve_links, title_card_links, validate_wiki_sources, validate_wiki_tree
+from .wiki import WikiPage, link_card_body, link_citations, parse_pages, resolve_links, validate_wiki_sources, validate_wiki_tree
 
 
 def load(
@@ -50,7 +52,8 @@ def load(
         for item in parsed:
             card_titles[item.card.id] = typeset_dashes(item.card.title)
             card_routes[item.card.id] = Path(index.card_route(item.card)) / f"{item.card.id}.html"
-        parsed = [item.model_copy(update={"ast": link_card_citations(title_card_links(item.ast, card_titles), card_routes)}) for item in parsed]
+        linked = parallel_map(partial(link_card_body, card_titles), [item.ast for item in parsed])
+        parsed = [item.model_copy(update={"ast": ast}) for item, ast in zip(parsed, linked, strict=True)]
     if wiki_pages:
         with runrecord.check(timed, "validate-wiki-tree", errors):
             assets = build_asset_catalog(root / "assets")
@@ -119,6 +122,15 @@ def build_catalog(root: Path, parsed: list[ParsedCard]) -> Path:
         certificate.load(root / "proofs"),
     )
     return db
+
+
+def command() -> int:
+    """The command line. A run keeps nearly everything it parses until it ends, so
+    Python's cyclic garbage collector would walk millions of live objects again and
+    again and free almost nothing: it took four fifths of the time of loading the cards.
+    """
+    gc.disable()
+    return main()
 
 
 def main(argv: list[str] | None = None) -> int:

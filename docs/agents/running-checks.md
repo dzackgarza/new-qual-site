@@ -123,5 +123,13 @@ cannot add a step to it. `.qc-triage/` is the one directory that workflow upload
 `always()`, so `test-ci` copies the records of the run that just happened there, the record of a
 failing run included.
 
-`_ci-setup` restores full TeX Live from the qc-ci setup cache, keyed on `ci/texlive.profile`,
-and installs it only when the cache did not supply `lualatex`.
+`_ci-setup` takes full TeX Live from the qc-ci setup cache, keyed on `ci/texlive-image`. When
+the cache did not supply `lualatex`, `ci/copy-texlive.sh` copies the tree out of the image that
+file names. The `build` job uses the same script and image. To move to a newer TeX Live, change
+the digest in `ci/texlive-image`.
+
+A push starts `build`, `qc-ci` and `reports` side by side, and `deploy` publishes only after
+`build` and `qc-ci` have both passed. Runs of different pushes overlap; `deploy` runs one at a
+time and leaves the site alone when a newer revision is already published. CI sets
+`QUALC_PARALLEL_WORKERS` to the runner's four cores, because the default subtracts the
+machine's load, which in CI is the build's own.
