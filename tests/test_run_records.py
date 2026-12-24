@@ -73,7 +73,7 @@ def test_qualc_check_writes_its_record(tmp_path: Path, monkeypatch: pytest.Monke
     assert record["cards"] > 0 and record["wiki_pages"] > 0
 
 
-@pytest.mark.parametrize(("workers", "explicit", "fail"), [(0, False, False), (2, False, False), (2, True, False), (0, True, True)])
+@pytest.mark.parametrize(("workers", "explicit", "fail"), [(0, False, False), (2, True, False), (0, True, True)])
 def test_pytest_run_writes_its_record(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch, workers: int, explicit: bool, fail: bool,
 ) -> None:

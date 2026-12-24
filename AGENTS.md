@@ -163,7 +163,7 @@ is clean.
 CI runs it with `--with-queues`, which also writes the generated queues `just
 unsolved` (`queues/C-unsolved-cards.md`) and `just prose-only`
 (`queues/D-prose-only-solutions.md`) write standalone, and publishes all three
-as the `corpus-reports` workflow artifact.
+once a day as the `corpus-reports` workflow artifact.
 
 ## This corpus is authored content
 

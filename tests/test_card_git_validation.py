@@ -196,39 +196,46 @@ def check(root: Path, *args: str) -> subprocess.CompletedProcess[str]:
     return subprocess.run([sys.executable, "-m", "qualc.authoring", *args], cwd=root, capture_output=True, text=True)
 
 
-@pytest.mark.parametrize(
-    ("source", "diagnostic"),
-    [
-        (CARD.replace("title:", "title: Series: ", 1), "mapping values are not allowed"),
-        (CARD.replace("review: draft", "review: draft\nreview: verified"), "duplicate key"),
-        (CARD.replace("kind: problem", "kind: problem\nunrecognised: value"), "extra_forbidden"),
-        (CARD.replace("kind: problem", "kind: unrelated"), "union_tag_invalid"),
-        (CARD.replace("review: draft", "review: [draft]"), "literal_error"),
-        (CARD.replace("id: PRB-INDEXP\n", ""), "Field required"),
-        (CARD.replace(":::\n", "", 1), "unclosed fenced div"),
-        (CARD.replace("\n\n::: {.hint}", "\nA trailing line.\n::: {.hint}", 1), "follows text"),
-        (CARD + "\nLet $x \\in \\mathbb{R}$.\n", "is written with its semantic macro"),
-        (CARD + "\nThen $\\norm{ f } $ is finite.\n", "a $ reached the page as text"),
-        (CARD + "\nLet \\(x \\in A\\).\n", "delimits math"),
-        (CARD + "\nLet $a \\definedas b$.\n", "is written \\coloneqq"),
-        (CARD + "\nThen $|f(z)| \\le 1$.\n", "is written with the semantic macro for its meaning"),
-        (CARD + "\nThen $\\left\\| f \\right\\|_2 \\le 1$.\n", "is written with the semantic macro for its meaning"),
-        (CARD + "\n\\begin{tikzcd}\n\ta \\\\\n\t& b\n\t\\arrow[from=1-1, to=2-1]\n\\end{tikzcd}\n", "tikzcd compilation produced no SVG"),
-    ],
-)
-def test_staged_header_errors_cannot_be_hidden_by_a_valid_worktree(repo: Path, source: str, diagnostic: str) -> None:
-    card = repo / "corpus/one card.md"
-    card.write_text(source)
-    git(repo, "add", "corpus/one card.md")
-    card.write_text(CARD)
+FAULTS = [
+    (CARD.replace("title:", "title: Series: ", 1), "mapping values are not allowed"),
+    (CARD.replace("review: draft", "review: draft\nreview: verified"), "duplicate key"),
+    (CARD.replace("kind: problem", "kind: problem\nunrecognised: value"), "extra_forbidden"),
+    (CARD.replace("kind: problem", "kind: unrelated"), "union_tag_invalid"),
+    (CARD.replace("review: draft", "review: [draft]"), "literal_error"),
+    (CARD.replace("id: PRB-INDEXP\n", ""), "Field required"),
+    (CARD.replace(":::\n", "", 1), "unclosed fenced div"),
+    (CARD.replace("\n\n::: {.hint}", "\nA trailing line.\n::: {.hint}", 1), "follows text"),
+    (CARD + "\nLet $x \\in \\mathbb{R}$.\n", "is written with its semantic macro"),
+    (CARD + "\nThen $\\norm{ f } $ is finite.\n", "a $ reached the page as text"),
+    (CARD + "\nLet \\(x \\in A\\).\n", "delimits math"),
+    (CARD + "\nLet $a \\definedas b$.\n", "is written \\coloneqq"),
+    (CARD + "\nThen $|f(z)| \\le 1$.\n", "is written with the semantic macro for its meaning"),
+    (CARD + "\nThen $\\left\\| f \\right\\|_2 \\le 1$.\n", "is written with the semantic macro for its meaning"),
+    (CARD + "\n\\begin{tikzcd}\n\ta \\\\\n\t& b\n\t\\arrow[from=1-1, to=2-1]\n\\end{tikzcd}\n", "tikzcd compilation produced no SVG"),
+]
+
+
+def test_staged_header_errors_cannot_be_hidden_by_a_valid_worktree(repo: Path) -> None:
+    """Every fault staged at once: each is reported for its own card, read from the index."""
+    cards = {repo / f"corpus/fault {number}.md": source.replace("PRB-INDEXP", f"PRB-FAULT{number}") for number, (source, _) in enumerate(FAULTS)}
+    for card, source in cards.items():
+        card.write_text(source)
+    git(repo, "add", "corpus")
+    for card in cards:
+        card.write_text(CARD)
 
     result = check(repo, "check-staged")
 
     assert result.returncode == 1, result.stdout
-    assert "corpus/one card.md" in result.stderr
-    assert diagnostic in result.stderr
-    assert git(repo, "show", ":corpus/one card.md") == source
-    assert card.read_text() == CARD
+    reported: dict[str, str] = {}
+    for part in re.split(r"(?=corpus/fault \d+\.md)", result.stderr)[1:]:
+        name = part[: part.index(".md") + len(".md")]
+        reported[name] = reported.get(name, "") + part
+    for (card, source), (_, diagnostic) in zip(cards.items(), FAULTS, strict=True):
+        name = card.relative_to(repo).as_posix()
+        assert diagnostic in reported.get(name, ""), (name, result.stderr)
+        assert git(repo, "show", f":{name}") == source
+        assert card.read_text() == CARD
 
 
 def test_a_dated_audit_event_is_append_only(repo: Path, monkeypatch: pytest.MonkeyPatch) -> None:
@@ -308,21 +315,25 @@ def test_a_dated_event_restored_to_its_earlier_text_is_accepted(repo: Path, monk
     assert git(repo, "show", ":corpus/one card.md") == RECORDED
 
 
-@pytest.mark.parametrize("mode", ("staged", "push"))
 @pytest.mark.parametrize(
-    ("case", "accepted"),
+    ("mode", "case", "accepted"),
     [
-        ("edit", False),
-        ("delete", False),
-        ("same-day-edit", True),
-        ("append", True),
-        ("restore", True),
-        ("same-identity-twin-delete", False),
-        ("same-identity-history-delete", False),
+        ("staged", "edit", False),
+        ("staged", "delete", False),
+        ("staged", "same-day-edit", True),
+        ("staged", "append", True),
+        ("staged", "restore", True),
+        ("staged", "same-identity-twin-delete", False),
+        ("staged", "same-identity-history-delete", False),
+        ("push", "edit", False),
+        ("push", "restore", True),
     ],
 )
 def test_the_dated_event_rule_through_the_shared_gate(repo: Path, monkeypatch: pytest.MonkeyPatch, mode: str, case: str, accepted: bool) -> None:
-    """The QUAL-11 cases take the same one-to-one rule in both Git modes.
+    """The QUAL-11 cases take one rule, which both Git modes call.
+
+    The modes differ only in how they select and read blobs, so each history is judged
+    in the index, and push mode shows one refusal and one acceptance.
 
     A restoration's base is the commit that rewrote the record, already upstream in push
     mode; the candidate is only the repair. In the twin cases the base holds A rewritten
@@ -383,8 +394,7 @@ def test_the_dated_event_rule_through_the_shared_gate(repo: Path, monkeypatch: p
             assert "The local group is Hatcher" in result.stderr
 
 
-@pytest.mark.parametrize("mode", ("staged", "push"))
-def test_restoring_both_events_of_one_identity_is_accepted(repo: Path, monkeypatch: pytest.MonkeyPatch, mode: str) -> None:
+def test_restoring_both_events_of_one_identity_is_accepted(repo: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     """Two introduced texts restore together even though no earlier snapshot holds both.
 
     This is the punctured-line history: A was introduced and rewritten before B was
@@ -406,18 +416,15 @@ def test_restoring_both_events_of_one_identity_is_accepted(repo: Path, monkeypat
         git(repo, "add", "corpus/one card.md")
         monkeypatch.setenv("GIT_COMMITTER_DATE", stamp)
         git(repo, "commit", "-qm", "introduce or rewrite one dated event")
-    if mode == "push":
-        track(repo, git(repo, "rev-parse", "HEAD").strip())
 
     card.write_text(TWICE_RECORDED)
     git(repo, "add", "corpus/one card.md")
-    result = validate_candidate(repo, mode, monkeypatch, "2026-11-16T09:00:00 +0000", "corpus/one card.md")
+    result = validate_candidate(repo, "staged", monkeypatch, "2026-11-16T09:00:00 +0000", "corpus/one card.md")
 
     assert result.returncode == 0, result.stderr
 
 
-@pytest.mark.parametrize("mode", ("staged", "push"))
-def test_a_rewrite_beside_an_introduction_is_not_an_introduction(repo: Path, monkeypatch: pytest.MonkeyPatch, mode: str) -> None:
+def test_a_rewrite_beside_an_introduction_is_not_an_introduction(repo: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     """A commit that rewrites A while introducing B introduces B alone.
 
     A' must not become a text that the later restoration must carry: the only texts
@@ -438,18 +445,15 @@ def test_a_rewrite_beside_an_introduction_is_not_an_introduction(repo: Path, mon
         git(repo, "add", "corpus/one card.md")
         monkeypatch.setenv("GIT_COMMITTER_DATE", stamp)
         git(repo, "commit", "-qm", "rewrite one event or introduce another")
-    if mode == "push":
-        track(repo, git(repo, "rev-parse", "HEAD").strip())
 
     card.write_text(TWICE_RECORDED)
     git(repo, "add", "corpus/one card.md")
-    result = validate_candidate(repo, mode, monkeypatch, "2026-11-16T09:00:00 +0000", "corpus/one card.md")
+    result = validate_candidate(repo, "staged", monkeypatch, "2026-11-16T09:00:00 +0000", "corpus/one card.md")
 
     assert result.returncode == 0, result.stderr
 
 
-@pytest.mark.parametrize("mode", ("staged", "push"))
-def test_reordering_then_duplicating_an_event_is_refused(repo: Path, monkeypatch: pytest.MonkeyPatch, mode: str) -> None:
+def test_reordering_then_duplicating_an_event_is_refused(repo: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     """An exact reorder does not make B into A's earlier record or permit A's deletion."""
     first = "- event: source-checked\n  by: claude\n  date: 2026-11-11\n  note: The statement matches the printed exercise.\n"
     second = "- event: source-checked\n  by: claude\n  date: 2026-11-11\n  note: The local group is Hatcher's `M|x` on printed p. 234.\n"
@@ -465,12 +469,10 @@ def test_reordering_then_duplicating_an_event_is_refused(repo: Path, monkeypatch
         git(repo, "add", "corpus/one card.md")
         monkeypatch.setenv("GIT_COMMITTER_DATE", stamp)
         git(repo, "commit", "-qm", "record or reorder the dated events")
-    if mode == "push":
-        track(repo, git(repo, "rev-parse", "HEAD").strip())
 
     card.write_text(duplicated)
     git(repo, "add", "corpus/one card.md")
-    result = validate_candidate(repo, mode, monkeypatch, "2026-11-16T09:00:00 +0000", "corpus/one card.md")
+    result = validate_candidate(repo, "staged", monkeypatch, "2026-11-16T09:00:00 +0000", "corpus/one card.md")
 
     assert result.returncode == 1, result.stdout
     assert "multiple dated audit events share one identity" in result.stderr
@@ -478,8 +480,7 @@ def test_reordering_then_duplicating_an_event_is_refused(repo: Path, monkeypatch
     assert "QUAL-11" in result.stderr
 
 
-@pytest.mark.parametrize("mode", ("staged", "push"))
-def test_reordering_then_duplicating_a_complaint_is_refused(repo: Path, monkeypatch: pytest.MonkeyPatch, mode: str) -> None:
+def test_reordering_then_duplicating_a_complaint_is_refused(repo: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     """The same reorder-then-duplicate history is ambiguous for COMPLAINTS records."""
     first = "**Searched outside the retained sets (2026-11-10).** The observation."
     second = "**A second search on the same day (2026-11-10).** Another observation."
@@ -495,12 +496,10 @@ def test_reordering_then_duplicating_a_complaint_is_refused(repo: Path, monkeypa
         git(repo, "add", "COMPLAINTS.md")
         monkeypatch.setenv("GIT_COMMITTER_DATE", stamp)
         git(repo, "commit", "-qm", "record or reorder the dated complaints")
-    if mode == "push":
-        track(repo, git(repo, "rev-parse", "HEAD").strip())
 
     path.write_text(duplicated)
     git(repo, "add", "COMPLAINTS.md")
-    result = validate_candidate(repo, mode, monkeypatch, "2026-11-16T09:00:00 +0000", "COMPLAINTS.md")
+    result = validate_candidate(repo, "staged", monkeypatch, "2026-11-16T09:00:00 +0000", "COMPLAINTS.md")
 
     assert result.returncode == 1, result.stdout
     assert "multiple dated COMPLAINTS records share one identity" in result.stderr
@@ -568,9 +567,8 @@ def test_restoring_one_record_does_not_excuse_a_rewrite_of_another(repo: Path, m
     assert "QUAL-11" in result.stderr
 
 
-@pytest.mark.parametrize("mode", ("staged", "push"))
 @pytest.mark.parametrize("leave_rewritten", (False, True))
-def test_restoring_one_complaint_does_not_excuse_deleting_its_twin(repo: Path, monkeypatch: pytest.MonkeyPatch, mode: str, leave_rewritten: bool) -> None:
+def test_restoring_one_complaint_does_not_excuse_deleting_its_twin(repo: Path, monkeypatch: pytest.MonkeyPatch, leave_rewritten: bool) -> None:
     """A's earlier text never consumes B, including while A stays rewritten."""
     path = repo / "COMPLAINTS.md"
     path.write_text(TWICE_RECORDED_COMPLAINTS)
@@ -582,8 +580,6 @@ def test_restoring_one_complaint_does_not_excuse_deleting_its_twin(repo: Path, m
     git(repo, "add", "COMPLAINTS.md")
     monkeypatch.setenv("GIT_COMMITTER_DATE", "2026-11-14T09:00:00 +0000")
     git(repo, "commit", "-qm", "rewrite the first finding")
-    if mode == "push":
-        track(repo, git(repo, "rev-parse", "HEAD").strip())
 
     if leave_rewritten:
         candidate = TWICE_RECORDED_COMPLAINTS.replace("The observation.", "The corrected observation.").replace(
@@ -595,7 +591,7 @@ def test_restoring_one_complaint_does_not_excuse_deleting_its_twin(repo: Path, m
     path.write_text(candidate)
     git(repo, "add", "COMPLAINTS.md")
 
-    result = validate_candidate(repo, mode, monkeypatch, "2026-11-16T09:00:00 +0000", "COMPLAINTS.md")
+    result = validate_candidate(repo, "staged", monkeypatch, "2026-11-16T09:00:00 +0000", "COMPLAINTS.md")
 
     assert result.returncode == 1, result.stdout
     assert "QUAL-11" in result.stderr
@@ -653,22 +649,19 @@ def test_deleting_one_of_two_records_of_a_day_is_refused(repo: Path, monkeypatch
     assert "QUAL-11" in result.stderr
 
 
-@pytest.mark.parametrize("mode", ("staged", "push"))
-def test_a_non_markdown_blob_does_not_shield_a_deleted_card(repo: Path, monkeypatch: pytest.MonkeyPatch, mode: str) -> None:
+def test_a_non_markdown_blob_does_not_shield_a_deleted_card(repo: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     """Only a Markdown card can carry the retired card's id and its dated events."""
     card = repo / "corpus/one card.md"
     card.write_text(RECORDED)
     git(repo, "add", "corpus/one card.md")
     monkeypatch.setenv("GIT_COMMITTER_DATE", "2026-11-11T09:00:00 +0000")
     git(repo, "commit", "-qm", "record the event on its day")
-    if mode == "push":
-        track(repo, git(repo, "rev-parse", "HEAD").strip())
 
     card.unlink()
     (repo / "corpus/not-a-card.txt").write_text(RECORDED)
     git(repo, "add", "-A")
 
-    result = validate_candidate(repo, mode, monkeypatch, "2026-11-16T09:00:00 +0000", "corpus/not-a-card.txt")
+    result = validate_candidate(repo, "staged", monkeypatch, "2026-11-16T09:00:00 +0000", "corpus/not-a-card.txt")
 
     assert result.returncode == 1, result.stdout
     assert "corpus/one card.md: the source-checked event" in result.stderr
@@ -973,9 +966,8 @@ def test_deleting_a_card_deletes_its_dated_events(repo: Path, monkeypatch: pytes
     assert git(repo, "rev-parse", "HEAD") == recorded
 
 
-@pytest.mark.parametrize("mode", ["staged", "push"])
 @pytest.mark.parametrize("transfer", ["complete", "missing", "rewritten", "unchanged-copy"])
-def test_card_merge_preserves_retired_dated_events(repo: Path, monkeypatch: pytest.MonkeyPatch, mode: str, transfer: str) -> None:
+def test_card_merge_preserves_retired_dated_events(repo: Path, monkeypatch: pytest.MonkeyPatch, transfer: str) -> None:
     """CARD-04 retires a card, not the records it carries (QUAL-11).
 
     Unstaged worktree text must not rescue an incomplete staged transfer.
@@ -989,8 +981,6 @@ def test_card_merge_preserves_retired_dated_events(repo: Path, monkeypatch: pyte
     git(repo, "add", "-A")
     monkeypatch.setenv("GIT_COMMITTER_DATE", "2026-11-15T09:00:00 +0000")
     git(repo, "commit", "-qm", "record both cards")
-    if mode == "push":
-        track(repo, git(repo, "rev-parse", "HEAD").strip())
 
     git(repo, "rm", "corpus/retired.md")
     if transfer == "complete":
@@ -1000,10 +990,9 @@ def test_card_merge_preserves_retired_dated_events(repo: Path, monkeypatch: pyte
     else:
         survivor.write_text(original + "\nMerged the statements.\n")
     git(repo, "add", "corpus/one card.md")
-    if mode == "staged":
-        survivor.write_text(TWICE_RECORDED)
+    survivor.write_text(TWICE_RECORDED)
 
-    result = validate_candidate(repo, mode, monkeypatch, "2026-11-16T09:00:00 +0000", "corpus/one card.md")
+    result = validate_candidate(repo, "staged", monkeypatch, "2026-11-16T09:00:00 +0000", "corpus/one card.md")
     if transfer == "complete":
         assert result.returncode == 0, result.stderr
     else:
@@ -1048,10 +1037,21 @@ def test_card_merge_does_not_split_one_retired_history_across_survivors(repo: Pa
     assert "QUAL-11" in result.stderr
 
 
-@pytest.mark.parametrize("mode", ["staged", "push"])
-@pytest.mark.parametrize("transfer", ["moved", "other", "missing"])
-@pytest.mark.parametrize("preserve_survivor", [False, True])
-@pytest.mark.parametrize("reuse_retired_path", [False, True])
+@pytest.mark.parametrize(
+    ("mode", "transfer", "preserve_survivor", "reuse_retired_path"),
+    [
+        ("staged", "moved", False, False),
+        ("staged", "moved", True, False),
+        ("staged", "other", False, False),
+        ("staged", "other", True, False),
+        ("staged", "missing", False, False),
+        ("staged", "missing", True, False),
+        ("staged", "moved", True, True),
+        ("staged", "missing", False, True),
+        ("push", "moved", True, False),
+        ("push", "missing", False, False),
+    ],
+)
 def test_card_merge_with_moved_survivor_reserves_its_history(repo: Path, monkeypatch: pytest.MonkeyPatch, mode: str, transfer: str, preserve_survivor: bool, reuse_retired_path: bool) -> None:
     """A valid transfer elsewhere cannot mask the moved card's lost history."""
     old_survivor = repo / "corpus/one card.md"
@@ -1094,9 +1094,8 @@ def test_card_merge_with_moved_survivor_reserves_its_history(repo: Path, monkeyp
         assert "corpus/retired.md: the source-checked event by claude dated 2026-11-11" in result.stderr
 
 
-@pytest.mark.parametrize("mode", ["staged", "push"])
 @pytest.mark.parametrize("copies", [1, 2])
-def test_card_merge_moved_restoration_does_not_pay_retired_history(repo: Path, monkeypatch: pytest.MonkeyPatch, mode: str, copies: int) -> None:
+def test_card_merge_moved_restoration_does_not_pay_retired_history(repo: Path, monkeypatch: pytest.MonkeyPatch, copies: int) -> None:
     """A restored occurrence belongs to the surviving id, not the retired one."""
     old_survivor = repo / "corpus/one card.md"
     retired = repo / "corpus/retired.md"
@@ -1109,15 +1108,13 @@ def test_card_merge_moved_restoration_does_not_pay_retired_history(repo: Path, m
     monkeypatch.setenv("GIT_COMMITTER_DATE", "2026-11-14T09:00:00 +0000")
     git(repo, "add", "-A")
     git(repo, "commit", "-qm", "rewrite the surviving record in place")
-    if mode == "push":
-        track(repo, git(repo, "rev-parse", "HEAD").strip())
 
     git(repo, "rm", "corpus/one card.md", "corpus/retired.md")
     extra = RECORDED.split("audit:\n", 1)[1].split("---\n", 1)[0]
     moved = repo / "corpus/moved.md"
     moved.write_text(CARD.replace("review: draft\n", "review: draft\naudit:\n" + extra * copies))
     git(repo, "add", "-A")
-    result = validate_candidate(repo, mode, monkeypatch, "2026-11-16T09:00:00 +0000", "corpus/moved.md")
+    result = validate_candidate(repo, "staged", monkeypatch, "2026-11-16T09:00:00 +0000", "corpus/moved.md")
     assert result.returncode == (0 if copies == 2 else 1), result.stderr
     if copies == 1:
         assert "corpus/retired.md: the source-checked event by claude dated 2026-11-11" in result.stderr

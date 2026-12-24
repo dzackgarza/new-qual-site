@@ -13,7 +13,7 @@ requirements below without adding a test or corpus-build loop.
 
 The push path compiles nothing and writes no queue. `build`, `site`, `crawl` and `preview` all reach the
 whole-corpus compile, so none of them is on the push path: `.github/workflows/development.yml` builds,
-crawls and deploys on a push to `main`, and its `corpus-reports` job runs `just _reports-ci` for
+crawls and deploys on a push to `main`, and `.github/workflows/corpus-reports.yml` runs `just _reports-ci` once a day for
 `BACKLOG.md`, `queues/C-unsolved-cards.md` and `queues/D-prose-only-solutions.md`. `tests/test_push_gate_dependencies.py` holds that shape —
 it reads the `justfile` and fails if a recipe a commit or push reaches compiles the corpus, renders the
 site, or writes the queue, which is the defect issue #100 recorded when a push ran a full build with
@@ -36,9 +36,10 @@ Install the shared checker once from an approved ai-review-ci clone with
 `uv tool install --editable /path/to/ai-review-ci`; local checkpoint recipes use that installation.
 `test-push` is the explicit project diagnostic command;
 the shared Git hooks own the automatic syntax and card-data checks.
-The full test suite and report generation run in CI. Download the
+The full test suite runs in CI on each push to `main`, and the reports once a day. Download the
 `corpus-reports` workflow artifact for current `BACKLOG.md`,
-`queues/C-unsolved-cards.md` and `queues/D-prose-only-solutions.md` measurements. Select the run for the revision under review:
+`queues/C-unsolved-cards.md` and `queues/D-prose-only-solutions.md` measurements. For the revision under review, start the workflow by hand
+(`gh workflow run corpus-reports.yml`) and select its run:
 `gh run view <run-id> --json headSha,status,conclusion`, then download its reports with
 `gh run download <run-id> -n corpus-reports -D /tmp/qual-reports-<run-id>`.
 Check `corpus-reports-revision.txt` against that run's `headSha` before reading the reports.

@@ -1,0 +1,45 @@
+name: Corpus reports
+# Measurements of the whole corpus. Nothing passes or fails on them, so a push
+# does not wait for them or pay for them: this runs once a day, and by hand for
+# the revision under review.
+on:
+  schedule:
+    - cron: '43 20 * * *'
+  workflow_dispatch: {}
+permissions:
+  contents: read
+jobs:
+  reports:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          # Full history: the certificate links name files at a commit of this
+          # repository, and the checks that follow them read it.
+          fetch-depth: 0
+      - uses: astral-sh/setup-uv@ae62891fec2bb8e7d6c99fc78c9fec3a63790f8d
+        with:
+          enable-cache: true
+      - name: Install just
+        uses: extractions/setup-just@53165ef7e734c5c07cb06b3c8e7b647c5aa16db3
+      - name: Checkout pandoc-config (tikzcd filter, templates, styles)
+        run: git clone https://github.com/dzackgarza/pandoc-config.git ~/.pandoc
+      - name: Install Python and project deps
+        run: uv sync --frozen
+      - name: Record report revision
+        run: git rev-parse HEAD > corpus-reports-revision.txt
+      # Reading the corpus compiles no figure, so this job installs no TeX.
+      - name: Generate corpus reports
+        env:
+          QUALC_PARALLEL_WORKERS: 4
+        run: just _reports-ci
+      - name: Upload corpus reports
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: corpus-reports
+          path: |
+            BACKLOG.md
+            queues/C-unsolved-cards.md
+            queues/D-prose-only-solutions.md
+            corpus-reports-revision.txt
+          if-no-files-found: error
