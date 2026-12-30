@@ -1318,6 +1318,24 @@ def test_push_rejects_a_deleted_card_that_is_still_referenced(repo: Path) -> Non
     assert result.stderr.count("'P-GONE'") == 3
 
 
+@pytest.mark.parametrize("kind", ['kind: collection', 'kind: "collection"', '"kind": collection', 'kind: collection # homework', "kind: 'collection'", 'kind: >-\n  collection'])
+def test_push_detects_collection_members_using_yaml_kind(repo: Path, kind: str) -> None:
+    """A newer working-tree restoration cannot repair the outgoing commit."""
+    collection = (ROOT / "tests/fixtures/kinds/SRC-HW.md").read_text().replace("kind: collection", kind).replace("    term: spring\n", "    term: spring\n  problems:\n  - P-GONE\n")
+    problem = repo / "corpus/P-GONE.md"
+    problem.write_text(CARD.replace("PRB-INDEXP", "P-GONE"))
+    (repo / "corpus/SRC-HW.md").write_text(collection)
+    git(repo, "add", "-A")
+    git(repo, "commit", "-qm", "reference the card")
+    track(repo, git(repo, "rev-parse", "HEAD").strip())
+    git(repo, "rm", "-q", "corpus/P-GONE.md")
+    git(repo, "commit", "-qm", "delete referenced card")
+    problem.write_text(CARD.replace("PRB-INDEXP", "P-GONE"))
+    result = subprocess.run([sys.executable, "-m", "qualc.authoring", "check-changes", "--mode", "push"], cwd=repo, input="", capture_output=True, text=True)
+    assert result.returncode == 1
+    assert "corpus/SRC-HW.md: lists 'P-GONE', which has no card" in result.stderr
+
+
 def test_the_push_gate_judges_each_commit_by_its_own_day(repo: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     """An event edited on its own day stays edited when a later day's commit is pushed."""
     card = repo / "corpus/one card.md"

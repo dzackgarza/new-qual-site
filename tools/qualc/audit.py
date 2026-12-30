@@ -8,6 +8,23 @@ one exam. Those are the invariants this measures.
     uv run python -m qualc.audit            # human report, exit 1 on any violation
     uv run python -m qualc.audit --json     # machine report
     uv run python -m qualc.audit --only orphans
+
+Audit invariants:
+
+A collection card has no mathematics of its own -- its body is a
+provenance remark, and the same remark on two different exams is correct,
+not a duplicate. Duplicate *exams* are `duplicate-exams`.
+
+One branch per date variant, matching the union: a case without a year
+genuinely has none, and `None` here says which case, never "missing".
+
+Every collection renders its own page; its problems are reachable
+through it. No manifest or wiki link is needed to reach a collection.
+
+Leaf inlines carry no `content`; everything with children exposes it.
+
+Close under attachment for card-level variants. Hints and solutions are
+sections inside problem bodies and therefore need no edge.
 """
 
 from __future__ import annotations
@@ -24,13 +41,11 @@ from qualc.model import (
     COLLECTION_ID_RE,
     PROBLEM_ID_RE,
     AcademicTerm,
-    CompilationSource,
     ExamSource,
-    HomeworkSource,
     ParsedCard,
     TermOnly,
-    TextbookSource,
     YearOnly,
+    collection_groups,
     split_front_matter,
 )
 from qualc.pandoc_batch import PandocServer
@@ -58,9 +73,6 @@ def _body_digest(path: Path) -> str:
     return hashlib.sha1(body.strip().encode()).hexdigest()
 
 
-# A collection card has no mathematics of its own -- its body is a
-# provenance remark, and the same remark on two different exams is correct,
-# not a duplicate. Duplicate *exams* are `duplicate-exams`.
 BODYLESS_KINDS = {"collection"}
 
 
@@ -93,8 +105,6 @@ def check_one_exam_one_source(parsed: list[ParsedCard]) -> Check:
         if card.kind != "collection" or card.source.source_kind != "university-exam":
             continue
         date = card.source.date
-        # One branch per date variant, matching the union: a case without a year
-        # genuinely has none, and `None` here says which case, never "missing".
         year = date.year if isinstance(date, AcademicTerm | YearOnly) else None
         term = date.term if isinstance(date, AcademicTerm | TermOnly) else None
         key = (card.source.institution, card.source.area, date.kind, year, term)
@@ -123,8 +133,6 @@ def orphan_ids(parsed: list[ParsedCard], wiki_pages: list[WikiPage], root: Path 
     nothing, and that is the unfilled collection, not a missing fallback."""
     import panflute as pf
 
-    # Every collection renders its own page; its problems are reachable
-    # through it. No manifest or wiki link is needed to reach a collection.
     referenced: set[str] = {item.card.id for item in parsed if item.card.kind == "collection"} | set(_manifest_ids(root))
 
     def visit(element: pf.Element) -> None:
@@ -132,7 +140,6 @@ def orphan_ids(parsed: list[ParsedCard], wiki_pages: list[WikiPage], root: Path 
             head, _, tail = cast(pf.Link, element).url.partition("/")
             if head in {"tag", "exam"}:
                 referenced.add(Path(tail).stem)
-        # Leaf inlines carry no `content`; everything with children exposes it.
         if hasattr(element, "content"):
             for child in element.content:
                 if isinstance(child, pf.Element):
@@ -142,8 +149,6 @@ def orphan_ids(parsed: list[ParsedCard], wiki_pages: list[WikiPage], root: Path 
         for block in page.blocks:
             visit(block)
 
-    # Close under attachment for card-level variants. Hints and solutions are
-    # sections inside problem bodies and therefore need no edge.
     attaches = {"variant-of"}
     edges: dict[str, set[str]] = {}
     for item in parsed:
@@ -153,17 +158,7 @@ def orphan_ids(parsed: list[ParsedCard], wiki_pages: list[WikiPage], root: Path 
                     edges[relation.target] = set()
                 edges[relation.target].add(item.card.id)
         if item.card.kind == "collection":
-            listed: list[str]
-            match item.card.source:
-                case ExamSource() | HomeworkSource():
-                    listed = [e.id for e in item.card.source.problems]
-                case CompilationSource():
-                    if item.card.source.sections:
-                        listed = [e.id for section in item.card.source.sections for e in section.problems]
-                    else:
-                        listed = [e.id for e in item.card.source.problems]
-                case TextbookSource():
-                    listed = [e.id for section in item.card.source.sections for e in section.problems]
+            listed = [entry.id for _, _, entries in collection_groups(item.card.source) for entry in entries]
             if listed:
                 edges.setdefault(item.card.id, set()).update(listed)
 
@@ -202,18 +197,12 @@ def check_collection_lists_problems(parsed: list[ParsedCard]) -> Check:
         card = pc.card
         if card.kind != "collection":
             continue
-        if isinstance(card.source, ExamSource):
-            if not card.source.problems:
-                check.violations.append(f"{card.id}: exam collection lists no problems")
-        elif isinstance(card.source, TextbookSource):
-            if not card.source.sections:
-                check.violations.append(f"{card.id}: textbook collection has no sections")
-        elif isinstance(card.source, HomeworkSource):
-            if not card.source.problems:
-                check.violations.append(f"{card.id}: homework collection lists no problems")
-        elif isinstance(card.source, CompilationSource):
-            if not card.source.problems and not card.source.sections:
-                check.violations.append(f"{card.id}: compilation collection lists no problems")
+        groups = list(collection_groups(card.source))
+        if not groups:
+            check.violations.append(f"{card.id}: textbook collection has no sections")
+        elif groups[0][0] is None and not groups[0][2]:
+            kind = "exam" if isinstance(card.source, ExamSource) else card.source.source_kind
+            check.violations.append(f"{card.id}: {kind} collection lists no problems")
     return check
 
 
@@ -232,21 +221,7 @@ def check_collection_problem_references(parsed: list[ParsedCard]) -> Check:
         card = pc.card
         if card.kind != "collection":
             continue
-        entries: list[str] = []
-        if isinstance(card.source, ExamSource):
-            entries = [e.id for e in card.source.problems]
-        elif isinstance(card.source, TextbookSource):
-            for section in card.source.sections:
-                entries.extend(e.id for e in section.problems)
-        elif isinstance(card.source, HomeworkSource):
-            entries = [e.id for e in card.source.problems]
-        elif isinstance(card.source, CompilationSource):
-            if card.source.sections:
-                for section in card.source.sections:
-                    entries.extend(e.id for e in section.problems)
-            else:
-                entries = [e.id for e in card.source.problems]
-        for entry in entries:
+        for entry in (member.id for _, _, entries in collection_groups(card.source) for member in entries):
             if entry not in ids:
                 check.violations.append(f"{card.id}: lists unknown id {entry}")
             elif PROBLEM_ID_RE.match(entry):
