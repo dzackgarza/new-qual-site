@@ -23,20 +23,25 @@ prompts:
 ---
 
 ::: {.definition title="Hilbert functor"}
-Let $S$ be a Noetherian scheme, $X \to S$ a projective morphism with a relatively very ample invertible sheaf $\OO_X(1)$, and $P \in \QQ[m]$.
+Let $S$ be a Noetherian scheme, $X \to S$ a projective morphism with a relatively very ample invertible sheaf $\OO_X(1)$, and $P \in \QQ[m]$. For a locally Noetherian $S$-scheme $T$, write $X_T=X\times_ST$.
 The \dfn{Hilbert functor} $\operatorname{Hilb}^P_{X/S}$ sends a locally Noetherian $S$-scheme $T$ to the set of closed subschemes $Z \subseteq X \times_S T$ that are flat over $T$ and whose fibres $Z_t \subseteq X_t$, for $t \in T$, have Hilbert polynomial $m \mapsto \chi(Z_t, \OO_{Z_t}(m)) = P(m)$; it acts on morphisms $T' \to T$ by pullback of subschemes.
-The Hilbert functor $\operatorname{Hilb}_{X/S}$ is the disjoint union of the $\operatorname{Hilb}^P_{X/S}$ over all $P$.
+The total Hilbert functor $\operatorname{Hilb}_{X/S}$ sends $T$ to all closed subschemes of $X\times_ST$ flat over $T$, with no fixed Hilbert polynomial condition; pullback again defines its action on morphisms.
 :::
 
 ::: {.theorem title="Grothendieck: representability in the projective case"}
 Let $S$ be a Noetherian scheme, $\pi\colon X\to S$ a projective morphism, $L$ a relatively very ample invertible sheaf on $X$, $E$ a coherent $\OO_X$-module, and $\Phi\in\QQ[\lambda]$.
-Then the functor $\operatorname{Quot}^{\Phi,L}_{E/X/S}$ is represented by a projective $S$-scheme $\operatorname{Quot}^{\Phi,L}_{E/X/S}$ (Nitsure, *Construction of Hilbert and Quot Schemes*, Theorem 5.1, which is Grothendieck's theorem; the functors and their families are defined in §1 of the same notes).
-Setting $E=\OO_X$ identifies $\operatorname{Hilb}_{X/S}$ with $\operatorname{Quot}_{\OO_X/X/S}$: a closed subscheme $Z\subseteq X_T$ that is flat and proper over $T$ corresponds to the surjection $\OO_{X_T}\to\OO_Z$ of coherent sheaves on $X_T$, whose kernel is the ideal sheaf of $Z$ in $X_T$ and so recovers $Z$ (Nitsure, §1).
-So for $L=\OO_X(1)$ and $\Phi=P$ the functor $\operatorname{Hilb}^P_{X/S}$ of the definition is represented by a projective $S$-scheme, the \dfn{Hilbert scheme} $\operatorname{Hilb}^P(X/S)$, and $\operatorname{Hilb}_{X/S}$ by the disjoint union over $P$; the universal family is a closed subscheme $\mathcal{Z}\subseteq X\times_S\operatorname{Hilb}^P(X/S)$, flat over $\operatorname{Hilb}^P(X/S)$, pulling back to $Z$ along the unique morphism $T\to\operatorname{Hilb}^P(X/S)$ classifying $Z$.
-The hypotheses are those printed at Theorem 5.1, and the same notes record that the Hilbert and Quot functors are indeed represented by schemes for $X$ (quasi-)projective over $S$ with $L$ relatively very ample, but not in general.
-The general Hilbert functor is defined by Stacks Project, Situation 99.9.1 (tag 0CZY), and Proposition 99.9.4 (tag 0D01) gives its algebraic-space representability when the morphism is separated and of finite presentation; these statements do not assert the projective-scheme conclusion of Grothendieck's theorem for the polynomial-graded subfunctor.
-The functor represented is the functor of the definition, closed subschemes $Z\subseteq X\times_ST$ flat over $T$ whose fibres have Hilbert polynomial $P$, and $P$ is meaningful only because $\OO_X(1)$ is part of the data.
-The Hilbert scheme represents the polynomial-graded projective Hilbert functor by a projective scheme, while the Stacks statement represents the general Hilbert functor by an algebraic space.
+Then the functor $\operatorname{Quot}^{\Phi,L}_{E/X/S}$ is represented by a projective $S$-scheme $\operatorname{Quot}^{\Phi,L}_{E/X/S}$ [@Nit05, Theorem 5.1].
+Setting $E=\OO_X$ identifies $\operatorname{Hilb}_{X/S}$ with $\operatorname{Quot}_{\OO_X/X/S}$: a closed subscheme $Z\subseteq X_T$ that is flat and proper over $T$ corresponds to the surjection $\OO_{X_T}\to\OO_Z$ of coherent sheaves on $X_T$, whose kernel is the ideal sheaf of $Z$ in $X_T$ and so recovers $Z$ [@Nit05, §1, The Functors Hilb and Quot].
+So for $L=\OO_X(1)$ and $\Phi=P$ the functor $\operatorname{Hilb}^P_{X/S}$ of the definition is represented by a projective $S$-scheme, the \dfn{Hilbert scheme} $\operatorname{Hilb}^P(X/S)$; the universal family is a closed subscheme $\mathcal{Z}\subseteq X\times_S\operatorname{Hilb}^P(X/S)$, flat over $\operatorname{Hilb}^P(X/S)$, pulling back to $Z$ along the unique morphism $T\to\operatorname{Hilb}^P(X/S)$ classifying $Z$.
+For a flat family $Z\subseteq X_T$, its fibre Hilbert polynomial is locally constant on $T$ [@Nit05, §1, Stratification by Hilbert Polynomials].
+For each polynomial $P$, let $T_P\subseteq T$ be the open-and-closed subscheme on which the fibre polynomial is $P$.
+The restrictions $Z\times_TT_P$ are classified by unique maps $T_P\to\operatorname{Hilb}^P(X/S)$; since $T=\coprod_PT_P$, these maps combine into a unique morphism $T\to\coprod_P\operatorname{Hilb}^P(X/S)$.
+Conversely, pullback of the universal families along the restrictions of such a morphism recovers $Z$.
+Thus the total functor is the coproduct of the fixed-polynomial functors as Zariski sheaves, not their pointwise coproduct as presheaves.
+:::
+
+::: {.theorem title="Quasi-projective representability"}
+Let $S$ be Noetherian, $X\to S$ quasi-projective, and $L$ a relatively very ample line bundle. For a coherent $\OO_X$-module $E$ and $P\in\QQ[m]$, the Quot functor of coherent quotients of $E_T$ that are flat over $T$, have support proper over $T$, and have fibre Hilbert polynomial $P$ with respect to $L$ is represented by a quasi-projective $S$-scheme [@Nit05, Theorem 6.3 and §1]. In particular, taking $E=\OO_X$ represents the fixed-polynomial Hilbert functor of flat closed subschemes $Z\subseteq X_T$ that are proper over $T$. By local constancy of the fibre polynomial, the disjoint union of these schemes represents the total Hilbert functor with that properness condition. Unlike in the projective case, properness of the family cannot be omitted.
 :::
 
 ::: {.theorem title="The Stacks Project's Hilbert functor"}
@@ -45,6 +50,13 @@ The functor $\operatorname{Hilb}_{X/B}$ of Stacks Project Situation 99.9.1 (tag 
 If $f$ is separated as well as of finite presentation, then this functor is an algebraic space locally of finite presentation over $B$ (Stacks Project, Proposition 99.9.4, tag 0D01).
 A representing object carries a universal family: the identity morphism corresponds under Yoneda to a closed subspace $\mathcal{Z}\subseteq X\times_B\operatorname{Hilb}_{X/B}$, flat over the base, whose pullback along $T\to\operatorname{Hilb}_{X/B}$ is the family classified by that morphism.
 For $X\to S$ projective with $\OO_X(1)$ fixed and $P\in\QQ[m]$, $\operatorname{Hilb}^P_{X/S}$ is the subfunctor of this one on which the fibres have polynomial $P$, and Grothendieck's theorem represents that subfunctor by a projective scheme; Proposition 99.9.4 does not supply projectivity and is not a substitute for it.
+:::
+
+::: {.example title="Different Hilbert polynomials on different components"}
+Let $k$ be a field, $S=\Spec k$, $X=\PP^1_k$, and $T=\Spec k\sqcup\Spec k$. Take a $k$-rational point of $X$ over the first component and the whole $\PP^1_k$ over the second.
+Their disjoint union in $X_T$ is a flat closed family with fibre polynomials $1$ and $m+1$.
+It belongs to $\operatorname{Hilb}_{X/S}(T)$, but not to $\operatorname{Hilb}^P_{X/S}(T)$ for any single $P$.
+Its classifying map sends the two components of $T$ to the respective fixed-polynomial schemes.
 :::
 
 ::: {.example}

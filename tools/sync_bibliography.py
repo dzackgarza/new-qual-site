@@ -33,12 +33,8 @@ from qualc.pandoc_batch import PandocBatchError, PandocFailure, read_markdown_pa
 
 ROOT = Path(__file__).resolve().parent.parent
 EXPORT = "http://127.0.0.1:23119/better-bibtex/export/item"
-# Fields that describe the library's copy rather than the work itself.
 DROPPED = ("abstract", "keyword")
-HEADER = """\
-# The works the authored text cites, exported from the Zotero library by
-# tools/sync_bibliography.py. Do not edit: add the work to Zotero instead.
-"""
+
 
 
 def cited_keys() -> list[str]:
@@ -102,7 +98,7 @@ def main() -> int:
     body = yaml.safe_dump(
         {"references": references}, allow_unicode=True, sort_keys=False
     )
-    (ROOT / "vocabularies" / "references.yaml").write_text(HEADER + body)
+    (ROOT / "vocabularies" / "references.yaml").write_text(body)
     print(f"{len(keys)} works cited: {' '.join(keys)}")
     return 0
 

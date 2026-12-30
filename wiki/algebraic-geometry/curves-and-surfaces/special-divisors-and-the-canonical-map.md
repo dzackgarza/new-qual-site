@@ -62,12 +62,15 @@ The upshot for classification is that for $g\ge3$ a curve is determined by its c
 
 [[D-CRVGON]]
 
-The gonality of $C$ is the least $d$ for which $C$ carries a $g^1_d$, equivalently the least degree of a nonconstant morphism $C\to\PP^1$ ([[D-CRVGON]]).
-Gonality $1$ forces $C\cong\PP^1$; gonality $2$ is hyperellipticity for $g\ge2$, and a genus-one curve also has gonality $2$.
-A divisor with $\ell(D)=2$ produces a pencil: subtracting the base divisor from $\linearsystem{D}$ gives a base-point-free $g^1_{d'}$ with $d'\le\deg D$, so a special divisor of dimension one of degree $d$ forces gonality at most $d$.
+For a smooth projective integral curve $C$ over an algebraically closed field, the gonality is the least degree of a nonconstant morphism $C\to\PP^1$, equivalently the least $d$ for which $C$ carries a $g^1_d$ ([[D-CRVGON]]).
+If $\ell(D)\ge2$ for a divisor $D$ of degree $d$, choose a two-dimensional subspace of $H^0(C,\OO_C(D))$. Removing its base divisor gives a base-point-free pencil of degree at most $d$, and hence a map to $\PP^1$ of that degree. Pulling back the sections of $\OO_{\PP^1}(1)$ gives the converse [@Har77, Remark II.7.8.1].
 
-That the set of such $d$ is nonempty needs no Brill--Noether theory: for a point $P$ the divisor $(g+1)P$ has $\ell\ge2$ by Riemann--Roch [@Har77, Theorem IV.1.3], so every smooth projective curve of genus $g$ has a $g^1_{g+1}$ and a nonconstant map to $\PP^1$ ([[D-CRVGON]]).
-The sharper bound is Brill--Noether theory, stated with its own hypotheses over $\CC$ on [[D-CRVBRILLNOETHER]]: the number $\rho(g,1,d)=2d-g-2$ is nonnegative at $d=\lfloor (g+3)/2\rfloor$, so every curve of genus $g$ has a $g^1_d$ there, while a general curve has none below it and its gonality is exactly $\lfloor (g+3)/2\rfloor$.
+For a point $P\in C$, Riemann--Roch gives $\ell((g+1)P)\ge2$ [@Har77, Theorem IV.1.3], so the set defining gonality is nonempty.
+
+Consequently the gonality is at most $g+1$ [@Har77, Exercise IV.1.6].
+Gonality $1$ forces $C\cong\PP^1$; gonality $2$ is hyperellipticity for $g\ge2$, and a genus-one curve also has gonality $2$ ([[D-CRVGON]]).
+Over $\CC$, the Brill--Noether existence theorem gives the sharper bound $\lfloor(g+3)/2\rfloor$: at $d=\lfloor(g+3)/2\rfloor$ the number $\rho(g,1,d)=2d-g-2$ is nonnegative [@ACGH85, Chapter V, Existence Theorem (1.1)].
+A general curve has no such pencil below that degree, and hence has gonality exactly $\lfloor(g+3)/2\rfloor$ [@ACGH85, Chapter V, Dimension Theorem (1.5)] ([[D-CRVBRILLNOETHER]]).
 For $g=3$ and $g=4$ the bound is $3$, so every nonhyperelliptic curve of genus $3$ or $4$ over $\CC$ is trigonal: on a smooth plane quartic the system $\abs{K-p}$ is a $g^1_3$ for each point $p$ [@Har77, Example IV.5.2.1], and a nonhyperelliptic curve of genus $4$ lies on a quadric whose rulings cut $g^1_3$'s, one of them when the quadric is a cone [@Har77, Example IV.5.2.2] ([[D-CRVGON]], [[FE-CRVLOWG]]).
 
 ## Low-genus canonical models
@@ -91,7 +94,7 @@ The converse restricts sharply which canonical curves are complete intersections
 
 [[D-CRVBRILLNOETHER]]
 
-The Brill--Noether number $\rho(g,r,d)=g-(r+1)(g-d+r)$ is the expected dimension of the locus of $g^r_d$'s. Work over $\CC$, with $d\ge1$, $r\ge0$ and $r\ge d-g$. When $\rho\ge0$, every smooth projective curve $C$ of genus $g$ has nonempty $G^r_d(C)$ and $W^r_d(C)$; every component of $G^r_d(C)$ has dimension at least $\rho$, and the same holds for $W^r_d(C)$ when $r\ge d-g$ (Arbarello--Cornalba--Griffiths--Harris, *Geometry of Algebraic Curves, Volume I*, Chapter V, Existence Theorem (1.1)).
-For a general $C$, $G^r_d(C)$ and $W^r_d(C)$ are empty when $\rho<0$, and $G^r_d(C)$ is reduced of pure dimension $\rho$ when $\rho\ge0$ (Arbarello--Cornalba--Griffiths--Harris, *Geometry of Algebraic Curves, Volume I*, Chapter V, Dimension Theorem (1.5)).
-For $C$ general, $G^r_d(C)$ is smooth of dimension $\rho$ (Arbarello--Cornalba--Griffiths--Harris, *Geometry of Algebraic Curves, Volume I*, Chapter V, Smoothness Theorem (1.6)), so Proposition (4.4) of Chapter IV makes $W^r_d(C)$ Cohen--Macaulay, reduced and normal, and its proof, with Lemma (3.5) of that chapter, makes $W^r_d(C)$ of pure dimension $\rho$ with $W^r_d\setminus W^{r+1}_d$ smooth of dimension $\rho$ ([[D-CRVBRILLNOETHER]]).
+The Brill--Noether number $\rho(g,r,d)=g-(r+1)(g-d+r)$ is the expected dimension of the locus of $g^r_d$'s. Work over $\CC$, with $d\ge1$, $r\ge0$ and $r\ge d-g$. When $\rho\ge0$, every smooth projective curve $C$ of genus $g$ has nonempty $G^r_d(C)$ and $W^r_d(C)$; every component of $G^r_d(C)$ has dimension at least $\rho$, and the same holds for $W^r_d(C)$ when $r\ge d-g$ [@ACGH85, Chapter V, Existence Theorem (1.1)].
+For a general $C$, $G^r_d(C)$ and $W^r_d(C)$ are empty when $\rho<0$, and $G^r_d(C)$ is reduced of pure dimension $\rho$ when $\rho\ge0$ [@ACGH85, Chapter V, Dimension Theorem (1.5)].
+For $C$ general, $G^r_d(C)$ is smooth of dimension $\rho$ [@ACGH85, Chapter V, Smoothness Theorem (1.6)], so $W^r_d(C)$ is Cohen--Macaulay, reduced and normal [@ACGH85, Chapter IV, Proposition (4.4)]. The proof of that proposition identifies the smooth open locus $W^r_d\setminus W^{r+1}_d$ with the corresponding open locus of $G^r_d(C)$; every component contains points of this locus [@ACGH85, Chapter IV, Lemma (3.5)], so $W^r_d(C)$ has pure dimension $\rho$ ([[D-CRVBRILLNOETHER]]).
 Clifford's theorem is the reverse inequality in the case where $\rho$ is not the whole story: a special $g^r_d$ satisfies $d\ge2r$, with equality only for the trivial series, the canonical series, or a multiple of the hyperelliptic pencil, and $\linearsystem{K}$ itself is the case $r=g-1$, $d=2g-2$, $\rho=0$.
