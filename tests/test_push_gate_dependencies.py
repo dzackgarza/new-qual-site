@@ -135,5 +135,5 @@ def test_the_ci_report_recipe_is_not_part_of_a_push() -> None:
     for root in GATE_ROOTS:
         assert "_reports-ci" not in closure(dependencies, root), (
             f"issue #100: {root} reaches the CI report recipe; corpus measurements are generated in the "
-            f"`corpus-reports` job, not on the push path"
+            f"daily `corpus-reports.yml` workflow, not on the push path"
         )

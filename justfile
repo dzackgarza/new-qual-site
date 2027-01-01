@@ -248,8 +248,7 @@ _ci-setup:
     sudo apt-get install -y pdf2svg
     uv run --frozen --group dev playwright install --with-deps --only-shell chromium
     if [[ ! -x "$HOME/texlive/bin/x86_64-linux/lualatex" ]]; then
-        curl -sSL https://mirror.ctan.org/systems/texlive/tlnet/install-tl-unx.tar.gz | tar -xz -C "$RUNNER_TEMP"
-        "$RUNNER_TEMP"/install-tl-*/install-tl --profile ci/texlive.profile --texdir "$HOME/texlive"
+        ci/copy-texlive.sh
     fi
     echo "$HOME/texlive/bin/x86_64-linux" >> "$GITHUB_PATH"
     git clone --depth 1 https://github.com/dzackgarza/pandoc-config.git "$HOME/.pandoc"

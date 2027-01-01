@@ -11,15 +11,23 @@ topics:
 
 A moduli problem is a functor of points, and the first question about it is whether a scheme represents it ([[PR-SCHFOP]]).
 Recall that [[D-ALGSPACE]] presents algebraic spaces by étale atlases from schemes, and [[D-ALGSTACK]] retains the automorphisms of the objects that a coarse moduli space forgets.
-The Hilbert functor is represented by a scheme, while the moduli of curves of genus $g\ge2$ is represented by a Deligne--Mumford stack whose geometric points record isomorphism classes of curves ([[D-HILBSCHEME]], [[D-CRVMOD]], [[D-ALGSTACK]]).
+For a projective morphism over a Noetherian base with a relatively very ample invertible sheaf, the Hilbert functor is represented by a scheme, while the moduli of curves of genus $g\ge2$ is represented by a Deligne--Mumford stack whose geometric points record isomorphism classes of curves ([[D-HILBSCHEME]], [[D-CRVMOD]], [[D-ALGSTACK]]).
 
 ## The Hilbert functor
 
 [[D-HILBSCHEME]]
 
 Flatness makes constancy of the Hilbert polynomial a flatness criterion: for an integral noetherian base, a coherent sheaf on $\PP^n_T$ is flat over $T$ exactly when the Hilbert polynomial of every fibre is the same [@Har77, Theorem III.9.9] ([[T-COHFLATCHI]]).
-Grothendieck's theorem represents $\operatorname{Hilb}^P_{X/S}$ by a projective $S$-scheme and $\operatorname{Hilb}_{X/S}$ by the disjoint union over $P$ ([[D-HILBSCHEME]]).
-It is the case $E=\OO_X$ of the Quot theorem: for $S$ Noetherian, $X\to S$ projective, $L$ a relatively very ample invertible sheaf, $E$ a coherent $\OO_X$-module and $\Phi\in\QQ[\lambda]$, the functor $\operatorname{Quot}^{\Phi,L}_{E/X/S}$ is represented by a projective $S$-scheme $\operatorname{Quot}^{\Phi,L}_{E/X/S}$ (Nitsure, *Construction of Hilbert and Quot Schemes*, Theorem 5.1), and §1 of the same notes identifies $\operatorname{Hilb}_{X/S}$ with $\operatorname{Quot}_{\OO_X/X/S}$.
+Let $S$ be Noetherian, $X\to S$ projective and $L=\OO_X(1)$ relatively very ample.
+For a locally Noetherian $S$-scheme $T$, $\operatorname{Hilb}_{X/S}(T)$ is the set of closed subschemes of $X_T=X\times_ST$ flat over $T$; $\operatorname{Hilb}^P_{X/S}(T)$ is the subset whose fibres all have Hilbert polynomial $P$ with respect to $L$.
+Grothendieck's theorem represents the fixed-polynomial functor by a projective $S$-scheme [@Nit05, Theorem 5.1].
+It is the case $E=\OO_X$ of the Quot theorem: for a coherent $\OO_X$-module $E$ and $\Phi\in\QQ[\lambda]$, the functor $\operatorname{Quot}^{\Phi,L}_{E/X/S}$ is represented by a projective $S$-scheme; the quotient $\OO_{X_T}\twoheadrightarrow\OO_Z$ identifies a flat closed family with a quotient of $\OO_{X_T}$ [@Nit05, §1, The Functors Hilb and Quot; @Nit05, Theorem 5.1].
+
+The fibre Hilbert polynomial of a flat projective family is locally constant [@Nit05, §1, Stratification by Hilbert Polynomials], so $T$ decomposes into open-and-closed subschemes $T_P$ with fixed fibre polynomial $P$.
+The family over each $T_P$ has a unique classifying morphism to $\operatorname{Hilb}^P(X/S)$, and together these give the classifying morphism to $\coprod_P\operatorname{Hilb}^P(X/S)$.
+The inverse construction pulls back the universal families on these pieces.
+Thus the disjoint union represents the total functor, including families with different polynomials on different components: over $T=\Spec k\sqcup\Spec k$, a $k$-rational point of $\PP^1_k$ on the first component and the whole $\PP^1_k$ on the second give a flat closed family with polynomials $1$ and $m+1$.
+This family is not a member of any one $\operatorname{Hilb}^P_{X/S}(T)$, so the decomposition is a coproduct of Zariski sheaves, not a pointwise coproduct of presheaves ([[D-HILBSCHEME]]).
 The representing object carries a universal family: a closed subscheme of $X\times_S\operatorname{Hilb}^P(X/S)$, flat over the Hilbert scheme, whose pullback along $T\to\operatorname{Hilb}^P(X/S)$ is the family classified by that morphism ([[D-HILBSCHEME]]).
 
 The Stacks theorem concerns a different functor: for a morphism $f\colon X\to B$ of algebraic spaces over a scheme $S$, of finite presentation and separated, the functor $T\mapsto\theset{\text{closed subspaces }Z\subseteq X\times_BT\st Z\to T\text{ flat, proper and of finite presentation}}$ is an algebraic space locally of finite presentation over $B$ (Stacks Project, Situation 99.9.1, tag 0CZY, and Proposition 99.9.4, tag 0D01).

@@ -26,6 +26,7 @@ from .model import (
     ProblemEntry,
     TermOnly,
     TextbookSource,
+    collection_groups,
     YearOnly,
     typeset_dashes,
 )
@@ -199,17 +200,16 @@ def validate(
                         f"unknown source area {source.area!r}",
                     )
                 )
-            problems = source.problems if isinstance(source, (ExamSource, HomeworkSource, CompilationSource)) else []
-            sections = source.sections if isinstance(source, (TextbookSource, CompilationSource)) else []
-            for entry in [*problems, *(entry for section in sections for entry in section.problems)]:
-                if entry.id not in by_id:
-                    errors.append(
-                        Diagnostic(
-                            DiagnosticCode.DANGLING_MEMBER,
-                            where,
-                            f"lists {entry.id!r}, which has no card",
+            for _, _, entries in collection_groups(source):
+                for entry in entries:
+                    if entry.id not in by_id:
+                        errors.append(
+                            Diagnostic(
+                                DiagnosticCode.DANGLING_MEMBER,
+                                where,
+                                f"lists {entry.id!r}, which has no card",
+                            )
                         )
-                    )
             if isinstance(source, TextbookSource) and source.textbook not in vocab["textbooks"]:
                 errors.append(
                     Diagnostic(
@@ -340,20 +340,16 @@ def build(
                         "insert into source_institutions values (?,?,?)",
                         (c.id, c.source.institution, institution_names[c.source.institution]),
                     )
-                    _insert_problems(con, c.id, None, None, c.source.problems)
                 case TextbookSource():
                     con.execute(
                         "insert into textbook_sources values (?,?)",
                         (c.id, c.source.textbook),
                     )
-                    for section_ordinal, section in enumerate(c.source.sections):
-                        _insert_problems(con, c.id, section_ordinal, section.name, section.problems)
                 case HomeworkSource():
                     con.execute(
                         "insert into homework_sources values (?,?)",
                         (c.id, c.source.area),
                     )
-                    _insert_problems(con, c.id, None, None, c.source.problems)
                 case CompilationSource():
                     con.execute(
                         "insert into compilation_sources values (?)",
@@ -364,11 +360,8 @@ def build(
                             "insert into source_institutions values (?,?,?)",
                             (c.id, c.source.institution, institution_names[c.source.institution]),
                         )
-                    if c.source.sections:
-                        for section_ordinal, section in enumerate(c.source.sections):
-                            _insert_problems(con, c.id, section_ordinal, section.name, section.problems)
-                    else:
-                        _insert_problems(con, c.id, None, None, c.source.problems)
+            for section_ordinal, section_name, entries in collection_groups(c.source):
+                _insert_problems(con, c.id, section_ordinal, section_name, entries)
 
     con.commit()
     con.close()

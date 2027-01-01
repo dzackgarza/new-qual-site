@@ -40,7 +40,7 @@ In genus $0$ every divisor of degree at least $0$ has $\ell(D)=\deg D+1$, matchi
 [[T-CRVCLIFF]]
 
 In the special range Clifford's theorem bounds $\ell(D)\le\deg D/2+1$, with equality only for $D=0$, for $D=K$, and, on a hyperelliptic curve, for $D$ a multiple of the unique $g^1_2$ ([[T-CRVCLIFF]]).
-The gonality is the smallest $d$ for which a $g^1_d$ exists, so a special divisor of small dimension forces a map of low degree to $\PP^1$ ([[D-CRVGON]]).
+If $\ell(D)\ge2$, a two-dimensional subspace of $H^0(C,\OO_C(D))$ yields a pencil; after removing its base divisor it defines a nonconstant map to $\PP^1$ of degree at most $\deg D$ [@Har77, Remark II.7.8.1] ([[D-CRVGON]]). Speciality alone does not imply the existence of a pencil.
 
 [[PR-VGA2L]]
 

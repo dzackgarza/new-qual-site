@@ -49,9 +49,9 @@ does not re-open the question of when a publish runs — only of where it runs.
   whatever container the job runs in.
 - JS actions in that container are the established pattern: `_qc.yml` itself
   runs `actions/checkout` and `actions/upload-artifact` under the same `container:`.
-- The patch applies with `git apply --check` to a clean `2d25da7c3f` tree, and
-  `results/queue-d-workflows.patch`, still pending, passes `git apply --check`
-  on top of it (its hunk lands at offset -8 and finds its context).
+- The patch applies with `git apply --check` to a clean `2d25da7c3f` tree. Queue D's
+  own patch is no longer pending: `.github/workflows/corpus-reports.yml` uploads
+  that queue.
 - The patched `tests/test_pages_workflow.py` passes against the patched
   workflow and fails against the current one, so the pair moves together
   rather than being kept green by a loosened assertion.

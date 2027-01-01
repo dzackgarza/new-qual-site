@@ -21,13 +21,22 @@ prompts:
 ---
 
 ::: {.definition}
-Let $C$ be a smooth projective curve of genus $g$ over an algebraically closed field.
+Let $C$ be a smooth projective integral curve of genus $g$ over an algebraically closed field.
 A \dfn{$g^r_d$} on $C$ is a linear system of degree $d$ and projective dimension $r$: a subspace $V \subseteq H^0(\OO_C(D))$ with $\deg D = d$ and $\dim \PP V = r$, in the classical language of linear systems whose dimension is $\dim V - 1$ [@Har77, Section II.7].
-The \dfn{gonality} of $C$ is the least $d$ for which $C$ carries a $g^1_d$, equivalently the least degree of a nonconstant morphism $C \to \PP^1$; the set of such $d$ is nonempty, since for a point $P$ Riemann--Roch gives $\ell((g+1)P)\ge2$, so a $g^1_{g+1}$ exists and adding base points gives a $g^1_d$ for every $d\ge g+1$ [@Har77, Theorem IV.1.3], which is the same bound as the finite morphism $C\to\PP^1$ of degree at most $g+1$ of [@Har77, Exercise IV.1.6].
+The \dfn{gonality} of $C$ is the least degree of a nonconstant morphism $C\to\PP^1$, equivalently the least $d$ for which $C$ carries a $g^1_d$.
 The curve $C$ is \dfn{trigonal} if its gonality is $3$.
 :::
 
-::: {.proposition}
+::: {.proposition title="Existence of pencils and equivalence of definitions"}
+For a point $P\in C$, Riemann--Roch gives $\ell((g+1)P)\ge2$ [@Har77, Theorem IV.1.3], hence $C$ carries a $g^1_{g+1}$.
+A pencil of degree $d$ has a base divisor $B$; removing $B$ gives a base-point-free pencil of degree $d-\deg B$ defining a nonconstant morphism to $\PP^1$ [@Har77, Remark II.7.8.1].
+Conversely a nonconstant morphism to $\PP^1$ of degree $e$ pulls back the two-dimensional space of sections of $\OO_{\PP^1}(1)$ to a base-point-free $g^1_e$.
+Thus both minima in the definition exist and agree.
+Adding base points produces a $g^1_d$ for each $d\ge g+1$.
+:::
+
+::: {.proposition title="Gonality values and bounds"}
+The gonality is at most $g+1$ by the preceding existence assertion [@Har77, Exercise IV.1.6].
 Gonality $1$ means $C \cong \PP^1$.
 For genus at least $2$, gonality $2$ means $C$ is hyperelliptic, in the sense of [@Har77, Exercise IV.1.7]: a finite morphism $C\to\PP^1$ of degree $2$; a curve of genus $1$ has gonality $2$ and a curve of genus $0$ has gonality $1$, by Riemann--Roch [@Har77, Theorem IV.1.3].
 The sharper bound on gonality is Brill--Noether theory and is stated with its own hypotheses on [[D-CRVBRILLNOETHER]]; it is not asserted here.

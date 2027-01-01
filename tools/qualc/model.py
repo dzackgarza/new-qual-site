@@ -5,6 +5,157 @@ extend it, as do the other kinds. `kind` selects the source spec on
 collection cards. This is a closed discriminated union, not one weak
 record with forty optional fields. Unknown metadata fields are rejected, so
 a typo fails the build.
+
+Schema and parser contracts:
+
+Unknown is a case, never a sentinel like `year: 0` or `season: NA`.
+
+Written in the order the terms fall within one calendar year, and read back
+out for anything that has to sort sittings. A second list of the same three
+names is a second thing to keep right.
+
+`\\work` and `\\todo` both land on `draft`; `\\done` on `reviewed`. `verified` is
+deliberately unpopulated by migration -- it is reserved for a later checking
+pass, and claiming it on import would assert a review that never happened.
+
+Whether a collection's listed problems are the whole source, or a prefix
+still being extracted. Omitted YAML is `complete`, so existing filled exams
+do not need a field. `incomplete` is the remaining-work signal on a
+collection whose source is only partly on the card.
+
+Free author strings ("Linear Maps", "Sylow Theory"), not a registry of slugs.
+
+Questions that front this card for review. A list because one statement
+can be asked for in several ways, and nothing picks between them. Empty
+means the card has no review prompt; no prompt is derived from the title.
+
+Collection-list ids are `P-` or `E-` followed by uppercase alphanumerics, with
+optional internal hyphens (e.g. `P-MMCHV`, `P-MMAQ-AWWA4FOL2L`, `E-BV7DD`).
+Wiki exercise survivors of an exam item keep the `E-` id. A workshop section
+that is another source lists that collection (`SRC-…`) instead of copying its
+problem list. A list entry that matches neither is a typo and must fail the
+build.
+
+Who did what to a problem, and when. Keep source comparison distinct from a
+source-facing correction: checking can confirm an unchanged transcription,
+while correcting records that the authored statement itself had to change.
+`solution-corrected` records that the mathematics of the card's solution changed: it
+is the machine-readable marker issue #111's second acceptance criterion needs, and the
+commit gate refuses it on a card no certificate row covers for the whole statement.
+
+Problems are the posed mathematical items. Whether one source printed the
+item as an exercise, homework problem, or qualifying-exam problem belongs to
+its collection appearance, not to the card's intrinsic kind.
+
+Every remaining kind is CardBase plus a prose body. They are separate classes
+rather than one class with a `kind` field because the union is what makes an
+unknown kind a build failure instead of a silently accepted string.
+
+Authored fenced-div class -> semantic section kind. Total over every class
+measured in the two prose repos; an unmapped class is a build failure, never
+silent prose. A section kind need not be a card kind: `solution` and `hint`
+deliberately exist only inside a problem card. `exercise` is an authored
+source label for a posed item and normalizes to the same domain kind as
+`problem`; the collection appearance preserves where/how it was posed.
+`warnings` is plural
+in the source and singular downstream: the div vocabulary is an input format, not the
+domain type.
+
+Presentational only, carrying no semantics. Recorded rather than ignored, so
+that "we never looked at it" and "we looked and it means nothing" stay
+distinguishable.
+
+The two sets above are total over the authored corpus: every class measured in
+the prose repos is in one of them. Anything else is a typo or an environment
+nobody has classified, and both must stop the build rather than become prose.
+Structured-proof classes belong to the Lamport filter's grammar (lamport.py).
+The block that `typeset_block_titles` makes of an authored `title=`.
+
+A fence line that Pandoc does not read as a div silently changes the tree:
+an opener joined to preceding text is paragraph text, and the next bare `:::`
+closes the enclosing div instead.  An opener indented four or more spaces is
+a code block for the same reason.  Both spellings are rejected rather than
+rewritten: the authored source owns its fence lines.
+
+A fence may sit inside a block quote or a list item; the container marker is
+not prose before the fence.
+
+pandoc JSON; the emitter composes pages out of these, never text
+
+(section kind, plain text, for search)
+
+The reader dialect, in one place because every read has to agree.
+
+This is not a set assembled here. It is the dialect the corpus was written in,
+copied from the author's own toolchain -- `~/.pandoc/bin/fmt-pipeline` reads
+`markdown+fenced_divs+raw_tex+tex_math_dollars+tex_math_single_backslash
++wikilinks_title_after_pipe`, and the sibling scripts that produce HTML and
+LaTeX pass `tex_math_single_backslash` too. Every file in `qual-wiki` has been
+read and written through those scripts for years.
+
+`qualc` called bare `pandoc -f markdown` and so did not speak that dialect.
+Two of the extensions are the difference between reading the corpus and
+mangling it:
+
+  tex_math_single_backslash -- off in pandoc's stock `markdown`, where `\\[`
+    is simply an escaped `[`. Without it `\\[ x^2 \\]` reads as the literal
+    characters `[ x^2 ]`, and a markdown round trip writes back
+    `` `\\int`{=tex}*{`\\mathbb{R}`{=tex}} `` -- the subscript reinterpreted as
+    an emphasis marker, which is how two corpus cards came to be stored corrupt.
+  wikilinks_title_after_pipe -- without it `[[Sylow Theorems]]` is `Str
+    "[[Sylow"`, not a Link. There are 360 of them in qual-wiki, and WS2
+    requires them to resolve.
+
+The remaining three are pandoc defaults, written out so this string can be
+diffed against the toolchain it came from rather than inferred.
+
+`tex_math_dollars` is strict about its delimiters in two ways the corpus broke:
+`$ x $` needs no space inside them, and `$$ ... $$` allows no blank line between
+them. Either way the dollars survive as text and the macros between them are
+dropped on the way to HTML. The reader says nothing about it, but a delimiter it
+declined becomes a `Str` of nothing but dollar signs, and the corpus escapes no
+dollar sign anywhere, so that token is the defect rather than a proxy for it.
+
+A dollar attached to content -- `$L^1$` as a wikilink's title, which pandoc reads
+as plain text -- is left alone: MathJax typesets it on the page the same as it
+does a card title.
+
+A caption ending in an image suffix is the figure's own file path. Pandoc's
+implicit-figure syntax makes the caption out of the alt text, and the authored
+vault wrote the path there, so 93 figures across 22 pages were captioned
+`_attachments/Pasted image 20211031235625.png`.
+
+panflute's stubs expose Link but not Image; both carry `.url`. Fetch Image
+dynamically and narrow by isinstance against the tuple at runtime, then cast
+for the attribute access mypy cannot narrow through the tuple.
+
+Pandoc's HTML writer keeps an ordered list's numbering style in `type` and
+drops its delimiter, so an authored "(a)" list showed "a.". The wrapper class
+carries the delimiter to `styles.css`, whose counter styles print it. It is added
+in the HTML pass, after the Lamport filter, whose steps admit no foreign Div.
+
+Pandoc's YAML metadata block: both delimiters stand on lines of their own.
+
+Extractor output that is never authored text. An extractor writes NUL where a
+PDF glyph failed to map, so a statement renders with its sigma missing; and it
+writes `w<sub>j</sub>` where the PDF set a subscript, which the page shows as
+markup-styled prose outside the mathematics.
+
+Record the domain kind, not the authored class: `warnings` in
+the source is a `warning` everywhere downstream.
+
+Leaf inlines carry no `content`; everything with children exposes it.
+
+The cards and the wiki cite one bibliography, kept with the other vocabularies.
+
+Pandoc records the citeproc request in the document's metadata, so a page's
+stringified text ends `references.yamlstyle.csl` and every page in the search
+index matches a search for either name. They describe the request, not the page.
+
+A hint or solution title names its disclosure's summary, which is plain text.
+
+An ordered-list marker opening a title, such as "(ii)" or "2.". Escaping its closing
+delimiter keeps it inline, as the Pandoc manual prescribes: "(C\\) 2007 Joe Smith".
 """
 
 from __future__ import annotations
@@ -12,7 +163,6 @@ from __future__ import annotations
 import io
 import re
 from collections.abc import Callable, Iterator
-from concurrent.futures import ProcessPoolExecutor
 from dataclasses import dataclass
 from datetime import date
 from pathlib import Path, PurePosixPath
@@ -36,7 +186,7 @@ from .pandoc_batch import (
     PandocBatchError,
     PandocFailure,
     PandocServer,
-    parallel_workers,
+    parallel_map,
     read_markdown_parallel,
 )
 from .tex import mark_definienda
@@ -46,14 +196,9 @@ class Strict(BaseModel):
     model_config = ConfigDict(extra="forbid", populate_by_name=True)
 
 
-# --- dates ------------------------------------------------------------------
-# Unknown is a case, never a sentinel like `year: 0` or `season: NA`.
 
 Term = Literal["spring", "summer", "fall"]
 
-# Written in the order the terms fall within one calendar year, and read back
-# out for anything that has to sort sittings. A second list of the same three
-# names is a second thing to keep right.
 TERMS_IN_YEAR_ORDER: tuple[Term, ...] = get_args(Term)
 
 
@@ -92,7 +237,6 @@ DateSpec = Annotated[
 ]
 
 
-# --- minimal card schema ----------------------------------------------------
 
 RelationKind = Literal[
     "uses",
@@ -102,21 +246,13 @@ RelationKind = Literal[
     "extracted-from",
 ]
 
-# `\work` and `\todo` both land on `draft`; `\done` on `reviewed`. `verified` is
-# deliberately unpopulated by migration -- it is reserved for a later checking
-# pass, and claiming it on import would assert a review that never happened.
 Review = Literal["draft", "reviewed", "verified"]
 
-# Whether a collection's listed problems are the whole source, or a prefix
-# still being extracted. Omitted YAML is `complete`, so existing filled exams
-# do not need a field. `incomplete` is the remaining-work signal on a
-# collection whose source is only partly on the card.
 Completion = Literal["complete", "incomplete"]
 
 
 class Classification(Strict):
     areas: list[str]
-    # Free author strings ("Linear Maps", "Sylow Theory"), not a registry of slugs.
     topics: list[str]
 
 
@@ -129,24 +265,14 @@ class CardBase(Strict):
     card_schema: Literal["qual/card@1"] = Field(alias="schema")
     id: str
     title: str
-    # Questions that front this card for review. A list because one statement
-    # can be asked for in several ways, and nothing picks between them. Empty
-    # means the card has no review prompt; no prompt is derived from the title.
     prompts: list[str] = []
     classification: Classification
     relations: list[Relation]
     review: Review
 
 
-# --- source specs -----------------------------------------------------------
 
 
-# Collection-list ids are `P-` or `E-` followed by uppercase alphanumerics, with
-# optional internal hyphens (e.g. `P-MMCHV`, `P-MMAQ-AWWA4FOL2L`, `E-BV7DD`).
-# Wiki exercise survivors of an exam item keep the `E-` id. A workshop section
-# that is another source lists that collection (`SRC-…`) instead of copying its
-# problem list. A list entry that matches neither is a typo and must fail the
-# build.
 PROBLEM_ID_RE = re.compile(r"^[PE]-[A-Z0-9.]+(?:-[A-Z0-9.]+)*$")
 COLLECTION_ID_RE = re.compile(r"^SRC-[A-Z0-9]+(?:-[A-Z0-9]+)*$")
 
@@ -284,14 +410,8 @@ class CompilationSource(Strict):
         return self
 
     def listed_problem_ids(self) -> list[str]:
-        if self.sections:
-            return [
-                e.id
-                for section in self.sections
-                for e in section.problems
-                if PROBLEM_ID_RE.match(e.id)
-            ]
-        return [e.id for e in self.problems]
+        return [entry.id for _, _, entries in collection_groups(self)
+                for entry in entries if PROBLEM_ID_RE.match(entry.id)]
 
 
 SourceSpec = Annotated[
@@ -300,12 +420,15 @@ SourceSpec = Annotated[
 ]
 
 
-# Who did what to a problem, and when. Keep source comparison distinct from a
-# source-facing correction: checking can confirm an unchanged transcription,
-# while correcting records that the authored statement itself had to change.
-# `solution-corrected` records that the mathematics of the card's solution changed: it
-# is the machine-readable marker issue #111's second acceptance criterion needs, and the
-# commit gate refuses it on a card no certificate row covers for the whole statement.
+def collection_groups(source: SourceSpec) -> Iterator[tuple[int | None, str | None, list[ProblemEntry]]]:
+    """Direct authored groups, retaining empty groups, original entries and order."""
+    if isinstance(source, TextbookSource) or isinstance(source, CompilationSource) and source.sections:
+        for ordinal, section in enumerate(source.sections):
+            yield ordinal, section.name, section.problems
+    else:
+        yield None, None, source.problems
+
+
 AuditEventKind = Literal[
     "solution-written",
     "source-checked",
@@ -338,9 +461,6 @@ class AuditEvent(Strict):
     note: str | None = None
 
 
-# Problems are the posed mathematical items. Whether one source printed the
-# item as an exercise, homework problem, or qualifying-exam problem belongs to
-# its collection appearance, not to the card's intrinsic kind.
 class ProblemCard(CardBase):
     kind: Literal["problem"]
     audit: list[AuditEvent] = []
@@ -377,9 +497,6 @@ class CollectionCard(CardBase):
         return hrefs
 
 
-# Every remaining kind is CardBase plus a prose body. They are separate classes
-# rather than one class with a `kind` field because the union is what makes an
-# unknown kind a build failure instead of a silently accepted string.
 class DefinitionCard(CardBase):
     kind: Literal["definition"]
 
@@ -483,15 +600,6 @@ Card = Annotated[
     Field(discriminator="kind"),
 ]
 
-# Authored fenced-div class -> semantic section kind. Total over every class
-# measured in the two prose repos; an unmapped class is a build failure, never
-# silent prose. A section kind need not be a card kind: `solution` and `hint`
-# deliberately exist only inside a problem card. `exercise` is an authored
-# source label for a posed item and normalizes to the same domain kind as
-# `problem`; the collection appearance preserves where/how it was posed.
-# `warnings` is plural
-# in the source and singular downstream: the div vocabulary is an input format, not the
-# domain type.
 DIV_CLASS_TO_KIND = {
     "problem": "problem",
     "solution": "solution",
@@ -513,31 +621,16 @@ DIV_CLASS_TO_KIND = {
     "slogan": "slogan",
 }
 
-# Presentational only, carrying no semantics. Recorded rather than ignored, so
-# that "we never looked at it" and "we looked and it means nothing" stay
-# distinguishable.
 NON_SEMANTIC_CLASSES = {"foldopen"}
 
-# The two sets above are total over the authored corpus: every class measured in
-# the prose repos is in one of them. Anything else is a typo or an environment
-# nobody has classified, and both must stop the build rather than become prose.
-# Structured-proof classes belong to the Lamport filter's grammar (lamport.py).
-# The block that `typeset_block_titles` makes of an authored `title=`.
 QUALIFIER_CLASS = "qual-section-qualifier"
 KNOWN_CLASSES = (
     set(DIV_CLASS_TO_KIND) | NON_SEMANTIC_CLASSES | LAMPORT_CLASSES | {QUALIFIER_CLASS}
 )
 
 
-# A fence line that Pandoc does not read as a div silently changes the tree:
-# an opener joined to preceding text is paragraph text, and the next bare `:::`
-# closes the enclosing div instead.  An opener indented four or more spaces is
-# a code block for the same reason.  Both spellings are rejected rather than
-# rewritten: the authored source owns its fence lines.
 _FENCED_DIV_LINE = re.compile(r"^(?P<indent>[ \t]*)(?P<fence>:{3,})(?P<rest>.*)$")
 _MIDLINE_FENCE = re.compile(r":{3,}")
-# A fence may sit inside a block quote or a list item; the container marker is
-# not prose before the fence.
 _CONTAINER_PREFIX = re.compile(r"^(?:[ \t]*(?:>[ \t]?|[-*+][ \t]+|\d+[.)][ \t]+))+")
 
 
@@ -659,48 +752,14 @@ class ParsedCard(Strict):
     """A validated card, its body as a pandoc AST, and its semantic sections."""
 
     card: Card
-    ast: str  # pandoc JSON; the emitter composes pages out of these, never text
+    ast: str
     source_path: str
-    sections: list[tuple[str, str]]  # (section kind, plain text, for search)
+    sections: list[tuple[str, str]]
 
 
-# The reader dialect, in one place because every read has to agree.
-#
-# This is not a set assembled here. It is the dialect the corpus was written in,
-# copied from the author's own toolchain -- `~/.pandoc/bin/fmt-pipeline` reads
-# `markdown+fenced_divs+raw_tex+tex_math_dollars+tex_math_single_backslash
-# +wikilinks_title_after_pipe`, and the sibling scripts that produce HTML and
-# LaTeX pass `tex_math_single_backslash` too. Every file in `qual-wiki` has been
-# read and written through those scripts for years.
-#
-# `qualc` called bare `pandoc -f markdown` and so did not speak that dialect.
-# Two of the extensions are the difference between reading the corpus and
-# mangling it:
-#
-#   tex_math_single_backslash -- off in pandoc's stock `markdown`, where `\[`
-#     is simply an escaped `[`. Without it `\[ x^2 \]` reads as the literal
-#     characters `[ x^2 ]`, and a markdown round trip writes back
-#     `` `\int`{=tex}*{`\mathbb{R}`{=tex}} `` -- the subscript reinterpreted as
-#     an emphasis marker, which is how two corpus cards came to be stored corrupt.
-#   wikilinks_title_after_pipe -- without it `[[Sylow Theorems]]` is `Str
-#     "[[Sylow"`, not a Link. There are 360 of them in qual-wiki, and WS2
-#     requires them to resolve.
-#
-# The remaining three are pandoc defaults, written out so this string can be
-# diffed against the toolchain it came from rather than inferred.
 MARKDOWN = "markdown+fenced_divs+raw_tex+tex_math_dollars+tex_math_single_backslash+wikilinks_title_after_pipe"
 
 
-# `tex_math_dollars` is strict about its delimiters in two ways the corpus broke:
-# `$ x $` needs no space inside them, and `$$ ... $$` allows no blank line between
-# them. Either way the dollars survive as text and the macros between them are
-# dropped on the way to HTML. The reader says nothing about it, but a delimiter it
-# declined becomes a `Str` of nothing but dollar signs, and the corpus escapes no
-# dollar sign anywhere, so that token is the defect rather than a proxy for it.
-#
-# A dollar attached to content -- `$L^1$` as a wikilink's title, which pandoc reads
-# as plain text -- is left alone: MathJax typesets it on the page the same as it
-# does a card title.
 TEXT_DOLLAR = re.compile(r'"t":"Str","c":"\$+"')
 
 
@@ -773,16 +832,9 @@ def to_json(document: pf.Doc) -> str:
     return stream.getvalue()
 
 
-# A caption ending in an image suffix is the figure's own file path. Pandoc's
-# implicit-figure syntax makes the caption out of the alt text, and the authored
-# vault wrote the path there, so 93 figures across 22 pages were captioned
-# `_attachments/Pasted image 20211031235625.png`.
 FILE_CAPTION = re.compile(r"\.(png|jpe?g|gif|svg|webp|pdf)$", re.IGNORECASE)
 
 
-# panflute's stubs expose Link but not Image; both carry `.url`. Fetch Image
-# dynamically and narrow by isinstance against the tuple at runtime, then cast
-# for the attribute access mypy cannot narrow through the tuple.
 _Image = cast(type[pf.Element], vars(pf)["Image"])
 LINKING_ELEMENTS = (pf.Link, _Image)
 
@@ -888,10 +940,6 @@ def unlist_step_claims(element: pf.Element, doc: pf.Doc) -> pf.Element:
     return element
 
 
-# Pandoc's HTML writer keeps an ordered list's numbering style in `type` and
-# drops its delimiter, so an authored "(a)" list showed "a.". The wrapper class
-# carries the delimiter to `styles.css`, whose counter styles print it. It is added
-# in the HTML pass, after the Lamport filter, whose steps admit no foreign Div.
 LIST_DELIMITER_CLASSES = {"OneParen": "list-one-paren", "TwoParens": "list-two-parens"}
 
 
@@ -988,14 +1036,9 @@ def load_front_matter(text: str) -> object:
     return yaml.load(text, Loader=_UniqueKeyLoader)
 
 
-# Pandoc's YAML metadata block: both delimiters stand on lines of their own.
 FRONT_MATTER = re.compile(
     r"\A---\n(?P<front>.*?)^---\n(?P<body>.*)\Z", re.DOTALL | re.MULTILINE
 )
-# Extractor output that is never authored text. An extractor writes NUL where a
-# PDF glyph failed to map, so a statement renders with its sigma missing; and it
-# writes `w<sub>j</sub>` where the PDF set a subscript, which the page shows as
-# markup-styled prose outside the mathematics.
 EXTRACTION_RESIDUE = (
     (re.compile(r"[\x00-\x08\x0b-\x1f\x7f]"), "control character"),
     (re.compile(r"</?su[bp]>"), "HTML sub/superscript tag"),
@@ -1096,10 +1139,7 @@ def extract_sections(doc: pf.Doc) -> list[tuple[str, str]]:
             unknown.extend(c for c in element.classes if c not in KNOWN_CLASSES)
             cls = next((c for c in element.classes if c in DIV_CLASS_TO_KIND), None)
             if cls:
-                # Record the domain kind, not the authored class: `warnings` in
-                # the source is a `warning` everywhere downstream.
                 found.append((DIV_CLASS_TO_KIND[cls], pf.stringify(element).strip()))
-        # Leaf inlines carry no `content`; everything with children exposes it.
         if hasattr(element, "content"):
             for child in element.content:
                 if isinstance(child, pf.Element):
@@ -1112,7 +1152,6 @@ def extract_sections(doc: pf.Doc) -> list[tuple[str, str]]:
     return found
 
 
-# The cards and the wiki cite one bibliography, kept with the other vocabularies.
 VOCABULARIES = Path(__file__).resolve().parents[2] / "vocabularies"
 
 
@@ -1137,9 +1176,6 @@ def drop_bibliography(element: pf.Element, document: pf.Doc) -> list[pf.Block] |
     return None
 
 
-# Pandoc records the citeproc request in the document's metadata, so a page's
-# stringified text ends `references.yamlstyle.csl` and every page in the search
-# index matches a search for either name. They describe the request, not the page.
 CITEPROC_METADATA = ("bibliography", "csl", "link-citations")
 
 
@@ -1150,7 +1186,6 @@ def drop_citeproc_metadata(document: pf.Doc) -> pf.Doc:
     return document
 
 
-# A hint or solution title names its disclosure's summary, which is plain text.
 QUALIFIED_KINDS = set(DIV_CLASS_TO_KIND.values()) - {"hint", "solution"}
 
 
@@ -1170,8 +1205,6 @@ def _titled_blocks(document: pf.Doc) -> list[pf.Div]:
     return found
 
 
-# An ordered-list marker opening a title, such as "(ii)" or "2.". Escaping its closing
-# delimiter keeps it inline, as the Pandoc manual prescribes: "(C\) 2007 Joe Smith".
 _TITLE_LIST_MARKER = re.compile(
     r"^(\(?(?:[0-9]+|[ivxlcdm]+|[IVXLCDM]+|[A-Za-z]|#))([.)])(?=\s)"
 )
@@ -1186,8 +1219,12 @@ def typeset_block_titles(
     It is moved out of the attribute into a leading qualifier block, so the
     renderer shows what Pandoc and citeproc made of it rather than its source.
     """
-    documents = [from_ast(output) for output in outputs]
-    blocks = [_titled_blocks(document) for document in documents]
+    documents = {
+        index: from_ast(output)
+        for index, output in enumerate(outputs)
+        if '"title"' in output
+    }
+    blocks = [_titled_blocks(document) for document in documents.values()]
     titles = list(
         dict.fromkeys(
             div.attributes["title"].strip() for found in blocks for div in found
@@ -1225,7 +1262,10 @@ def typeset_block_titles(
                     classes=[QUALIFIER_CLASS],
                 ),
             )
-    return [to_json(document) for document in documents]
+    return [
+        to_json(documents[index]) if index in documents else output
+        for index, output in enumerate(outputs)
+    ]
 
 
 def _normalize_ast(source: str) -> NormalizedAst | AstDiagnostic:
@@ -1254,14 +1294,7 @@ def parse_cards_with(
     adapter: TypeAdapter[Card] = TypeAdapter(Card)
     prepared: list[tuple[Path, Card, str]] = []
     errors: list[Diagnostic] = []
-    if len(paths) >= 1_000:
-        with ProcessPoolExecutor(max_workers=parallel_workers()) as executor:
-            source_results = list(
-                executor.map(_prepare_card_source, paths, chunksize=64)
-            )
-    else:
-        source_results = [_prepare_card_source(path) for path in paths]
-    for source in source_results:
+    for source in parallel_map(_prepare_card_source, paths):
         if isinstance(source, CardSourceDiagnostic):
             errors.append(
                 Diagnostic(
@@ -1311,11 +1344,7 @@ def parse_cards_with(
     sources = typeset_block_titles(
         pandoc, [source for _, _, source in processable], citations
     )
-    if len(sources) >= 1_000:
-        with ProcessPoolExecutor(max_workers=parallel_workers()) as executor:
-            normalized = list(executor.map(_normalize_ast, sources, chunksize=64))
-    else:
-        normalized = [_normalize_ast(source) for source in sources]
+    normalized = parallel_map(_normalize_ast, sources)
 
     parsed: list[ParsedCard] = []
     for (path, card, _), normalized_result in zip(processable, normalized, strict=True):

@@ -22,11 +22,12 @@ import tarfile
 import tempfile
 import time
 import urllib.request
-from concurrent.futures import ThreadPoolExecutor
+from collections.abc import Callable
+from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 from dataclasses import dataclass
 from pathlib import Path
 from types import TracebackType
-from typing import Self
+from typing import Any, Self
 
 import psutil
 
@@ -259,6 +260,32 @@ def write_html_parallel(
     return _parallel_results(partitions, results, workers)
 
 
+# Below this many items, starting worker processes costs more than it saves.
+PARALLEL_MAP_MINIMUM = 1_000
+
+
+def parallel_map[Item, Result](
+    function: Callable[[Item], Result],
+    items: list[Item],
+    initializer: Callable[..., None] | None = None,
+    initargs: tuple[Any, ...] = (),
+) -> list[Result]:
+    """`function` over every item, in order, spread over processes when there are many.
+
+    `initializer` hands each process, once, what every item shares.
+    """
+    if len(items) < PARALLEL_MAP_MINIMUM:
+        if initializer is not None:
+            initializer(*initargs)
+        return [function(item) for item in items]
+    with ProcessPoolExecutor(
+        max_workers=parallel_workers(),
+        initializer=initializer,
+        initargs=initargs,
+    ) as executor:
+        return list(executor.map(function, items, chunksize=64))
+
+
 def _listening_port(pid: int) -> int | None:
     """The TCP port the process listens on, once it has bound one."""
     for connection in psutil.Process(pid).net_connections(kind="tcp"):
@@ -375,30 +402,38 @@ class PandocServer:
         The style is required rather than optional. Pandoc 3.10 cannot resolve its
         own default style under PandocPure -- it looks for `data/data/default.csl`
         and fails -- so a citeproc run without an explicit CSL fails every page.
+
+        Every citation syntax contains `@` (https://pandoc.org/MANUAL.html#citation-syntax),
+        so a text without one is read without citeproc, which otherwise parses the whole
+        bibliography and style again for each document it is given.
         """
         abbreviations = self._require_abbreviations()
-        files = {"abbreviations": abbreviations}
-        citeproc: dict[str, object] = {}
+        plain: dict[str, object] = {"files": {"abbreviations": abbreviations}}
+        citeproc = plain
         if citations is not None:
-            files["references.yaml"] = base64.b64encode(citations.bibliography.encode()).decode()
-            files["style.csl"] = base64.b64encode(citations.style.encode()).decode()
             citeproc = {
+                "files": {
+                    "abbreviations": abbreviations,
+                    "references.yaml": base64.b64encode(citations.bibliography.encode()).decode(),
+                    "style.csl": base64.b64encode(citations.style.encode()).decode(),
+                },
                 "citeproc": True,
                 "bibliography": ["references.yaml"],
                 "csl": "style.csl",
             }
-        requests = [
-            {
-                "text": LINK_CITATIONS + text if citations is not None else text,
-                "from": markdown_format,
-                "to": "json",
-                "standalone": True,
-                "abbreviations": "abbreviations",
-                "files": files,
-                **citeproc,
-            }
-            for text in texts
-        ]
+        requests = []
+        for text in texts:
+            cites = citations is not None and "@" in text
+            requests.append(
+                {
+                    "text": LINK_CITATIONS + text if cites else text,
+                    "from": markdown_format,
+                    "to": "json",
+                    "standalone": True,
+                    "abbreviations": "abbreviations",
+                    **(citeproc if cites else plain),
+                }
+            )
         return self._convert(requests)
 
     def write_markdown(self, documents: list[str], markdown_format: str) -> list[PandocResult]:

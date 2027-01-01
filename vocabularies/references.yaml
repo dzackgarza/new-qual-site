@@ -1,6 +1,27 @@
-# The works the authored text cites, exported from the Zotero library by
-# tools/sync_bibliography.py. Do not edit: add the work to Zotero instead.
 references:
+- id: ACGH85
+  author:
+  - family: Arbarello
+    given: E.
+  - family: Cornalba
+    given: M.
+  - family: Griffiths
+    given: P. A.
+  - family: Harris
+    given: J.
+  citation-key: ACGH85
+  collection-title: Grundlehren der mathematischen wissenschaften [Fundamental principles
+    of mathematical sciences]
+  DOI: 10.1007/978-1-4757-5323-3
+  ISBN: 0-387-90997-4
+  issued:
+  - year: 1985
+  number-of-pages: xvi+386
+  publisher: Springer-Verlag, New York
+  title: Geometry of algebraic curves. Vol. I
+  type: book
+  URL: https://doi.org/10.1007/978-1-4757-5323-3
+  volume: '267'
 - id: Ahl73
   author:
   - family: Ahlfors
@@ -151,6 +172,27 @@ references:
     Manifolds'
   title-short: From Stein to Weinstein and back
   type: book
+- id: CLS11
+  author:
+  - family: Cox
+    given: David A.
+  - family: Little
+    given: John B.
+  - family: Schenck
+    given: Hal
+  citation-key: CLS11
+  collection-title: Graduate studies in mathematics
+  DOI: 10.1090/gsm/124
+  ISBN: 978-0-8218-4819-7
+  issued:
+  - year: 2011
+  number-of-pages: xxiv+841
+  publisher: American Mathematical Society
+  publisher-place: Providence
+  title: Toric Varieties
+  type: book
+  URL: http://dx.doi.org/10.1090/gsm/124
+  volume: '124'
 - id: Con78
   author:
   - family: Conway
@@ -431,6 +473,30 @@ references:
   title: Principles of Algebraic Geometry
   type: book
   URL: https://onlinelibrary.wiley.com/doi/book/10.1002/9781118032527
+- id: Gor01
+  accessed:
+  - year: 2026
+    month: 12
+    day: 14
+  author:
+  - family: Goren
+    given: Eyal
+  citation-key: Gor01
+  collection-title: CRM Monograph Series
+  DOI: 10.1090/crmm/014
+  ISBN: 978-0-8218-1995-1 978-0-8218-6975-8 978-1-4704-3859-3
+  issued:
+  - year: 2001
+    month: 11
+    day: 12
+  language: en
+  publisher: American Mathematical Society
+  publisher-place: Providence, Rhode Island
+  source: DOI.org (Crossref)
+  title: Lectures on Hilbert Modular Varieties and Modular Forms
+  type: book
+  URL: https://www.ams.org/crmm/014
+  volume: '14'
 - id: GP10
   author:
   - family: Guillemin
@@ -921,6 +987,25 @@ references:
   source: Library of Congress ISBN
   title: Analysis on Manifolds
   type: book
+- id: Nit05
+  accessed:
+  - year: 2026
+    month: 12
+    day: 14
+  author:
+  - family: Nitsure
+    given: Nitin
+  citation-key: Nit05
+  DOI: 10.48550/ARXIV.MATH/0504590
+  issued:
+  - year: 2005
+  license: Assumed arXiv.org perpetual, non-exclusive license to distribute this article
+    for submissions made before January 2004
+  publisher: arXiv
+  source: DOI.org (Datacite)
+  title: Construction of Hilbert and Quot Schemes
+  type: article
+  URL: https://arxiv.org/abs/math/0504590
 - id: PA12
   accessed:
   - year: 2026

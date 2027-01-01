@@ -541,14 +541,25 @@ def link_citations(pages: list[WikiPage], card_routes: dict[str, Path]) -> None:
         page.blocks = list(pf.Doc(*page.blocks).walk(visit).content)
 
 
-def link_card_citations(ast: str, card_routes: dict[str, Path]) -> str:
-    """A card body with every cited key linked to its textbook card or bibliography entry.
+def link_card_body(card_titles: dict[str, str], ast: str) -> str:
+    """A card body with its card links titled and its cited keys linked.
 
-    Card bodies drop citeproc's reference list (a transcluded card must not
-    repeat one), so the link is the reader's only way from `[DuFo04]` to the
-    book. A card link names the card id, which resolves like any card wikilink.
+    Every unlabelled wikilink to a card shows that card's title, and every cited
+    key links to its textbook card or bibliography entry. Card bodies drop
+    citeproc's reference list (a transcluded card must not repeat one), so the
+    link is the reader's only way from `[DuFo04]` to the book. A card link names
+    the card id, which resolves like any card wikilink.
     """
-    return to_json(from_ast(ast).walk(_cited_work_links(lambda card: card if card in card_routes else None)))
+    if '"Link"' not in ast:
+        return ast
+
+    def title(element: pf.Element, doc: pf.Doc) -> None:
+        del doc
+        if isinstance(element, pf.Link):
+            _title_bare_link(element, element.url, card_titles)
+
+    cited = _cited_work_links(lambda card: card if card in card_titles else None)
+    return to_json(from_ast(ast).walk(title).walk(cited))
 
 
 def _asset_target(raw: str, assets: AssetCatalog) -> Path:
@@ -639,17 +650,6 @@ def _title_bare_page_link(link: pf.Link, raw: str, destination: WikiPage | None)
     path = urlsplit(raw).path
     if pf.stringify(link).strip() in {path, path.removesuffix(".md"), raw}:
         link.content = _text_inlines(destination.title)
-
-
-def title_card_links(ast: str, card_titles: dict[str, str]) -> str:
-    """A card body with every unlabelled wikilink to a card showing that card's title."""
-
-    def visit(element: pf.Element, doc: pf.Doc) -> None:
-        del doc
-        if isinstance(element, pf.Link):
-            _title_bare_link(element, element.url, card_titles)
-
-    return to_json(from_ast(ast).walk(visit))
 
 
 def resolve_links(

@@ -11,8 +11,8 @@ topics:
 
 Recall that a [[D-SCHSUB|closed subscheme]] of $X$ is a closed subset with a quasicoherent sheaf of ideals on it, and that a subscheme is a closed subscheme of an open subscheme ([[D-MORIMM]]); the two halves behave differently, since an open subset carries exactly one scheme structure while a closed subset carries as many as there are quasicoherent ideal sheaves cutting it out ([[D-SCHSUB]]).
 That asymmetry is the source of the two constructions this chapter is about.
-The reduced induced structure picks the smallest of the closed structures on a given closed set, and it is the one that ignores multiplicity.
-The scheme-theoretic image of a morphism picks the closed subscheme of the target that the morphism factors through universally, and it is the one that records multiplicity; whether that image is reduced is a separate question from whether the source is, and the two are separated below.
+The reduced induced structure is the smallest closed subscheme supported on a given closed set; its structure sheaf has no nonzero nilpotents.
+The scheme-theoretic image is the smallest closed subscheme of the target through which the morphism factors. Its reducedness depends on the defining ideal of that image, not on the lengths of fibres.
 
 ## Open and closed subschemes
 
@@ -34,7 +34,7 @@ The two structures on the same closed set are the content of the next section: $
 
 On a closed subset $Z\subseteq X$ there is exactly one reduced closed subscheme with underlying space $Z$, obtained affinely by giving $Z$ the structure $\Spec(A/\mfa)$ with $\mfa=\bigcap_{\mfp\in Z}\mfp$ and gluing [@Har77, Example II.3.2.6] ([[D-SCHRED]]).
 It is the smallest closed subscheme supported on $Z$, in the sense that every other one contains it, and it is characterized by a universal property: a morphism $T\to X$ from a reduced scheme with image in $Z$ factors uniquely through $Z^\red$ ([[D-SCHRED]]).
-The universal property is what makes the reduced structure the right answer when a problem asks only for equations, and the wrong answer when it asks for multiplicity: it is a quotient of every other structure on the same set by the nilpotents.
+The structure sheaf of the reduced closed subscheme is the quotient of the structure sheaf of every other closed subscheme with the same support by its nilradical. Thus reduction forgets nilpotent structure.
 
 ## The scheme-theoretic image
 
@@ -48,23 +48,23 @@ For affine $f$, induced by $\varphi\colon A\to B$, the image is $\Spec(A/\ker\va
 For $X$ reduced, the scheme-theoretic image is the closure of the set-theoretic image with its reduced induced structure [@Har77, Exercise II.3.11]: a reduced source gives a reduced image, and in that case the two constructions of this chapter agree.
 
 Reducedness of the source is sufficient, not necessary, for reducedness of the image.
-The morphism $\Spec k[\varepsilon]/(\varepsilon^2)\to\Spec k$ has scheme-theoretic image $\Spec k$, which is reduced although the source is not, so the image can lose multiplicity that the source has.
-What a nonreduced source can supply is a nonreduced image, and then the image carries information the underlying set does not: the morphism $\Spec k[\varepsilon]/(\varepsilon^2)\to\AA^1$ sending $\varepsilon$ to $t$ has scheme-theoretic image $V(t^2)$, because the kernel of $k[t]\to k[\varepsilon]/\varepsilon^2$ is $(t^2)$, while the reduced structure on the set-theoretic image is the single point $V(t)$ ([[D-SCHIMG]]).
+The morphism $\Spec k[\varepsilon]/(\varepsilon^2)\to\Spec k$ has scheme-theoretic image $\Spec k$, which is reduced although the source is not: the structure map $k\to k[\varepsilon]/\varepsilon^2$ is injective. Its unique fibre is nonreduced of length $2$.
+What a nonreduced source can supply is a nonreduced image, and then the image carries information the underlying set does not: the morphism $\Spec k[\varepsilon]/(\varepsilon^2)\to\AA^1$ induced by $t\mapsto\varepsilon$ has scheme-theoretic image $V(t^2)$, because the kernel of $k[t]\to k[\varepsilon]/\varepsilon^2$ is $(t^2)$, while the reduced structure on the set-theoretic image is the single point $V(t)$ ([[D-SCHIMG]]).
 
 A global nonreduced example exists on every elliptic curve $E$ over a field $k$ of characteristic $2$: $G_E\coloneqq\ker(F_{E/k}\colon E\to E^{(2)})$ is a closed subgroup scheme of $E$, isomorphic as a scheme to $\Spec k[\varepsilon]/(\varepsilon^2)$ and supported at one reduced point, the origin.
-This is a **scheme** isomorphism, not an assertion that the group scheme $G_E$ is always $\alpha_2$: over an algebraic closure, $G_E\cong\mu_2$ for ordinary elliptic curves and $G_E\cong\alpha_2$ for supersingular ones ([Goren, Appendix A, Example 3.10, (3.24)--(3.25)](https://www.wstein.org/people/goren/hilbert_modular_forms_book.pdf)).
+This is a **scheme** isomorphism, not an assertion that the group scheme $G_E$ is always $\alpha_2$: over an algebraic closure, $G_E\cong\mu_2$ for ordinary elliptic curves and $G_E\cong\alpha_2$ for supersingular ones [@Gor01, Appendix A, Example 3.10, (3.24)--(3.25)].
 In the coordinates $u=x/y$ and $v=1/y$ at the origin, a Weierstrass equation gives $\widehat{\OO}_{E,O}=k[[u]]$ with $v\in u^3k[[u]]$, and Frobenius pulls back $u$ to $u^2$, so the kernel ideal is $(u^2)$; for the explicit supersingular equation $y^2+y=x^3$ over $\FF_2$, the relation is $v(1+v)=u^3$.
 The class of $\varepsilon$ is therefore a nonzero global nilpotent, but the base change $(G_E)_K$ after every field extension $K/k$ still has just one reduced support point.
 For $D=\Spec k[\delta]/(\delta^2)$, the base change $G_E\times_kD=\Spec k[\delta,\varepsilon]/(\delta^2,\varepsilon^2)$ inside $E\times_kD$ likewise has nonzero global nilpotents and reduction $\Spec k$ ([[D-SCHIMG]]).
 
-Multiplicity in a fibre is a third assertion, with hypotheses of its own, and it is not decided by reducedness of the source either.
+Reducedness of a finite fibre and its length are properties of the fibre over the residue field of the base point, not of the scheme-theoretic image.
 For $X=\Spec k[s,t]/(s-t^2)\to Y=\Spec k[s]$ over an algebraically closed field $k$ with $\operatorname{char}k\neq2$, the fibre over $s=a$ for $a\neq0$ is two reduced points with residue field $k$, while the fibre over $s=0$ is the nonreduced one-point scheme $\Spec k[\varepsilon]/(\varepsilon^2)$ [@Har77, Exercise II.3.10, whose two-point assertion needs $\operatorname{char}k\neq2$].
 If $\operatorname{char}k=2$, algebraic closedness makes $a=r^2$ for a unique $r\in k$, and the fibre over $s=a$ is $\Spec k[t]/((t-r)^2)$ instead: it has one reduced support point and the nonzero nilpotent $t-r$.
 In every characteristic, every closed fibre has length $2$, the degree of the finite flat morphism, so constancy of the fibre length does not force the fibres to be reduced; [[D-MORFLAT]] records the same failure of reducedness in the flat family $V(y^2-tx)\to\AA^1_t$, whose special fibre is the nonreduced double line $y^2=0$.
 
 The set-theoretic image is not the right object to work with in general, because it need not be locally closed: the morphism $\AA^2\to\AA^2$, $(x,y)\mapsto(x,xy)$, has image the complement of the $y$-axis together with the origin, which is neither open nor closed ([[D-SCHIMG]]).
 Chevalley's theorem repairs this as far as possible: for a morphism of finite type of noetherian schemes the image of a constructible set is constructible, so in particular $f(X)$ is constructible [@Har77, Exercise II.3.19].
-For $f$ proper the support of the scheme-theoretic image is the whole of $f(X)$, since a proper morphism is closed, and the only remaining information in the image is its non-reduced structure.
+For $f$ proper the support of the scheme-theoretic image is $f(X)$, since a proper morphism is closed. The image scheme may still differ from the reduced closed subscheme on that support.
 
 ## Points and residue fields
 

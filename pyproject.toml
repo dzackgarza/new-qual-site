@@ -13,7 +13,7 @@ dependencies = [
 ]
 
 [project.scripts]
-qualc = "qualc.cli:main"
+qualc = "qualc.cli:command"
 
 [build-system]
 requires = ["hatchling"]

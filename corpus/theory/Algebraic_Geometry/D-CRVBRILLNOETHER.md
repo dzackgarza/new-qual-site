@@ -23,7 +23,7 @@ prompts:
 
 ::: {.definition title="Brill--Noether number"}
 Let $C$ be a smooth projective curve of genus $g$ over an algebraically closed field, and let $d \geq 1$ and $r \geq 0$ be integers with $g-d+r \geq 0$.
-The locus $W^r_d(C) \subseteq \Pic^d(C)$ of line bundles $L$ with $h^0(C, L) \geq r + 1$ is a closed subscheme, cut out locally as a degeneracy locus of a map of vector bundles.
+Write $G^r_d(C)$ for the scheme of linear series $(L,V)$ with $L\in\Pic^d(C)$ and $V\subseteq H^0(C,L)$ of dimension $r+1$, and $c\colon G^r_d(C)\to\Pic^d(C)$ for the forgetful morphism. The locus $W^r_d(C) \subseteq \Pic^d(C)$ of line bundles $L$ with $h^0(C, L) \geq r + 1$ is a closed subscheme, cut out locally as a degeneracy locus of a map of vector bundles.
 Its expected dimension is the \dfn{Brill--Noether number}
 $$\rho(g, r, d) = g - (r+1)(g - d + r).$$
 The curve $C$ is \dfn{Brill--Noether general} if for every such $r$ and $d$, $W^r_d(C)$ is empty when $\rho(g,r,d) < 0$ and has dimension $\rho(g,r,d)$ when $\rho(g,r,d) \geq 0$.
@@ -32,11 +32,11 @@ The curve $C$ is \dfn{Brill--Noether general} if for every such $r$ and $d$, $W^
 ::: {.theorem title="Brill--Noether"}
 Work over $\CC$. Let $g$ be the genus of a smooth projective curve $C$, let $d$ and $r$ be as in the definition (in particular $d \geq 1$, $r \geq 0$ and $r \geq d-g$), and put $\rho=\rho(g,r,d)$.
 
-1. If $\rho \geq 0$, then $G^r_d(C)$, and hence $W^r_d(C)$, is nonempty. Every component of $G^r_d(C)$ has dimension at least $\rho$; if $r \geq d-g$, every component of $W^r_d(C)$ also has dimension at least $\rho$ (Kempf and Kleiman--Laksov; Arbarello--Cornalba--Griffiths--Harris, *Geometry of Algebraic Curves, Volume I*, Chapter V, Existence Theorem (1.1)).
+1. If $\rho \geq 0$, then $G^r_d(C)$, and hence $W^r_d(C)$, is nonempty. Every component of $G^r_d(C)$ has dimension at least $\rho$; if $r \geq d-g$, every component of $W^r_d(C)$ also has dimension at least $\rho$ (Kempf and Kleiman--Laksov) [@ACGH85, Chapter V, Existence Theorem (1.1)].
 
-2. If $C$ is general and $\rho<0$, then $G^r_d(C)$, and hence $W^r_d(C)$, is empty; if $\rho \geq 0$, then $G^r_d(C)$ is reduced of pure dimension $\rho$ (Griffiths--Harris; Arbarello--Cornalba--Griffiths--Harris, *Geometry of Algebraic Curves, Volume I*, Chapter V, Dimension Theorem (1.5)).
+2. If $C$ is general and $\rho<0$, then $G^r_d(C)$, and hence $W^r_d(C)$, is empty; if $\rho \geq 0$, then $G^r_d(C)$ is reduced of pure dimension $\rho$ (Griffiths--Harris) [@ACGH85, Chapter V, Dimension Theorem (1.5)].
 
-3. For a general $C$ the locus $G^r_d(C)$ is smooth of dimension $\rho$ (Arbarello--Cornalba--Griffiths--Harris, *Geometry of Algebraic Curves, Volume I*, Chapter V, Smoothness Theorem (1.6)), which is the hypothesis of Proposition (4.4) of Chapter IV; that proposition makes $W^r_d(C)$ Cohen--Macaulay, reduced and normal, its proof identifies $W^r_d(C)\setminus W^{r+1}_d(C)$ with the open piece $G^r_d(C)\setminus c^{-1}(W^{r+1}_d(C))$ and so makes it smooth of dimension $\rho$, and Lemma (3.5) of the same chapter puts that piece in every component, so $W^r_d(C)$ is of pure dimension $\rho$; for $d<g+r$ the singular locus of $W^r_d(C)$ is $W^{r+1}_d(C)$.
+3. For a general $C$ the locus $G^r_d(C)$ is smooth of dimension $\rho$ [@ACGH85, Chapter V, Smoothness Theorem (1.6)]. It follows that $W^r_d(C)$ is Cohen--Macaulay, reduced and normal [@ACGH85, Chapter IV, Proposition (4.4)]. The proof of that proposition identifies $W^r_d(C)\setminus W^{r+1}_d(C)$ with $G^r_d(C)\setminus c^{-1}(W^{r+1}_d(C))$, and every component contains points of this open piece [@ACGH85, Chapter IV, Lemma (3.5)], so $W^r_d(C)$ has pure dimension $\rho$. For $d<g+r$ its singular locus is $W^{r+1}_d(C)$ [@ACGH85, Chapter IV, Proposition (4.4)].
 
 4. So a general curve of genus $g$ is Brill--Noether general in the sense of the definition above: $W^r_d(C)$ is empty when $\rho<0$ and of dimension $\rho$ when $\rho \geq 0$, the second reading following from the dimension statement of item 3 and not from the Dimension Theorem alone, which concerns $G^r_d(C)$.
 :::
